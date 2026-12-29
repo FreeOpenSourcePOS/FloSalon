@@ -15,6 +15,7 @@
     "build:mas-dev": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac masDev",
     "build:linux": "npm run build:frontend && npm run build && electron-builder --linux",
     "pack": "electron-builder --dir",
+    "icons": "node scripts/build-icons.cjs",
     "start": "electron .",
     "rebuild": "HOME=~/.electron-gyp node-gyp rebuild --target=$(node -p \"require('./node_modules/electron/package.json').version\") --arch=$(node -p \"process.arch\") --dist-url=https://electronjs.org/headers --runtime=electron --directory node_modules/better-sqlite3",
     "test": "npm run build && npm run test:run",
@@ -147,7 +148,7 @@
           ]
         }
       ],
-      "icon": "assets",
+      "icon": "assets/icons",
       "category": "Office"
     },
     "nsis": {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FloSalon mark: open scissors as two flat overlapping planes.
+     Source for every app icon: run `npm run icons` after editing.
+     scripts/build-icons.cjs reads the ids "tile" and "mark". -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect id="tile" width="512" height="512" rx="114" fill="#B4325F"/>
+  <g id="mark">
+    <g fill="#EDB4C7" stroke="#EDB4C7">
+      <path stroke="none" d="M194 176 L440 402 C370 420 288 358 232 296 L164 210 Z"/>
+      <circle cx="146" cy="156" r="51" fill="none" stroke-width="38"/>
+    </g>
+    <g fill="#FFFFFF" stroke="#FFFFFF">
+      <path stroke="none" d="M194 336 L440 110 C370 92 288 154 232 216 L164 302 Z"/>
+      <circle cx="146" cy="356" r="51" fill="none" stroke-width="38"/>
+    </g>
+  </g>
+</svg>
