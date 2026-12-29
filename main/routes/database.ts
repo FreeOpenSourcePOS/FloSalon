@@ -69,13 +69,19 @@ router.post('/import', async (req: Request, res: Response) => {
     }
 
     db.exec('BEGIN IMMEDIATE');
+    // Tables are replaced one at a time, so links between them are checked at the end.
+    db.pragma('defer_foreign_keys = ON');
     
     try {
       for (const tableName of importedTables) {
         const rows = importData[tableName];
-        if (!rows || !Array.isArray(rows) || rows.length === 0) continue;
+        if (!rows || !Array.isArray(rows)) continue;
 
         const currentCols = getTableColumns(db, tableName);
+        if (rows.length === 0) {
+          if (overwrite && currentCols.length && tableName !== 'settings') db.exec(`DELETE FROM ${tableName}`);
+          continue;
+        }
         const importCols = Object.keys(rows[0]);
         // Table and column names come from the file, so accept only ones this database has.
         const commonCols = importCols.filter(c => currentCols.includes(c));
