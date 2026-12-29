@@ -132,6 +132,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(req.params.id) as any[];
           for (const item of items) returnStock(item.product_id, item.quantity);
           db.prepare('UPDATE orders SET status = ?, cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?').run(status, nowStr, reason ?? null, nowStr, req.params.id);
+          // Its appointment can be changed or checked out again.
+          db.prepare("UPDATE appointments SET order_id = NULL, status = 'arrived', updated_at = ? WHERE order_id = ?").run(nowStr, req.params.id);
           break;
         }
       }

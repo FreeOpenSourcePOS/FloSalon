@@ -130,6 +130,14 @@ test('an appointment becomes one ticket, at the booked prices', async () => {
   assert.equal(ok(await app.call('POST', '/bills/generate', { order_id: order.id })).bill.total, 1100);
   assert.equal((await status(made.id, 'cancelled')).status, 409);
   assert.equal((await app.call('PUT', `/appointments/${made.id}`, { notes: 'x' })).status, 409);
+  // A cancelled ticket frees its appointment, which can then become a new one.
+  ok(await app.call('PATCH', `/orders/${order.id}/status`, { status: 'cancelled' }));
+  sql().prepare("UPDATE products SET kind = 'retail' WHERE id = 'prod-7'").run();
+  assert.equal((await app.call('POST', `/appointments/${made.id}/checkout`)).status, 409);
+  sql().prepare("UPDATE products SET kind = 'service' WHERE id = 'prod-7'").run();
+  const again = ok(await app.call('POST', `/appointments/${made.id}/checkout`));
+  assert.notEqual(again.order.id, order.id);
+  assert.deepEqual([again.order.total, again.appointment.status], [1100, 'completed']);
   // Agreed prices cannot come from a request.
   assert.equal(ok(await app.call('POST', '/orders', { items: [{ product_id: 'prod-7' }], agreedPrices: [1] })).order.total, 600);
 

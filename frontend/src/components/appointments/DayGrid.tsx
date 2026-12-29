@@ -58,8 +58,11 @@ export function DayGrid({ appointments, staff, dayStart, dayEnd, onOpen, onPick 
   const local = (ms: number) => formatStoreLocalDateTime(new Date(ms), timezone);
 
   const from = Date.parse(dayStart);
-  const hours = Array.from({ length: Math.ceil((Date.parse(dayEnd) - from) / HOUR_MS) }, (_, index) => from + index * HOUR_MS);
-  const open = hours.filter((ms) => { const hour = Number(local(ms).slice(11, 13)); return hour >= OPENS && hour < CLOSES; });
+  const dayOver = Date.parse(dayEnd);
+  // An appointment may run past the end of the business day.
+  const until = Math.max(dayOver, ...appointments.map((a) => Date.parse(a.ends_at)));
+  const hours = Array.from({ length: Math.ceil((until - from) / HOUR_MS) }, (_, index) => from + index * HOUR_MS);
+  const open = hours.filter((ms) => { if (ms >= dayOver) return false; const hour = Number(local(ms).slice(11, 13)); return hour >= OPENS && hour < CLOSES; });
   const first = Math.min(open[0], ...appointments.map((a) => Date.parse(a.starts_at)));
   const last = Math.max(open[open.length - 1] + HOUR_MS, ...appointments.map((a) => Date.parse(a.ends_at)));
   const rows = hours.filter((ms) => ms + HOUR_MS > first && ms < last);

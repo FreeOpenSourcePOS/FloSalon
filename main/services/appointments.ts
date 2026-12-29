@@ -283,8 +283,8 @@ export function checkOutAppointment(id: string, userId: string) {
     const db = getDatabase();
     const services = servicesOf(id);
     for (const service of services) {
-      if (!db.prepare('SELECT id FROM products WHERE id = ? AND deleted_at IS NULL').get(service.product_id)) {
-        fail(`${service.name} was deleted. Choose another service first.`, 409);
+      if (!db.prepare("SELECT id FROM products WHERE id = ? AND kind = 'service' AND deleted_at IS NULL").get(service.product_id)) {
+        fail(`${service.name} is no longer a service. Choose another one first.`, 409);
       }
     }
     const customerId = customerForTicket(row);
