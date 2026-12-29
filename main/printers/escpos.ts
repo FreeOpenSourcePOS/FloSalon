@@ -59,7 +59,8 @@ export interface PrintOptions {
   openDrawer?: boolean;
 }
 
-export function buildEscPos(lines: Line[], options: PrintOptions): Buffer {
+/** `image` holds raster commands that print after the lines, before the feed and the cut. */
+export function buildEscPos(lines: Line[], options: PrintOptions, image?: Buffer): Buffer {
   const bytes: number[] = [0x1b, 0x40];
   if (options.latin) bytes.push(0x1b, 0x74, 0x02);
   for (const line of lines) {
@@ -67,8 +68,8 @@ export function buildEscPos(lines: Line[], options: PrintOptions): Buffer {
     bytes.push(0x1b, 0x21, (line.bold ? 0x08 : 0) | (line.tall ? 0x10 : 0));
     for (const row of layoutLine(line, options.columns)) bytes.push(...encodePrintable(row), 0x0a);
   }
-  bytes.push(0x1b, 0x64, 0x05, ...CUT[options.cut]);
-  const copy = Buffer.from(bytes);
+  const end = Buffer.from([0x1b, 0x64, 0x05, ...CUT[options.cut]]);
+  const copy = Buffer.concat([Buffer.from(bytes), ...(image ? [Buffer.from([0x1b, 0x61, 0x00]), image] : []), end]);
   const copies = Array.from({ length: options.copies ?? 1 }, () => copy);
   return Buffer.concat(options.openDrawer ? [...copies, DRAWER_KICK] : copies);
 }

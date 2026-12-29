@@ -15,11 +15,13 @@ export interface PrinterProfile {
   drawer: boolean;
   /** The printer has code page 850 (`ESC t 2`); otherwise only ASCII is safe. */
   latin: boolean;
+  /** The printer takes `GS v 0` images. Impact printers do not. */
+  raster: boolean;
 }
 
 const profile = (
-  id: string, make: string, label: string, wide: number, narrow: number, cut: CutMode, latin = true, drawer = true,
-): PrinterProfile => ({ id, make, label, columns: { '58mm': narrow, '80mm': wide }, cut, drawer, latin });
+  id: string, make: string, label: string, wide: number, narrow: number, cut: CutMode, latin = true, drawer = true, raster = true,
+): PrinterProfile => ({ id, make, label, columns: { '58mm': narrow, '80mm': wide }, cut, drawer, latin, raster });
 
 export const PRINTER_PROFILES: readonly PrinterProfile[] = [
   profile('generic-escpos-80', 'Generic', 'Generic 80mm ESC/POS', 42, 32, 'full', false),
@@ -29,7 +31,7 @@ export const PRINTER_PROFILES: readonly PrinterProfile[] = [
   profile('epson-tm-t88', 'Epson', 'Epson TM-T88', 42, 32, 'partial'),
   profile('epson-tm-m30', 'Epson', 'Epson TM-m30', 48, 32, 'partial'),
   profile('epson-tm-p80', 'Epson', 'Epson TM-P80 (portable)', 42, 32, 'partial', true, false),
-  profile('escpos-impact-76', 'Epson', 'Epson TM-U220 / 76mm impact', 32, 32, 'partial', false),
+  profile('escpos-impact-76', 'Epson', 'Epson TM-U220 / 76mm impact', 32, 32, 'partial', false, true, false),
   profile('xprinter-xp-v320m-v330m', 'Xprinter', 'Xprinter XP-V320M / XP-V330M', 48, 32, 'partial'),
   profile('xprinter-58', 'Xprinter', 'Xprinter XP-58', 32, 32, 'none', false),
   profile('zjiang-58', 'Zjiang', 'Zjiang ZJ-58 / POS-5890', 32, 32, 'none'),
@@ -95,4 +97,20 @@ export function resolvePrinterProfile(printer: Pick<PrinterRow, 'profile_id' | '
 
 export function resolveColumns(printer: Pick<PrinterRow, 'profile_id' | 'paper_width' | 'columns'>): number {
   return printer.columns || resolvePrinterProfile(printer).columns[paperWidthOf(printer.paper_width)];
+}
+
+/** These print 180 dots per inch, the others 203, so 58 mm paper holds fewer dots. */
+const FEWER_DOTS = ['epson-tm-t70', 'epson-tm-t88'];
+
+/**
+ * Dots of a printed image. A printer drops what is beyond its edge, amounts first, so this is never
+ * wider than the text columns the printer is known to have (12 dots each).
+ */
+export function resolveRasterWidth(printer: Pick<PrinterRow, 'profile_id' | 'paper_width' | 'columns'>): number {
+  const profile = resolvePrinterProfile(printer);
+  const paper = paperWidthOf(printer.paper_width);
+  // An unknown 80 mm printer may have 48 columns, but only the user can tell.
+  const known = profile.id === 'generic-escpos-80' && paper === '80mm' ? 48 : profile.columns[paper];
+  const dots = Math.min(resolveColumns(printer), known) * 12;
+  return paper === '58mm' && FEWER_DOTS.includes(profile.id) ? Math.min(dots, 360) : dots - (dots % 8);
 }

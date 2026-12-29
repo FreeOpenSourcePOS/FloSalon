@@ -12,7 +12,7 @@ The original feature checklist is in [docs/planning.md](docs/planning.md).
 - **Staff:** owner, manager, cashier and stylist roles; sign-in by email or phone number. Permissions are in `shared/permissions.ts`.
 - **Regions:** every country, currency and time zone FloCafe has, and 32 languages, including right-to-left ones.
 - **Taxes:** country packs from [FloSalon-Plugins](https://github.com/FreeOpenSourcePOS/FloSalon-Plugins), bundled so they work offline, or manual rates. Rates are a starting point; check them with an accountant.
-- **Printers:** ESC/POS over the network, a system print queue or WebUSB. Receipts print Latin letters with English labels only.
+- **Printers:** ESC/POS over the network, a system print queue or WebUSB. Receipts use the store's language. English and other text the printer has letters for is sent as text; everything else is drawn with the computer's fonts and sent as an image. Some Linux systems need the Noto fonts installed for that (`fonts-noto`, `fonts-noto-cjk`).
 - **WhatsApp:** a bill is shared by opening a `wa.me` link with the text filled in. FloSalon sends nothing itself.
 - **Phone reports:** live, encrypted reports in the RevFlo app through FloConnect. Off until the owner turns it on.
 - **Support tickets:** sent to FloPOS from Settings. The first ticket registers the salon there.

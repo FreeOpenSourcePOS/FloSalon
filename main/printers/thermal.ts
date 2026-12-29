@@ -2,8 +2,11 @@ import { getAllSettings, getDatabase } from '../db';
 import { detectConnectedPrinters } from './detect';
 import { buildEscPos, DRAWER_KICK, type PrintOptions } from './escpos';
 import { probeNetworkPrinterStatus } from './escpos-status';
-import { resolveColumns, resolvePrinterProfile, type CutMode, type PrinterRow } from './profiles';
-import { renderReceipt, renderTestPage } from './receipt';
+import { resolveColumns, resolvePrinterProfile, resolveRasterWidth, type CutMode, type PrinterRow } from './profiles';
+import { encodeRaster } from './raster';
+import { drawLines } from './raster-renderer';
+import { renderReceipt, renderTestPage, renderTestSample, type Rendered } from './receipt';
+import { receiptLabels } from './receipt-labels';
 import { printViaNetwork, printViaQueue } from './transport';
 
 export interface PrintJob {
@@ -49,8 +52,34 @@ function paidInCash(bill: any): boolean {
   }
 }
 
+const RIGHT_TO_LEFT_LANGUAGES = ['ar', 'fa', 'ur'];
+
+/**
+ * Raster commands for a page that text cannot print properly, or null when text is good enough.
+ * English pages stay text while their letters are Latin; pages in other languages must print exactly.
+ * Never rejects: when drawing fails the text page prints, and `failed` holds the warning for it.
+ */
+async function drawIfNeeded(
+  printer: PrinterRow, settings: Record<string, string>, compose: (image: boolean) => Rendered,
+): Promise<{ image?: Buffer; failed?: string }> {
+  const text = compose(false);
+  const language = settings.language || 'en';
+  if (!resolvePrinterProfile(printer).raster || !(text.warnings.length || (language !== 'en' && !text.exact))) return {};
+  try {
+    const drawn = await drawLines({
+      lines: compose(true).lines, width: resolveRasterWidth(printer), language, rtl: RIGHT_TO_LEFT_LANGUAGES.includes(language),
+    });
+    return { image: encodeRaster(drawn) };
+  } catch (error) {
+    console.error('[Printer] Could not draw the page, printing plain text:', error);
+    return { failed: receiptLabels(language).plainWarning };
+  }
+}
+
 /** Null when the bill does not exist. */
-export function buildBillJob(printer: PrinterRow, by: { billId?: unknown; orderId?: unknown }): (PrintJob & { billId: number }) | null {
+export async function buildBillJob(
+  printer: PrinterRow, by: { billId?: unknown; orderId?: unknown },
+): Promise<(PrintJob & { billId: number }) | null> {
   const db = getDatabase();
   const bill = (by.billId
     ? db.prepare('SELECT * FROM bills WHERE id = ?').get(by.billId)
@@ -61,23 +90,28 @@ export function buildBillJob(printer: PrinterRow, by: { billId?: unknown; orderI
   const staff = Object.fromEntries((db.prepare('SELECT id, name FROM users').all() as any[]).map((user) => [user.id, user.name]));
 
   const options = optionsFor(printer);
-  const { lines, warnings } = renderReceipt({ bill, order, items, staff, settings: getAllSettings(), latin: options.latin });
+  const settings = getAllSettings();
+  const compose = (image: boolean) => renderReceipt({ bill, order, items, staff, settings, latin: options.latin, image });
+  const { image, failed } = await drawIfNeeded(printer, settings, compose);
+  const { lines, warnings } = compose(false);
   return {
     billId: bill.id,
-    warnings,
-    data: buildEscPos(lines, {
+    warnings: image ? [] : warnings.length || !failed ? warnings : [failed],
+    data: buildEscPos(image ? [] : lines, {
       ...options,
       copies: printer.copies,
       // First print only: a reprint must not open the drawer.
       openDrawer: Boolean(printer.cash_drawer_enabled) && !bill.printed_at && paidInCash(bill),
-    }),
+    }, image),
   };
 }
 
-export function buildTestJob(printer: PrinterRow): PrintJob {
+export async function buildTestJob(printer: PrinterRow): Promise<PrintJob> {
   const options = optionsFor(printer);
-  const { lines, warnings } = renderTestPage(printer, getAllSettings(), options.columns, options.latin);
-  return { data: buildEscPos(lines, options), warnings };
+  const settings = getAllSettings();
+  const { lines, warnings } = renderTestPage(printer, settings, options.columns, options.latin);
+  const { image, failed } = await drawIfNeeded(printer, settings, (asImage) => renderTestSample(printer, settings, options.latin, asImage));
+  return { data: buildEscPos(lines, options, image), warnings: image ? [] : warnings.length || !failed ? warnings : [failed] };
 }
 
 export const buildDrawerJob = (): PrintJob => ({ data: DRAWER_KICK, warnings: [] });

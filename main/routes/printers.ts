@@ -120,7 +120,7 @@ router.get('/', requireAnyPermission('printers.manage', 'printers.print'), handl
 }));
 
 router.get('/profiles', manage, handle((_req, res) => {
-  res.json({ profiles: PRINTER_PROFILES.map(({ latin: _latin, ...profile }) => profile) });
+  res.json({ profiles: PRINTER_PROFILES.map(({ latin: _latin, raster: _raster, ...profile }) => profile) });
 }));
 
 router.get('/detect', manage, handle(async (_req, res) => {
@@ -147,7 +147,7 @@ router.post('/print-bill', requirePermission('printers.print'), handle(async (re
   if (!(await isPrinterChosen(printer))) {
     return res.status(400).json({ error: `Choose the installed printer for "${printer.name}" in Settings, under Printers.` });
   }
-  const job = buildBillJob(printer, { billId, orderId });
+  const job = await buildBillJob(printer, { billId, orderId });
   if (!job) return res.status(404).json({ error: 'Bill not found' });
   const outcome = await dispatchJob(printer, job);
   // The browser prints WebUSB jobs itself and reports them through /print-bill/:billId/printed.
@@ -219,7 +219,7 @@ router.post('/:id/set-default', manage, withPrinter((printer, _req, res) => {
 }));
 
 router.post('/:id/test', manage, withPrinter(async (printer, _req, res) => {
-  respond(res, printer, await dispatchJob(printer, buildTestJob(printer)));
+  respond(res, printer, await dispatchJob(printer, await buildTestJob(printer)));
 }));
 
 router.post('/:id/open-drawer', manage, withPrinter(async (printer, _req, res) => {
