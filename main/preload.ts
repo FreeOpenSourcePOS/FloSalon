@@ -4,21 +4,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   backupDatabase: () => ipcRenderer.invoke('backup-database'),
   restoreBackup: () => ipcRenderer.invoke('restore-backup'),
 
-  getSettings: () => ipcRenderer.invoke('get-settings'),
-  setSetting: (key: string, value: string) => ipcRenderer.invoke('set-setting', key, value),
-
   getAppInfo: () => ipcRenderer.invoke('get-app-info'),
   getStatus: () => ipcRenderer.invoke('get-status'),
 
-  getPrinters: () => ipcRenderer.invoke('get-printers'),
-  savePrinter: (printer: any) => ipcRenderer.invoke('save-printer', printer),
-
-  getDailySummary: () => ipcRenderer.invoke('get-daily-summary'),
-
-  getUsers: () => ipcRenderer.invoke('get-users'),
-  createUser: (userData: any) => ipcRenderer.invoke('create-user', userData),
-  updateUser: (id: number, userData: any) => ipcRenderer.invoke('update-user', id, userData),
-  deleteUser: (id: number) => ipcRenderer.invoke('delete-user', id),
+  openWhatsAppShare: (url: string) => ipcRenderer.invoke('open-whatsapp-share', url),
 
   getUpdateStatus: () => ipcRenderer.invoke('get-update-status'),
   checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),

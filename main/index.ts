@@ -1,10 +1,12 @@
-import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, shell } from 'electron';
 import * as path from 'path';
 import { Bonjour } from 'bonjour-service';
 import { initDatabase, closeDatabase } from './db';
-import { startServer, stopServer, getLocalIP, isServerRunning } from './server';
+import { startServer, stopServer, getLocalIP, getServerPort, isServerRunning } from './server';
 import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
+import { connectConnector } from './services/connect/connector';
+import { supportTickets } from './services/support-tickets';
 import log from 'electron-log/main';
 import { autoUpdater } from 'electron-updater';
 
@@ -93,7 +95,6 @@ let bonjour: Bonjour | null = null;
 let isQuitting = false;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
-const PORT = parseInt(process.env.PORT || '3001', 10);
 
 function createWindow(): void {
   mainWindow = new BrowserWindow({
@@ -116,17 +117,18 @@ function createWindow(): void {
     if (isDev) mainWindow?.webContents.openDevTools();
   });
 
-  mainWindow.loadURL(`http://localhost:${PORT}`);
+  mainWindow.loadURL(`http://localhost:${getServerPort()}`);
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    const isLocal = url.startsWith(`http://localhost:${PORT}`) || url.startsWith(`http://127.0.0.1:${PORT}`);
+    const port = getServerPort();
+    const isLocal = url.startsWith(`http://localhost:${port}/`) || url.startsWith(`http://127.0.0.1:${port}/`);
     if (isLocal) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: { width: 1280, height: 800, title: 'FloSalon', webPreferences: { contextIsolation: true, nodeIntegration: false } },
       };
     }
-    shell.openExternal(url);
+    if (/^(https?|mailto):/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
 
@@ -178,12 +180,12 @@ function startMdns(): void {
     bonjour.publish({
       name: 'FloSalon',
       type: 'http',
-      port: PORT,
+      port: getServerPort(),
       host: 'flosaloon',
       txt: { version: app.getVersion() },
     });
     const ip = getLocalIP();
-    console.log(`[mDNS] Advertising flosaloon.local:${PORT}  (IP fallback: http://${ip}:${PORT})`);
+    console.log(`[mDNS] Advertising flosaloon.local:${getServerPort()}  (IP fallback: http://${ip}:${getServerPort()})`);
   } catch (err) {
     console.warn('[mDNS] Could not start Bonjour:', err);
   }
@@ -268,8 +270,8 @@ function showAbout(): void {
       '',
       'A self-hosted, offline-first Salon POS system.',
       '',
-      `URL: http://flosaloon.local:${PORT}`,
-      `IP:  http://${ip}:${PORT}`,
+      `URL: http://flosaloon.local:${getServerPort()}`,
+      `IP:  http://${ip}:${getServerPort()}`,
     ].join('\n'),
   });
 }
@@ -301,9 +303,14 @@ async function initialize(): Promise<void> {
         server: isServerRunning() ? 'running' : 'stopped',
         memory: { heapUsed: Math.round(mem.heapUsed / 1024 / 1024), heapTotal: Math.round(mem.heapTotal / 1024 / 1024), rss: Math.round(mem.rss / 1024 / 1024) },
         uptime: process.uptime(),
-        port: PORT,
+        port: getServerPort(),
       };
     });
+
+    // Both stay silent until the owner turns FloConnect on or somebody submits a ticket.
+    connectConnector.start();
+    supportTickets.start();
+    powerMonitor.on('resume', () => connectConnector.resume());
 
     console.log('[FloSalon] Creating window...');
     createWindow();
@@ -338,6 +345,8 @@ app.on('before-quit', () => { isQuitting = true; });
 app.on('quit', () => {
   console.log('[FloSalon] Shutting down...');
   stopMdns();
+  connectConnector.stop();
+  supportTickets.stop();
   stopServer();
   closeDatabase();
   console.log('[FloSalon] Goodbye!');

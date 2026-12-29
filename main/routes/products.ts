@@ -1,8 +1,17 @@
 import { Router, Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { getDatabase, now } from '../db';
+import { getActivePack } from '../services/tax-packs';
 
 const router = Router();
+
+/** Empty means "use the pack's default for this kind of product". */
+function validTaxCategory(id: unknown): boolean {
+  if (id === undefined || id === null || id === '') return true;
+  if (typeof id !== 'string') return false;
+  const pack = getActivePack();
+  return !pack || pack.categories.some((category) => category.id === id);
+}
 
 router.get('/', (req: Request, res: Response) => {
   try {
@@ -63,25 +72,26 @@ router.post('/', (req: Request, res: Response) => {
       category_id, name, sku, description, price, cost_price,
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
-      kind, service_duration_minutes,
+      kind, service_duration_minutes, tax_category_id,
     } = req.body;
 
     if (!name || price === undefined) return res.status(400).json({ error: 'Name and price are required' });
+    if (!validTaxCategory(tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
 
     const db = getDatabase();
     const id = uuidv4();
     db.prepare(`
       INSERT INTO products (id, category_id, name, sku, description, price, cost,
         tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
-        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       id, category_id || null, name, sku || null, description || null, price, cost_price || 0,
       tax_type || 'none', tax_rate || 0,
       track_inventory ? 1 : 0, stock_quantity || 0, low_stock_threshold || 0,
       is_active !== false ? 1 : 0,
       sort_order || 0, cb_percent || 0, JSON.stringify(tags || []),
-      kind || 'service', service_duration_minutes || 0,
+      kind || 'service', service_duration_minutes || 0, tax_category_id || null,
       now(), now()
     );
 
@@ -106,8 +116,9 @@ router.put('/:id', (req: Request, res: Response) => {
       category_id, name, sku, description, price, cost_price,
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
-      kind, service_duration_minutes,
+      kind, service_duration_minutes, tax_category_id,
     } = req.body;
+    if (!validTaxCategory(tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
 
     db.prepare(`
       UPDATE products SET
@@ -119,6 +130,7 @@ router.put('/:id', (req: Request, res: Response) => {
         is_active = COALESCE(?, is_active), sort_order = COALESCE(?, sort_order),
         cb_percent = COALESCE(?, cb_percent), tags = COALESCE(?, tags),
         kind = COALESCE(?, kind), service_duration_minutes = COALESCE(?, service_duration_minutes),
+        tax_category_id = CASE WHEN ? THEN ? ELSE tax_category_id END,
         updated_at = ?
       WHERE id = ?
     `).run(
@@ -130,6 +142,7 @@ router.put('/:id', (req: Request, res: Response) => {
       sort_order, cb_percent,
       tags ? JSON.stringify(tags) : null,
       kind, service_duration_minutes,
+      tax_category_id !== undefined ? 1 : 0, tax_category_id || null,
       now(), req.params.id
     );
 

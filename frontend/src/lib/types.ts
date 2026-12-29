@@ -1,24 +1,29 @@
+import type { PermissionId, Role } from '@shared/permissions';
+
+export type { Role };
+
 export interface User {
   id: string;
   name: string;
-  email: string;
-  role: 'owner' | 'manager' | 'cashier' | 'stylist';
+  email: string | null;
+  phone: string | null;
+  role: Role;
   category_ids?: string[];
+  permissions: PermissionId[];
 }
 
 export interface Tenant {
   id: number;
   business_name: string;
-  slug: string;
-  database_name: string;
-  business_type: string;
   country: string;
   currency: string;
   currency_symbol: string;
+  locale: string;
   timezone: string;
-  plan: string;
-  status: string;
-  role: string;
+  language: string;
+  theme_accent: string;
+  theme_mode: string;
+  role: Role;
 }
 
 export interface Category {
@@ -50,6 +55,7 @@ export interface Product {
   low_stock_threshold: number;
   tax_type: 'none' | 'inclusive' | 'exclusive';
   tax_rate: number;
+  tax_category_id?: string | null;
   cb_percent: number;
   category?: Category;
 }
@@ -62,6 +68,8 @@ export interface Customer {
   address?: string;
   loyalty_points: number;
   notes?: string;
+  gstin?: string;
+  customer_state_code?: string;
   is_active: number;
   visits_count?: number;
   total_spent?: number;
@@ -121,22 +129,78 @@ export interface Bill {
   payment_details?: string;
 }
 
+export type CutMode = 'partial' | 'full' | 'none';
+
 export interface Printer {
   id: string;
   name: string;
   connection_type: 'network' | 'usb' | 'webusb';
-  ip_address?: string;
+  ip_address?: string | null;
   port: number;
+  usb_device_path?: string | null;
   paper_width: string;
   is_default: number;
+  profile_id?: string | null;
+  /** The user's own setting; null means automatic. */
+  columns?: number | null;
+  effective_columns?: number;
+  copies?: number;
+  cut_mode?: CutMode;
+  cash_drawer_enabled?: number;
+}
+
+export interface PrinterProfile {
+  id: string;
+  label: string;
+  make: string;
+  columns: Record<string, number>;
+  cut: CutMode;
+  drawer: boolean;
+}
+
+export interface TaxCategory {
+  id: string;
+  label: string;
+  rate: number;
+  kind_default?: ('product' | 'service')[];
+}
+
+export interface TaxPack {
+  id: string;
+  version: string;
+  country: string;
+  publisher: string;
+  source_type: 'official' | 'community';
+  origin: 'bundled' | 'signed' | 'local';
+  registration_label: string;
+  inclusive_default: boolean;
+  categories: TaxCategory[];
+  is_active: boolean;
+  effective_from?: string;
+  effective_to?: string | null;
+  /** The rules have lapsed; they keep calculating until replaced. */
+  expired?: boolean;
+  reviewed_at?: string;
+  sources?: string[];
+  notes?: string;
+}
+
+export interface TaxPackList {
+  country: string;
+  active: TaxPack | null;
+  available: TaxPack[];
+  supported_countries: string[];
 }
 
 export interface StaffMember {
   id: string;
   name: string;
-  email?: string;
-  role: 'owner' | 'manager' | 'cashier' | 'stylist';
+  email?: string | null;
+  phone?: string | null;
+  role: Role;
   is_active: number;
+  has_pin?: boolean;
+  category_ids?: string[];
 }
 
 export interface CartLine {

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-pk",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "PK",
+  "jurisdiction": "*",
+  "currency": "PKR",
+  "effectiveFrom": "2026-07-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "NTN",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{7}(-\\d)?$",
+    "description": "7-digit National Tax Number issued by the FBR, optionally with a trailing check digit"
+  },
+  "categories": [
+    {
+      "id": "punjab_services",
+      "label": "Salon services, Punjab 5%",
+      "ruleIds": [
+        "punjab"
+      ]
+    },
+    {
+      "id": "sindh_services",
+      "label": "Salon services, Sindh 8%",
+      "ruleIds": [
+        "sindh"
+      ]
+    },
+    {
+      "id": "sindh_integrated",
+      "label": "Salon services, Sindh, SRB-integrated 5%",
+      "ruleIds": [
+        "sindh-integrated"
+      ]
+    },
+    {
+      "id": "cosmetics",
+      "label": "Cosmetics and shampoo 18%",
+      "ruleIds": [
+        "federal"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "punjab_services",
+    "packaging": "punjab_services",
+    "delivery": "punjab_services",
+    "service_charge": "punjab_services",
+    "addon": "punjab_services"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "punjab_services",
+    "retail": "cosmetics"
+  },
+  "unclassifiedCategoryId": "punjab_services",
+  "rules": [
+    {
+      "id": "punjab",
+      "label": "Punjab Sales Tax on Services",
+      "type": "percent",
+      "categoryIds": [
+        "punjab_services"
+      ],
+      "rate": "5"
+    },
+    {
+      "id": "sindh",
+      "label": "Sindh Sales Tax on Services",
+      "type": "percent",
+      "categoryIds": [
+        "sindh_services"
+      ],
+      "rate": "8"
+    },
+    {
+      "id": "sindh-integrated",
+      "label": "Sindh Sales Tax on Services",
+      "type": "percent",
+      "categoryIds": [
+        "sindh_integrated"
+      ],
+      "rate": "5"
+    },
+    {
+      "id": "federal",
+      "label": "Sales Tax",
+      "type": "percent",
+      "categoryIds": [
+        "cosmetics"
+      ],
+      "rate": "18"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.app.com.pk/?p=1270985",
+    "https://pkrevenue.com/punjab-sales-tax-salons-spas-guidelines/",
+    "https://assets.kpmg.com/content/dam/kpmgsites/pk/pdf/2026/07/A-Brief-of-Provincial-Tax-Laws-2026.pdf.coredownload.inline.pdf",
+    "https://download1.fbr.gov.pk/Docs/202673875133134STGO08OF2026.pdf"
+  ],
+  "notes": "Services are taxed by province. The default is Punjab (5%, reported by the state news agency in August 2026); salons in Sindh must assign their services to a Sindh category. Khyber Pakhtunkhwa, Balochistan and Islamabad rates were not confirmed: use a manual setup. Retail goods carry federal sales tax at 18% of the retail price, normally already paid by the manufacturer or importer."
+}

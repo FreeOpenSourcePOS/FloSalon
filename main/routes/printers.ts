@@ -1,163 +1,225 @@
-import { Router, Request, Response } from 'express';
-import { getDatabase, now } from '../db';
+import { Router, type NextFunction, type Request, type Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
-import { printViaNetwork, printViaUSB, buildTestPage, printReceipt, detectConnectedPrinters } from '../printers/thermal';
+import { getDatabase, now, withTxn } from '../db';
+import { requireAnyPermission, requirePermission } from '../services/authorization';
+import { detectConnectedPrinters } from '../printers/detect';
+import { discoverLanPrinters, type LanPrinter } from '../printers/lan-discovery';
+import { validateNetworkPrinterTarget } from '../printers/network-target';
+import { findPrinterProfile, PRINTER_PROFILES, resolveColumns, resolvePrinterProfile, type PrinterRow } from '../printers/profiles';
+import { buildBillJob, buildDrawerJob, buildTestJob, dispatchJob, getDefaultPrinter, getPrinterStatus, isPrinterChosen, type PrintOutcome } from '../printers/thermal';
+import { isValidQueueName } from '../printers/transport';
 
 const router = Router();
+const manage = requirePermission('printers.manage');
 
-router.get('/', (_req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    res.json({ printers: db.prepare('SELECT * FROM printers ORDER BY is_default DESC, name').all() });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.get('/detect', async (_req: Request, res: Response) => {
-  try {
-    const printers = await detectConnectedPrinters();
-    res.json({ printers });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.get('/:id', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const printer = db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id);
-    if (!printer) return res.status(404).json({ error: 'Printer not found' });
-    res.json({ printer });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post('/', (req: Request, res: Response) => {
-  try {
-    const { name, connection_type, ip_address, port, usb_device_path, paper_width, is_default } = req.body;
-    if (!name) return res.status(400).json({ error: 'name is required' });
-    if (!connection_type || !['network', 'usb', 'webusb'].includes(connection_type)) {
-      return res.status(400).json({ error: 'connection_type must be network | usb | webusb' });
+const handle = (handler: (req: Request, res: Response) => unknown) =>
+  async (req: Request, res: Response, _next: NextFunction): Promise<void> => {
+    try {
+      await handler(req, res);
+    } catch (error: any) {
+      console.error('[Printers]', error);
+      if (!res.headersSent) res.status(500).json({ error: error.message });
     }
-    if (connection_type === 'network' && !ip_address) return res.status(400).json({ error: 'ip_address required for network printers' });
+  };
 
-    const db = getDatabase();
-    const id = uuidv4();
-    const isFirst = (db.prepare('SELECT COUNT(*) as count FROM printers').get() as any).count === 0;
-    if (is_default || isFirst) db.prepare('UPDATE printers SET is_default = 0').run();
+const findPrinter = (id: unknown): PrinterRow | undefined =>
+  getDatabase().prepare('SELECT * FROM printers WHERE id = ?').get(id) as PrinterRow | undefined;
 
-    db.prepare(`INSERT INTO printers (id, name, connection_type, ip_address, port, usb_device_path, paper_width, is_default, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(id, name, connection_type, ip_address || null, port || 9100, usb_device_path || null, paper_width || '80mm', (is_default || isFirst) ? 1 : 0, now(), now());
+/** `columns` is the user's override (null = automatic); `effective_columns` is what prints. */
+const shape = (printer: PrinterRow) => ({ ...printer, effective_columns: resolveColumns(printer) });
 
-    res.status(201).json({ printer: db.prepare('SELECT * FROM printers WHERE id = ?').get(id) });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.put('/:id', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const existing = db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id) as any;
-    if (!existing) return res.status(404).json({ error: 'Printer not found' });
-
-    const { name, connection_type, ip_address, port, usb_device_path, paper_width, is_default } = req.body;
-    if (is_default) db.prepare('UPDATE printers SET is_default = 0').run();
-
-    db.prepare(`UPDATE printers SET name = COALESCE(?, name), connection_type = COALESCE(?, connection_type), ip_address = ?, port = COALESCE(?, port), usb_device_path = ?, paper_width = COALESCE(?, paper_width), is_default = COALESCE(?, is_default), updated_at = ? WHERE id = ?`)
-      .run(name || null, connection_type || null, ip_address !== undefined ? (ip_address || null) : existing.ip_address, port || null, usb_device_path !== undefined ? (usb_device_path || null) : existing.usb_device_path, paper_width || null, is_default !== undefined ? (is_default ? 1 : 0) : null, now(), req.params.id);
-
-    res.json({ printer: db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id) });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.delete('/:id', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    if (!db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id)) return res.status(404).json({ error: 'Printer not found' });
-    db.prepare('DELETE FROM printers WHERE id = ?').run(req.params.id);
-    res.json({ message: 'Printer deleted' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post('/:id/set-default', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    if (!db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id)) return res.status(404).json({ error: 'Printer not found' });
-    db.prepare('UPDATE printers SET is_default = 0').run();
-    db.prepare('UPDATE printers SET is_default = 1, updated_at = ? WHERE id = ?').run(now(), req.params.id);
-    res.json({ message: 'Default printer set' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post('/:id/test', async (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const printer = db.prepare('SELECT * FROM printers WHERE id = ?').get(req.params.id) as any;
+/** Runs the handler with the printer named in the path, or answers 404. */
+const withPrinter = (handler: (printer: PrinterRow, req: Request, res: Response) => unknown) =>
+  handle((req, res) => {
+    const printer = findPrinter(req.params.id);
     if (!printer) return res.status(404).json({ error: 'Printer not found' });
+    return handler(printer, req, res);
+  });
 
-    const testData = buildTestPage(printer.paper_width);
-    let success = false;
+type PrinterFields = Omit<PrinterRow, 'id' | 'is_default'>;
 
-    switch (printer.connection_type) {
-      case 'network':
-        if (!printer.ip_address) return res.status(400).json({ error: 'No IP address configured' });
-        success = await printViaNetwork(printer.ip_address, printer.port || 9100, testData);
-        break;
-      case 'usb':
-        success = await printViaUSB(testData, undefined);
-        break;
-      case 'webusb':
-        return res.json({ success: true, webusb: true, bytes: Array.from(testData) });
-    }
+/** Merges a request over the stored row (or the defaults) and validates the result. */
+function readFields(body: any, existing?: PrinterRow): PrinterFields | string {
+  const pick = <T>(key: string, fallback: T): any => (body[key] === undefined ? fallback : body[key]);
+  const optional = (value: unknown) => (value === null || value === '' ? null : value);
 
-    if (success) res.json({ success: true });
-    else res.status(502).json({ error: 'Printer did not respond' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  const name = pick('name', existing?.name);
+  if (typeof name !== 'string' || !name.trim()) return 'name is required';
+  if (!/^[^\x00-\x1f\x7f]{1,128}$/.test(name)) return 'name must be 1-128 characters without control characters';
+
+  const connection_type = pick('connection_type', existing?.connection_type);
+  if (!['network', 'usb', 'webusb'].includes(connection_type)) return 'connection_type must be network | usb | webusb';
+
+  const paper_width = pick('paper_width', existing?.paper_width) || '80mm';
+  if (!['58mm', '80mm'].includes(paper_width)) return 'paper_width must be 58mm or 80mm';
+
+  const profile_id = optional(pick('profile_id', existing?.profile_id ?? null)) as string | null;
+  if (profile_id !== null && !findPrinterProfile(profile_id)) return 'profile_id is not a known printer profile';
+
+  const columnsValue = optional(pick('columns', existing?.columns ?? null));
+  const columns = columnsValue === null ? null : Number(columnsValue);
+  if (columns !== null && !(Number.isInteger(columns) && columns >= 24 && columns <= 64)) return 'columns must be between 24 and 64';
+
+  const copies = Number(pick('copies', existing?.copies ?? 1));
+  if (!(Number.isInteger(copies) && copies >= 1 && copies <= 5)) return 'copies must be between 1 and 5';
+
+  const cut_mode = pick('cut_mode', existing?.cut_mode ?? resolvePrinterProfile({ profile_id, paper_width }).cut);
+  if (!['partial', 'full', 'none'].includes(cut_mode)) return 'cut_mode must be partial | full | none';
+
+  const port = Number(optional(pick('port', existing?.port)) ?? 9100);
+  if (!(Number.isInteger(port) && port >= 1 && port <= 65535)) return 'port must be between 1 and 65535';
+
+  let ip_address: string | null = null;
+  if (connection_type === 'network') {
+    ip_address = pick('ip_address', existing?.ip_address);
+    const refused = validateNetworkPrinterTarget(ip_address, port);
+    if (refused) return refused;
+    ip_address = ip_address!.trim();
   }
-});
 
-router.post('/print-bill', async (req: Request, res: Response) => {
-  try {
-    const { billId, orderId, useUnicode = false } = req.body;
-    if (!billId && !orderId) return res.status(400).json({ error: 'billId or orderId is required' });
+  const usb_device_path = optional(pick('usb_device_path', existing?.usb_device_path ?? null)) as string | null;
+  if (usb_device_path !== null && typeof usb_device_path !== 'string') return 'usb_device_path must be text';
+  if (connection_type === 'usb' && !isValidQueueName(usb_device_path ?? name)) return 'The system printer name is not valid';
 
+  return {
+    name: name.trim(), connection_type, ip_address, port, usb_device_path, paper_width, profile_id, columns, copies, cut_mode,
+    cash_drawer_enabled: pick('cash_drawer_enabled', existing?.cash_drawer_enabled) ? 1 : 0,
+  };
+}
+
+function makeDefault(id: string): void {
+  const db = getDatabase();
+  db.prepare('UPDATE printers SET is_default = 0 WHERE id != ?').run(id);
+  db.prepare('UPDATE printers SET is_default = 1, updated_at = ? WHERE id = ?').run(now(), id);
+}
+
+/** While there are printers, one of them is the default. */
+function ensureDefault(exceptId = ''): void {
+  if (getDefaultPrinter()) return;
+  const next = getDatabase()
+    .prepare('SELECT id FROM printers ORDER BY id = ?, datetime(created_at), name LIMIT 1')
+    .get(exceptId) as { id: string } | undefined;
+  if (next) makeDefault(next.id);
+}
+
+function respond(res: Response, printer: PrinterRow, outcome: PrintOutcome): void {
+  if (!outcome.ok) {
+    res.status(502).json({ error: outcome.error });
+    return;
+  }
+  res.json({
+    success: true,
+    ...(outcome.bytes ? { webusb: true, printerName: printer.name, bytes: outcome.bytes } : {}),
+    ...(outcome.warnings.length ? { warnings: outcome.warnings } : {}),
+  });
+}
+
+router.get('/', requireAnyPermission('printers.manage', 'printers.print'), handle((_req, res) => {
+  const printers = getDatabase().prepare('SELECT * FROM printers ORDER BY is_default DESC, name').all() as PrinterRow[];
+  res.json({ printers: printers.map(shape) });
+}));
+
+router.get('/profiles', manage, handle((_req, res) => {
+  res.json({ profiles: PRINTER_PROFILES.map(({ latin: _latin, ...profile }) => profile) });
+}));
+
+router.get('/detect', manage, handle(async (_req, res) => {
+  res.json({ printers: await detectConnectedPrinters() });
+}));
+
+let discovery: Promise<LanPrinter[]> | null = null;
+router.get('/discover', manage, handle(async (_req, res) => {
+  // One scan at a time: a second request waits for the same result.
+  discovery ??= discoverLanPrinters().finally(() => { discovery = null; });
+  const found = await discovery;
+  res.json({ printers: found.map(({ address, port, name }) => ({ ip_address: address, port, name })) });
+}));
+
+router.post('/print-bill', requirePermission('printers.print'), handle(async (req, res) => {
+  const { billId, orderId, printer_id } = req.body ?? {};
+  if (!billId && !orderId) return res.status(400).json({ error: 'billId or orderId is required' });
+  const printer = printer_id ? findPrinter(printer_id) : getDefaultPrinter();
+  if (!printer) {
+    return printer_id
+      ? res.status(404).json({ error: 'Printer not found' })
+      : res.status(400).json({ error: 'No default printer configured. Add a printer in Settings.' });
+  }
+  if (!(await isPrinterChosen(printer))) {
+    return res.status(400).json({ error: `Choose the installed printer for "${printer.name}" in Settings, under Printers.` });
+  }
+  const job = buildBillJob(printer, { billId, orderId });
+  if (!job) return res.status(404).json({ error: 'Bill not found' });
+  const outcome = await dispatchJob(printer, job);
+  // The browser prints WebUSB jobs itself and reports them through /bills/:id/markPrinted.
+  if (outcome.ok && !outcome.bytes) {
+    getDatabase().prepare('UPDATE bills SET printed_at = ?, updated_at = ? WHERE id = ?').run(now(), now(), job.billId);
+  }
+  return respond(res, printer, outcome);
+}));
+
+router.get('/:id', requireAnyPermission('printers.manage', 'printers.print'), withPrinter((printer, _req, res) => {
+  res.json({ printer: shape(printer) });
+}));
+
+router.get('/:id/status', manage, withPrinter(async (printer, _req, res) => {
+  res.json(await getPrinterStatus(printer));
+}));
+
+router.post('/', manage, handle((req, res) => {
+  const fields = readFields(req.body ?? {});
+  if (typeof fields === 'string') return res.status(400).json({ error: fields });
+  const id = uuidv4();
+  withTxn(() => {
+    getDatabase().prepare(`
+      INSERT INTO printers (id, name, connection_type, ip_address, port, usb_device_path, paper_width, profile_id, columns,
+        copies, cut_mode, cash_drawer_enabled, is_default, created_at, updated_at)
+      VALUES (@id, @name, @connection_type, @ip_address, @port, @usb_device_path, @paper_width, @profile_id, @columns,
+        @copies, @cut_mode, @cash_drawer_enabled, 0, @now, @now)
+    `).run({ ...fields, id, now: now() });
+    if (req.body.is_default) makeDefault(id);
+    ensureDefault();
+  });
+  return res.status(201).json({ printer: shape(findPrinter(id)!) });
+}));
+
+router.put('/:id', manage, withPrinter((existing, req, res) => {
+  const fields = readFields(req.body ?? {}, existing);
+  if (typeof fields === 'string') return res.status(400).json({ error: fields });
+  withTxn(() => {
     const db = getDatabase();
-    const printer = db.prepare('SELECT * FROM printers WHERE is_default = 1').get();
-    if (!printer) return res.status(400).json({ error: 'No default printer configured. Add a printer in Settings.' });
+    db.prepare(`
+      UPDATE printers SET name = @name, connection_type = @connection_type, ip_address = @ip_address, port = @port,
+        usb_device_path = @usb_device_path, paper_width = @paper_width, profile_id = @profile_id, columns = @columns,
+        copies = @copies, cut_mode = @cut_mode, cash_drawer_enabled = @cash_drawer_enabled, updated_at = @now
+      WHERE id = @id
+    `).run({ ...fields, id: existing.id, now: now() });
+    if (req.body.is_default) makeDefault(existing.id);
+    else if (req.body.is_default !== undefined) db.prepare('UPDATE printers SET is_default = 0 WHERE id = ?').run(existing.id);
+    ensureDefault(existing.id);
+  });
+  return res.json({ printer: shape(findPrinter(existing.id)!) });
+}));
 
-    let bill: any = billId
-      ? db.prepare('SELECT * FROM bills WHERE id = ?').get(billId)
-      : db.prepare('SELECT b.* FROM bills b WHERE b.order_id = ?').get(orderId);
-    if (!bill) return res.status(404).json({ error: 'Bill not found' });
+router.delete('/:id', manage, withPrinter((printer, _req, res) => {
+  withTxn(() => {
+    getDatabase().prepare('DELETE FROM printers WHERE id = ?').run(printer.id);
+    ensureDefault();
+  });
+  res.json({ message: 'Printer deleted' });
+}));
 
-    const order: any = db.prepare('SELECT * FROM orders WHERE id = ?').get(bill.order_id);
-    if (!order) return res.status(404).json({ error: 'Order not found' });
-    order.items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(bill.order_id);
+router.post('/:id/set-default', manage, withPrinter((printer, _req, res) => {
+  withTxn(() => makeDefault(printer.id));
+  res.json({ message: 'Default printer set' });
+}));
 
-    const businessName = db.prepare("SELECT value FROM settings WHERE key = 'business_name'").get() as any;
-    const businessAddress = db.prepare("SELECT value FROM settings WHERE key = 'address'").get() as any;
-    const businessPhone = db.prepare("SELECT value FROM settings WHERE key = 'phone'").get() as any;
-    const gstin = db.prepare("SELECT value FROM settings WHERE key = 'gstin'").get() as any;
-    const billTemplate = db.prepare("SELECT value FROM settings WHERE key = 'bill_template'").get() as any;
+router.post('/:id/test', manage, withPrinter(async (printer, _req, res) => {
+  respond(res, printer, await dispatchJob(printer, buildTestJob(printer)));
+}));
 
-    const business = { name: businessName?.value || 'Salon', address: businessAddress?.value || '', phone: businessPhone?.value || '', gstin: gstin?.value || '' };
-    const success = await printReceipt(order, bill, business, billTemplate?.value || 'compact', useUnicode);
-
-    if (success) res.json({ success: true });
-    else res.status(502).json({ error: 'Print failed. Check printer connection.' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+router.post('/:id/open-drawer', manage, withPrinter(async (printer, _req, res) => {
+  if (!printer.cash_drawer_enabled) return res.status(409).json({ error: 'The cash drawer is turned off for this printer' });
+  return respond(res, printer, await dispatchJob(printer, buildDrawerJob()));
+}));
 
 export const printerRoutes = router;

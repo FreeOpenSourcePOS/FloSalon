@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-gb",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "GB",
+  "jurisdiction": "*",
+  "currency": "GBP",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT registration number",
+  "registrationNumberFormat": {
+    "pattern": "^GB\\d{9}(\\d{3})?$",
+    "description": "VAT registration number format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "20"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.gov.uk/vat-rates",
+    "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+    "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay"
+  ],
+  "notes": "The 20% standard rate applies to most goods and services; hairdressing, beauty and cosmetics are not among the listed reduced or zero rates. Applies only to businesses registered for the tax."
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-sa",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "SA",
+  "jurisdiction": "*",
+  "currency": "SAR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT Registration Number",
+  "registrationNumberFormat": {
+    "pattern": "^3\\d{13}3$",
+    "description": "15-digit ZATCA VAT registration number, starting and ending with 3"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "15"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-Retail-Sector-under-VAT-Provisions.pdf",
+    "https://zatca.gov.sa/en/rulesregulations/vat/pages/about-vat.aspx"
+  ],
+  "notes": "ZATCA: VAT applies to all supplies, most at 15%; its retail guideline names cosmetics as standard-rated. Applies only to businesses registered for the tax."
+}

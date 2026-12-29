@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-ar",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "AR",
+  "jurisdiction": "*",
+  "currency": "ARS",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "CUIT",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{2}-?\\d{8}-?\\d{1}$",
+    "description": "11-digit Código Único de Identificación Tributaria, formatted NN-NNNNNNNN-N"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "21"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://biblioteca.afip.gob.ar/dcp/TOR_C_020631_1997_03_26",
+    "https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/42701/texact.htm"
+  ],
+  "notes": "The VAT law lists hairdressers, beauty salons and similar as taxable services (art. 3 e 15) at the general rate (art. 28). Applies only to businesses registered for the tax. Monotributo businesses do not itemise IVA."
+}

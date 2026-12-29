@@ -1,78 +1,97 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
-import { getDatabase, now } from '../db';
+import { getAllSettings, getDatabase, getSettingValue, now, upsertSettings, withTxn } from '../db';
+import { authRateLimit, signSession, type SessionUser } from '../middleware/auth';
+import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
+import { normalizeOptionalPhone } from '../lib/phone';
+import { PERMISSIONS, roleHasPermission, type PermissionId } from '../../shared/permissions';
+import { PASSWORD_POLICY_MESSAGE, validatePassword } from '../../shared/password-policy';
 
 const router = Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'flosaloon-local-secret-change-in-production';
-const JWT_EXPIRES_IN = '24h';
 
-function buildLocalTenant(db: ReturnType<typeof getDatabase>, userRole: string) {
-  const rows = db.prepare('SELECT key, value FROM settings').all() as { key: string; value: string }[];
-  const s: Record<string, string> = Object.fromEntries(rows.map(r => [r.key, r.value]));
+type UserRow = {
+  id: string; name: string; email: string | null; phone: string | null; phone_country_code: string | null;
+  password: string; role: string; category_ids: string | null;
+};
 
+function buildLocalTenant(role: string) {
+  const s = getAllSettings();
+  let regional: ReturnType<typeof resolveRegionalSnapshot> | null = null;
+  try {
+    regional = resolveRegionalSnapshot({ country: s.country, currency: s.currency, timezone: s.timezone });
+  } catch { /* country not configured yet */ }
   return {
     id: 1,
-    business_name:   s.business_name   || 'My Salon',
-    slug:            'local',
-    database_name:   'local',
-    business_type:   'salon',
-    country:         s.country         || 'IN',
-    currency:        s.currency        || 'INR',
-    currency_symbol: s.currency_symbol || '₹',
-    timezone:        s.timezone        || 'Asia/Kolkata',
-    plan:            'desktop',
-    status:          'active',
-    role:            userRole,
+    business_name: s.business_name || 'My Salon',
+    slug: 'local',
+    business_type: 'salon',
+    country: s.country || '',
+    currency: regional?.currency || s.currency || '',
+    currency_symbol: regional?.currencySymbol || s.currency_symbol || '',
+    locale: regional?.locale || 'en',
+    timezone: regional?.timezone || s.timezone || 'UTC',
+    language: s.language || 'en',
+    theme_accent: s.theme_accent || 'rose',
+    theme_mode: s.theme_mode || 'light',
+    plan: 'desktop',
+    status: 'active',
+    role,
   };
 }
 
-router.post('/login', (req: Request, res: Response) => {
+function publicUser(user: Omit<UserRow, 'password'>) {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    role: user.role,
+    category_ids: user.category_ids ? JSON.parse(user.category_ids) : [],
+    permissions: (Object.keys(PERMISSIONS) as PermissionId[]).filter((id) => roleHasPermission(user.role, id)),
+  };
+}
+
+function session(user: Omit<UserRow, 'password'>) {
+  return {
+    access_token: signSession(user.id, user.role),
+    token_type: 'bearer',
+    expires_in: 86400,
+    user: publicUser(user),
+    tenants: [buildLocalTenant(user.role)],
+  };
+}
+
+const currentUser = (req: Request) => (req as Request & { user: SessionUser }).user;
+const readUser = (id: string) => getDatabase().prepare('SELECT * FROM users WHERE id = ?').get(id) as UserRow | undefined;
+
+/** Finds an active user by email address or phone number. */
+function findByIdentifier(identifier: string): UserRow | undefined {
+  const db = getDatabase();
+  if (identifier.includes('@')) {
+    return db.prepare('SELECT * FROM users WHERE lower(email) = lower(?) AND is_active = 1').get(identifier) as UserRow | undefined;
+  }
+  const phone = normalizeOptionalPhone(identifier, getSettingValue('country') || '');
+  if (!phone.valid || !phone.e164) return undefined;
+  return db.prepare('SELECT * FROM users WHERE phone = ? AND is_active = 1').get(phone.e164) as UserRow | undefined;
+}
+
+router.post('/login', authRateLimit(), (req: Request, res: Response) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
-
-    const db = getDatabase();
-    const user = db.prepare('SELECT * FROM users WHERE email = ? AND is_active = 1').get(email) as any;
-    if (!user || !bcrypt.compareSync(password, user.password)) {
-      return res.status(401).json({ error: 'Invalid credentials' });
-    }
-
-    const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-    const tenant = buildLocalTenant(db, user.role);
-
-    res.json({
-      access_token: token,
-      token_type: 'bearer',
-      expires_in: 86400,
-      user: { id: user.id, name: user.name, email: user.email, role: user.role, category_ids: user.category_ids ? JSON.parse(user.category_ids) : [] },
-      tenants: [tenant],
-    });
+    const identifier = String(req.body.identifier ?? req.body.email ?? '').trim();
+    const password = String(req.body.password ?? '');
+    if (!identifier || !password) return res.status(400).json({ error: 'Email or phone, and password are required' });
+    const user = findByIdentifier(identifier);
+    if (!user || !bcrypt.compareSync(password, user.password)) return res.status(401).json({ error: 'Invalid credentials' });
+    res.json(session(user));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
 
 router.post('/tenants/select', (req: Request, res: Response) => {
-  try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader?.startsWith('Bearer ')) return res.status(401).json({ error: 'No token provided' });
-
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-
-    const db = getDatabase();
-    const user = db.prepare('SELECT id, name, email, role FROM users WHERE id = ?').get(decoded.userId) as any;
-    if (!user) return res.status(404).json({ error: 'User not found' });
-
-    const tenant = buildLocalTenant(db, user.role);
-    const newToken = jwt.sign({ userId: user.id, email: user.email, role: user.role, tenantId: 1 }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-
-    res.json({ access_token: newToken, token_type: 'bearer', tenant });
-  } catch {
-    res.status(401).json({ error: 'Invalid token' });
-  }
+  const { userId, role } = currentUser(req);
+  res.json({ access_token: signSession(userId, role), token_type: 'bearer', tenant: buildLocalTenant(role) });
 });
 
 router.post('/logout', (_req: Request, res: Response) => {
@@ -80,118 +99,72 @@ router.post('/logout', (_req: Request, res: Response) => {
 });
 
 router.post('/refresh', (req: Request, res: Response) => {
-  try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader?.startsWith('Bearer ')) return res.status(401).json({ error: 'No token provided' });
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-    const newToken = jwt.sign({ userId: decoded.userId, email: decoded.email, role: decoded.role, tenantId: decoded.tenantId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-    res.json({ access_token: newToken, token_type: 'bearer', expires_in: 86400 });
-  } catch {
-    res.status(401).json({ error: 'Invalid token' });
-  }
+  const { userId, role } = currentUser(req);
+  res.json({ access_token: signSession(userId, role), token_type: 'bearer', expires_in: 86400 });
 });
 
 router.get('/me', (req: Request, res: Response) => {
-  try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader?.startsWith('Bearer ')) return res.status(401).json({ error: 'No token provided' });
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-    const db = getDatabase();
-    const user = db.prepare('SELECT id, name, email, role FROM users WHERE id = ?').get(decoded.userId) as any;
-    if (!user) return res.status(404).json({ error: 'User not found' });
-    res.json({ user, tenants: [buildLocalTenant(db, user.role)] });
-  } catch {
-    res.status(401).json({ error: 'Invalid token' });
-  }
+  const user = readUser(currentUser(req).userId);
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  res.json({ user: publicUser(user), tenants: [buildLocalTenant(user.role)] });
 });
 
-router.post('/password/change', (req: Request, res: Response) => {
+router.post('/password/change', authRateLimit(), (req: Request, res: Response) => {
   try {
     const { current_password, password } = req.body;
-    const authHeader = req.headers.authorization;
-    if (!authHeader?.startsWith('Bearer ')) return res.status(401).json({ error: 'No token provided' });
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-    const db = getDatabase();
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(decoded.userId) as any;
+    const user = readUser(currentUser(req).userId);
     if (!user) return res.status(404).json({ error: 'User not found' });
-    if (!bcrypt.compareSync(current_password, user.password)) return res.status(400).json({ error: 'Current password is incorrect' });
-    db.prepare('UPDATE users SET password = ?, updated_at = ? WHERE id = ?').run(bcrypt.hashSync(password, 10), now(), decoded.userId);
-    res.json({ message: 'Password changed successfully' });
+    if (!bcrypt.compareSync(String(current_password ?? ''), user.password)) return res.status(400).json({ error: 'Current password is incorrect' });
+    if (!validatePassword(password)) return res.status(400).json({ error: PASSWORD_POLICY_MESSAGE });
+    getDatabase()
+      .prepare('UPDATE users SET password = ?, tokens_valid_after = ?, updated_at = ? WHERE id = ?')
+      .run(bcrypt.hashSync(password, 10), now(), now(), user.id);
+    // Older sessions end here; this one carries on with a new token.
+    res.json({ message: 'Password changed successfully', access_token: signSession(user.id, user.role) });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
+
+const needsSetup = () => (getDatabase().prepare('SELECT COUNT(*) AS count FROM users').get() as { count: number }).count === 0;
 
 router.get('/setup/status', (_req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get() as { count: number };
-    res.json({ needsSetup: userCount.count === 0 });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
+  res.json({ needsSetup: needsSetup() });
 });
 
-router.post('/setup/initialize', (req: Request, res: Response) => {
+/** Creates the owner account and regional settings. Works once, while there are no users. */
+router.post('/setup/initialize', authRateLimit(), (req: Request, res: Response) => {
   try {
-    const { name, email, password, business_name } = req.body;
+    if (!needsSetup()) return res.status(409).json({ error: 'This salon is already set up' });
+    const { name, email, password, business_name, language } = req.body;
     if (!name || !email || !password) return res.status(400).json({ error: 'Name, email, and password are required' });
+    if (!validatePassword(password)) return res.status(400).json({ error: PASSWORD_POLICY_MESSAGE });
 
-    const db = getDatabase();
-    if (db.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
-      return res.status(400).json({ error: 'User with this email already exists' });
-    }
+    const country = getCountryByCode(String(req.body.country || ''));
+    if (!country) return res.status(400).json({ error: 'Choose a supported country' });
+    const timezone = req.body.timezone || country.timezone;
+    if (!isValidTimeZone(timezone)) return res.status(400).json({ error: 'Choose a valid time zone' });
+    const phone = normalizeOptionalPhone(req.body.phone, country.code);
+    if (!phone.valid) return res.status(400).json({ error: phone.error });
 
-    const userId = uuidv4();
-    db.prepare(`INSERT INTO users (id, name, email, password, role, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(userId, name, email, bcrypt.hashSync(password, 10), 'owner', 1, now(), now());
-    db.prepare(`INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('business_type', 'salon', ?)`).run(now());
-    if (business_name) db.prepare(`INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('business_name', ?, ?)`).run(business_name, now());
-
-    const token = jwt.sign({ userId, email, role: 'owner' }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-    const tenant = buildLocalTenant(db, 'owner');
-
-    res.json({
-      access_token: token,
-      token_type: 'bearer',
-      expires_in: 86400,
-      user: { id: userId, name, email, role: 'owner' },
-      tenants: [tenant],
+    const id = uuidv4();
+    withTxn(() => {
+      getDatabase()
+        .prepare(`INSERT INTO users (id, name, email, phone, phone_country_code, password, role, is_active, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, 'owner', 1, ?, ?)`)
+        .run(id, String(name).trim(), String(email).trim(), phone.e164, phone.countryCode, bcrypt.hashSync(password, 10), now(), now());
+      upsertSettings({
+        business_type: 'salon',
+        business_name: business_name ? String(business_name).trim() : undefined,
+        business_phone: phone.e164 || undefined,
+        country: country.code,
+        currency: resolveTenantCurrency(req.body.currency, country.code),
+        currency_symbol: '',
+        timezone,
+        language: language ? String(language) : 'en',
+      });
     });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post('/setup/seed', (req: Request, res: Response) => {
-  try {
-    const { business_name } = req.body;
-    const db = getDatabase();
-
-    if (business_name) db.prepare(`INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('business_name', ?, ?)`).run(business_name, now());
-    db.prepare(`INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('business_type', 'salon', ?)`).run(now());
-
-    const cats = [
-      ['cat-seed-1', 'Hair',    '#EC4899', '✂️', 1],
-      ['cat-seed-2', 'Facial',  '#F59E0B', '💆', 2],
-      ['cat-seed-3', 'Massage', '#6366F1', '🧘', 3],
-    ];
-    for (const [id, name, color, icon, sort] of cats) {
-      db.prepare(`INSERT OR IGNORE INTO categories (id, name, color, icon, sort_order) VALUES (?, ?, ?, ?, ?)`).run(id, name, color, icon, sort);
-    }
-    const products = [
-      ['prod-seed-1', 'cat-seed-1', 'Haircut',        350, 30],
-      ['prod-seed-2', 'cat-seed-1', 'Hair Color',    1800, 90],
-      ['prod-seed-3', 'cat-seed-2', 'Basic Facial',   600, 60],
-      ['prod-seed-4', 'cat-seed-3', 'Body Massage',  1200, 60],
-    ];
-    for (const [id, catId, name, price, duration] of products) {
-      db.prepare(`INSERT OR IGNORE INTO products (id, category_id, name, price, service_duration_minutes, kind, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 'service', 1, 1)`).run(id, catId, name, price, duration);
-    }
-
-    res.json({ message: 'Demo data seeded successfully' });
+    res.json(session(readUser(id)!));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

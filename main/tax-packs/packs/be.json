@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-be",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "BE",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "TVA / BTW",
+  "registrationNumberFormat": {
+    "pattern": "^(?:BE)?[01]\\d{9}$",
+    "description": "TVA / BTW format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "TVA/BTW",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "21"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://finances.belgium.be/fr/entreprises/tva/assujettissement-tva/taux-et-calcul/taux-tva",
+    "https://www.accountable.eu/fr-be/blog/taux-tva-belgique"
+  ],
+  "notes": "The official page gives the 21% standard rate; only secondary sources name hairdressing and beauty."
+}

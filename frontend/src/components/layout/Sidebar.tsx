@@ -11,24 +11,29 @@ import {
   Users,
   UserCog,
   Settings,
+  LifeBuoy,
   LogOut,
   PanelLeft,
 } from 'lucide-react';
+import { useTranslations } from 'use-intl';
+import type { PermissionId } from '@shared/permissions';
+import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
 import { useAuthStore } from '@/store/auth';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
-  { href: '/pos', label: 'POS', icon: ShoppingCart, roles: ['owner', 'manager', 'cashier', 'stylist'] },
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['owner', 'manager', 'cashier', 'stylist'] },
-  { href: '/orders', label: 'Orders', icon: ClipboardList, roles: ['owner', 'manager', 'cashier', 'stylist'] },
-  { href: '/products', label: 'Services', icon: Package, roles: ['owner', 'manager'] },
-  { href: '/customers', label: 'Customers', icon: Users, roles: ['owner', 'manager', 'cashier', 'stylist'] },
-  { href: '/staff', label: 'Staff', icon: UserCog, roles: ['owner', 'manager'] },
-  { href: '/settings', label: 'Settings', icon: Settings, roles: ['owner', 'manager'] },
-];
+  { href: '/pos', label: 'pos', icon: ShoppingCart },
+  { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
+  { href: '/orders', label: 'orders', icon: ClipboardList },
+  { href: '/products', label: 'services', icon: Package },
+  { href: '/customers', label: 'customers', icon: Users },
+  { href: '/staff', label: 'staff', icon: UserCog },
+  { href: '/settings', label: 'settings', icon: Settings },
+] as const;
 
 export default function Sidebar() {
-  const pathname = usePathname();
+  const t = useTranslations('nav');
+  const pathname = cleanPath(usePathname());
   const { user, tenant, logout } = useAuthStore();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -44,32 +49,36 @@ export default function Sidebar() {
     });
   };
 
-  const role = user?.role || 'cashier';
-  const items = NAV_ITEMS.filter((item) => item.roles.includes(role));
+  const can = (permission: PermissionId) => user?.permissions.includes(permission) ?? false;
+  // Staff who cannot change settings only get the Support tab there, so the link says so.
+  const items = NAV_ITEMS.filter((item) => can(PAGE_PERMISSIONS[item.href])).map((item) =>
+    item.href === '/settings' && !can('settings.manage')
+      ? { href: item.href, label: t('support'), icon: LifeBuoy }
+      : { ...item, label: t(item.label) });
 
   return (
     <aside
       className={cn(
-        'flex flex-col h-screen sticky top-0 bg-[var(--sidebar)] border-r border-[var(--sidebar-border)] transition-all duration-200',
+        'flex flex-col h-screen sticky top-0 bg-[var(--sidebar)] border-e border-[var(--sidebar-border)] transition-all duration-200',
         collapsed ? 'w-16' : 'w-56'
       )}
     >
       <div className="flex items-center justify-between p-3 border-b border-[var(--sidebar-border)]">
         {!collapsed && (
-          <div className="min-w-0">
+          <div className="min-w-0 me-2">
             <div className="font-semibold truncate">{tenant?.business_name || 'FloSalon'}</div>
             <div className="text-xs text-[var(--muted-foreground)] truncate">{user?.name}</div>
           </div>
         )}
-        <button onClick={toggle} className="p-1.5 rounded-md hover:bg-[var(--sidebar-accent)] shrink-0" title="Toggle sidebar">
-          <PanelLeft className="h-4 w-4" />
+        <button onClick={toggle} className="p-1.5 rounded-md hover:bg-[var(--sidebar-accent)] shrink-0" title={t('toggleSidebar')} aria-label={t('toggleSidebar')}>
+          <PanelLeft className="h-4 w-4 rtl:-scale-x-100" />
         </button>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-2 space-y-1">
         {items.map((item) => {
           const Icon = item.icon;
-          const active = pathname?.startsWith(item.href);
+          const active = pathname === item.href;
           return (
             <Link
               key={item.href}
@@ -93,10 +102,10 @@ export default function Sidebar() {
         <button
           onClick={logout}
           className="flex items-center gap-3 w-full rounded-md px-3 py-2 text-sm font-medium text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]"
-          title={collapsed ? 'Logout' : undefined}
+          title={collapsed ? t('logout') : undefined}
         >
-          <LogOut className="h-4 w-4 shrink-0" />
-          {!collapsed && <span>Logout</span>}
+          <LogOut className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
+          {!collapsed && <span>{t('logout')}</span>}
         </button>
       </div>
     </aside>

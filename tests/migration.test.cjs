@@ -1,0 +1,47 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const Database = require('better-sqlite3');
+const db = require('../dist/main/db');
+
+test('a v1 backup is restored and migrated forward with its data', async () => {
+  db.initDatabase();
+  const file = path.join(path.dirname(db.getDbPath()), 'v1.db');
+  await db.createBackup(file);
+
+  // Turn the copy into a v1 database: v1 columns and settings only.
+  const old = new Database(file);
+  old.exec(`DROP INDEX idx_users_phone; DROP TABLE tax_packs; DROP TABLE support_ticket_outbox;
+    ALTER TABLE users DROP COLUMN phone; ALTER TABLE users DROP COLUMN phone_country_code; ALTER TABLE users DROP COLUMN tokens_valid_after;
+    DELETE FROM settings WHERE key IN ('language', 'business_address', 'business_phone', 'theme_accent');
+    UPDATE settings SET value = '1' WHERE key = 'schema_version';
+    UPDATE settings SET value = '12 High Street' WHERE key = 'address';
+    INSERT INTO users (id, name, email, password, role, pin) VALUES ('u1', 'Old Owner', 'old@example.com', 'hash', 'owner', '1234');
+    INSERT INTO customers (id, name, phone) VALUES ('c1', 'Kept Customer', '98765');
+    UPDATE _flo_meta SET value = '1' WHERE key = 'schema_version';`);
+  old.close();
+
+  const result = db.restoreBackup(file);
+  assert.equal(result.success, true, result.error);
+  const live = db.getDatabase();
+  assert.equal(db.getSettingValue('schema_version'), String(db.SCHEMA_VERSION));
+  assert.equal(live.prepare("SELECT name FROM customers WHERE id = 'c1'").get().name, 'Kept Customer');
+  const user = live.prepare("SELECT * FROM users WHERE id = 'u1'").get();
+  assert.equal(user.phone, null);
+  assert.match(user.pin, /^\$2/);
+  assert.equal(db.getSettingValue('business_address'), '12 High Street');
+  assert.equal(live.prepare('SELECT COUNT(*) AS n FROM support_ticket_outbox').get().n, 0);
+
+  // A backup from a newer version imports the tables both versions share.
+  const newer = new Database(file);
+  newer.exec("UPDATE _flo_meta SET value = '99' WHERE key = 'schema_version'; UPDATE customers SET name = 'From Newer'");
+  newer.close();
+  const partial = db.restoreBackup(file);
+  assert.equal(partial.mode, 'data_only');
+  assert.equal(partial.success, true, partial.error);
+  assert.equal(live.open, true);
+  assert.equal(live.prepare("SELECT name FROM customers WHERE id = 'c1'").get().name, 'From Newer');
+  db.closeDatabase();
+  fs.rmSync(file);
+});

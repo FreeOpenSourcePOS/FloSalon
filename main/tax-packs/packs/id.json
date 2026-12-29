@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-id",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "ID",
+  "jurisdiction": "*",
+  "currency": "IDR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "NPWP",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{16}$",
+    "description": "16-digit Nomor Pokok Wajib Pajak (unified individual/business format since July 2024)"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "PPN",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "11"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.pajak.go.id/id/siaran-pers/pemerintah-terbitkan-aturan-dpp-nilai-lain-dan-besaran-tertentu-ppn",
+    "https://www.pajak.go.id/en/node/113453"
+  ],
+  "notes": "The 12% PPN rate is charged on 11/12 of the price for goods and services that are not luxury, which is 11%. No official page naming salon services was found, so this pack is marked community. Spa and steam-bath services can fall under regional entertainment tax (PBJT) instead: use a manual setup for those. Only PKP businesses charge PPN."
+}

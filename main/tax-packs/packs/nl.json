@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-nl",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "NL",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT identification number",
+  "categories": [
+    {
+      "id": "hairdressing",
+      "label": "Hairdressing 9%",
+      "ruleIds": [
+        "reduced"
+      ]
+    },
+    {
+      "id": "standard",
+      "label": "Beauty, nails, other services and products 21%",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "hairdressing",
+    "packaging": "hairdressing",
+    "delivery": "hairdressing",
+    "service_charge": "hairdressing",
+    "addon": "hairdressing"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "hairdressing",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "hairdressing",
+  "rules": [
+    {
+      "id": "reduced",
+      "label": "BTW",
+      "type": "percent",
+      "categoryIds": [
+        "hairdressing"
+      ],
+      "rate": "9"
+    },
+    {
+      "id": "standard",
+      "label": "BTW",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "21"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw",
+    "https://www.sra.nl/nieuws/000000/2025/11/hoog-btw-tarief-voor-head-spa-door-kapper"
+  ],
+  "notes": "Only hairdressing is at 9%. Beauty treatments, nails, make-up and head spa are 21%: assign those services to the 21% category. Businesses under the KOR charge no BTW."
+}

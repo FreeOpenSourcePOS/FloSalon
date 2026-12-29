@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-de",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "DE",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT identification number",
+  "registrationNumberFormat": {
+    "pattern": "^DE\\d{9}$",
+    "description": "VAT identification number format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "MwSt.",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "19"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.gesetze-im-internet.de/ustg_1980/__12.html"
+  ],
+  "notes": "UStG §12(1) sets 19%; the reduced and zero rates in §12(2) and (3) do not name hairdressing or cosmetic services. Small businesses under §19 charge no VAT."
+}

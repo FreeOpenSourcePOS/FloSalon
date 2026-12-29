@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-ch",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "CH",
+  "jurisdiction": "*",
+  "currency": "CHF",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT number",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "MWST/TVA/IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "8.1"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.estv.admin.ch/en/vat-rates-switzerland",
+    "https://www.estv.admin.ch/de/mwst-steuersaetze-schweiz"
+  ],
+  "notes": "Confirmed by the general rule: the tax authority applies this rate to every taxable supply that is not listed as reduced, zero-rated or exempt, and salon services and cosmetics are not listed. Applies only to businesses registered for the tax. Businesses on net tax rates still show 8.1% to customers. Cash rounding to 0.05 is not applied."
+}

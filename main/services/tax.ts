@@ -1,3 +1,4 @@
+// Tax without an active tax pack: the product's own tax_type and tax_rate, exactly as in v1.
 interface TenantInfo {
   country: string;
   business_type: string;
@@ -20,7 +21,7 @@ interface TaxResult {
   tax_type: string;
 }
 
-interface TaxBreakdown {
+export interface TaxBreakdown {
   title: string;
   rate: number;
   amount: number;
@@ -41,7 +42,8 @@ export function calculateItemTax(
   tenant: TenantInfo,
   product: Product,
   taxableAmount: number,
-  customer: Customer | null
+  customer: Customer | null,
+  digits = 2
 ): TaxResult {
   if (product.tax_type === 'none') {
     return { tax_amount: 0, tax_breakdown: [], tax_type: 'none' };
@@ -55,11 +57,11 @@ export function calculateItemTax(
 
   switch (tenant.country) {
     case 'IN':
-      return calculateIndiaTax(tenant, product, taxableAmount, customer);
+      return calculateIndiaTax(tenant, product, taxableAmount, customer, digits);
     case 'TH':
-      return calculateThailandTax(product, taxableAmount);
+      return calculateThailandTax(product, taxableAmount, digits);
     default:
-      return calculateDefaultTax(product, taxableAmount);
+      return calculateDefaultTax(product, taxableAmount, digits);
   }
 }
 
@@ -67,7 +69,8 @@ function calculateIndiaTax(
   tenant: TenantInfo,
   product: Product,
   taxableAmount: number,
-  customer: Customer | null
+  customer: Customer | null,
+  digits: number
 ): TaxResult {
   let rate: number;
 
@@ -87,8 +90,8 @@ function calculateIndiaTax(
   if (customer?.gstin && customer?.customer_state_code && tenant.state_code) {
     if (customer.customer_state_code !== tenant.state_code) {
       return {
-        tax_amount: round(taxAmount, 2),
-        tax_breakdown: [{ title: 'IGST', rate, amount: round(taxAmount, 2) }],
+        tax_amount: round(taxAmount, digits),
+        tax_breakdown: [{ title: 'IGST', rate, amount: round(taxAmount, digits) }],
         tax_type: product.tax_type,
       };
     }
@@ -96,11 +99,11 @@ function calculateIndiaTax(
 
   // Intra-state: CGST + SGST
   const halfRate = round(rate / 2, 2);
-  const halfAmount = round(taxAmount / 2, 2);
-  const otherHalf = round(taxAmount - halfAmount, 2);
+  const halfAmount = round(taxAmount / 2, digits);
+  const otherHalf = round(taxAmount - halfAmount, digits);
 
   return {
-    tax_amount: round(taxAmount, 2),
+    tax_amount: round(taxAmount, digits),
     tax_breakdown: [
       { title: 'CGST', rate: halfRate, amount: halfAmount },
       { title: 'SGST', rate: halfRate, amount: otherHalf },
@@ -109,18 +112,18 @@ function calculateIndiaTax(
   };
 }
 
-function calculateThailandTax(product: Product, taxableAmount: number): TaxResult {
+function calculateThailandTax(product: Product, taxableAmount: number, digits: number): TaxResult {
   const rate = THAILAND_VAT_RATE;
   const taxAmount = computeTaxAmount(product.tax_type, taxableAmount, rate);
 
   return {
-    tax_amount: round(taxAmount, 2),
-    tax_breakdown: [{ title: 'VAT', rate, amount: round(taxAmount, 2) }],
+    tax_amount: round(taxAmount, digits),
+    tax_breakdown: [{ title: 'VAT', rate, amount: round(taxAmount, digits) }],
     tax_type: product.tax_type,
   };
 }
 
-function calculateDefaultTax(product: Product, taxableAmount: number): TaxResult {
+function calculateDefaultTax(product: Product, taxableAmount: number, digits: number): TaxResult {
   const rate = product.tax_rate || 0;
 
   if (rate <= 0) {
@@ -130,8 +133,8 @@ function calculateDefaultTax(product: Product, taxableAmount: number): TaxResult
   const taxAmount = computeTaxAmount(product.tax_type, taxableAmount, rate);
 
   return {
-    tax_amount: round(taxAmount, 2),
-    tax_breakdown: [{ title: 'Tax', rate, amount: round(taxAmount, 2) }],
+    tax_amount: round(taxAmount, digits),
+    tax_breakdown: [{ title: 'Tax', rate, amount: round(taxAmount, digits) }],
     tax_type: product.tax_type,
   };
 }
@@ -143,7 +146,7 @@ function computeTaxAmount(taxType: string, amount: number, rate: number): number
   return amount * rate / 100;
 }
 
-export function aggregateTaxBreakdown(itemBreakdowns: any[]): TaxBreakdown[] {
+export function aggregateTaxBreakdown(itemBreakdowns: any[], digits = 2): TaxBreakdown[] {
   const merged: Record<string, TaxBreakdown> = {};
 
   for (const breakdown of itemBreakdowns) {
@@ -159,104 +162,6 @@ export function aggregateTaxBreakdown(itemBreakdowns: any[]): TaxBreakdown[] {
 
   return Object.values(merged).map((line) => ({
     ...line,
-    amount: round(line.amount, 2),
+    amount: round(line.amount, digits),
   }));
-}
-
-export function calculateRoundOff(total: number): number {
-  const rounded = Math.round(total);
-  return round(rounded - total, 2);
-}
-
-// Tax preview endpoint handler
-export async function calculateTaxPreview(req: any, res: any): Promise<void> {
-  try {
-    const { items, customer_id, packaging_charge } = req.body;
-
-    if (!items || items.length === 0) {
-      res.status(400).json({ error: 'Items are required' });
-      return;
-    }
-
-    const db = (await import('../db')).getDatabase();
-
-    // Get settings
-    const settings: Record<string, string> = {};
-    db.prepare('SELECT key, value FROM settings').all().forEach((row: any) => {
-      settings[row.key] = row.value;
-    });
-
-    const tenantInfo: TenantInfo = {
-      country: settings.country || 'IN',
-      business_type: settings.business_type || 'salon',
-      state_code: settings.state_code || '',
-    };
-
-    const customer = customer_id
-      ? (db.prepare('SELECT * FROM customers WHERE id = ?').get(customer_id) as Customer | undefined)
-      : null;
-
-    const itemResults: any[] = [];
-    const allBreakdowns: any[] = [];
-    let totalSubtotal = 0;
-    let totalTax = 0;
-
-    for (const itemData of items) {
-      const product = db.prepare('SELECT * FROM products WHERE id = ?').get(itemData.product_id) as any;
-      if (!product) continue;
-
-      const unitPrice = parseFloat(product.price) || 0;
-      const quantity = itemData.quantity || 1;
-      const itemDiscount = itemData.discount_amount || 0;
-
-      let subtotal = unitPrice * quantity;
-      if (itemData.addons) {
-        for (const addon of itemData.addons) {
-          subtotal += (addon.price || 0) * quantity;
-        }
-      }
-      subtotal = Math.max(0, subtotal - itemDiscount);
-
-      const taxResult = calculateItemTax(tenantInfo, product as Product, subtotal, customer || null);
-
-      itemResults.push({
-        product_id: product.id,
-        product_name: product.name,
-        quantity,
-        unit_price: unitPrice,
-        subtotal: round(subtotal, 2),
-        discount_amount: itemDiscount,
-        tax_amount: taxResult.tax_amount,
-        tax_breakdown: taxResult.tax_breakdown,
-        tax_type: taxResult.tax_type,
-        total: round(subtotal + taxResult.tax_amount, 2),
-      });
-
-      if (taxResult.tax_breakdown) {
-        allBreakdowns.push(taxResult.tax_breakdown);
-      }
-      totalSubtotal += subtotal;
-      totalTax += taxResult.tax_amount;
-    }
-
-    const aggregatedBreakdown = aggregateTaxBreakdown(allBreakdowns);
-    const packaging = packaging_charge || 0;
-    const preRoundTotal = totalSubtotal + totalTax + packaging;
-    const roundOff = calculateRoundOff(preRoundTotal);
-
-    res.json({
-      items: itemResults,
-      summary: {
-        subtotal: round(totalSubtotal, 2),
-        tax_amount: round(totalTax, 2),
-        tax_breakdown: aggregatedBreakdown,
-        packaging_charge: packaging,
-        round_off: roundOff,
-        total: round(preRoundTotal + roundOff, 2),
-      },
-    });
-  } catch (error: any) {
-    console.error('[Tax] Preview error:', error);
-    res.status(500).json({ error: error.message });
-  }
 }

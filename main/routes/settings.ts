@@ -1,37 +1,35 @@
 import { Router, Request, Response } from 'express';
-import { getDatabase, now } from '../db';
+import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
+import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
+import { normalizeBusinessDayStartTime } from '../../shared/business-date';
+import { requirePermissionForWrites } from '../services/authorization';
+import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
 
 const router = Router();
+router.use('/tax', requirePermissionForWrites('tax.manage'));
+router.use(requirePermissionForWrites('settings.manage'));
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
-function getAllSettings(db: ReturnType<typeof getDatabase>): Record<string, string> {
-  const rows = db.prepare('SELECT key, value FROM settings').all();
-  const s: Record<string, string> = {};
-  for (const row of rows) s[(row as any).key] = (row as any).value;
-  return s;
-}
-
-function upsertSettings(db: ReturnType<typeof getDatabase>, entries: Record<string, any>): void {
-  const stmt = db.prepare(`
-    INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
-    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-  `);
-  for (const [key, val] of Object.entries(entries)) {
-    if (val !== undefined) stmt.run(key, String(val), now());
-  }
-}
+const getAllSettings = (_db?: unknown) => readSettings();
+const upsertSettings = (_db: unknown, entries: Record<string, any>) =>
+  writeSettings(Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, value === undefined ? undefined : String(value)])));
 
 function businessShape(s: Record<string, string>) {
   return {
     business_name:   s.business_name   || '',
-    timezone:        s.timezone        || 'Asia/Kolkata',
-    currency:        s.currency        || 'INR',
-    country:         s.country         || 'IN',
+    timezone:        s.timezone        || 'UTC',
+    currency:        s.currency        || '',
+    country:         s.country         || '',
+    language:        s.language        || 'en',
+    theme_accent:    s.theme_accent    || 'rose',
+    theme_mode:      s.theme_mode      || 'light',
+    business_day_start_time: normalizeBusinessDayStartTime(s.business_day_start_time),
     gstin:           s.gstin           || '',
     state_code:      s.state_code      || '',
     business_address: s.business_address || '',
     business_phone:  s.business_phone  || '',
+    email:           s.email || '',
     bill_show_name:    s.bill_show_name    !== 'false',
     bill_show_address: s.bill_show_address !== 'false',
     bill_show_phone:   s.bill_show_phone   !== 'false',
@@ -66,13 +64,21 @@ router.get('/business', (req: Request, res: Response) => {
 
 router.put('/business', (req: Request, res: Response) => {
   try {
-    const { business_name, timezone, currency, country, gstin, state_code,
+    const { business_name, timezone, gstin, state_code, email,
+      language, theme_accent, theme_mode, business_day_start_time,
       business_address, business_phone,
       bill_show_name, bill_show_address, bill_show_phone, bill_show_gstn } = req.body;
 
+    if (timezone !== undefined && !isValidTimeZone(timezone)) return res.status(400).json({ error: 'Choose a valid time zone' });
+    if (req.body.country !== undefined && !getCountryByCode(String(req.body.country))) return res.status(400).json({ error: 'Choose a supported country' });
     const db = getDatabase();
+    const country = req.body.country === undefined ? undefined : getCountryByCode(String(req.body.country))!.code;
+    const currency = req.body.currency === undefined
+      ? undefined
+      : resolveTenantCurrency(req.body.currency, country ?? getAllSettings(db).country);
     upsertSettings(db, {
-      business_name, timezone, currency, country, gstin, state_code,
+      business_name, timezone, currency, country, gstin, state_code, email,
+      language, theme_accent, theme_mode, business_day_start_time,
       business_address, business_phone,
       bill_show_name, bill_show_address, bill_show_phone, bill_show_gstn,
     });
@@ -134,15 +140,40 @@ router.put('/loyalty', (req: Request, res: Response) => {
   }
 });
 
+router.get('/regional', (_req: Request, res: Response) => {
+  try {
+    const s = getAllSettings();
+    res.json(resolveRegionalSnapshot({ country: s.country, currency: s.currency, timezone: s.timezone }));
+  } catch (error: any) {
+    res.status(409).json({ error: error.message });
+  }
+});
+
+router.get('/offline-mode', (_req: Request, res: Response) => {
+  res.json({ enabled: isOfflineMode() });
+});
+
+router.put('/offline-mode', (req: Request, res: Response) => {
+  if (typeof req.body?.enabled !== 'boolean') return res.status(400).json({ error: 'enabled must be a boolean' });
+  withTxn(() => writeSettings({ [OFFLINE_MODE_SETTING]: String(req.body.enabled) }));
+  notifyOfflineModeChanged(req.body.enabled);
+  res.json({ enabled: isOfflineMode() });
+});
+
 // ── Generic key-value routes ───────────────────────────────────────────────
 
 router.get('/', (req: Request, res: Response) => {
   try {
     const s = getAllSettings(getDatabase());
-    res.json({ settings: s });
+    res.json({ settings: Object.fromEntries(Object.entries(s).filter(([key]) => !isInternalSettingKey(key))) });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
+});
+
+router.use('/:key', (req: Request, res: Response, next: () => void) => {
+  if (isInternalSettingKey(req.params.key)) return res.status(404).json({ error: 'Setting not found' });
+  next();
 });
 
 router.get('/:key', (req: Request, res: Response) => {
@@ -160,6 +191,9 @@ router.get('/:key', (req: Request, res: Response) => {
 
 router.put('/:key', (req: Request, res: Response) => {
   try {
+    if (['country', 'currency', 'timezone', OFFLINE_MODE_SETTING].includes(req.params.key)) {
+      return res.status(400).json({ error: 'Use the business or offline mode settings for this value' });
+    }
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });

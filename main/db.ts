@@ -3,13 +3,15 @@ import * as path from 'path';
 import { app } from 'electron';
 import * as fs from 'fs';
 import * as bcrypt from 'bcryptjs';
+import { createHash, randomBytes } from 'crypto';
+import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 let db: Database.Database;
 
 export function getDbPath(): string {
-  const userDataPath = app.isPackaged ? app.getPath('userData') : path.join(__dirname, '../');
+  const userDataPath = app.isPackaged ? app.getPath('userData') : path.join(__dirname, '../../');
   return path.join(userDataPath, 'flosaloon.db');
 }
 
@@ -198,12 +200,16 @@ export function restoreBackup(backupPath: string, forceDirect: boolean = false):
   const currentDb = getDatabase();
   const currentVersion = getCurrentSchemaVersion();
 
-  if (forceDirect || backupSchemaVersion === currentVersion) {
+  // An older backup is copied whole and migrated forward by initDatabase().
+  if (forceDirect || (backupSchemaVersion > 0 && backupSchemaVersion <= currentVersion)) {
+    const tablesRestored = getTables(currentDb).length;
     closeDatabase();
     const dbPath = getDbPath();
     fs.copyFileSync(backupPath, dbPath);
+    for (const suffix of ['-wal', '-shm']) fs.rmSync(dbPath + suffix, { force: true });
     initDatabase();
-    return { success: true, mode: 'direct', backupSchemaVersion, currentSchemaVersion: currentVersion, tablesRestored: getTables(currentDb).length };
+    notifyDatabaseReplaced();
+    return { success: true, mode: 'direct', backupSchemaVersion, currentSchemaVersion: currentVersion, tablesRestored };
   }
 
   return dataOnlyRestore(backupPath, backupSchemaVersion, currentVersion);
@@ -218,6 +224,9 @@ function dataOnlyRestore(backupPath: string, backupVersion: number, currentVersi
   const commonTables = backupTables.filter(t => currentTables.includes(t));
   let tablesRestored = 0;
 
+  // SQLite refuses ATTACH inside a transaction, and foreign keys must be off while tables are swapped.
+  currentDb.pragma('foreign_keys = OFF');
+  currentDb.prepare('ATTACH DATABASE ? AS backup').run(backupPath);
   currentDb.exec('BEGIN IMMEDIATE');
   try {
     for (const tableName of commonTables) {
@@ -228,15 +237,19 @@ function dataOnlyRestore(backupPath: string, backupVersion: number, currentVersi
 
       currentDb.exec(`DELETE FROM ${tableName}`);
       const colList = commonCols.join(', ');
-      currentDb.exec(`ATTACH DATABASE '${backupPath}' AS backup; INSERT INTO ${tableName} (${colList}) SELECT ${colList} FROM backup.${tableName}`);
+      currentDb.exec(`INSERT INTO ${tableName} (${colList}) SELECT ${colList} FROM backup.${tableName}`);
       tablesRestored++;
     }
+    currentDb.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('schema_version', ?)").run(String(currentVersion));
     currentDb.exec('COMMIT');
+    notifyDatabaseReplaced();
     return { success: true, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored };
   } catch (error: any) {
     currentDb.exec('ROLLBACK');
     return { success: false, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored: 0, error: error.message };
   } finally {
+    currentDb.exec('DETACH DATABASE backup');
+    currentDb.pragma('foreign_keys = ON');
     backupDb.close();
   }
 }
@@ -277,8 +290,92 @@ function runMigrations(): void {
     createSchema();
     seedData();
   }
+  if (currentVersion < 2) {
+    db.transaction(migrateToV2)();
+  }
 
   console.log('[DB] Migrations complete');
+}
+
+function addColumn(table: string, column: string, definition: string): void {
+  if (!getColumns(db, table).includes(column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
+/** v2: staff phones and session revocation, tax packs, support tickets, printer profiles. */
+function migrateToV2(): void {
+  addColumn('users', 'phone', 'TEXT');
+  addColumn('users', 'phone_country_code', 'TEXT');
+  addColumn('users', 'tokens_valid_after', 'TEXT');
+
+  addColumn('customers', 'gstin', 'TEXT');
+  addColumn('customers', 'customer_state_code', 'TEXT');
+
+  addColumn('products', 'tax_category_id', 'TEXT');
+  for (const table of ['orders', 'order_items', 'bills']) addColumn(table, 'tax_snapshot', 'TEXT');
+
+  addColumn('printers', 'profile_id', 'TEXT');
+  addColumn('printers', 'columns', 'INTEGER');
+  addColumn('printers', 'copies', 'INTEGER NOT NULL DEFAULT 1');
+  addColumn('printers', 'cut_mode', "TEXT NOT NULL DEFAULT 'partial'");
+  addColumn('printers', 'cash_drawer_enabled', 'INTEGER NOT NULL DEFAULT 0');
+
+  db.exec(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone) WHERE phone IS NOT NULL;
+
+    CREATE TABLE IF NOT EXISTS tax_packs (
+      id TEXT NOT NULL,
+      version TEXT NOT NULL,
+      country TEXT NOT NULL,
+      publisher TEXT NOT NULL,
+      source_type TEXT NOT NULL DEFAULT 'official',
+      origin TEXT NOT NULL CHECK (origin IN ('bundled', 'signed', 'local')),
+      pack_json TEXT NOT NULL,
+      digest TEXT NOT NULL,
+      is_active INTEGER NOT NULL DEFAULT 0,
+      acknowledged_at TEXT,
+      acknowledged_by TEXT,
+      installed_at TEXT NOT NULL,
+      activated_at TEXT,
+      PRIMARY KEY (id, version)
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_tax_packs_active ON tax_packs(is_active) WHERE is_active = 1;
+
+    CREATE TABLE IF NOT EXISTS support_ticket_outbox (
+      client_ticket_id TEXT PRIMARY KEY,
+      payload TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (status IN ('pending', 'sending', 'delivered', 'failed')),
+      support_code TEXT,
+      attempt_count INTEGER NOT NULL DEFAULT 0,
+      next_attempt_at TEXT,
+      last_error TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      delivered_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_support_ticket_outbox_retry
+      ON support_ticket_outbox(status, next_attempt_at, created_at);
+    CREATE INDEX IF NOT EXISTS idx_bills_paid_at ON bills(paid_at);
+  `);
+
+  // PINs were stored in plain text in v1.
+  const pins = db.prepare("SELECT id, pin FROM users WHERE pin IS NOT NULL AND pin != ''").all() as { id: string; pin: string }[];
+  const setPin = db.prepare('UPDATE users SET pin = ? WHERE id = ?');
+  for (const row of pins) if (!row.pin.startsWith('$2')) setPin.run(bcrypt.hashSync(row.pin, 10), row.id);
+
+  const setDefault = db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)');
+  setDefault.run('language', 'en');
+  setDefault.run('business_day_start_time', '00:00');
+  setDefault.run('theme_accent', 'rose');
+  setDefault.run('theme_mode', 'light');
+  // v1 kept the receipt address and phone under two pairs of keys.
+  for (const [from, to] of [['address', 'business_address'], ['phone', 'business_phone']]) {
+    const old = db.prepare('SELECT value FROM settings WHERE key = ?').get(from) as { value: string } | undefined;
+    setDefault.run(to, old?.value ?? '');
+  }
+  db.prepare("UPDATE settings SET value = '2' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {
@@ -516,7 +613,7 @@ function seedData(): void {
   const insert = (key: string, value: string) =>
     db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run(key, value);
 
-  insert('schema_version',       String(SCHEMA_VERSION));
+  insert('schema_version',       '1');
   insert('business_name',        'My Salon');
   insert('business_type',        'salon');
   insert('country',              'IN');
@@ -534,12 +631,7 @@ function seedData(): void {
   insert('cloud_server_url',     '');
   insert('cloud_connected',      'false');
 
-  const hashedPassword = bcrypt.hashSync('admin123', 10);
-  db.prepare(`INSERT OR IGNORE INTO users (id, name, email, password, role) VALUES (?, ?, ?, ?, ?)`).run('user-1', 'Owner', 'admin@flosaloon.local', hashedPassword, 'owner');
-
-  const stylistPassword = bcrypt.hashSync('stylist123', 10);
-  db.prepare(`INSERT OR IGNORE INTO users (id, name, email, password, role) VALUES (?, ?, ?, ?, ?)`).run('user-2', 'Stylist', 'stylist@flosaloon.local', stylistPassword, 'stylist');
-
+  // No default accounts: the first run creates the owner through /api/auth/setup/initialize.
   db.prepare(`INSERT OR IGNORE INTO printers (id, name, connection_type, paper_width, is_default) VALUES (?, ?, ?, ?, ?)`).run('printer-1', 'Thermal Printer', 'usb', '80mm', 1);
 
   const cats = [
@@ -577,22 +669,6 @@ function seedData(): void {
   console.log('[DB] Seed data loaded');
 }
 
-export function generateOrderNumber(): string {
-  const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const result = db.prepare(
-    "SELECT COUNT(*) + 1 as next FROM orders WHERE date(created_at) = date('now')"
-  ).get() as { next: number };
-  return `TKT-${date}-${String(result.next).padStart(4, '0')}`;
-}
-
-export function generateBillNumber(): string {
-  const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const result = db.prepare(
-    "SELECT COUNT(*) + 1 as next FROM bills WHERE date(created_at) = date('now')"
-  ).get() as { next: number };
-  return `INV-${date}-${String(result.next).padStart(4, '0')}`;
-}
-
 export function now(): string {
   return new Date().toISOString();
 }
@@ -609,4 +685,67 @@ export function parseItemJson(item: any): any {
     modifier_selection: tryParse(item.modifier_selection),
     tax_breakdown: tryParse(item.tax_breakdown),
   };
+}
+
+export function getSettingValue(key: string): string | null {
+  const row = getDatabase().prepare('SELECT value FROM settings WHERE key = ?').get(key) as
+    | { value: string | null }
+    | undefined;
+  return row?.value ?? null;
+}
+
+export function getAllSettings(): Record<string, string> {
+  const rows = getDatabase().prepare('SELECT key, value FROM settings').all() as { key: string; value: string | null }[];
+  return Object.fromEntries(rows.map((row) => [row.key, row.value ?? '']));
+}
+
+export function upsertSettings(entries: Record<string, string | undefined | null>): void {
+  const stmt = getDatabase().prepare(`
+    INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
+    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+  `);
+  for (const [key, val] of Object.entries(entries)) {
+    if (val !== undefined) stmt.run(key, val ?? '', now());
+  }
+}
+
+/** Settings owned by a service: never readable or writable through the generic settings API or an export. */
+export function isInternalSettingKey(key: string): boolean {
+  return key === 'jwt_secret' || key === 'schema_version' || key.startsWith('cloud_') || key.startsWith('connect_');
+}
+
+const databaseReplacedListeners = new Set<() => void>();
+
+/** Runs `listener` after a restore swaps the database, so cached state can be dropped. */
+export function onDatabaseReplaced(listener: () => void): () => void {
+  databaseReplacedListeners.add(listener);
+  return () => { databaseReplacedListeners.delete(listener); };
+}
+
+export function notifyDatabaseReplaced(): void {
+  for (const listener of databaseReplacedListeners) {
+    try { listener(); } catch (error) { console.error('[DB] Database-replaced listener failed:', error); }
+  }
+}
+
+export function tenantBusinessDayStartTime(): string {
+  return normalizeBusinessDayStartTime(getSettingValue('business_day_start_time'));
+}
+
+/** Timestamps are UTC; the SQLite form carries no zone, so add one before parsing. */
+export function parseDbTimestamp(ts: string | null | undefined): Date {
+  if (!ts) return new Date(NaN);
+  return /^\d{4}-\d{2}-\d{2} /.test(ts) ? new Date(`${ts.replace(' ', 'T')}Z`) : new Date(ts);
+}
+
+/** The install identity FloAdmin expects: `pos_` plus 40 hex of the device secret's sha256. */
+export function ensureCloudIdentity(): { posHash: string; deviceSecret: string } {
+  let deviceSecret = getSettingValue('cloud_device_secret');
+  if (!deviceSecret) {
+    deviceSecret = randomBytes(32).toString('hex');
+    upsertSettings({ cloud_device_secret: deviceSecret });
+  }
+  const posHash = `pos_${createHash('sha256').update(deviceSecret).digest('hex').slice(0, 40)}`;
+  if (getSettingValue('cloud_pos_hash') !== posHash) upsertSettings({ cloud_pos_hash: posHash });
+  return { posHash, deviceSecret };
 }

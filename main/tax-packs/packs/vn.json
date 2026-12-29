@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-vn",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "VN",
+  "jurisdiction": "*",
+  "currency": "VND",
+  "effectiveFrom": "2026-01-01",
+  "effectiveTo": "2026-12-31",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Tax identification number",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{10}(-\\d{3})?$",
+    "description": "Tax identification number format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "Thuế GTGT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "8"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://en.baochinhphu.vn/govt-extends-vat-cut-by-next-years-end-111250617143051273.htm",
+    "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-174-2025-nd-cp-45374.htm"
+  ],
+  "notes": "The 8% temporary rate ends on 31 December 2026. Salon services and cosmetics are not among the exclusions of Decree 174/2025, but no official page names them. Switch to version 1.1.0 on 1 January 2027 unless the reduction is extended. Household businesses taxed on revenue must not use this pack."
+}

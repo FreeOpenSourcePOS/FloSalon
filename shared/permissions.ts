@@ -1,0 +1,39 @@
+/** Salon roles and the capabilities each one has. Shared by the API and the UI. */
+export const ROLE_KEYS = ['owner', 'manager', 'cashier', 'stylist'] as const;
+export type Role = (typeof ROLE_KEYS)[number];
+
+const OWNER: readonly Role[] = ['owner'];
+const OWNER_MANAGER: readonly Role[] = ['owner', 'manager'];
+const COUNTER: readonly Role[] = ['owner', 'manager', 'cashier'];
+const ALL_STAFF: readonly Role[] = ROLE_KEYS;
+
+export const PERMISSIONS = {
+  'orders.use': ALL_STAFF,
+  'orders.item.cancel': OWNER_MANAGER,
+  'bills.manage': COUNTER,
+  'customers.use': ALL_STAFF,
+  'customers.delete': OWNER_MANAGER,
+  'catalog.manage': OWNER_MANAGER,
+  'reports.view': OWNER_MANAGER,
+  'staff.manage': OWNER_MANAGER,
+  /** Creating, changing or removing owner accounts. */
+  'staff.privileged.manage': OWNER,
+  'settings.manage': OWNER_MANAGER,
+  'tax.manage': OWNER_MANAGER,
+  'printers.manage': OWNER_MANAGER,
+  'printers.print': ALL_STAFF,
+  'cloud.manage': OWNER,
+  'mobile-access.manage': OWNER_MANAGER,
+  'support.use': ALL_STAFF,
+  'database.manage': OWNER,
+} as const satisfies Record<string, readonly Role[]>;
+
+export type PermissionId = keyof typeof PERMISSIONS;
+
+export function isRole(value: unknown): value is Role {
+  return typeof value === 'string' && (ROLE_KEYS as readonly string[]).includes(value);
+}
+
+export function roleHasPermission(role: unknown, permission: PermissionId): boolean {
+  return isRole(role) && (PERMISSIONS[permission] as readonly Role[]).includes(role);
+}

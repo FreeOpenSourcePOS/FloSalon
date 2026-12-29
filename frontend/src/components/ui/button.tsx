@@ -5,11 +5,11 @@ type Variant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive';
 type Size = 'default' | 'sm' | 'lg' | 'icon';
 
 const variantClasses: Record<Variant, string> = {
-  default: 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90',
+  default: 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]',
   secondary: 'bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80',
   outline: 'border border-[var(--border)] bg-transparent hover:bg-[var(--secondary)]',
   ghost: 'bg-transparent hover:bg-[var(--secondary)]',
-  destructive: 'bg-[var(--destructive)] text-white hover:opacity-90',
+  destructive: 'bg-[var(--destructive-solid)] text-white hover:opacity-90',
 };
 
 const sizeClasses: Record<Size, string> = {

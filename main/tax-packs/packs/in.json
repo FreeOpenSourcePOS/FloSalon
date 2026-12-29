@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-in",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "IN",
+  "jurisdiction": "*",
+  "currency": "INR",
+  "effectiveFrom": "2025-09-22",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "GSTIN",
+  "categories": [
+    {
+      "id": "salon_services",
+      "label": "Salon and beauty services 5%",
+      "ruleIds": [
+        "cgst-5",
+        "sgst-5",
+        "igst-5"
+      ]
+    },
+    {
+      "id": "cosmetics",
+      "label": "Cosmetics and other hair products 18%",
+      "ruleIds": [
+        "cgst-18",
+        "sgst-18",
+        "igst-18"
+      ]
+    },
+    {
+      "id": "shampoo_oil",
+      "label": "Shampoo, hair oil, talcum and face powder, shaving cream, toilet soap bars 5%",
+      "ruleIds": [
+        "cgst-5",
+        "sgst-5",
+        "igst-5"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "salon_services",
+    "packaging": "salon_services",
+    "delivery": "salon_services",
+    "service_charge": "salon_services",
+    "addon": "salon_services"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "salon_services",
+    "retail": "cosmetics"
+  },
+  "unclassifiedCategoryId": "salon_services",
+  "rules": [
+    {
+      "id": "cgst-5",
+      "label": "CGST",
+      "type": "percent",
+      "categoryIds": [
+        "salon_services",
+        "shampoo_oil"
+      ],
+      "rate": "2.5",
+      "conditions": {
+        "customerStateRelation": "intra_or_unspecified"
+      }
+    },
+    {
+      "id": "sgst-5",
+      "label": "SGST",
+      "type": "percent",
+      "categoryIds": [
+        "salon_services",
+        "shampoo_oil"
+      ],
+      "rate": "2.5",
+      "conditions": {
+        "customerStateRelation": "intra_or_unspecified"
+      }
+    },
+    {
+      "id": "igst-5",
+      "label": "IGST",
+      "type": "percent",
+      "categoryIds": [
+        "salon_services",
+        "shampoo_oil"
+      ],
+      "rate": "5",
+      "conditions": {
+        "customerStateRelation": "interstate"
+      }
+    },
+    {
+      "id": "cgst-18",
+      "label": "CGST",
+      "type": "percent",
+      "categoryIds": [
+        "cosmetics"
+      ],
+      "rate": "9",
+      "conditions": {
+        "customerStateRelation": "intra_or_unspecified"
+      }
+    },
+    {
+      "id": "sgst-18",
+      "label": "SGST",
+      "type": "percent",
+      "categoryIds": [
+        "cosmetics"
+      ],
+      "rate": "9",
+      "conditions": {
+        "customerStateRelation": "intra_or_unspecified"
+      }
+    },
+    {
+      "id": "igst-18",
+      "label": "IGST",
+      "type": "percent",
+      "categoryIds": [
+        "cosmetics"
+      ],
+      "rate": "18",
+      "conditions": {
+        "customerStateRelation": "interstate"
+      }
+    }
+  ],
+  "taxRounding": {
+    "scope": "line",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163560&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&reg=48&lang=2",
+    "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
+    "https://comtax.wb.gov.in/GST/GST_PPU/CONSOLIDATED%20GST%20RATE%20CHART%20OF%20GOODS_20260416.pdf"
+  ],
+  "notes": "Since 22 September 2025 beauty and physical well-being services are 5% without input tax credit, and that rate is mandatory. Retail defaults to 18% (HSN 3304, and 3305 other than shampoo and hair oil): assign shampoo and hair oil (3305), talcum and face powder (3304), shaving cream and lotion (3307) and toilet soap bars (3401) to the 5% category. Interstate IGST needs the customer GSTIN and both state codes; services given in the salon are normally intra-state. Composition dealers must not use this pack."
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-uz",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "UZ",
+  "jurisdiction": "*",
+  "currency": "UZS",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "STIR",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{9}$",
+    "description": "9-digit Soliq to'lovchisining identifikatsiya raqami (taxpayer identification number)"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "QQS",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "12"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://taxsummaries.pwc.com/republic-of-uzbekistan/corporate/other-taxes"
+  ],
+  "notes": "No official page naming salon services was found, so this pack is marked community. 12% applies to goods, works and services. Businesses on the turnover tax or the optional 6% regime must not use this pack."
+}
