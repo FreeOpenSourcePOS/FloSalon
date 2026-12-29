@@ -23,7 +23,19 @@ test('an export can be imported again, and a broken one changes nothing', async 
   assert.deepEqual([count('orders'), count('bills')], [1, 1]);
   assert.equal(app.db.getDatabase().inTransaction, false);
 
+  for (const users of [[], data.data.users.map((user) => ({ ...user, is_active: 0 }))]) {
+    const ownerless = structuredClone(data);
+    ownerless.data.users = users;
+    assert.equal((await app.call('POST', '/db/import', { data: ownerless, overwrite: true })).status, 400);
+    assert.equal(ok(await app.call('GET', '/auth/me')).user.role, 'owner');
+  }
+
+  app.db.upsertSettings({ business_phone: '+911', only_here: 'x' });
+  const secret = app.db.getSettingValue('jwt_secret');
   ok(await app.call('POST', '/db/import', { data: empty, overwrite: true }));
   assert.deepEqual([count('orders'), count('bills')], [0, 0]);
+  assert.ok(!app.db.getSettingValue('only_here'));
+  assert.equal(app.db.getSettingValue('jwt_secret'), secret);
+  assert.equal(app.db.getSettingValue('business_name'), 'Test Salon');
   await app.close();
 });

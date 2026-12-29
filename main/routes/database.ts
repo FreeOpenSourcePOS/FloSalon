@@ -77,6 +77,11 @@ router.post('/import', async (req: Request, res: Response) => {
         const rows = importData[tableName];
         if (!rows || !Array.isArray(rows)) continue;
 
+        if (overwrite && tableName === 'settings') {
+          const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];
+          const remove = db.prepare('DELETE FROM settings WHERE key = ?');
+          for (const { key } of keys) if (!isInternalSettingKey(key)) remove.run(key);
+        }
         const currentCols = getTableColumns(db, tableName);
         if (rows.length === 0) {
           if (overwrite && currentCols.length && tableName !== 'settings') db.exec(`DELETE FROM ${tableName}`);
@@ -111,6 +116,12 @@ router.post('/import', async (req: Request, res: Response) => {
         console.log(`[DB Import] ${tableName}: ${rows.length} rows (${commonCols.length} columns)`);
       }
       
+      // Without an owner nobody could manage the store, and without any user first-time setup would open again.
+      if (!db.prepare("SELECT id FROM users WHERE role = 'owner' AND is_active = 1").get()) {
+        db.exec('ROLLBACK');
+        return res.status(400).json({ error: 'The file has no active owner, so nothing was imported' });
+      }
+
       db.exec('COMMIT');
       res.json({ 
         success: true, 
