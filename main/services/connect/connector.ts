@@ -112,6 +112,8 @@ export class ConnectConnector {
   } | null = null;
   private keys: StoredKeys | null = null;
   private requestTimes: number[] = [];
+  private reportTimes: number[] = [];
+  private reportsInFlight = 0;
   private pairOpenTokens: number = LIMITS.pairOpenBurst;
   private pairOpenStamp = 0;
   private deviceCache: { at: number; devices: DeviceInfo[] } | null = null;
@@ -538,7 +540,7 @@ export class ConnectConnector {
         case 'pair.reveal':
           return replyOk(request.id, await this.onPairReveal(request.payload));
         case 'report.get':
-          return await this.onReportGet(request);
+          return await this.limitReports(request);
         case 'device.event':
           this.onDeviceEvent(request.payload);
           return null;
@@ -914,6 +916,23 @@ export class ConnectConnector {
   }
 
   // ── Reports ───────────────────────────────────────────────────────────────
+
+  /** Reports run on the till's own thread, so a relay that ignores its limits must not flood it. */
+  private async limitReports(request: ConnectRequest): Promise<ConnectReply> {
+    const now = Date.now();
+    this.reportTimes = this.reportTimes.filter((t) => t > now - 60_000);
+    if (this.reportTimes.length >= LIMITS.reportsPerStorePerMin) {
+      return replyFail(request.id, 'rate_limited', 'Too many reports; try again in a minute', 429);
+    }
+    if (this.reportsInFlight >= LIMITS.maxInFlight) return replyFail(request.id, 'busy', 'The store is busy', 503);
+    this.reportTimes.push(now);
+    this.reportsInFlight += 1;
+    try {
+      return await this.onReportGet(request);
+    } finally {
+      this.reportsInFlight -= 1;
+    }
+  }
 
   private async onReportGet(request: ConnectRequest): Promise<ConnectReply> {
     const p = request.payload as Record<string, unknown> | null;

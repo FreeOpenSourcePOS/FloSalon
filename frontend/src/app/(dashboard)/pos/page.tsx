@@ -146,13 +146,19 @@ export default function PosPage() {
     setTax(null);
     if (items.length === 0) return;
     let current = true;
-    const timer = setTimeout(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const preview = (firstTry: boolean) => {
       api.post('/tax/preview', { items, customer_id: customer?.id })
         .then(({ data }) => { if (current) setTax(data.summary); })
-        .catch(() => {});
-    }, 200);
+        .catch((err) => {
+          if (!current) return;
+          if (firstTry) toast.error(apiError(err, tc('loadFailed')));
+          timer = setTimeout(() => preview(false), 3000);
+        });
+    };
+    timer = setTimeout(() => preview(true), 200);
     return () => { current = false; clearTimeout(timer); };
-  }, [items, customer]);
+  }, [items, customer, apiError, tc]);
 
   const subtotal = cart.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
   const discountAmount = items.reduce((sum, item) => sum + item.discount_amount, 0);
@@ -216,10 +222,14 @@ export default function PosPage() {
           // The API records at most the balance and says how much change to give back.
           method: paymentMethod, amount: payingCash && cash !== '' ? Number(cash) : billRes.bill.balance,
         });
-        autoPrint(billRes.bill.id);
-        setFinished({
-          order, bill: paidRes.bill, phone: e164, change: paidRes.change ?? 0,
-        });
+        if (paidRes.bill.payment_status === 'paid') {
+          autoPrint(billRes.bill.id);
+          setFinished({
+            order, bill: paidRes.bill, phone: e164, change: paidRes.change ?? 0,
+          });
+        } else {
+          toast(t('savedUnpaid', { number: order.order_number }), { duration: 8000 });
+        }
       } else {
         toast.success(t('ticketSaved', { number: order.order_number }));
       }
@@ -361,7 +371,7 @@ export default function PosPage() {
           {!!tax?.inclusive_tax_amount && <p className="text-xs text-[var(--muted-foreground)]">{t('taxIncluded')} ({money(tax.inclusive_tax_amount)})</p>}
           {payingCash && cart.length > 0 && <CashFields id="pos_cash" due={total} value={cash} onChange={setCash} />}
 
-          <Button className="w-full sticky bottom-0" size="lg" disabled={cart.length === 0 || checkingOut || cashShort} onClick={submit}>
+          <Button className="w-full sticky bottom-0" size="lg" disabled={cart.length === 0 || checkingOut || cashShort || (canBill && !tax)} onClick={submit}>
             {checkingOut ? t('processing') : canBill ? t('checkout') : t('saveTicket')}
           </Button>
         </div>

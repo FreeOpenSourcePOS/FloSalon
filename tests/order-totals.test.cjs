@@ -150,3 +150,45 @@ test('totals round to the currency: whole rupees, cents, fils and yen', async ()
   }
   app.db.upsertSettings({ country: 'IN', currency: 'INR' });
 });
+
+test('payments: an explicit zero closes a free bill', async () => {
+  const p = await product({ price: 100 });
+  const o = await order([{ product_id: p.id }]);
+  const bill = await billFor(o.id);
+  assert.equal((await pay(bill.id, { method: 'cash', amount: 0 })).status, 400);
+  ok(await app.call('POST', `/bills/${bill.id}/applyDiscount`, { type: 'percentage', value: 100 }));
+  assert.equal(ok(await pay(bill.id, { method: 'cash', amount: 0 })).bill.payment_status, 'paid');
+  assert.equal(ok(await app.call('GET', `/orders/${o.id}`)).order.status, 'completed');
+});
+
+test('a part-paid bill never drops below what was paid, and closes when it is covered', async () => {
+  const p = await product({ price: 100 });
+  const o = await order([{ product_id: p.id }, { product_id: p.id }]);
+  const bill = await billFor(o.id);
+  const discount = (value) => app.call('POST', `/bills/${bill.id}/applyDiscount`, { type: 'fixed', value });
+  const read = async () => ok(await app.call('GET', `/bills/${bill.id}`)).bill;
+  ok(await pay(bill.id, { method: 'cash', amount: 150 }));
+  assert.equal((await app.call('PATCH', `/orders/${o.id}/items/${o.items[0].id}/cancel`)).status, 409);
+  assert.equal((await discount(51)).status, 409);
+  assert.deepEqual([(await read()).total, (await read()).balance], [200, 50]);
+  assert.equal(ok(await app.call('GET', `/orders/${o.id}`)).order.items[0].status, 'pending');
+  ok(await discount(50));
+  const covered = await read();
+  assert.deepEqual([covered.payment_status, covered.paid_amount, covered.total, covered.balance], ['paid', 150, 150, 0]);
+  assert.ok(covered.paid_at);
+  assert.equal(ok(await app.call('GET', `/orders/${o.id}`)).order.status, 'completed');
+});
+
+test('restoring needs stock, and completed orders keep their items', async () => {
+  const p = await product({ price: 100, track_inventory: true, stock_quantity: 1 });
+  const stock = () => app.db.getDatabase().prepare('SELECT stock_quantity s FROM products WHERE id = ?').get(p.id).s;
+  const first = await order([{ product_id: p.id }]);
+  const item = `/orders/${first.id}/items/${first.items[0].id}`;
+  ok(await app.call('PATCH', `${item}/cancel`));
+  const second = await order([{ product_id: p.id }]);
+  assert.equal((await app.call('PATCH', `${item}/restore`)).status, 409);
+  assert.equal(stock(), 0);
+  ok(await app.call('PATCH', `/orders/${second.id}/status`, { status: 'completed' }));
+  assert.equal((await app.call('PATCH', `/orders/${second.id}/items/${second.items[0].id}/cancel`)).status, 409);
+  assert.equal(stock(), 0);
+});

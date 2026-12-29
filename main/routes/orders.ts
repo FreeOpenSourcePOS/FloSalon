@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, type AuthedRequest } from '../services/authorization';
-import { adjustStock, insertOrderItems, recalculateOrder, sendOrderError } from '../services/order-totals';
+import { returnStock, insertOrderItems, recalculateOrder, sendOrderError } from '../services/order-totals';
 import { generateOrderNumber, todayBounds } from '../services/store-context';
 
 const router = Router();
@@ -134,7 +134,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
         case 'cancelled': {
           // Items cancelled one by one have already gone back to stock.
           const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(req.params.id) as any[];
-          for (const item of items) adjustStock(item.product_id, item.quantity);
+          for (const item of items) returnStock(item.product_id, item.quantity);
           db.prepare('UPDATE orders SET status = ?, cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?').run(status, nowStr, reason ?? null, nowStr, req.params.id);
           break;
         }

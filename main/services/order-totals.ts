@@ -222,7 +222,8 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
       sum(calculation.lines.filter((line) => line.taxBehavior === 'inclusive').map((line) => new Decimal(line.taxAmount)));
     return {
       lines: lines.map((line, index) => {
-        const result = full.lines[index];
+        // After the bill discount, so item taxes add up to the order's tax.
+        const result = final.lines[index];
         const tax = new Decimal(result.taxAmount);
         return {
           unit_price: line.unit.toNumber(),
@@ -232,7 +233,7 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
           tax_breakdown: engineBreakdown(result),
           tax_type: result.taxBehavior === 'exempt' ? 'none' : result.taxBehavior,
           total: grosses[index].plus(result.taxBehavior === 'inclusive' ? 0 : tax).toNumber(),
-          tax_snapshot: JSON.stringify({ mode: 'pack', packId: full.packId, packVersion: full.packVersion, line: result }),
+          tax_snapshot: JSON.stringify({ mode: 'pack', packId: final.packId, packVersion: final.packVersion, line: result }),
         };
       }),
       subtotal: subtotal.toNumber(),
@@ -357,12 +358,8 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
     const product = products[index];
     const line = totals.lines[index];
     const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
-    if (product.track_inventory) {
-      // Conditional, so two lines of one product cannot together oversell it.
-      const taken = db.prepare('UPDATE products SET stock_quantity = stock_quantity - ?, updated_at = ? WHERE id = ? AND stock_quantity >= ?')
-        .run(quantity, now(), product.id, quantity);
-      if (taken.changes === 0) throw new OrderInputError(`Insufficient stock for ${product.name}`);
-    }
+    // Taken line by line, so two lines of one product cannot together oversell it.
+    if (!takeStock(product.id, quantity)) throw new OrderInputError(`Insufficient stock for ${product.name}`);
     insert.run(
       orderId, product.id, product.name, product.sku,
       new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber(), quantity,
@@ -403,12 +400,25 @@ export function recalculateOrder(orderId: number | bigint | string): any {
   const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(orderId) as any;
   if (bill) {
     if (bill.payment_status === 'paid') throw new OrderInputError('This order is already paid', 409);
+    const paid = toMinorUnits(bill.paid_amount || 0);
+    if (paid > toMinorUnits(totals.total)) throw new OrderInputError('More than the new total has already been paid', 409);
     const balance = Decimal.max(0, new Decimal(totals.total).minus(bill.paid_amount || 0)).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP);
     db.prepare(`UPDATE bills SET subtotal = ?, tax_amount = ?, tax_breakdown = ?, discount_amount = ?, round_off = ?, total = ?, tax_snapshot = ?,
         discount_type = ?, discount_value = ?, discount_reason = ?, balance = ?, updated_at = ? WHERE id = ?`)
       .run(...values, order.discount_type, order.discount_value, order.discount_reason, balance.toNumber(), now(), bill.id);
+    if (paid > 0 && balance.isZero()) {
+      db.prepare("UPDATE bills SET payment_status = 'paid', paid_at = ? WHERE id = ?").run(now(), bill.id);
+      completeOrder(orderId);
+    }
   }
   return db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
+}
+
+/** Closes an order whose bill is fully paid. Call inside a transaction. */
+export function completeOrder(orderId: number | bigint | string): void {
+  const db = getDatabase();
+  db.prepare("UPDATE orders SET status = 'completed', completed_at = ?, updated_at = ? WHERE id = ?").run(now(), now(), orderId);
+  db.prepare("UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')").run(now(), orderId);
 }
 
 /** Whole minor units (paise, fils, yen) of the store currency, so amounts compare exactly. */
@@ -427,8 +437,16 @@ export function orderTaxBreakdown(order: any): string {
   return JSON.stringify(aggregateTaxBreakdown(items.map((item) => parseItemJson(item).tax_breakdown), loadStore().digits));
 }
 
-/** Adds `quantity` to the stock of a product that tracks inventory. */
-export function adjustStock(productId: unknown, quantity: number): void {
+/** Takes stock of a product that tracks inventory; false when there is too little. */
+function takeStock(productId: unknown, quantity: number): boolean {
+  const db = getDatabase();
+  const taken = db.prepare('UPDATE products SET stock_quantity = stock_quantity - ?, updated_at = ? WHERE id = ? AND track_inventory = 1 AND stock_quantity >= ?')
+    .run(quantity, now(), productId, quantity);
+  return taken.changes > 0 || !db.prepare('SELECT id FROM products WHERE id = ? AND track_inventory = 1').get(productId);
+}
+
+/** Puts `quantity` back into the stock of a product that tracks inventory. */
+export function returnStock(productId: unknown, quantity: number): void {
   getDatabase()
     .prepare('UPDATE products SET stock_quantity = stock_quantity + ?, updated_at = ? WHERE id = ? AND track_inventory = 1')
     .run(quantity, now(), productId);
@@ -441,9 +459,12 @@ export function setItemCancelled(orderId: string, itemId: string, cancelled: boo
   if (!order) throw new OrderInputError('Order not found', 404);
   const item = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?').get(itemId, orderId) as any;
   if (!item) throw new OrderInputError('Item not found in this order', 404);
-  if (order.status === 'cancelled') throw new OrderInputError('This order is cancelled', 409);
+  if (['cancelled', 'completed'].includes(order.status)) throw new OrderInputError(`This order is ${order.status}`, 409);
   return withTxn(() => {
-    if ((item.status === 'cancelled') !== cancelled) adjustStock(item.product_id, cancelled ? item.quantity : -item.quantity);
+    if ((item.status === 'cancelled') !== cancelled) {
+      if (cancelled) returnStock(item.product_id, item.quantity);
+      else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
+    }
     db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
     const updated = recalculateOrder(orderId);
     return { ...updated, items: db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(orderId).map(parseItemJson) };

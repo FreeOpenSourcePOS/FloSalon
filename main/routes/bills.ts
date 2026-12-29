@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
-import { fromMinorUnits, orderTaxBreakdown, recalculateOrder, sendOrderError, toMinorUnits } from '../services/order-totals';
+import { completeOrder, fromMinorUnits, orderTaxBreakdown, recalculateOrder, sendOrderError, toMinorUnits } from '../services/order-totals';
 import { generateBillNumber, todayBounds } from '../services/store-context';
 
 const router = Router();
@@ -84,7 +84,7 @@ router.post('/:id/payment', (req: Request, res: Response) => {
     const outstanding = Math.max(0, toMinorUnits(bill.total) - toMinorUnits(bill.paid_amount || 0));
     const omitted = amount === undefined || amount === null || amount === '';
     const tendered = omitted ? outstanding : toMinorUnits(['number', 'string'].includes(typeof amount) && Number.isFinite(Number(amount)) ? Number(amount) : 0);
-    if (!omitted && tendered <= 0) return res.status(400).json({ error: 'Payment amount must be more than zero' });
+    if (!omitted && tendered <= 0 && outstanding > 0) return res.status(400).json({ error: 'Payment amount must be more than zero' });
     if (tendered > outstanding && method !== 'cash') {
       return res.status(400).json({ error: 'Payment is more than the outstanding balance', balance: fromMinorUnits(outstanding) });
     }
@@ -120,10 +120,7 @@ router.post('/:id/payment', (req: Request, res: Response) => {
       db.prepare(`UPDATE bills SET paid_amount = ?, balance = ?, payment_status = ?, payment_details = ?, paid_at = CASE WHEN ? = 'paid' THEN ? ELSE paid_at END, updated_at = ? WHERE id = ?`)
         .run(newPaidAmount, newBalance, paymentStatus, JSON.stringify(existingPayments), paymentStatus, paymentStatus === 'paid' ? now() : null, now(), req.params.id);
 
-      if (paymentStatus === 'paid') {
-        db.prepare("UPDATE orders SET status = 'completed', completed_at = ?, updated_at = ? WHERE id = ?").run(now(), now(), bill.order_id);
-        db.prepare(`UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')`).run(now(), bill.order_id);
-      }
+      if (paymentStatus === 'paid') completeOrder(bill.order_id);
 
       return {
         bill: db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id),
@@ -161,18 +158,6 @@ router.post('/:id/applyDiscount', (req: Request, res: Response) => {
     res.json({ bill: updatedBill });
   } catch (error: any) {
     sendOrderError(res, error);
-  }
-});
-
-router.post('/:id/markPrinted', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const bill = db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id);
-    if (!bill) return res.status(404).json({ error: 'Bill not found' });
-    db.prepare('UPDATE bills SET printed_at = ?, updated_at = ? WHERE id = ?').run(now(), now(), req.params.id);
-    res.json({ bill: db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id) });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
   }
 });
 

@@ -181,6 +181,10 @@ test('printer management, bills and permissions', async (t) => {
       assert.equal(res.webusb, true);
       assert.ok(rows(Buffer.from(res.bytes)).every((row) => row.length <= 32));
     }
+    app.db.getDatabase().prepare('UPDATE bills SET printed_at = NULL WHERE id = ?').run(bill.id);
+    assert.equal((await call('POST', `/printers/print-bill/${bill.id}/printed`, undefined, asStylist)).status, 200);
+    assert.ok(app.db.getDatabase().prepare('SELECT printed_at p FROM bills WHERE id = ?').get(bill.id).p);
+    assert.equal((await call('POST', '/printers/print-bill/999999/printed')).status, 404);
     await call('DELETE', `/printers/${web.id}`);
   });
 

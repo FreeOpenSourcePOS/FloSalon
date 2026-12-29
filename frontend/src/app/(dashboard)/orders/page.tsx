@@ -101,6 +101,7 @@ export default function OrdersPage() {
   const due = selected ? selected.bill?.balance ?? selected.total : 0;
   const cashShort = method === 'cash' && cash !== '' && Number(cash) < due;
   const paid = selected?.bill?.payment_status === 'paid';
+  const hasPayments = paid || (selected?.bill?.paid_amount ?? 0) > 0;
 
   return (
     <div>
@@ -176,7 +177,7 @@ export default function OrdersPage() {
                 {selected.status === 'pending' && (
                   <Button variant="outline" className="flex-1" disabled={busy} onClick={() => startService(selected)}>{t('startService')}</Button>
                 )}
-                {canCancel && (
+                {canCancel && !hasPayments && (
                   <Button variant="destructive" className="flex-1" disabled={busy} onClick={() => setCancelling(true)}>{t('cancelTicket')}</Button>
                 )}
               </div>

@@ -182,6 +182,19 @@ test('FloConnect', async (t) => {
     return { read };
   }
 
+  await t.test('limits how many reports a relay can ask for', async () => {
+    const asked = { deviceId: 'bbbbbbbbbbbbbbbb', keyId: 'none' };
+    const query = { view: 'dashboard' };
+    connectConnector.reportTimes = Array(120).fill(Date.now());
+    assert.equal((await phoneReport(asked, query)).error, 'rate_limited');
+    connectConnector.reportTimes = [];
+    connectConnector.reportsInFlight = 4;
+    assert.equal((await phoneReport(asked, query)).error, 'busy');
+    connectConnector.reportsInFlight = 0;
+    assert.equal((await phoneReport(asked, query)).error, 'not_found');
+    assert.equal(connectConnector.reportsInFlight, 0);
+  });
+
   let phone;
   await t.test('pairs a phone by QR code and answers its reports', async () => {
     assert.equal((await call('POST', '/connect/pairing', {}, stylist)).status, 403);

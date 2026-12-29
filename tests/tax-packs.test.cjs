@@ -136,6 +136,8 @@ test('orders with a pack: snapshots, preview agreement, cancel, restore and disc
   const half = ok(await app.call('POST', `/bills/${bill.id}/applyDiscount`, { type: 'percentage', value: 50 })).bill;
   assert.equal(half.subtotal, bill.subtotal);
   assert.ok(Math.abs(half.tax_amount - bill.tax_amount / 2) <= 0.03, `${half.tax_amount} vs ${bill.tax_amount}`);
+  const taxed = ok(await app.call('GET', `/orders/${created.id}`)).order.items.reduce((total, item) => total + item.tax_amount, 0);
+  assert.ok(Math.abs(taxed - half.tax_amount) < 1e-9, `item taxes ${taxed} vs ${half.tax_amount}`);
   const sum = JSON.parse(half.tax_breakdown).reduce((total, line) => total + line.amount, 0);
   assert.ok(Math.abs(sum - half.tax_amount) < 1e-9);
   const free = ok(await app.call('POST', `/bills/${bill.id}/applyDiscount`, { type: 'fixed', value: 99999 })).bill;

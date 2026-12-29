@@ -69,6 +69,6 @@ export async function sendPrintJob(path: string, body?: unknown): Promise<{ warn
 
 export async function printBill(billId: number): Promise<string[]> {
   const { warnings, viaBrowser } = await sendPrintJob('/printers/print-bill', { billId });
-  if (viaBrowser) await api.post(`/bills/${billId}/markPrinted`).catch(() => {});
+  if (viaBrowser) await api.post(`/printers/print-bill/${billId}/printed`).catch(() => {});
   return warnings;
 }

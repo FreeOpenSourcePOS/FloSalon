@@ -150,11 +150,16 @@ router.post('/print-bill', requirePermission('printers.print'), handle(async (re
   const job = buildBillJob(printer, { billId, orderId });
   if (!job) return res.status(404).json({ error: 'Bill not found' });
   const outcome = await dispatchJob(printer, job);
-  // The browser prints WebUSB jobs itself and reports them through /bills/:id/markPrinted.
+  // The browser prints WebUSB jobs itself and reports them through /print-bill/:billId/printed.
   if (outcome.ok && !outcome.bytes) {
     getDatabase().prepare('UPDATE bills SET printed_at = ?, updated_at = ? WHERE id = ?').run(now(), now(), job.billId);
   }
   return respond(res, printer, outcome);
+}));
+
+router.post('/print-bill/:billId/printed', requirePermission('printers.print'), handle((req, res) => {
+  const { changes } = getDatabase().prepare('UPDATE bills SET printed_at = ?, updated_at = ? WHERE id = ?').run(now(), now(), req.params.billId);
+  return changes ? res.json({ success: true }) : res.status(404).json({ error: 'Bill not found' });
 }));
 
 router.get('/:id', requireAnyPermission('printers.manage', 'printers.print'), withPrinter((printer, _req, res) => {

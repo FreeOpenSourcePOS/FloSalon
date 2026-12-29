@@ -103,7 +103,7 @@ router.get('/sales', handle((req) => {
     byPaymentMethod: sales.summary.payment_methods,
     summary: {
       total_revenue: sales.summary.net_collected,
-      total_orders: count(`SELECT COUNT(*) AS n FROM orders WHERE status != 'cancelled' AND ${during('created_at')}`),
+      total_orders: sales.summary.paid_bill_count,
       new_customers: count(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`),
       start_date: from,
       end_date: to,
