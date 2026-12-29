@@ -68,7 +68,7 @@ function createWriter({ settings, latin, image = false }: Pick<ReceiptInput, 'se
     /** `values` must have gone through `print` or `plain`. */
     label(key: keyof ReceiptLabels, values: Record<string, string> = {}): string {
       const text = image ? labels[key] : toPrintable(labels[key], latin).text;
-      if (text !== wanted[key]) exact = false;
+      if (text !== wanted[key].replaceAll('’', "'")) exact = false; // a straight apostrophe reads the same
       return text.replace(/\{(\w+)\}/g, (_match, name) => values[name] ?? '');
     },
     /** Numbers, dates and codes that every printer has. */

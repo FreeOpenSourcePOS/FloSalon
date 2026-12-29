@@ -17,10 +17,15 @@ async function openSurface(): Promise<BrowserWindow> {
     skipTaskbar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
-  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  window.webContents.on('will-navigate', (event) => event.preventDefault());
-  await window.loadURL('about:blank');
-  return window;
+  try {
+    window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    window.webContents.on('will-navigate', (event) => event.preventDefault());
+    await window.loadURL('about:blank');
+    return window;
+  } catch (error) {
+    window.destroy();
+    throw error;
+  }
 }
 
 function closeSurface(): void {
@@ -29,8 +34,17 @@ function closeSurface(): void {
   surface = null;
 }
 
+let last: Promise<unknown> = Promise.resolve();
+
 /** Draws lines to a picture. Rejects when there is no Chromium, a letter has no font, or it takes too long. */
-export async function drawLines(job: DrawJob): Promise<Bitmap> {
+export function drawLines(job: DrawJob): Promise<Bitmap> {
+  // One at a time, because a failed drawing closes the shared window.
+  const result = last.then(() => draw(job));
+  last = result.catch(() => undefined);
+  return result;
+}
+
+async function draw(job: DrawJob): Promise<Bitmap> {
   clearTimeout(idle);
   let timer: NodeJS.Timeout | undefined;
   try {

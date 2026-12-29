@@ -102,7 +102,7 @@ function fakeChromium() {
         },
       };
     }
-    async loadURL(url) { assert.equal(url, 'about:blank'); }
+    async loadURL(url) { assert.equal(url, 'about:blank'); if (chromium.brokenPage) throw new Error('No page'); }
     isDestroyed() { return this.gone === true; }
     destroy() { this.gone = true; chromium.closed += 1; }
   };
@@ -268,4 +268,36 @@ test('Chromium draws every language', { skip: process.platform === 'linux' && !p
   });
   assert.ok(ink(results.at(-2).data).columns[0] > 350, 'amounts are on the right');
   assert.ok(ink(results.at(-1).data).columns.at(-1) < 34, 'and on the left in Arabic');
+});
+
+test('drawings take turns, and a window that fails to load is closed', async (t) => {
+  t.after(() => { delete electron.BrowserWindow; });
+  const { drawLines } = require('../dist/main/printers/raster-renderer');
+  const chromium = fakeChromium();
+  const good = chromium.draw;
+  let drawing = 0;
+  chromium.draw = async (job) => {
+    drawing += 1;
+    assert.equal(drawing, 1);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    drawing -= 1;
+    if (job.lines[0].text === 'bad') throw new Error('No font');
+    return good(job);
+  };
+  const draw = (text) => drawLines({ lines: [{ text }], width: 384, language: 'hi', rtl: false });
+  const results = await Promise.allSettled([draw('one'), draw('bad'), draw('two')]);
+  assert.deepEqual(results.map((result) => result.status), ['fulfilled', 'rejected', 'fulfilled']);
+  chromium.draw = () => { throw new Error('Reset'); };
+  await assert.rejects(draw('reset'));
+  chromium.brokenPage = true;
+  await assert.rejects(draw('three'), /No page/);
+  assert.equal(chromium.closed, chromium.opened);
+});
+
+test('a curly apostrophe in a label does not need an image', () => {
+  assert.ok(labels.sq.balanceDue.includes('’'));
+  const unpaid = { bill_number: 'B-8', created_at: '2026-01-01T12:00:00Z', subtotal: 100, total: 100, paid_amount: 0, balance: 100, payment_details: null, tax_breakdown: '[]' };
+  const page = receipt({ language: 'sq' }, { bill: unpaid, items: [{ product_name: 'Cut', quantity: 1, unit_price: 100, subtotal: 100 }] });
+  assert.equal(page.exact, true);
+  assert.ok(page.lines.some((line) => plain(line).includes("Për t'u paguar")));
 });
