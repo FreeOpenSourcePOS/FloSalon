@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
-import { getDatabase, now } from '../db';
+import { getDatabase, now, onDatabaseReplaced } from '../db';
 
 /** Settings value standing in for the secret once it lives in OS-backed storage. */
 export const JWT_SECRET_SAFE_STORAGE_MARKER = 'safe-storage:v1';
@@ -78,6 +78,9 @@ let _jwtSecret: string | null = null;
 export function clearJWTSecretCache(): void {
   _jwtSecret = null;
 }
+
+// A restored database brings its own secret.
+onDatabaseReplaced(clearJWTSecretCache);
 
 export function getJWTSecret(): string {
   if (_jwtSecret) return _jwtSecret;

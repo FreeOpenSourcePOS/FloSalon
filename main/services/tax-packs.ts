@@ -99,7 +99,32 @@ export function getActivePack(): CountryPack | null {
   const row = getDatabase()
     .prepare('SELECT * FROM tax_packs WHERE is_active = 1 AND country = ?')
     .get(storeCountry()) as PackRow | undefined;
-  return row ? rowPack(row) : null;
+  if (!row) return null;
+  const pack = rowPack(row);
+  return pack.effectiveTo && pack.effectiveTo < storeToday() ? replaceExpired(pack) : pack;
+}
+
+/** Moves a lapsed pack to its newest version in effect, so new sales don't keep an old rate. Without one it stays. */
+function replaceExpired(expired: CountryPack): CountryPack {
+  const today = storeToday();
+  const next = knownPacks(expired.country)
+    .filter(({ pack }) => pack.id === expired.id && inEffect(pack, today) && compareVersions(pack.version, expired.version) > 0)
+    .sort((a, b) => compareVersions(b.pack.version, a.pack.version))[0];
+  if (!next) return expired;
+  try {
+    return withTxn(() => {
+      const row = installedRow(next.pack.id, next.pack.version);
+      assertTrusted(row, TRUSTED_TAX_PACK_SIGNING_PUBLIC_KEY);
+      const pack = rowPack(row);
+      assertValid(pack);
+      setActive(pack, '', false);
+      console.log(`[Tax] ${pack.id} ${expired.version} ended on ${expired.effectiveTo}; now using ${pack.version}`);
+      return pack;
+    });
+  } catch (error) {
+    console.error('[Tax] Could not replace the expired pack:', (error as Error).message);
+    return expired;
+  }
 }
 
 /** A pack an existing order was priced with. Rows are never deleted, so open orders keep their rules. */
@@ -333,6 +358,7 @@ const inEffect = (pack: CountryPack, today: string) =>
 export function describeTaxPacks() {
   const country = storeCountry();
   const today = storeToday();
+  getActivePack(); // Replaces a pack that has lapsed.
   const known = knownPacks(country);
   const active = known.find((entry) => entry.isActive);
   const newest = new Map<string, Installed>();
@@ -373,6 +399,18 @@ function setActive(pack: CountryPack, userId: string, acknowledged: boolean): vo
   `).run(timestamp, acknowledged ? 1 : 0, timestamp, acknowledged ? 1 : 0, userId, pack.id, pack.version);
 }
 
+/** The stored row of a version, storing the bundled copy first if needed. */
+function installedRow(id: string, version: string): PackRow {
+  const find = () => getDatabase().prepare('SELECT * FROM tax_packs WHERE id = ? AND version = ?').get(id, version) as PackRow | undefined;
+  const row = find();
+  if (row) return row;
+  const bundled = BUNDLED_COUNTRY_PACKS.find((entry) => entry.id === id && entry.version === version);
+  if (!bundled) throw new TaxPackError('Tax pack not found', 404);
+  const json = JSON.stringify(bundled);
+  insertPack(bundled, 'bundled', json, sha256(json));
+  return find()!;
+}
+
 export function activatePack(
   input: { id: unknown; version: unknown; acknowledge_disclaimer?: unknown },
   userId: string,
@@ -381,15 +419,7 @@ export function activatePack(
   const { id, version } = input;
   if (typeof id !== 'string' || typeof version !== 'string') throw new TaxPackError('id and version are required', 400);
   withTxn(() => {
-    const find = () => getDatabase().prepare('SELECT * FROM tax_packs WHERE id = ? AND version = ?').get(id, version) as PackRow | undefined;
-    let row = find();
-    if (!row) {
-      const bundled = BUNDLED_COUNTRY_PACKS.find((entry) => entry.id === id && entry.version === version);
-      if (!bundled) throw new TaxPackError('Tax pack not found', 404);
-      const json = JSON.stringify(bundled);
-      insertPack(bundled, 'bundled', json, sha256(json));
-      row = find()!;
-    }
+    const row = installedRow(id, version);
     assertTrusted(row, publicKey);
     const pack = rowPack(row);
     assertValid(pack);

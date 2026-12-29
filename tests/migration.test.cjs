@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Database = require('better-sqlite3');
 const db = require('../dist/main/db');
+const { getJWTSecret } = require('../dist/main/security/jwt-secret');
 
 test('a v1 backup is restored and migrated forward with its data', async () => {
   db.initDatabase();
@@ -19,11 +20,14 @@ test('a v1 backup is restored and migrated forward with its data', async () => {
     UPDATE settings SET value = '12 High Street' WHERE key = 'address';
     INSERT INTO users (id, name, email, password, role, pin) VALUES ('u1', 'Old Owner', 'old@example.com', 'hash', 'owner', '1234');
     INSERT INTO customers (id, name, phone) VALUES ('c1', 'Kept Customer', '98765');
+    INSERT OR REPLACE INTO settings (key, value) VALUES ('jwt_secret', 'secret-from-backup');
     UPDATE _flo_meta SET value = '1' WHERE key = 'schema_version';`);
   old.close();
 
+  assert.notEqual(getJWTSecret(), 'secret-from-backup');
   const result = db.restoreBackup(file);
   assert.equal(result.success, true, result.error);
+  assert.equal(getJWTSecret(), 'secret-from-backup');
   const live = db.getDatabase();
   assert.equal(db.getSettingValue('schema_version'), String(db.SCHEMA_VERSION));
   assert.equal(live.prepare("SELECT name FROM customers WHERE id = 'c1'").get().name, 'Kept Customer');

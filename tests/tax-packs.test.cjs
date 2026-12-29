@@ -281,3 +281,22 @@ test('check-updates refuses bad downloads and fails softly', async () => {
   assert.equal(ok(await app.call('POST', '/tax-packs/check-updates')).status, 'offline');
   set({ offline_mode: 'false' });
 });
+
+test('a pack that ends hands over to its next version, and open orders keep theirs', async (t) => {
+  store('VN', 'VND');
+  set({ timezone: 'Asia/Ho_Chi_Minh' });
+  const p = await product({});
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-31T16:00:00Z') });
+  const token = ok(await app.call('POST', '/auth/login', { identifier: 'owner@example.com', password: 'owner-pass' }, '')).access_token;
+  ok(await app.call('POST', '/tax-packs/activate', { id: 'salon-vn', version: '1.0.0', acknowledge_disclaimer: true }, token));
+  const version = (row) => JSON.parse(row.tax_snapshot).packVersion;
+  const sell = async () => ok(await app.call('POST', '/orders', { items: [{ product_id: p.id }] }, token)).order;
+  const open = await sell();
+  assert.equal(version(open), '1.0.0');
+  t.mock.timers.setTime(new Date('2026-12-31T17:00:00Z').getTime()); // Midnight in Vietnam.
+  assert.equal(version(await sell()), '1.1.0');
+  const { active } = ok(await app.call('GET', '/tax-packs', undefined, token));
+  assert.deepEqual([active.version, active.expired], ['1.1.0', false]);
+  const added = ok(await app.call('POST', `/orders/${open.id}/items`, { items: [{ product_id: p.id }] }, token)).order;
+  assert.equal(version(added), '1.0.0');
+});
