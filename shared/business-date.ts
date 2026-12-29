@@ -143,6 +143,19 @@ function dayStartInstants(date: string, timezone: string, startTime: string): [D
   }
 }
 
+/**
+ * The instant of a wall time in the timezone, or null for a time that daylight saving skips.
+ * A time that happens twice, when clocks go back, means its first pass.
+ */
+export function instantForLocalTime(date: string, time: string, timezone: string): Date | null {
+  const wall = Date.parse(`${date}T${time}:00Z`);
+  const day = 24 * 3600 * 1000;
+  const passes = [wall - day, wall + day]
+    .map((nearby) => wall - timezoneOffsetMilliseconds(new Date(nearby), timezone))
+    .filter((instant) => instant + timezoneOffsetMilliseconds(new Date(instant), timezone) === wall);
+  return passes.length ? new Date(Math.min(...passes)) : null;
+}
+
 function utcDayStartInstant(date: string, startTime: string): Date {
   const [y, m, d] = date.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d, 0, 0, 0) + dayStartOffsetMs(startTime));

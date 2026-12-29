@@ -37,7 +37,8 @@
     "settings": "Pengaturan",
     "support": "Dukungan",
     "logout": "Keluar",
-    "toggleSidebar": "alihkan bilah samping"
+    "toggleSidebar": "alihkan bilah samping",
+    "appointments": "Janji temu"
   },
   "roles": {
     "owner": "Pemilik",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Tagihan ini sudah lunas.",
     "overBalance": "Pembayaran melebihi jumlah yang harus dibayar.",
     "needsOwner": "Salon memerlukan setidaknya satu pemilik aktif.",
-    "emailOrPhone": "Masukkan alamat email atau nomor telepon."
+    "emailOrPhone": "Masukkan alamat email atau nomor telepon.",
+    "slotTaken": "Orang ini sudah punya janji temu pada waktu itu.",
+    "timeSkipped": "Waktu itu tidak ada pada hari ini karena perubahan jam.",
+    "alreadyCheckedOut": "Janji temu ini sudah dibuatkan tiket."
   },
   "auth": {
     "signInTitle": "Masuk untuk mengelola bisnis Anda",
@@ -469,5 +473,35 @@
     "statusSending": "Mengirim...",
     "statusDelivered": "Terkirim",
     "statusFailed": "Gagal"
+  },
+  "appointments": {
+    "title": "Janji temu",
+    "add": "Janji temu baru",
+    "edit": "Ubah janji temu",
+    "today": "Hari ini",
+    "previousDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "time": "Waktu",
+    "addService": "Tambah layanan",
+    "serviceMissing": "Pilih minimal satu layanan.",
+    "notes": "Catatan",
+    "empty": "Tidak ada janji temu pada hari ini",
+    "openTicket": "Buka tiket",
+    "reminder": "Kirim pengingat WhatsApp",
+    "reminderText": "Pengingat: janji temu Anda pada {date} pukul {time}.",
+    "action": {
+      "booked": "Kembalikan ke dipesan",
+      "arrived": "Tandai sudah datang",
+      "completed": "Tandai selesai",
+      "cancelled": "Batalkan janji temu",
+      "no_show": "Tandai tidak datang"
+    },
+    "status": {
+      "booked": "Dipesan",
+      "arrived": "Sudah datang",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "no_show": "Tidak datang"
+    }
   }
 }

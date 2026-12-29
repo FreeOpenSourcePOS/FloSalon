@@ -29,6 +29,8 @@ export function useFormat() {
       money: (amount: number) => formatCurrencyForTenant(Number(amount) || 0, country, currency),
       number: (value: number) => formatNumberForTenant(Number(value) || 0, country),
       date: (value?: string | number | null) => formatWhen(value, { dateStyle: 'medium' }),
+      /** With the day of the week. */
+      fullDate: (value?: string | number | null) => formatWhen(value, { dateStyle: 'full' }),
       time: (value?: string | number | null) => formatWhen(value, { timeStyle: 'short' }),
       dateTime: (value?: string | number | null) => formatWhen(value, { dateStyle: 'medium', timeStyle: 'short' }),
       /** Smallest amount of the currency, for number inputs: 0.01 for USD, 1 for JPY. */

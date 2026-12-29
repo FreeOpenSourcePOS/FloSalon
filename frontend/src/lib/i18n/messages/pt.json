@@ -37,7 +37,8 @@
     "settings": "Configurações",
     "support": "Suporte",
     "logout": "Sair",
-    "toggleSidebar": "Alternar barra lateral"
+    "toggleSidebar": "Alternar barra lateral",
+    "appointments": "Agendamentos"
   },
   "roles": {
     "owner": "Proprietário",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Esta conta já está paga.",
     "overBalance": "O pagamento é maior que o valor devido.",
     "needsOwner": "O salão precisa de pelo menos um proprietário ativo.",
-    "emailOrPhone": "Informe um e-mail ou um número de telefone."
+    "emailOrPhone": "Informe um e-mail ou um número de telefone.",
+    "slotTaken": "Esta pessoa já tem um agendamento nesse horário.",
+    "timeSkipped": "Esse horário não existe neste dia por causa da mudança de hora.",
+    "alreadyCheckedOut": "Este agendamento já tem um ticket."
   },
   "auth": {
     "signInTitle": "Entre para gerenciar sua empresa",
@@ -469,5 +473,35 @@
     "statusSending": "Enviando...",
     "statusDelivered": "Enviada",
     "statusFailed": "Falhou"
+  },
+  "appointments": {
+    "title": "Agendamentos",
+    "add": "Novo agendamento",
+    "edit": "Editar agendamento",
+    "today": "Hoje",
+    "previousDay": "Dia anterior",
+    "nextDay": "Próximo dia",
+    "time": "Hora",
+    "addService": "Adicionar um serviço",
+    "serviceMissing": "Escolha pelo menos um serviço.",
+    "notes": "Observações",
+    "empty": "Nenhum agendamento neste dia",
+    "openTicket": "Abrir ticket",
+    "reminder": "Enviar lembrete por WhatsApp",
+    "reminderText": "Lembrete: seu horário é em {date} às {time}.",
+    "action": {
+      "booked": "Voltar para agendado",
+      "arrived": "Marcar chegada",
+      "completed": "Marcar como concluído",
+      "cancelled": "Cancelar agendamento",
+      "no_show": "Marcar como não compareceu"
+    },
+    "status": {
+      "booked": "Agendado",
+      "arrived": "Chegou",
+      "completed": "Concluído",
+      "cancelled": "Cancelado",
+      "no_show": "Não compareceu"
+    }
   }
 }

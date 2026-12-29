@@ -37,7 +37,8 @@
     "settings": "設定",
     "support": "支援",
     "logout": "退出登入",
-    "toggleSidebar": "切換側邊欄"
+    "toggleSidebar": "切換側邊欄",
+    "appointments": "預約"
   },
   "roles": {
     "owner": "店主",
@@ -66,7 +67,10 @@
     "alreadyPaid": "此帳單已付款。",
     "overBalance": "付款金額超過應付金額。",
     "needsOwner": "沙龍至少需要一位啟用的店主。",
-    "emailOrPhone": "請輸入電子郵件或電話號碼。"
+    "emailOrPhone": "請輸入電子郵件或電話號碼。",
+    "slotTaken": "此人在該時段已有預約。",
+    "timeSkipped": "因時鐘調整，這一天沒有這個時間。",
+    "alreadyCheckedOut": "此預約已開立單據。"
   },
   "auth": {
     "signInTitle": "登入以管理您的商家",
@@ -469,5 +473,35 @@
     "statusSending": "寄送中...",
     "statusDelivered": "已傳送",
     "statusFailed": "失敗"
+  },
+  "appointments": {
+    "title": "預約",
+    "add": "新增預約",
+    "edit": "編輯預約",
+    "today": "今天",
+    "previousDay": "前一天",
+    "nextDay": "後一天",
+    "time": "時間",
+    "addService": "新增服務",
+    "serviceMissing": "請至少選擇一項服務。",
+    "notes": "備註",
+    "empty": "這一天沒有預約",
+    "openTicket": "開啟單據",
+    "reminder": "傳送 WhatsApp 提醒",
+    "reminderText": "提醒您：您的預約時間為 {date} {time}。",
+    "action": {
+      "booked": "改回已預約",
+      "arrived": "標記為已到店",
+      "completed": "標記為已完成",
+      "cancelled": "取消預約",
+      "no_show": "標記為未到"
+    },
+    "status": {
+      "booked": "已預約",
+      "arrived": "已到店",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "no_show": "未到"
+    }
   }
 }

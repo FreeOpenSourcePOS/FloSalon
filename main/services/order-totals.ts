@@ -338,13 +338,16 @@ export function previewOrder(body: any) {
 }
 
 /** Inserts the items and takes their stock. Call inside a transaction, then recalculateOrder(). */
-export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean }): void {
+export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: number[] }): void {
   requireItems(items);
   const db = getDatabase();
   const store = loadStore();
   const order = db.prepare('SELECT tax_snapshot FROM orders WHERE id = ?').get(orderId) as { tax_snapshot: string | null };
   const mode = options.isNewOrder ? currentMode() : storedMode(order.tax_snapshot);
-  const products = items.map(readProduct);
+  const products = items.map((item, index) => {
+    const product = readProduct(item);
+    return { ...product, price: options.agreedPrices?.[index] ?? product.price };
+  });
   const totals = computeTotals(mode, items.map((item, index) => requestedLine(item, products[index], index, store)), loadCustomer(options.customerId), new Decimal(0), store);
   if (options.isNewOrder) db.prepare('UPDATE orders SET tax_snapshot = ? WHERE id = ?').run(totals.tax_snapshot, orderId);
 

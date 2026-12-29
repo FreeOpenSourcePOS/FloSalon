@@ -49,3 +49,24 @@ test('a v1 backup is restored and migrated forward with its data', async () => {
   db.closeDatabase();
   fs.rmSync(file);
 });
+
+test('a v2 database gets the appointment book and keeps its tickets', () => {
+  db.initDatabase();
+  let live = db.getDatabase();
+  live.exec(`DROP TABLE appointment_services; DROP TABLE appointments;
+    INSERT INTO orders (order_number, total) VALUES ('T-1', 42);
+    UPDATE settings SET value = '2' WHERE key = 'schema_version';`);
+  db.closeDatabase();
+
+  for (let start = 0; start < 2; start += 1) {
+    db.initDatabase();
+    live = db.getDatabase();
+    assert.equal(db.getSettingValue('schema_version'), '3');
+    assert.equal(live.prepare("SELECT total FROM orders WHERE order_number = 'T-1'").get().total, 42);
+    assert.equal(live.prepare('SELECT COUNT(*) AS n FROM appointments').get().n, 0);
+    assert.equal(live.prepare('SELECT COUNT(*) AS n FROM appointment_services').get().n, 0);
+    assert.deepEqual(live.pragma('foreign_key_check'), []);
+    if (start === 0) db.closeDatabase();
+  }
+  db.closeDatabase();
+});

@@ -1,3 +1,4 @@
+import type { AppointmentStatus } from '@shared/appointments';
 import type { PermissionId, Role } from '@shared/permissions';
 
 export type { Role };
@@ -201,6 +202,34 @@ export interface StaffMember {
   is_active: number;
   has_pin?: boolean;
   category_ids?: string[];
+}
+
+export interface AppointmentService {
+  product_id: string;
+  name: string;
+  duration_minutes: number;
+  /** The price when it was booked, which the ticket will use. */
+  price: number;
+}
+
+export interface Appointment {
+  id: string;
+  customer_id: string | null;
+  customer_name: string;
+  customer_phone: string | null;
+  staff_id: string;
+  staff_name: string;
+  starts_at: string;
+  ends_at: string;
+  /** Wall time in the store's time zone, `YYYY-MM-DDTHH:MM`. */
+  local_start: string;
+  business_date: string;
+  duration_minutes: number;
+  status: AppointmentStatus;
+  notes: string | null;
+  order_id: number | null;
+  order_number: string | null;
+  services: AppointmentService[];
 }
 
 export interface CartLine {

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  CalendarDays,
   LayoutDashboard,
   ShoppingCart,
   ClipboardList,
@@ -23,6 +24,7 @@ import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
+  { href: '/appointments', label: 'appointments', icon: CalendarDays },
   { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },

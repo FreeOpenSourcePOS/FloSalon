@@ -37,7 +37,8 @@
     "settings": "Einstellungen",
     "support": "Support",
     "logout": "Abmelden",
-    "toggleSidebar": "Seitenleiste umschalten"
+    "toggleSidebar": "Seitenleiste umschalten",
+    "appointments": "Termine"
   },
   "roles": {
     "owner": "Inhaber",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Diese Rechnung ist bereits bezahlt.",
     "overBalance": "Die Zahlung ist höher als der offene Betrag.",
     "needsOwner": "Der Salon braucht mindestens einen aktiven Inhaber.",
-    "emailOrPhone": "Geben Sie eine E-Mail-Adresse oder Telefonnummer ein."
+    "emailOrPhone": "Geben Sie eine E-Mail-Adresse oder Telefonnummer ein.",
+    "slotTaken": "Diese Person hat zu dieser Zeit bereits einen Termin.",
+    "timeSkipped": "Diese Uhrzeit gibt es an diesem Tag wegen der Zeitumstellung nicht.",
+    "alreadyCheckedOut": "Für diesen Termin gibt es bereits ein Ticket."
   },
   "auth": {
     "signInTitle": "Melden Sie sich an, um Ihr Geschäft zu verwalten",
@@ -469,5 +473,35 @@
     "statusSending": "Wird gesendet...",
     "statusDelivered": "Gesendet",
     "statusFailed": "Fehlgeschlagen"
+  },
+  "appointments": {
+    "title": "Termine",
+    "add": "Neuer Termin",
+    "edit": "Termin bearbeiten",
+    "today": "Heute",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "time": "Uhrzeit",
+    "addService": "Leistung hinzufügen",
+    "serviceMissing": "Wählen Sie mindestens eine Leistung.",
+    "notes": "Notizen",
+    "empty": "Keine Termine an diesem Tag",
+    "openTicket": "Ticket öffnen",
+    "reminder": "WhatsApp-Erinnerung senden",
+    "reminderText": "Erinnerung: Ihr Termin ist am {date} um {time}.",
+    "action": {
+      "booked": "Zurück auf „Gebucht“ setzen",
+      "arrived": "Als eingetroffen markieren",
+      "completed": "Als abgeschlossen markieren",
+      "cancelled": "Termin absagen",
+      "no_show": "Als nicht erschienen markieren"
+    },
+    "status": {
+      "booked": "Gebucht",
+      "arrived": "Eingetroffen",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgesagt",
+      "no_show": "Nicht erschienen"
+    }
   }
 }

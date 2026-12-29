@@ -37,7 +37,8 @@
     "settings": "設定",
     "support": "サポート",
     "logout": "ログアウト",
-    "toggleSidebar": "サイドバーを切り替え"
+    "toggleSidebar": "サイドバーを切り替え",
+    "appointments": "予約"
   },
   "roles": {
     "owner": "オーナー",
@@ -66,7 +67,10 @@
     "alreadyPaid": "この請求書はすでに支払い済みです。",
     "overBalance": "支払額が残額を超えています。",
     "needsOwner": "サロンには有効なオーナーが1人以上必要です。",
-    "emailOrPhone": "メールアドレスまたは電話番号を入力してください。"
+    "emailOrPhone": "メールアドレスまたは電話番号を入力してください。",
+    "slotTaken": "この担当者にはその時刻に別の予約があります。",
+    "timeSkipped": "時計の切り替えのため、この日にその時刻はありません。",
+    "alreadyCheckedOut": "この予約はすでに伝票になっています。"
   },
   "auth": {
     "signInTitle": "ログインして店舗を管理",
@@ -469,5 +473,35 @@
     "statusSending": "送信中...",
     "statusDelivered": "送信済み",
     "statusFailed": "失敗"
+  },
+  "appointments": {
+    "title": "予約",
+    "add": "新しい予約",
+    "edit": "予約を編集",
+    "today": "今日",
+    "previousDay": "前の日",
+    "nextDay": "次の日",
+    "time": "時刻",
+    "addService": "施術を追加",
+    "serviceMissing": "施術を1つ以上選択してください。",
+    "notes": "メモ",
+    "empty": "この日の予約はありません",
+    "openTicket": "伝票を開く",
+    "reminder": "WhatsAppでリマインダーを送る",
+    "reminderText": "ご予約のお知らせ：{date} {time}",
+    "action": {
+      "booked": "予約済みに戻す",
+      "arrived": "来店済みにする",
+      "completed": "完了にする",
+      "cancelled": "予約をキャンセル",
+      "no_show": "無断キャンセルにする"
+    },
+    "status": {
+      "booked": "予約済み",
+      "arrived": "来店済み",
+      "completed": "完了",
+      "cancelled": "キャンセル済み",
+      "no_show": "無断キャンセル"
+    }
   }
 }

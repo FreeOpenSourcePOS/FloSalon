@@ -37,7 +37,8 @@
     "settings": "Ayarlar",
     "support": "Destek",
     "logout": "Çıkış Yap",
-    "toggleSidebar": "Kenar Çubuğunu Aç/Kapat"
+    "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",
+    "appointments": "Randevular"
   },
   "roles": {
     "owner": "İşletme Sahibi",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Bu fatura zaten ödendi.",
     "overBalance": "Ödeme, kalan tutardan fazla.",
     "needsOwner": "Salonun en az bir etkin sahibi olmalıdır.",
-    "emailOrPhone": "Bir e-posta adresi veya telefon numarası girin."
+    "emailOrPhone": "Bir e-posta adresi veya telefon numarası girin.",
+    "slotTaken": "Bu kişinin o saatte zaten bir randevusu var.",
+    "timeSkipped": "Saatler değiştiği için bu gün o saat yok.",
+    "alreadyCheckedOut": "Bu randevu için zaten fiş oluşturuldu."
   },
   "auth": {
     "signInTitle": "Giriş Yap",
@@ -469,5 +473,35 @@
     "statusSending": "Gönderiliyor...",
     "statusDelivered": "Gönderildi",
     "statusFailed": "Başarısız"
+  },
+  "appointments": {
+    "title": "Randevular",
+    "add": "Yeni randevu",
+    "edit": "Randevuyu düzenle",
+    "today": "Bugün",
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "time": "Saat",
+    "addService": "Hizmet ekle",
+    "serviceMissing": "En az bir hizmet seçin.",
+    "notes": "Notlar",
+    "empty": "Bu gün randevu yok",
+    "openTicket": "Fişi aç",
+    "reminder": "WhatsApp hatırlatması gönder",
+    "reminderText": "Hatırlatma: randevunuz {date}, saat {time}.",
+    "action": {
+      "booked": "Yeniden ayrıldı yap",
+      "arrived": "Geldi olarak işaretle",
+      "completed": "Tamamlandı olarak işaretle",
+      "cancelled": "Randevuyu iptal et",
+      "no_show": "Gelmedi olarak işaretle"
+    },
+    "status": {
+      "booked": "Ayrıldı",
+      "arrived": "Geldi",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal Edildi",
+      "no_show": "Gelmedi"
+    }
   }
 }

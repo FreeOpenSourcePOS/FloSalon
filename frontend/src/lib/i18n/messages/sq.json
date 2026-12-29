@@ -37,7 +37,8 @@
     "settings": "Cilësimet",
     "support": "Mbështetja",
     "logout": "Dil",
-    "toggleSidebar": "Ndërro sidebar-in"
+    "toggleSidebar": "Ndërro sidebar-in",
+    "appointments": "Takimet"
   },
   "roles": {
     "owner": "Pronar",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Kjo faturë është paguar tashmë.",
     "overBalance": "Pagesa është më e madhe se shuma e mbetur.",
     "needsOwner": "Salloni ka nevojë për të paktën një pronar aktiv.",
-    "emailOrPhone": "Shkruani një email ose numër telefoni."
+    "emailOrPhone": "Shkruani një email ose numër telefoni.",
+    "slotTaken": "Ky person ka tashmë një takim në atë orë.",
+    "timeSkipped": "Ajo orë nuk ekziston në këtë ditë për shkak të ndryshimit të orës.",
+    "alreadyCheckedOut": "Për këtë takim është krijuar tashmë një biletë."
   },
   "auth": {
     "signInTitle": "Hyni për të menaxhuar biznesin tuaj",
@@ -469,5 +473,35 @@
     "statusSending": "Duke dërguar...",
     "statusDelivered": "Dërguar",
     "statusFailed": "Dështoi"
+  },
+  "appointments": {
+    "title": "Takimet",
+    "add": "Takim i ri",
+    "edit": "Ndrysho takimin",
+    "today": "Sot",
+    "previousDay": "Dita e mëparshme",
+    "nextDay": "Dita tjetër",
+    "time": "Ora",
+    "addService": "Shto një shërbim",
+    "serviceMissing": "Zgjidhni të paktën një shërbim.",
+    "notes": "Shënime",
+    "empty": "Nuk ka takime në këtë ditë",
+    "openTicket": "Hap biletën",
+    "reminder": "Dërgo kujtesë në WhatsApp",
+    "reminderText": "Kujtesë: takimi juaj është më {date} në orën {time}.",
+    "action": {
+      "booked": "Ktheje në të rezervuar",
+      "arrived": "Shëno si të mbërritur",
+      "completed": "Shëno si të përfunduar",
+      "cancelled": "Anulo takimin",
+      "no_show": "Shëno se nuk erdhi"
+    },
+    "status": {
+      "booked": "Rezervuar",
+      "arrived": "Mbërriti",
+      "completed": "Përfunduar",
+      "cancelled": "Anuluar",
+      "no_show": "Nuk erdhi"
+    }
   }
 }

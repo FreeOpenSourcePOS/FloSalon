@@ -37,7 +37,8 @@
     "settings": "Impostazioni",
     "support": "Assistenza",
     "logout": "Esci",
-    "toggleSidebar": "Attiva/disattiva barra laterale"
+    "toggleSidebar": "Attiva/disattiva barra laterale",
+    "appointments": "Appuntamenti"
   },
   "roles": {
     "owner": "Proprietario",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Questo conto è già stato pagato.",
     "overBalance": "Il pagamento supera l’importo dovuto.",
     "needsOwner": "Il salone deve avere almeno un titolare attivo.",
-    "emailOrPhone": "Inserisci un indirizzo e-mail o un numero di telefono."
+    "emailOrPhone": "Inserisci un indirizzo e-mail o un numero di telefono.",
+    "slotTaken": "Questa persona ha già un appuntamento a quell’ora.",
+    "timeSkipped": "Quell’ora non esiste in questo giorno per il cambio dell’ora.",
+    "alreadyCheckedOut": "Questo appuntamento ha già un ticket."
   },
   "auth": {
     "signInTitle": "Accedi per gestire la tua attività",
@@ -469,5 +473,35 @@
     "statusSending": "Invio...",
     "statusDelivered": "Inviato",
     "statusFailed": "Non riuscito"
+  },
+  "appointments": {
+    "title": "Appuntamenti",
+    "add": "Nuovo appuntamento",
+    "edit": "Modifica appuntamento",
+    "today": "Oggi",
+    "previousDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "time": "Ora",
+    "addService": "Aggiungi un servizio",
+    "serviceMissing": "Scegli almeno un servizio.",
+    "notes": "Note",
+    "empty": "Nessun appuntamento in questo giorno",
+    "openTicket": "Apri ticket",
+    "reminder": "Invia promemoria WhatsApp",
+    "reminderText": "Promemoria: il tuo appuntamento è {date} alle {time}.",
+    "action": {
+      "booked": "Riporta a prenotato",
+      "arrived": "Segna come arrivato",
+      "completed": "Segna come completato",
+      "cancelled": "Annulla appuntamento",
+      "no_show": "Segna come non presentato"
+    },
+    "status": {
+      "booked": "Prenotato",
+      "arrived": "Arrivato",
+      "completed": "Completato",
+      "cancelled": "Annullato",
+      "no_show": "Non presentato"
+    }
   }
 }

@@ -9,6 +9,7 @@ The original feature checklist is in [docs/planning.md](docs/planning.md).
 ## What it does
 
 - **Tickets and bills:** services and retail products, a person per service, discounts, part payments, cash change, loyalty wallet.
+- **Appointments:** a day view with a column per stylist, no double bookings, and checkout into a ticket at the booked prices. Stylists see their own appointments. Reminders are `wa.me` links; there is no online booking.
 - **Staff:** owner, manager, cashier and stylist roles; sign-in by email or phone number. Permissions are in `shared/permissions.ts`.
 - **Regions:** every country, currency and time zone FloCafe has, and 32 languages, including right-to-left ones.
 - **Taxes:** country packs from [FloSalon-Plugins](https://github.com/FreeOpenSourcePOS/FloSalon-Plugins), bundled so they work offline, or manual rates. Rates are a starting point; check them with an accountant.
@@ -17,8 +18,6 @@ The original feature checklist is in [docs/planning.md](docs/planning.md).
 - **Phone reports:** live, encrypted reports in the RevFlo app through FloConnect. Off until the owner turns it on.
 - **Support tickets:** sent to FloPOS from Settings. The first ticket registers the salon there.
 - **Appearance:** light, dark or system theme with preset or custom colors.
-
-There is no appointment book yet.
 
 ## Development
 

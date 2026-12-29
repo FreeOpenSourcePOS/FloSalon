@@ -37,7 +37,8 @@
     "settings": "Paramètres",
     "support": "Assistance",
     "logout": "Déconnexion",
-    "toggleSidebar": "Afficher ou masquer la barre latérale"
+    "toggleSidebar": "Afficher ou masquer la barre latérale",
+    "appointments": "Rendez-vous"
   },
   "roles": {
     "owner": "Propriétaire",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Cette facture est déjà payée.",
     "overBalance": "Le paiement dépasse le montant dû.",
     "needsOwner": "Le salon doit avoir au moins un propriétaire actif.",
-    "emailOrPhone": "Saisissez une adresse e-mail ou un numéro de téléphone."
+    "emailOrPhone": "Saisissez une adresse e-mail ou un numéro de téléphone.",
+    "slotTaken": "Cette personne a déjà un rendez-vous à cette heure.",
+    "timeSkipped": "Cette heure n’existe pas ce jour-là à cause du changement d’heure.",
+    "alreadyCheckedOut": "Ce rendez-vous a déjà un ticket."
   },
   "auth": {
     "signInTitle": "Connectez-vous pour gérer votre établissement",
@@ -469,5 +473,35 @@
     "statusSending": "Envoi...",
     "statusDelivered": "Envoyé",
     "statusFailed": "Échec"
+  },
+  "appointments": {
+    "title": "Rendez-vous",
+    "add": "Nouveau rendez-vous",
+    "edit": "Modifier le rendez-vous",
+    "today": "Aujourd’hui",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "time": "Heure",
+    "addService": "Ajouter une prestation",
+    "serviceMissing": "Choisissez au moins une prestation.",
+    "notes": "Notes",
+    "empty": "Aucun rendez-vous ce jour-là",
+    "openTicket": "Ouvrir le ticket",
+    "reminder": "Envoyer un rappel WhatsApp",
+    "reminderText": "Rappel : votre rendez-vous est le {date} à {time}.",
+    "action": {
+      "booked": "Remettre en réservé",
+      "arrived": "Marquer comme arrivé",
+      "completed": "Marquer comme terminé",
+      "cancelled": "Annuler le rendez-vous",
+      "no_show": "Marquer comme absent"
+    },
+    "status": {
+      "booked": "Réservé",
+      "arrived": "Arrivé",
+      "completed": "Terminé",
+      "cancelled": "Annulé",
+      "no_show": "Absent"
+    }
   }
 }

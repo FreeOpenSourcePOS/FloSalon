@@ -37,7 +37,8 @@
     "settings": "Pangaturan",
     "support": "Pitulungan",
     "logout": "Metu",
-    "toggleSidebar": "alihake wilah sisih"
+    "toggleSidebar": "alihake wilah sisih",
+    "appointments": "Janji temu"
   },
   "roles": {
     "owner": "Panduwe",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Tagihan iki wis lunas.",
     "overBalance": "Pambayaran luwih saka sing kudu dibayar.",
     "needsOwner": "Salon butuh paling ora siji pemilik aktif.",
-    "emailOrPhone": "Lebokna alamat email utawa nomer telpon."
+    "emailOrPhone": "Lebokna alamat email utawa nomer telpon.",
+    "slotTaken": "Wong iki wis duwe janji temu ing wektu kuwi.",
+    "timeSkipped": "Wektu kuwi ora ana ing dina iki amarga owah-owahan jam.",
+    "alreadyCheckedOut": "Janji temu iki wis digawekake tiket."
   },
   "auth": {
     "signInTitle": "Mlebu kanggo ngatur usaha Panjenengan",
@@ -469,5 +473,35 @@
     "statusSending": "Ngirim...",
     "statusDelivered": "Kakirim",
     "statusFailed": "Gagal"
+  },
+  "appointments": {
+    "title": "Janji temu",
+    "add": "Janji temu anyar",
+    "edit": "Owahi janji temu",
+    "today": "Dina iki",
+    "previousDay": "Dina sadurunge",
+    "nextDay": "Dina sabanjure",
+    "time": "Wektu",
+    "addService": "Tambah layanan",
+    "serviceMissing": "Pilih paling ora siji layanan.",
+    "notes": "Cathetan",
+    "empty": "Ora ana janji temu ing dina iki",
+    "openTicket": "Bukak tiket",
+    "reminder": "Kirim pangeling WhatsApp",
+    "reminderText": "Pangeling: janji temu panjenengan tanggal {date} jam {time}.",
+    "action": {
+      "booked": "Balekake dadi dipesen",
+      "arrived": "Tandhani wis teka",
+      "completed": "Tandhani rampung",
+      "cancelled": "Batalake janji temu",
+      "no_show": "Tandhani ora teka"
+    },
+    "status": {
+      "booked": "Dipesen",
+      "arrived": "Wis teka",
+      "completed": "Rampung",
+      "cancelled": "Dibatalake",
+      "no_show": "Ora teka"
+    }
   }
 }

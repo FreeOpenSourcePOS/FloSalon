@@ -37,7 +37,8 @@
     "settings": "الإعدادات",
     "support": "الدعم",
     "logout": "تسجيل الخروج",
-    "toggleSidebar": "تبديل الشريط الجانبي"
+    "toggleSidebar": "تبديل الشريط الجانبي",
+    "appointments": "المواعيد"
   },
   "roles": {
     "owner": "المالك",
@@ -66,7 +67,10 @@
     "alreadyPaid": "هذه الفاتورة مدفوعة بالفعل.",
     "overBalance": "الدفعة أكبر من المبلغ المستحق.",
     "needsOwner": "يحتاج الصالون إلى مالك نشط واحد على الأقل.",
-    "emailOrPhone": "أدخل بريدًا إلكترونيًا أو رقم هاتف."
+    "emailOrPhone": "أدخل بريدًا إلكترونيًا أو رقم هاتف.",
+    "slotTaken": "لدى هذا الشخص موعد آخر في هذا الوقت.",
+    "timeSkipped": "هذا الوقت غير موجود في هذا اليوم بسبب تغيير الساعة.",
+    "alreadyCheckedOut": "تم إنشاء تذكرة لهذا الموعد بالفعل."
   },
   "auth": {
     "signInTitle": "سجّل الدخول لإدارة أعمالك",
@@ -469,5 +473,35 @@
     "statusSending": "جارٍ الإرسال...",
     "statusDelivered": "تم الإرسال",
     "statusFailed": "فشل"
+  },
+  "appointments": {
+    "title": "المواعيد",
+    "add": "موعد جديد",
+    "edit": "تعديل الموعد",
+    "today": "اليوم",
+    "previousDay": "اليوم السابق",
+    "nextDay": "اليوم التالي",
+    "time": "الوقت",
+    "addService": "إضافة خدمة",
+    "serviceMissing": "اختر خدمة واحدة على الأقل.",
+    "notes": "ملاحظات",
+    "empty": "لا توجد مواعيد في هذا اليوم",
+    "openTicket": "فتح التذكرة",
+    "reminder": "إرسال تذكير عبر WhatsApp",
+    "reminderText": "تذكير: موعدك يوم {date} الساعة {time}.",
+    "action": {
+      "booked": "إعادة إلى محجوز",
+      "arrived": "تسجيل الوصول",
+      "completed": "تسجيل الاكتمال",
+      "cancelled": "إلغاء الموعد",
+      "no_show": "تسجيل عدم الحضور"
+    },
+    "status": {
+      "booked": "محجوز",
+      "arrived": "وصل",
+      "completed": "مكتمل",
+      "cancelled": "ملغى",
+      "no_show": "لم يحضر"
+    }
   }
 }

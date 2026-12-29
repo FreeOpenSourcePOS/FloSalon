@@ -37,7 +37,8 @@
     "settings": "Instellingen",
     "support": "Ondersteuning",
     "logout": "Uitloggen",
-    "toggleSidebar": "Zijbalk in-/uitschakelen"
+    "toggleSidebar": "Zijbalk in-/uitschakelen",
+    "appointments": "Afspraken"
   },
   "roles": {
     "owner": "Eigenaar",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Deze rekening is al betaald.",
     "overBalance": "De betaling is hoger dan het openstaande bedrag.",
     "needsOwner": "De salon heeft minstens één actieve eigenaar nodig.",
-    "emailOrPhone": "Voer een e-mailadres of telefoonnummer in."
+    "emailOrPhone": "Voer een e-mailadres of telefoonnummer in.",
+    "slotTaken": "Deze persoon heeft op dat tijdstip al een afspraak.",
+    "timeSkipped": "Dat tijdstip bestaat op deze dag niet, omdat de klok wordt verzet.",
+    "alreadyCheckedOut": "Voor deze afspraak is al een bon gemaakt."
   },
   "auth": {
     "signInTitle": "Meld u aan om uw bedrijf te beheren",
@@ -469,5 +473,35 @@
     "statusSending": "Verzenden...",
     "statusDelivered": "Verzonden",
     "statusFailed": "Mislukt"
+  },
+  "appointments": {
+    "title": "Afspraken",
+    "add": "Nieuwe afspraak",
+    "edit": "Afspraak bewerken",
+    "today": "Vandaag",
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "time": "Tijd",
+    "addService": "Behandeling toevoegen",
+    "serviceMissing": "Kies minstens één behandeling.",
+    "notes": "Notities",
+    "empty": "Geen afspraken op deze dag",
+    "openTicket": "Bon openen",
+    "reminder": "WhatsApp-herinnering sturen",
+    "reminderText": "Herinnering: je afspraak is op {date} om {time}.",
+    "action": {
+      "booked": "Terugzetten naar geboekt",
+      "arrived": "Markeren als aangekomen",
+      "completed": "Markeren als voltooid",
+      "cancelled": "Afspraak annuleren",
+      "no_show": "Markeren als niet verschenen"
+    },
+    "status": {
+      "booked": "Geboekt",
+      "arrived": "Aangekomen",
+      "completed": "Voltooid",
+      "cancelled": "Geannuleerd",
+      "no_show": "Niet verschenen"
+    }
   }
 }
