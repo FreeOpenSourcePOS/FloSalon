@@ -1,0 +1,36 @@
+import axios from 'axios';
+import { useCallback } from 'react';
+import { useTranslations } from 'use-intl';
+import { usePrefsStore } from '@/store/prefs';
+
+const KNOWN = {
+  'Invalid credentials': 'invalidCredentials',
+  'Email already in use': 'emailInUse',
+  'Phone number already in use': 'phoneInUse',
+  'Customer with this phone already exists': 'customerPhoneInUse',
+  'Insufficient wallet balance': 'walletTooLow',
+  'Bill is already paid': 'alreadyPaid',
+  'The salon needs at least one active owner': 'needsOwner',
+  'Payment is more than the outstanding balance': 'overBalance',
+  'Enter an email address or a phone number to sign in with': 'emailOrPhone',
+} as const;
+
+/** Text for a failed request: a translation when the API's English message is known, else the given fallback with that message. */
+export function useApiError() {
+  const t = useTranslations('errors');
+  const english = usePrefsStore((state) => state.language === 'en');
+  return useCallback(
+    (error: unknown, fallback: string): string => {
+      if (!axios.isAxiosError(error)) return fallback;
+      if (!error.response) return t('unreachable');
+      if (error.response.status === 429) return t('tooMany');
+      const data = error.response.data as { error?: string; message?: string } | undefined;
+      const message = data?.error || data?.message;
+      if (!message) return fallback;
+      const known = KNOWN[message as keyof typeof KNOWN];
+      if (known) return t(known);
+      return english ? message : `${fallback} (${message})`;
+    },
+    [t, english],
+  );
+}

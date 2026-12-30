@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-it",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "IT",
+  "jurisdiction": "*",
+  "currency": "EUR",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Partita IVA",
+  "registrationNumberFormat": {
+    "pattern": "^(IT)?\\d{11}$",
+    "description": "Partita IVA format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "22"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B27B2B8D3-C7E9-4D36-96B3-0F78B9AC704C%7D",
+    "https://www.agenziaentrate.gov.it/portale/documents/20143/239125/Dpr+n+633+1972+Istituzione+e+disciplina+dell+imposta+sul+valore+aggiunto_DPr+633_1972.pdf/1f21ccc6-1098-4efd-76de-2561201f16c8"
+  ],
+  "notes": "The revenue agency applies the ordinary rate to everything not listed in the reduced-rate tables of DPR 633/1972. Regime forfettario businesses charge no IVA."
+}

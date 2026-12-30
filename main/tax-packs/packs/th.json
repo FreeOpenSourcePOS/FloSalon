@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-th",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "TH",
+  "jurisdiction": "*",
+  "currency": "THB",
+  "effectiveFrom": "2026-10-01",
+  "effectiveTo": "2027-09-30",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "Tax ID",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "7"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.rd.go.th/fileadmin/user_upload/news/2569thai/news18_2569.pdf",
+    "https://www.rd.go.th/1603.html"
+  ],
+  "notes": "Royal Decree 807 keeps the 7% rate until 30 September 2027; it covers all sales of goods and services. Applies only to businesses registered for the tax."
+}

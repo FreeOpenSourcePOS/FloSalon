@@ -2,44 +2,39 @@
 
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+import { useTranslations } from 'use-intl';
+import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
 import { useAuthStore } from '@/store/auth';
 
-const PUBLIC_PATHS = ['/auth/login'];
+const PUBLIC_PATHS = ['/auth/login', '/setup'];
 
 export default function AuthGuard({ children }: { children: React.ReactNode }) {
+  const t = useTranslations('common');
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = cleanPath(usePathname());
   const { user, loading, needsSetup, loadFromStorage } = useAuthStore();
 
   useEffect(() => {
     loadFromStorage();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadFromStorage]);
+
+  const permission = PAGE_PERMISSIONS[pathname];
+  let redirect: string | null = null;
+  if (!loading) {
+    if (needsSetup) redirect = pathname === '/setup' ? null : '/setup';
+    else if (!user) redirect = pathname === '/auth/login' ? null : '/auth/login';
+    else if (PUBLIC_PATHS.includes(pathname) || (permission && !user.permissions.includes(permission))) redirect = '/pos';
+  }
 
   useEffect(() => {
-    if (loading) return;
+    if (redirect) router.replace(redirect);
+  }, [redirect, router]);
 
-    if (needsSetup && pathname !== '/setup') {
-      router.replace('/setup');
-      return;
-    }
-    if (!needsSetup && pathname === '/setup') {
-      router.replace(user ? '/pos' : '/auth/login');
-      return;
-    }
-    if (!needsSetup && !user && !PUBLIC_PATHS.includes(pathname || '') && pathname !== '/setup') {
-      router.replace('/auth/login');
-      return;
-    }
-    if (user && pathname === '/auth/login') {
-      router.replace('/pos');
-    }
-  }, [loading, needsSetup, user, pathname, router]);
-
-  if (loading) {
+  // Rendering a page the user is being sent away from would fire requests the API refuses.
+  if (loading || redirect) {
     return (
       <div className="flex h-screen items-center justify-center text-sm text-[var(--muted-foreground)]">
-        Loading...
+        {t('loading')}
       </div>
     );
   }

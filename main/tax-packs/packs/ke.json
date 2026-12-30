@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-ke",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "KE",
+  "jurisdiction": "*",
+  "currency": "KES",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "KRA PIN",
+  "registrationNumberFormat": {
+    "pattern": "^[AP]\\d{9}[A-Z]$",
+    "description": "KRA PIN format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "16"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.kra.go.ke/images/publications/Goods-and-Services-Listed-in-the-First-and-Second-Schedule-Of-The-VAT-Act---July-2025.pdf",
+    "https://www.kra.go.ke/images/publications/KRA_VAT-FAQ-_reviewed-in-2024.pdf"
+  ],
+  "notes": "KRA lists beauty salon services as exempt only when supplied through the defence forces welfare services; otherwise the 16% general rate applies. Applies only to businesses registered for the tax."
+}

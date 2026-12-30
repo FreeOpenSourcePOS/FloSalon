@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-hk",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "HK",
+  "jurisdiction": "*",
+  "currency": "HKD",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Business registration number",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "No VAT or sales tax",
+      "ruleIds": [
+        "none"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "none",
+      "label": "No VAT or sales tax",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "0"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.fstb.gov.hk/en/treasury/general/prevailing-tax-policy.htm"
+  ],
+  "notes": "Hong Kong has no value-added or sales tax."
+}

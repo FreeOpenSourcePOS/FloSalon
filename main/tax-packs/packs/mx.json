@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-mx",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "MX",
+  "jurisdiction": "*",
+  "currency": "MXN",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "RFC",
+  "registrationNumberFormat": {
+    "pattern": "^[A-ZÑ&]{3,4}\\d{6}[A-Z0-9]{3}$",
+    "description": "Registro Federal de Contribuyentes: 12 characters (persona moral) or 13 characters (persona física)"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "16"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.diputados.gob.mx/LeyesBiblio/doc/LIVA.doc",
+    "https://wwwmat.sat.gob.mx/ordenamiento/37585/ley-del-impuesto-al-valor-agregado"
+  ],
+  "notes": "Article 1 of the VAT law taxes independent services and sales of goods at 16% unless a specific exemption or zero rate applies. Businesses enrolled in the border-region incentive charge 8%: use a manual setup."
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-co",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "CO",
+  "jurisdiction": "*",
+  "currency": "COP",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "NIT",
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "IVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "19"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://colombiamove.com/ciiu/9602",
+    "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_905215_2022.htm"
+  ],
+  "notes": "DIAN treats beauty services as taxable unless expressly excluded; the 19% rate for hairdressing comes from a secondary source. Businesses that are not responsables de IVA do not charge it."
+}

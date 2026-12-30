@@ -25,6 +25,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@countries": [
+        "../main/countries.ts"
+      ],
+      "@shared/*": [
+        "../shared/*"
       ]
     }
   },

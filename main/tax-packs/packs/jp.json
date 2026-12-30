@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-jp",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "JP",
+  "jurisdiction": "*",
+  "currency": "JPY",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Invoice Registration Number",
+  "registrationNumberFormat": {
+    "pattern": "^T\\d{13}$",
+    "description": "Qualified Invoice System registration number: \"T\" followed by the 13-digit Corporate Number"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "消費税",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "10"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
+  ],
+  "notes": "The 8% reduced rate covers only food and drink and subscribed newspapers; everything else, including salon services and cosmetics, is 10%."
+}

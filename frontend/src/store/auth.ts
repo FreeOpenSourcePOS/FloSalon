@@ -1,80 +1,102 @@
 import { create } from 'zustand';
+import type { PermissionId } from '@shared/permissions';
 import api from '@/lib/api';
 import type { User, Tenant } from '@/lib/types';
+import { usePrefsStore } from '@/store/prefs';
+
+export interface SetupData {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  business_name: string;
+  country: string;
+  currency: string;
+  timezone: string;
+  language: string;
+}
 
 interface AuthState {
   user: User | null;
-  token: string | null;
   tenant: Tenant | null;
   loading: boolean;
   needsSetup: boolean;
 
-  login: (email: string, password: string) => Promise<void>;
-  setup: (data: { name: string; email: string; password: string; business_name: string }) => Promise<void>;
+  login: (identifier: string, password: string) => Promise<void>;
+  setup: (data: SetupData) => Promise<void>;
   logout: () => void;
   loadFromStorage: () => Promise<void>;
+  /** Reads the store's name, region and look again after settings change. */
+  refreshTenant: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  token: null,
-  tenant: null,
-  loading: true,
-  needsSetup: false,
+const applyTenantPrefs = (tenant: Tenant) =>
+  usePrefsStore.getState().apply({ language: tenant.language, accent: tenant.theme_accent, mode: tenant.theme_mode }).catch(() => {});
 
-  login: async (email: string, password: string) => {
-    const { data } = await api.post('/auth/login', { email, password });
+export const useAuthStore = create<AuthState>((set) => {
+  async function startSession(data: { access_token: string; user: User; tenants: Tenant[] }) {
     localStorage.setItem('token', data.access_token);
-    localStorage.setItem('tenant', JSON.stringify(data.tenants[0]));
-    set({ user: data.user, token: data.access_token, tenant: data.tenants[0] });
-  },
+    await applyTenantPrefs(data.tenants[0]);
+    set({ user: data.user, tenant: data.tenants[0], needsSetup: false });
+  }
 
-  setup: async (payload) => {
-    const { data } = await api.post('/auth/setup/initialize', payload);
-    localStorage.setItem('token', data.access_token);
-    localStorage.setItem('tenant', JSON.stringify(data.tenants[0]));
-    set({ user: data.user, token: data.access_token, tenant: data.tenants[0], needsSetup: false });
-  },
+  return {
+    user: null,
+    tenant: null,
+    loading: true,
+    needsSetup: false,
 
-  logout: () => {
-    api.post('/auth/logout').catch(() => {});
-    localStorage.removeItem('token');
-    localStorage.removeItem('tenant');
-    set({ user: null, token: null, tenant: null });
-  },
+    login: async (identifier, password) => {
+      const { data } = await api.post('/auth/login', { identifier, password });
+      await startSession(data);
+    },
 
-  loadFromStorage: async () => {
-    if (typeof window === 'undefined') {
-      set({ loading: false });
-      return;
-    }
+    setup: async (payload) => {
+      const { data } = await api.post('/auth/setup/initialize', payload);
+      await startSession(data);
+    },
 
-    try {
-      const { data: setupStatus } = await api.get('/auth/setup/status');
-      if (setupStatus.needsSetup) {
-        set({ loading: false, needsSetup: true });
+    logout: () => {
+      api.post('/auth/logout').catch(() => {});
+      localStorage.removeItem('token');
+      set({ user: null, tenant: null });
+    },
+
+    loadFromStorage: async () => {
+      try {
+        const { data: setupStatus } = await api.get('/auth/setup/status');
+        if (setupStatus.needsSetup) {
+          set({ loading: false, needsSetup: true });
+          return;
+        }
+      } catch {
+        // backend not reachable yet — fall through to normal auth check
+      }
+
+      if (!localStorage.getItem('token')) {
+        set({ loading: false });
         return;
       }
-    } catch {
-      // backend not reachable yet — fall through to normal auth check
-    }
 
-    const token = localStorage.getItem('token');
-    const tenantStr = localStorage.getItem('tenant');
-    const tenant = tenantStr ? JSON.parse(tenantStr) : null;
+      try {
+        const { data } = await api.get('/auth/me');
+        await applyTenantPrefs(data.tenants[0]);
+        set({ user: data.user, tenant: data.tenants[0], loading: false });
+      } catch {
+        localStorage.removeItem('token');
+        set({ loading: false });
+      }
+    },
 
-    if (!token) {
-      set({ loading: false });
-      return;
-    }
-
-    try {
+    refreshTenant: async () => {
       const { data } = await api.get('/auth/me');
-      set({ user: data.user, token, tenant: tenant || data.tenants[0], loading: false });
-    } catch {
-      localStorage.removeItem('token');
-      localStorage.removeItem('tenant');
-      set({ loading: false });
-    }
-  },
-}));
+      await applyTenantPrefs(data.tenants[0]);
+      set({ user: data.user, tenant: data.tenants[0] });
+    },
+  };
+});
+
+/** True when the signed-in user's role allows the action. The API checks again. */
+export function useCan(permission: PermissionId): boolean {
+  return useAuthStore((state) => state.user?.permissions?.includes(permission) ?? false);
+}

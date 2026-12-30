@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-ma",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "MA",
+  "jurisdiction": "*",
+  "currency": "MAD",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Identifiant fiscal",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{15}$",
+    "description": "Identifiant fiscal format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "TVA",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "20"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://upsilon-consulting.com/reforme-tva-maroc-2024-2026/"
+  ],
+  "notes": "No official page naming salon services was found, so this pack is marked community. Since 1 January 2026 anything not listed at 10% is at the normal 20% rate. Applies only to businesses registered for the tax."
+}

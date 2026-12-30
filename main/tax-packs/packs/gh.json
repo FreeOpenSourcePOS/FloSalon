@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-gh",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "GH",
+  "jurisdiction": "*",
+  "currency": "GHS",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "TIN",
+  "registrationNumberFormat": {
+    "pattern": "^GHA-?\\d{9}-?[0-9A-Z]$",
+    "description": "Ghana Card PIN used as TIN: \"GHA\" + 9 digits + check character"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "vat",
+        "nhil",
+        "getfund"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "vat",
+      "label": "VAT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "15"
+    },
+    {
+      "id": "nhil",
+      "label": "NHIL",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "2.5"
+    },
+    {
+      "id": "getfund",
+      "label": "GETFund Levy",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "2.5"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://gra.gov.gh/news/portfolio/notice-to-all-vat-registered-taxpayers/",
+    "https://taxnews.ey.com/news/2026-0163-ghanas-parliament-enacts-several-indirect-tax-related-laws-effective-1-january-2026"
+  ],
+  "notes": "GRA confirms the rates in force since 1 January 2026 (20% combined, all on the same value, COVID levy abolished). No official page naming salon services was found, so this pack is marked community. Applies only to businesses registered for the tax."
+}

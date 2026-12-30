@@ -2,37 +2,91 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Accent values here are the default 'rose'; lib/theme-palette.mjs overrides them at runtime. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #3248FF;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: #e8ebff;
-  --sidebar-accent-foreground: #3248FF;
-  --sidebar-border: oklch(0.922 0 0);
+  color-scheme: light;
+  --accent-solid: #B4325F;
+  --accent-hover: #972A50;
+  --accent-tint: #F6E6EC;
+  --accent-text: #B4325F;
+  --accent-dark-solid: #B63662;
+  --accent-dark-hover: #992D52;
+  --accent-dark-tint: #431F2B;
+  --accent-dark-text: #CE7895;
+
+  --background: #FDFBFB;
+  --foreground: #1C1517;
+  --card: #FFFFFF;
+  --card-foreground: #1C1517;
+  --primary: var(--accent-solid);
+  --primary-hover: var(--accent-hover);
+  --primary-foreground: #FFFFFF;
+  --secondary: #F6F0F1;
+  --secondary-foreground: #2A2023;
+  --muted: #F6F0F1;
+  --muted-foreground: #6B5D61;
+  --accent: var(--accent-tint);
+  --accent-foreground: var(--accent-text);
+  --destructive: #B3261E;
+  --destructive-solid: #B3261E;
+  --border: #E8DEE0;
+  --input: #CDBFC3;
+  --ring: var(--accent-solid);
+  --sidebar: #FAF5F6;
+  --sidebar-foreground: #1C1517;
+  --sidebar-primary: var(--accent-solid);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--accent-tint);
+  --sidebar-accent-foreground: var(--accent-text);
+  --sidebar-border: #E8DEE0;
   --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #171214;
+  --foreground: #F3ECEE;
+  --card: #1F191B;
+  --card-foreground: #F3ECEE;
+  --primary: var(--accent-dark-solid);
+  --primary-hover: var(--accent-dark-hover);
+  --primary-foreground: #FFFFFF;
+  --secondary: #2B2326;
+  --secondary-foreground: #F3ECEE;
+  --muted: #2B2326;
+  --muted-foreground: #B3A5A9;
+  --accent: var(--accent-dark-tint);
+  --accent-foreground: var(--accent-dark-text);
+  --destructive: #FF9A92;
+  --destructive-solid: #B3261E;
+  --border: #3A3034;
+  --input: #5A4C51;
+  --ring: var(--accent-dark-text);
+  --sidebar: #1B1517;
+  --sidebar-foreground: #F3ECEE;
+  --sidebar-primary: var(--accent-dark-solid);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--accent-dark-tint);
+  --sidebar-accent-foreground: var(--accent-dark-text);
+  --sidebar-border: #3A3034;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+}
+
+/* First visit on this device: nothing is drawn until /api/info has given the store's look and language. */
+html.booting body {
+  visibility: hidden;
+}
+
+/* The native option list does not inherit the transparent select background. */
+select option,
+select optgroup {
+  background: var(--card);
+  color: var(--foreground);
 }
 
 ::-webkit-scrollbar {
@@ -43,6 +97,6 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--input);
   border-radius: 3px;
 }

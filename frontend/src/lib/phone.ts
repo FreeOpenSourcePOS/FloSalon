@@ -1,0 +1,32 @@
+import { parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
+import { dialCodeFor, parsePhoneParts, stripPhoneDigits } from '@shared/phone';
+
+export { dialCodeFor };
+
+/** E.164 for a valid number, otherwise null. */
+export function toE164(value: string, country: string): string | null {
+  return parsePhoneParts(value, country, { allowE164WithoutDefaultCountry: true })?.e164 ?? null;
+}
+
+/** Empty counts as valid; check required numbers separately. */
+export function isPhoneOk(value: string, country: string): boolean {
+  return !value.trim() || toE164(value, country) !== null;
+}
+
+/** Splits a stored number into the country and the national part shown in the input. */
+export function splitPhone(value: string, fallbackCountry: string): { country: string; national: string } {
+  if (!value) return { country: fallbackCountry, national: '' };
+  try {
+    const parsed = parsePhoneNumber(value, fallbackCountry as CountryCode);
+    return { country: parsed.country || fallbackCountry, national: parsed.nationalNumber };
+  } catch {
+    return { country: fallbackCountry, national: value };
+  }
+}
+
+/** What the input reports: E.164 when valid, else the dial code and digits so validation can reject it. */
+export function joinPhone(country: string, national: string): string {
+  const digits = stripPhoneDigits(national);
+  if (!digits) return '';
+  return toE164(national, country) ?? `${dialCodeFor(country)}${digits}`;
+}

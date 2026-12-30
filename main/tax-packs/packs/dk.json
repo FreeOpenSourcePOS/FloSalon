@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-dk",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "official",
+  "version": "1.0.0",
+  "country": "DK",
+  "jurisdiction": "*",
+  "currency": "DKK",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "VAT number",
+  "registrationNumberFormat": {
+    "pattern": "^DK\\d{8}$",
+    "description": "VAT number format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "Moms",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "25"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://info.skat.dk/data.aspx?oid=1921136",
+    "https://info.skat.dk/data.aspx?oid=388236",
+    "https://info.skat.dk/data.aspx?oid=1921960"
+  ],
+  "notes": "Hair and beauty treatments are taxable at the single 25% rate. Treatments with a therapeutic purpose can be exempt: assign those to Not taxed."
+}

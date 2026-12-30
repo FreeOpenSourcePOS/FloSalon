@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-vn",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.1.0",
+  "country": "VN",
+  "jurisdiction": "*",
+  "currency": "VND",
+  "effectiveFrom": "2027-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": true,
+  "registrationNumberLabel": "Tax identification number",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{10}(-\\d{3})?$",
+    "description": "Tax identification number format"
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "label": "Standard rate",
+      "ruleIds": [
+        "standard"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "standard",
+    "packaging": "standard",
+    "delivery": "standard",
+    "service_charge": "standard",
+    "addon": "standard"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "standard",
+    "retail": "standard"
+  },
+  "unclassifiedCategoryId": "standard",
+  "rules": [
+    {
+      "id": "standard",
+      "label": "Thuế GTGT",
+      "type": "percent",
+      "categoryIds": [
+        "standard"
+      ],
+      "rate": "10"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 0,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "1",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.lookuptax.com/tax-changes/vietnam/8pc-reduced-rate-ends-2026",
+    "https://english.luatvietnam.vn/tai-chinh/resolution-204-2025-qh15-vat-reduction-403956-d1.html"
+  ],
+  "notes": "The standard 10% rate returns on 1 January 2027 because no extension of the 8% rate was found on 30 December 2026. Check for a late extension before activating. Household businesses taxed on revenue must not use this pack."
+}

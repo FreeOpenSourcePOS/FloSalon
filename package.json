@@ -2,14 +2,13 @@
   "name": "flo-salon-desktop",
   "version": "1.0.0",
   "description": "FloSalon - Self-hosted Point of Sale for Salons",
-  "main": "dist/index.js",
+  "main": "dist/main/index.js",
   "scripts": {
     "dev": "npm run build:frontend && npm run build && electron .",
     "dev:frontend": "cd frontend && npm run dev",
     "build": "tsc",
-    "build:frontend": "cd frontend && npm ci && NEXT_BUILD_MODE=desktop NEXT_PUBLIC_API_URL=http://localhost:3001/api npm run build",
+    "build:frontend": "cd frontend && npm ci && NEXT_BUILD_MODE=desktop NEXT_PUBLIC_API_URL=/api npm run build",
     "build:all-platforms": "npm run build:frontend && npm run build && electron-builder --win --mac --linux",
-    "postinstall": "git submodule update --init --recursive",
     "build:win": "npm run build:frontend && npm run build && electron-builder --win",
     "build:mac": "npm run build:frontend && npm run build && electron-builder --mac",
     "build:mas": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac mas --universal",
@@ -18,8 +17,9 @@
     "pack": "electron-builder --dir",
     "start": "electron .",
     "rebuild": "HOME=~/.electron-gyp node-gyp rebuild --target=$(node -p \"require('./node_modules/electron/package.json').version\") --arch=$(node -p \"process.arch\") --dist-url=https://electronjs.org/headers --runtime=electron --directory node_modules/better-sqlite3",
-    "test:backup": "npx -y ts-node --transpile-only -P tests/tsconfig.json tests/backup-restore.test.ts",
-    "test:db-audit": "npx -y ts-node --transpile-only -P tests/tsconfig.json tests/db-audit.test.ts"
+    "test": "npm run build && npm run test:run",
+    "postinstall": "install-electron",
+    "test:run": "ELECTRON_RUN_AS_NODE=1 electron tests/run.cjs"
   },
   "author": {
     "name": "FloSalon",
@@ -28,9 +28,9 @@
   "homepage": "https://flosalon.local",
   "license": "MIT",
   "devDependencies": {
-    "@electron/rebuild": "^4.0.3",
+    "@electron/rebuild": "^4.2.1",
     "@types/bcryptjs": "^2.4.6",
-    "@types/better-sqlite3": "^7.6.11",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/bonjour": "^3.5.13",
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.21",
@@ -38,27 +38,33 @@
     "@types/node": "^20.14.0",
     "@types/qrcode": "^1.5.6",
     "@types/uuid": "^9.0.8",
-    "electron": "^31.1.0",
-    "electron-builder": "^24.13.3",
-    "typescript": "^5.4.5"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.4.5",
+    "@types/ws": "^8.18.2"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^11.10.0",
+    "better-sqlite3": "^13.2.0",
     "bonjour-service": "^1.2.1",
     "cors": "^2.8.5",
+    "decimal.js": "^10.6.0",
     "electron-log": "^5.4.3",
     "electron-updater": "^6.8.3",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.2",
+    "libphonenumber-js": "^1.13.18",
     "node-thermal-printer": "^4.2.1",
     "qrcode": "^1.5.3",
-    "uuid": "^9.0.1"
+    "uuid": "^9.0.1",
+    "ws": "^8.23.1"
   },
   "build": {
     "appId": "com.flosaloon.desktop",
     "productName": "FloSalon",
     "asar": true,
+    "npmRebuild": false,
     "asarUnpack": "**/node_modules/better-sqlite3/**/*",
     "directories": {
       "output": "release"
@@ -86,7 +92,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "assets/icon.ico"
@@ -95,7 +103,10 @@
       "target": [
         {
           "target": "dmg",
-          "arch": ["x64", "arm64"]
+          "arch": [
+            "x64",
+            "arm64"
+          ]
         }
       ],
       "icon": "assets/icon.icns",
@@ -125,11 +136,15 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "deb",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "assets",
@@ -141,5 +156,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     }
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

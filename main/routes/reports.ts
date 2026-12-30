@@ -1,116 +1,156 @@
+/**
+ * In-app reports. Money comes from the same dataset as the RevFlo reports, so both show the same
+ * figure: a bill counts on the store's business day on which it was paid in full.
+ */
+import Decimal from 'decimal.js';
 import { Router, Request, Response } from 'express';
+import { dayBoundsInTimezone } from '../../shared/business-date';
 import { getDatabase } from '../db';
+import { buildSalesDataset, type SalesWindowContext } from '../services/sales-dataset';
+import { storeContext } from '../services/store-context';
 
 const router = Router();
+const MAX_DAYS = 1096;
+const DAY_MS = 86_400_000;
 
-router.get('/daily-stats', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const today = new Date().toISOString().slice(0, 10);
+class BadRequest extends Error {}
 
-    const salesToday = db.prepare(`SELECT COALESCE(SUM(paid_amount), 0) as sales FROM bills WHERE date(created_at) = date(?)`).get(today) as { sales: number };
-    const runningOrders = db.prepare(`SELECT COUNT(*) as count FROM orders WHERE status IN ('pending', 'in-service')`).get() as { count: number };
-    const pendingOrders = db.prepare(`SELECT COUNT(*) as count FROM orders WHERE status = 'pending'`).get() as { count: number };
-
-    res.json({ sales: salesToday.sales, runningOrders: runningOrders.count, pendingOrders: pendingOrders.count });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+function dateParam(value: unknown, fallback: string): string {
+  if (value === undefined || value === '') return fallback;
+  const ms = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(value) : NaN;
+  if (Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== value) {
+    throw new BadRequest('Dates must be in the form YYYY-MM-DD');
   }
-});
+  return value as string;
+}
 
-router.get('/summary', (req: Request, res: Response) => {
+function rangeParams(req: Request, today: string): [string, string] {
+  const to = dateParam(req.query.end_date, today);
+  const from = dateParam(req.query.start_date, to < today ? to : today);
+  if (from > to) throw new BadRequest('start_date must not be after end_date');
+  if ((Date.parse(to) - Date.parse(from)) / DAY_MS >= MAX_DAYS) throw new BadRequest('The date range is too long');
+  return [from, to];
+}
+
+/** Bounds for named SQL parameters: `[start, end)` of the business days `from` to `to`, in UTC. */
+function bounds(from: string, to: string, ctx: SalesWindowContext) {
+  return {
+    start: dayBoundsInTimezone(from, ctx.timezone, ctx.businessDayStart)[0],
+    end: dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1],
+  };
+}
+
+// datetime() because timestamps are stored both as ISO and as `YYYY-MM-DD HH:MM:SS`.
+const during = (column: string) => `datetime(${column}) >= @start AND datetime(${column}) < @end`;
+
+const handle = (build: (req: Request) => unknown) => (req: Request, res: Response) => {
   try {
-    const db = getDatabase();
-    const date = req.query.date as string || new Date().toISOString().slice(0, 10);
-
-    const ordersToday = db.prepare(`SELECT COUNT(*) as count, COALESCE(SUM(total), 0) as total FROM orders WHERE date(created_at) = date(?)`).get(date) as { count: number; total: number };
-    const billsToday = db.prepare(`SELECT COUNT(*) as count, COALESCE(SUM(total), 0) as total, COALESCE(SUM(paid_amount), 0) as collected FROM bills WHERE date(created_at) = date(?)`).get(date) as { count: number; total: number; collected: number };
-    const customersToday = db.prepare(`SELECT COUNT(*) as count FROM customers WHERE date(created_at) = date(?)`).get(date) as { count: number };
-    const ordersByStatus = db.prepare(`SELECT status, COUNT(*) as count FROM orders WHERE date(created_at) = date(?) GROUP BY status`).all(date);
-    const topPaymentMethods = db.prepare(`SELECT json_extract(payment_details, '$[0].method') as method, COUNT(*) as count, SUM(paid_amount) as total FROM bills WHERE payment_status = 'paid' AND date(paid_at) = date(?) GROUP BY method`).all(date);
-
-    res.json({
-      summary: {
-        date,
-        orders: { count: ordersToday.count, total: ordersToday.total },
-        bills: { count: billsToday.count, total: billsToday.total, collected: billsToday.collected },
-        customers: { new: customersToday.count },
-        ordersByStatus,
-        topPaymentMethods,
-      }
-    });
+    res.json(build(req));
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(error instanceof BadRequest ? 400 : 500).json({ error: error.message });
   }
-});
+};
 
-router.get('/sales', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const startDate = req.query.start_date as string || new Date().toISOString().slice(0, 10);
-    const endDate = req.query.end_date as string || new Date().toISOString().slice(0, 10);
+router.get('/daily-stats', handle(() => {
+  const ctx = storeContext();
+  const count = (statuses: string) =>
+    (getDatabase().prepare(`SELECT COUNT(*) AS n FROM orders WHERE status IN (${statuses})`).get() as { n: number }).n;
+  return {
+    sales: buildSalesDataset(ctx.today, ctx.today, ctx).summary.net_collected,
+    runningOrders: count(`'pending', 'in-service'`),
+    pendingOrders: count(`'pending'`),
+  };
+}));
 
-    const dailySales = db.prepare(`
-      SELECT date(created_at) as date, COUNT(*) as orders, COALESCE(SUM(total), 0) as sales
-      FROM orders WHERE date(created_at) BETWEEN date(?) AND date(?) GROUP BY date(created_at) ORDER BY date
-    `).all(startDate, endDate);
+router.get('/summary', handle((req) => {
+  const ctx = storeContext();
+  const db = getDatabase();
+  const date = dateParam(req.query.date, ctx.today);
+  const day = bounds(date, date, ctx);
+  const sales = buildSalesDataset(date, date, ctx).summary;
+  return {
+    summary: {
+      date,
+      orders: db.prepare(`
+        SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS total
+        FROM orders WHERE status != 'cancelled' AND ${during('created_at')}
+      `).get(day),
+      bills: { count: sales.paid_bill_count, total: sales.gross_collected, collected: sales.net_collected },
+      customers: {
+        new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(day) as { n: number }).n,
+      },
+      ordersByStatus: db.prepare(`
+        SELECT status, COUNT(*) AS count FROM orders WHERE ${during('created_at')} GROUP BY status
+      `).all(day),
+      topPaymentMethods: sales.payment_methods,
+    },
+  };
+}));
 
-    const byPaymentMethod = db.prepare(`
-      SELECT json_extract(payment_details, '$[0].method') as method, COUNT(*) as count, COALESCE(SUM(paid_amount), 0) as total
-      FROM bills WHERE payment_status = 'paid' AND date(paid_at) BETWEEN date(?) AND date(?)
-      GROUP BY method ORDER BY total DESC
-    `).all(startDate, endDate);
+router.get('/sales', handle((req) => {
+  const ctx = storeContext();
+  const db = getDatabase();
+  const [from, to] = rangeParams(req, ctx.today);
+  const range = bounds(from, to, ctx);
+  const sales = buildSalesDataset(from, to, ctx);
+  const count = (sql: string) => (db.prepare(sql).get(range) as { n: number }).n;
+  return {
+    dailySales: sales.daily.map((day) => ({
+      date: day.business_date,
+      orders: day.paid_bill_count,
+      sales: day.net_collected,
+    })),
+    byPaymentMethod: sales.summary.payment_methods,
+    summary: {
+      total_revenue: sales.summary.net_collected,
+      total_orders: sales.summary.paid_bill_count,
+      new_customers: count(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`),
+      start_date: from,
+      end_date: to,
+    },
+  };
+}));
 
-    const totalRevenue = db.prepare(`SELECT COALESCE(SUM(paid_amount), 0) as total FROM bills WHERE payment_status = 'paid' AND date(paid_at) BETWEEN date(?) AND date(?)`).get(startDate, endDate) as { total: number };
-    const totalOrders = db.prepare(`SELECT COUNT(*) as count FROM orders WHERE date(created_at) BETWEEN date(?) AND date(?)`).get(startDate, endDate) as { count: number };
-    const newCustomers = db.prepare(`SELECT COUNT(*) as count FROM customers WHERE date(created_at) BETWEEN date(?) AND date(?)`).get(startDate, endDate) as { count: number };
+/** Work done by each person on paid bills, before order discounts. Lines without a person go to the ticket's stylist. */
+router.get('/staff-performance', handle((req) => {
+  const ctx = storeContext();
+  const date = dateParam(req.query.date, ctx.today);
+  const rows = getDatabase().prepare(`
+    WITH work AS (
+      SELECT COALESCE(oi.performed_by_user_id, o.stylist_id) AS user_id, oi.quantity, oi.subtotal
+      FROM bills b
+      JOIN orders o ON o.id = b.order_id
+      JOIN order_items oi ON oi.order_id = o.id
+      WHERE ${during('b.paid_at')} AND COALESCE(oi.status, '') != 'cancelled'
+    )
+    SELECT u.id, u.name, u.role,
+      COALESCE(SUM(w.quantity), 0) AS services_performed,
+      COALESCE(SUM(w.subtotal), 0) AS total_sales
+    FROM users u LEFT JOIN work w ON w.user_id = u.id
+    WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
+    GROUP BY u.id, u.name, u.role
+    ORDER BY total_sales DESC, u.name
+  `).all(bounds(date, date, ctx)) as { total_sales: number }[];
+  return {
+    performance: rows.map((row) => ({
+      ...row,
+      total_sales: new Decimal(row.total_sales).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP).toNumber(),
+    })),
+    date,
+  };
+}));
 
-    res.json({ dailySales, byPaymentMethod, summary: { total_revenue: totalRevenue.total, total_orders: totalOrders.count, new_customers: newCustomers.count, start_date: startDate, end_date: endDate } });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.get('/staff-performance', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const date = req.query.date as string || new Date().toISOString().slice(0, 10);
-
-    const performance = db.prepare(`
-      SELECT u.id, u.name, u.role,
-        COUNT(DISTINCT o.id) as services_performed,
-        COALESCE(SUM(o.total), 0) as total_sales
-      FROM users u
-      LEFT JOIN orders o ON o.stylist_id = u.id AND date(o.created_at) = date(?)
-      WHERE u.role = 'stylist' AND u.is_active = 1
-      GROUP BY u.id, u.name, u.role
-      ORDER BY total_sales DESC
-    `).all(date);
-
-    res.json({ performance, date });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.get('/top-services', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const startDate = req.query.start_date as string || new Date().toISOString().slice(0, 10);
-    const endDate = req.query.end_date as string || new Date().toISOString().slice(0, 10);
-
-    const topServices = db.prepare(`
-      SELECT oi.product_name, SUM(oi.quantity) as quantity, COALESCE(SUM(oi.total), 0) as revenue
-      FROM order_items oi
-      JOIN orders o ON o.id = oi.order_id
-      WHERE date(o.created_at) BETWEEN date(?) AND date(?) AND oi.status != 'cancelled'
-      GROUP BY oi.product_name ORDER BY revenue DESC LIMIT 20
-    `).all(startDate, endDate);
-
-    res.json({ topServices, start_date: startDate, end_date: endDate });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+router.get('/top-services', handle((req) => {
+  const ctx = storeContext();
+  const [from, to] = rangeParams(req, ctx.today);
+  return {
+    topServices: buildSalesDataset(from, to, ctx).items
+      .sort((a, b) => b.net_item_sales - a.net_item_sales || a.product_name.localeCompare(b.product_name))
+      .slice(0, 20)
+      .map((item) => ({ product_name: item.product_name, quantity: item.quantity, revenue: item.net_item_sales })),
+    start_date: from,
+    end_date: to,
+  };
+}));
 
 export const reportRoutes = router;

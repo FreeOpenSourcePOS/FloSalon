@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import AuthGuard from "@/components/layout/AuthGuard";
+import Providers from "@/components/Providers";
+import { BOOT_SCRIPT } from "@/lib/boot-script";
 
 export const metadata: Metadata = {
   title: "FloSalon",
@@ -9,11 +11,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3248FF",
+  themeColor: "#B4325F",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -22,10 +22,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased">
-        <AuthGuard>{children}</AuthGuard>
-        <Toaster position="top-right" />
+        <Providers>
+          <AuthGuard>{children}</AuthGuard>
+        </Providers>
+        <Toaster
+          position="top-center"
+          toastOptions={{ style: { background: "var(--card)", color: "var(--card-foreground)", border: "1px solid var(--border)" } }}
+        />
       </body>
     </html>
   );

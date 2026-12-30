@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import Database from 'better-sqlite3';
-import { getDatabase, getDbPath, createBackup, SCHEMA_VERSION } from '../db';
+import { getDatabase, getDbPath, createBackup, isInternalSettingKey, SCHEMA_VERSION } from '../db';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -18,6 +18,7 @@ router.get('/export', (req: Request, res: Response) => {
 
     for (const { name: tableName } of tables) {
       exportData[tableName] = db.prepare(`SELECT * FROM ${tableName}`).all();
+      if (tableName === 'settings') exportData.settings = exportData.settings.filter((row) => !isInternalSettingKey(row.key));
     }
 
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
@@ -68,19 +69,35 @@ router.post('/import', async (req: Request, res: Response) => {
     }
 
     db.exec('BEGIN IMMEDIATE');
+    // Tables are replaced one at a time, so links between them are checked at the end.
+    db.pragma('defer_foreign_keys = ON');
     
     try {
       for (const tableName of importedTables) {
         const rows = importData[tableName];
-        if (!rows || !Array.isArray(rows) || rows.length === 0) continue;
+        if (!rows || !Array.isArray(rows)) continue;
 
+        if (overwrite && tableName === 'settings') {
+          const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];
+          const remove = db.prepare('DELETE FROM settings WHERE key = ?');
+          for (const { key } of keys) if (!isInternalSettingKey(key)) remove.run(key);
+        }
         const currentCols = getTableColumns(db, tableName);
+        if (rows.length === 0) {
+          if (overwrite && currentCols.length && tableName !== 'settings') db.exec(`DELETE FROM ${tableName}`);
+          continue;
+        }
         const importCols = Object.keys(rows[0]);
-        const commonCols = hasVersionMismatch 
-          ? importCols.filter(c => currentCols.includes(c))
-          : importCols;
+        // Table and column names come from the file, so accept only ones this database has.
+        const commonCols = importCols.filter(c => currentCols.includes(c));
 
         if (commonCols.length === 0) continue;
+
+        if (tableName === 'settings') {
+          const upsert = db.prepare('INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES (?, ?, ?)');
+          for (const row of rows) if (!isInternalSettingKey(String(row.key))) upsert.run(row.key, row.value, row.updated_at ?? null);
+          continue;
+        }
 
         if (overwrite || hasVersionMismatch) {
           db.exec(`DELETE FROM ${tableName}`);
@@ -99,6 +116,12 @@ router.post('/import', async (req: Request, res: Response) => {
         console.log(`[DB Import] ${tableName}: ${rows.length} rows (${commonCols.length} columns)`);
       }
       
+      // Without an owner nobody could manage the store, and without any user first-time setup would open again.
+      if (!db.prepare("SELECT id FROM users WHERE role = 'owner' AND is_active = 1").get()) {
+        db.exec('ROLLBACK');
+        return res.status(400).json({ error: 'The file has no active owner, so nothing was imported' });
+      }
+
       db.exec('COMMIT');
       res.json({ 
         success: true, 

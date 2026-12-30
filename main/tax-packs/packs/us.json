@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "app": "flosalon",
+  "id": "salon-us",
+  "publisher": "FreeOpenSourcePOS",
+  "sourceType": "community",
+  "version": "1.0.0",
+  "country": "US",
+  "jurisdiction": "*",
+  "currency": "USD",
+  "effectiveFrom": "2026-01-01",
+  "publishedAt": "2026-12-30",
+  "minFloVersion": "1.0.0",
+  "taxPoint": "finalized_at",
+  "inclusivePricingDefault": false,
+  "registrationNumberLabel": "EIN",
+  "registrationNumberFormat": {
+    "pattern": "^\\d{2}-?\\d{7}$",
+    "description": "IRS Employer Identification Number, formatted XX-XXXXXXX"
+  },
+  "categories": [
+    {
+      "id": "services",
+      "label": "Services: no sales tax in this pack",
+      "ruleIds": [
+        "services"
+      ]
+    },
+    {
+      "id": "retail",
+      "label": "Products: no sales tax in this pack",
+      "ruleIds": [
+        "retail"
+      ]
+    },
+    {
+      "id": "not_taxed",
+      "label": "Not taxed",
+      "ruleIds": [],
+      "defaultBehavior": "exempt"
+    }
+  ],
+  "defaultCategories": {
+    "product": "services",
+    "packaging": "services",
+    "delivery": "services",
+    "service_charge": "services",
+    "addon": "services"
+  },
+  "defaultCategoriesByProductKind": {
+    "service": "services",
+    "retail": "retail"
+  },
+  "unclassifiedCategoryId": "services",
+  "rules": [
+    {
+      "id": "services",
+      "label": "Sales Tax",
+      "type": "percent",
+      "categoryIds": [
+        "services"
+      ],
+      "rate": "0"
+    },
+    {
+      "id": "retail",
+      "label": "Sales Tax",
+      "type": "percent",
+      "categoryIds": [
+        "retail"
+      ],
+      "rate": "0"
+    }
+  ],
+  "taxRounding": {
+    "scope": "document",
+    "method": "half_up",
+    "decimalPlaces": 2,
+    "remainderAllocation": "largest_remainder"
+  },
+  "payableRounding": {
+    "increment": "0.01",
+    "method": "half_up"
+  },
+  "reviewedAt": "2026-12-30",
+  "sources": [
+    "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beauty_salons_barbers.htm",
+    "https://dor.wa.gov/education/industry-guides/beauty-and-wellness-services",
+    "https://nj.gov/treasury/taxation/pdf/pubs/sales/anj19.pdf"
+  ],
+  "notes": "There is no national sales tax, so this pack charges NOTHING. Most states tax retail products and some tax salon services, at state, county and city rates: unless your location has no sales tax, set your own rates with the manual setup instead."
+}
