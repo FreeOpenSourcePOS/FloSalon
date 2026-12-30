@@ -47,6 +47,7 @@ export function TicketLine({ line, stylists, onQuantity, onStylist, onRemove }: 
             </MenuTrigger>
             <MenuContent align="start">
               <MenuRadioGroup value={line.stylist_id ?? ''} onValueChange={onStylist}>
+                <MenuRadioItem value=""><UserRound className="mx-1" /> {tc('none')}</MenuRadioItem>
                 {stylists.map((person) => (
                   <MenuRadioItem key={person.id} value={person.id}><Avatar name={person.name} className="size-6" /> {person.name}</MenuRadioItem>
                 ))}

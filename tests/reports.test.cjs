@@ -56,6 +56,16 @@ test('in-app reports use the store business day and count every payment part', a
   assert.equal(mina.total_sales, 1000);
   assert.equal(typeof (await get('daily-stats')).sales, 'number');
 
+  // At 15:30 today, a week ago counts up to 15:30 when asked for the day so far.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-20T10:00:00Z') });
+  sale('2026-11-13 09:59:00', [{ method: 'cash', amount: 40 }], [['Wax', 1, 40]]);
+  sale('2026-11-13T10:01:00.000Z', [{ method: 'cash', amount: 60 }], [['Wax', 1, 60]]);
+  const { summary: soFar } = await get('summary?date=2026-11-13&so_far=1');
+  assert.equal(soFar.bills.collected, 40);
+  assert.equal(soFar.orders.count, 1);
+  assert.equal((await get('summary?date=2026-11-13')).summary.bills.collected, 100);
+  t.mock.timers.reset();
+
   for (const path of ['summary?date=2026-02-30', 'summary?start_date=2026-12-10&end_date=2026-12-01', 'sales?start_date=2026-12-10&end_date=2026-12-01', 'top-services?start_date=x']) {
     assert.equal((await app.call('GET', `/reports/${path}`)).status, 400, path);
   }

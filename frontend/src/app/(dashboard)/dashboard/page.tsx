@@ -1,6 +1,6 @@
 'use client';
 
-import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, ReceiptText, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
+import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, ReceiptText, RefreshCw, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -16,6 +16,7 @@ import { StatTile } from '@/components/dashboard/StatTile';
 import { TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/card';
 import { DateInput } from '@/components/ui/date-input';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -61,6 +62,7 @@ export default function DashboardPage() {
   const t = useTranslations('dashboard');
   const tickets = useTranslations('orders');
   const tp = useTranslations('products');
+  const ts = useTranslations('support');
   const { money, number, fullDate, date: shortDate } = useFormat();
   // The store's business day, known after the first answer.
   const [today, setToday] = useState('');
@@ -70,6 +72,8 @@ export default function DashboardPage() {
   const [range, setRange] = useState({ from: '', to: '' });
   const [report, setReport] = useState<Report | null>(null);
   const [live, setLive] = useState<Live | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   let [from, to] = [day, day];
   if (mode === 'month') [from, to] = [`${month}-01`, lastOfMonth(month)];
@@ -89,7 +93,11 @@ export default function DashboardPage() {
         get('staff-performance', params),
         mode === 'day' ? null : get('sales', params),
       ]);
-      const lastWeek = mode === 'day' ? (await get('summary', { date: shiftDate(summary.start_date, -7) })).summary : null;
+      const lastWeek = mode === 'day' ? (await get('summary', {
+        date: shiftDate(summary.start_date, -7),
+        // Today is not over, so it is compared with last week up to the same time.
+        ...(summary.start_date === now ? { so_far: 1 } : {}),
+      })).summary : null;
       if (!current) return;
       if (!from) {
         setToday(now);
@@ -99,21 +107,28 @@ export default function DashboardPage() {
       }
       setReport({ key: `${mode}|${summary.start_date}|${summary.end_date}`, summary, services: topServices, staff: performance, days: sales?.dailySales ?? [], lastWeek });
     };
-    load().catch(() => { if (current) toast.error(t('loadFailed')); });
+    load().catch(() => {
+      if (!current) return;
+      setFailed(true);
+      toast.error(t('loadFailed'));
+    });
     return () => { current = false; };
-  }, [mode, from, to, t]);
+  }, [mode, from, to, attempt, t]);
 
   useEffect(() => {
     Promise.all([
       api.get('/reports/daily-stats'),
-      api.get('/orders', { params: { per_page: LIST } }),
+      api.get('/orders', { params: { per_page: LIST, today: 1 } }),
       api.get('/appointments'),
     ]).then(([stats, orders, appointments]) => setLive({
       inService: stats.data.runningOrders,
       tickets: orders.data.orders,
       appointments: appointments.data.appointments,
-    })).catch(() => toast.error(t('loadFailed')));
-  }, [t]);
+    })).catch(() => {
+      setFailed(true);
+      toast.error(t('loadFailed'));
+    });
+  }, [attempt, t]);
 
   const shown = report?.key === key ? report : null;
   const isToday = mode === 'day' && day === today;
@@ -144,6 +159,9 @@ export default function DashboardPage() {
               : <><bdi>{shortDate(summary.start_date)}</bdi> – <bdi>{shortDate(summary.end_date)}</bdi></>)}
           </p>
         </div>
+        {failed && (
+          <Button variant="outline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}><RefreshCw className="size-4" /> {ts('retry')}</Button>
+        )}
         {today && mode === 'day' && (
           <DateInput key="day" value={day} max={today} onChange={(e) => { if (isDate(e.target.value) && e.target.value <= today) setDay(e.target.value); }} aria-label={t('selectDate')} pickerLabel={t('openDatePicker')} />
         )}

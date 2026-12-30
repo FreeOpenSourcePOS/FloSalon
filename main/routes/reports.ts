@@ -5,8 +5,8 @@
 import Decimal from 'decimal.js';
 import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
-import { getDatabase } from '../db';
-import { buildSalesDataset, type SalesWindowContext } from '../services/sales-dataset';
+import { getDatabase, parseDbTimestamp } from '../db';
+import { buildSalesDataset, windowOf } from '../services/sales-dataset';
 import { storeContext } from '../services/store-context';
 
 const router = Router();
@@ -39,12 +39,10 @@ function periodParams(req: Request, today: string): [string, string] {
   return [date, date];
 }
 
-/** Bounds for named SQL parameters: `[start, end)` of the business days `from` to `to`, in UTC. */
-function bounds(from: string, to: string, ctx: SalesWindowContext) {
-  return {
-    start: dayBoundsInTimezone(from, ctx.timezone, ctx.businessDayStart)[0],
-    end: dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1],
-  };
+/** The moment on `date` that is as far into its business day as now is into today's. */
+function sameTimeOn(date: string, ctx: ReturnType<typeof storeContext>): string {
+  const startOf = (day: string) => parseDbTimestamp(dayBoundsInTimezone(day, ctx.timezone, ctx.businessDayStart)[0]).getTime();
+  return new Date(startOf(date) + Date.now() - startOf(ctx.today)).toISOString().slice(0, 19).replace('T', ' ');
 }
 
 // datetime() because timestamps are stored both as ISO and as `YYYY-MM-DD HH:MM:SS`.
@@ -69,11 +67,13 @@ router.get('/daily-stats', handle(() => {
   };
 }));
 
+/** With `so_far=1` the last day stops at the present time of day. */
 router.get('/summary', handle((req) => {
-  const ctx = storeContext();
+  const store = storeContext();
   const db = getDatabase();
-  const [from, to] = periodParams(req, ctx.today);
-  const period = bounds(from, to, ctx);
+  const [from, to] = periodParams(req, store.today);
+  const ctx = req.query.so_far === '1' ? { ...store, until: sameTimeOn(to, store) } : store;
+  const period = windowOf(from, to, ctx);
   const sales = buildSalesDataset(from, to, ctx).summary;
   return {
     today: ctx.today,
@@ -100,7 +100,7 @@ router.get('/sales', handle((req) => {
   const ctx = storeContext();
   const db = getDatabase();
   const [from, to] = rangeParams(req, ctx.today);
-  const range = bounds(from, to, ctx);
+  const range = windowOf(from, to, ctx);
   const sales = buildSalesDataset(from, to, ctx);
   const count = (sql: string) => (db.prepare(sql).get(range) as { n: number }).n;
   return {
@@ -139,7 +139,7 @@ router.get('/staff-performance', handle((req) => {
     WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
     GROUP BY u.id, u.name, u.role
     ORDER BY total_sales DESC, u.name
-  `).all(bounds(from, to, ctx)) as { total_sales: number }[];
+  `).all(windowOf(from, to, ctx)) as { total_sales: number }[];
   return {
     performance: rows.map((row) => ({
       ...row,

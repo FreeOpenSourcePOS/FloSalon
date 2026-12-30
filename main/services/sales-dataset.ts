@@ -10,6 +10,8 @@ export type SalesWindowContext = {
   timezone: string;
   businessDayStart: string;
   fractionDigits: number;
+  /** Leaves out what came later, to compare an earlier day with a day still going on. UTC `YYYY-MM-DD HH:MM:SS`. */
+  until?: string;
 };
 
 export type SalesItemRow = {
@@ -51,11 +53,11 @@ const DAY_MS = 86_400_000;
 const PAID_IN_WINDOW = `b.paid_at >= substr(@start, 1, 10) AND b.paid_at < date(@end, '+1 day')
   AND datetime(b.paid_at) >= @start AND datetime(b.paid_at) < @end`;
 
-function windowOf(from: string, to: string, ctx: SalesWindowContext) {
-  return {
-    start: dayBoundsInTimezone(from, ctx.timezone, ctx.businessDayStart)[0],
-    end: dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1],
-  };
+/** Bounds for named SQL parameters: `[start, end)` of the business days `from` to `to`, in UTC. */
+export function windowOf(from: string, to: string, ctx: SalesWindowContext) {
+  const start = dayBoundsInTimezone(from, ctx.timezone, ctx.businessDayStart)[0];
+  const end = dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1];
+  return { start, end: ctx.until && ctx.until < end ? ctx.until : end };
 }
 
 /** Bills paid in full in the business days `from` to `to`, oldest first. */
