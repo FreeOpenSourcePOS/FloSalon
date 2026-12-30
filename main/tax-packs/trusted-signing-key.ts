@@ -1,4 +1,4 @@
-/** Public Ed25519 release-signing key for official Flo country packs (FloCafe and FloSalon share it). */
+/** Public Ed25519 key that signs FloSalon's country packs. FloSalon-Plugins checks its releases against the same key. */
 export const TRUSTED_TAX_PACK_SIGNING_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAJ4UUItpZqhl6bHlEsKTKGKridBVF8TWQhilirMhw9Z8=
+MCowBQYDK2VwAyEAtyyHOWuM3cqIqziRLwmnCnJBQgOe3TztbzDhQGUH8Wc=
 -----END PUBLIC KEY-----`;
