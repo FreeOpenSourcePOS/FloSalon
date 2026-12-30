@@ -37,7 +37,8 @@
     "settings": "设置",
     "support": "支持",
     "logout": "退出登录",
-    "toggleSidebar": "切换侧边栏"
+    "toggleSidebar": "切换侧边栏",
+    "appointments": "预约"
   },
   "roles": {
     "owner": "店主",
@@ -66,7 +67,10 @@
     "alreadyPaid": "此账单已付款。",
     "overBalance": "付款金额超过应付金额。",
     "needsOwner": "沙龙至少需要一位启用的店主。",
-    "emailOrPhone": "请输入邮箱或电话号码。"
+    "emailOrPhone": "请输入邮箱或电话号码。",
+    "slotTaken": "此人在该时段已有预约。",
+    "timeSkipped": "因时钟调整，这一天没有这个时间。",
+    "alreadyCheckedOut": "此预约已开小票。"
   },
   "auth": {
     "signInTitle": "登录以管理您的商家",
@@ -495,5 +499,35 @@
     "statusSending": "发送中...",
     "statusDelivered": "已发送",
     "statusFailed": "失败"
+  },
+  "appointments": {
+    "title": "预约",
+    "add": "新建预约",
+    "edit": "编辑预约",
+    "today": "今天",
+    "previousDay": "前一天",
+    "nextDay": "后一天",
+    "time": "时间",
+    "addService": "添加服务",
+    "serviceMissing": "请至少选择一项服务。",
+    "notes": "备注",
+    "empty": "这一天没有预约",
+    "openTicket": "打开小票",
+    "reminder": "发送 WhatsApp 提醒",
+    "reminderText": "提醒您：您的预约时间为 {date} {time}。",
+    "action": {
+      "booked": "改回已预约",
+      "arrived": "标记为已到店",
+      "completed": "标记为已完成",
+      "cancelled": "取消预约",
+      "no_show": "标记为未到"
+    },
+    "status": {
+      "booked": "已预约",
+      "arrived": "已到店",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "no_show": "未到"
+    }
   }
 }

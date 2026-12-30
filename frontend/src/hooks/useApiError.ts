@@ -13,6 +13,9 @@ const KNOWN = {
   'The salon needs at least one active owner': 'needsOwner',
   'Payment is more than the outstanding balance': 'overBalance',
   'Enter an email address or a phone number to sign in with': 'emailOrPhone',
+  'This staff member already has an appointment at this time': 'slotTaken',
+  'This time is skipped when the clocks change': 'timeSkipped',
+  'This appointment is already checked out': 'alreadyCheckedOut',
 } as const;
 
 /** Text for a failed request: a translation when the API's English message is known, else the given fallback with that message. */

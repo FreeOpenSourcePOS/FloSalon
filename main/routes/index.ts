@@ -1,4 +1,5 @@
 import { Express } from 'express';
+import { appointmentRoutes } from './appointments';
 import { authRoutes } from './auth';
 import { categoryRoutes } from './categories';
 import { productRoutes } from './products';
@@ -26,6 +27,7 @@ export function registerRoutes(app: Express): void {
   app.use('/api/addon-groups', requirePermissionForWrites('catalog.manage'), addonGroupRoutes);
   app.use('/api/orders', orderRoutes);
   app.use('/api/order-items', orderItemRoutes);
+  app.use('/api/appointments', requirePermission('appointments.use'), appointmentRoutes);
   app.use('/api/bills', requirePermissionForWrites('bills.manage'), billRoutes);
   app.use('/api/customers', customerRoutes);
   app.use('/api/staff', staffRoutes);

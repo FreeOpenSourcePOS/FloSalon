@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -25,6 +26,10 @@ const STATUS_TONES: Record<Order['status'], Tone> = {
 };
 
 export default function OrdersPage() {
+  return <Suspense><Orders /></Suspense>;
+}
+
+function Orders() {
   const t = useTranslations('orders');
   const tc = useTranslations('common');
   const tp = useTranslations('payment');
@@ -33,7 +38,9 @@ export default function OrdersPage() {
   const canBill = useCan('bills.manage');
   const canCancel = useCan('orders.item.cancel');
   const [orders, setOrders] = useState<Order[]>([]);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // Another page can open a ticket here with ?ticket=<id>.
+  const linkedId = Number(useSearchParams().get('ticket')) || null;
+  const [selectedId, setSelectedId] = useState<number | null>(linkedId);
   const [method, setMethod] = useState('cash');
   const [cash, setCash] = useState('');
   const [cancelling, setCancelling] = useState(false);
@@ -44,11 +51,16 @@ export default function OrdersPage() {
   const load = useCallback(async () => {
     try {
       const { data } = await api.get('/orders', { params: { per_page: 100 } });
-      setOrders(data.orders);
+      const list: Order[] = data.orders;
+      // The linked ticket can be older than the ones listed.
+      if (linkedId && !list.some((order) => order.id === linkedId)) {
+        list.push((await api.get(`/orders/${linkedId}`)).data.order);
+      }
+      setOrders(list);
     } catch (err) {
       toast.error(apiError(err, tc('loadFailed')));
     }
-  }, [apiError, tc]);
+  }, [apiError, tc, linkedId]);
 
   useEffect(() => {
     void load();

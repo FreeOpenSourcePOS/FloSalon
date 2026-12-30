@@ -37,7 +37,8 @@
     "settings": "Saituna",
     "support": "Tallafi",
     "logout": "Fita",
-    "toggleSidebar": "Buɗe/rufe gefen menu"
+    "toggleSidebar": "Buɗe/rufe gefen menu",
+    "appointments": "Alƙawura"
   },
   "roles": {
     "owner": "Mai shago",
@@ -66,7 +67,10 @@
     "alreadyPaid": "An riga an biya wannan lissafin.",
     "overBalance": "Kuɗin da aka biya ya fi abin da ake bi.",
     "needsOwner": "Salon yana buƙatar aƙalla mai shi ɗaya mai aiki.",
-    "emailOrPhone": "Shigar da imel ko lambar waya."
+    "emailOrPhone": "Shigar da imel ko lambar waya.",
+    "slotTaken": "Wannan mutum yana da wani alƙawari a wannan lokacin.",
+    "timeSkipped": "Babu wannan lokacin a wannan rana saboda sauyin agogo.",
+    "alreadyCheckedOut": "An riga an yi wa wannan alƙawari tikiti."
   },
   "auth": {
     "signInTitle": "Shiga don sarrafa kasuwancinka",
@@ -495,5 +499,35 @@
     "statusSending": "Ana aikawa...",
     "statusDelivered": "An aika",
     "statusFailed": "Ya gaza"
+  },
+  "appointments": {
+    "title": "Alƙawura",
+    "add": "Sabon alƙawari",
+    "edit": "Gyara alƙawari",
+    "today": "Yau",
+    "previousDay": "Ranar da ta gabata",
+    "nextDay": "Rana ta gaba",
+    "time": "Lokaci",
+    "addService": "Ƙara aiki",
+    "serviceMissing": "Zaɓi aƙalla aiki ɗaya.",
+    "notes": "Bayanai",
+    "empty": "Babu alƙawari a wannan rana",
+    "openTicket": "Buɗe tikiti",
+    "reminder": "Aika tunatarwa ta WhatsApp",
+    "reminderText": "Tunatarwa: alƙawarinka yana ranar {date} da ƙarfe {time}.",
+    "action": {
+      "booked": "Mayar zuwa an yi ajiya",
+      "arrived": "Nuna cewa ya iso",
+      "completed": "Nuna cewa an kammala",
+      "cancelled": "Soke alƙawari",
+      "no_show": "Nuna cewa bai zo ba"
+    },
+    "status": {
+      "booked": "An yi ajiya",
+      "arrived": "Ya iso",
+      "completed": "An kammala",
+      "cancelled": "An soke",
+      "no_show": "Bai zo ba"
+    }
   }
 }

@@ -37,7 +37,8 @@
     "settings": "Mipangilio",
     "support": "Usaidizi",
     "logout": "Toka",
-    "toggleSidebar": "Geuza upau wa pembeni"
+    "toggleSidebar": "Geuza upau wa pembeni",
+    "appointments": "Miadi"
   },
   "roles": {
     "owner": "Mmiliki",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Bili hii tayari imelipwa.",
     "overBalance": "Malipo yanazidi kiasi kinachodaiwa.",
     "needsOwner": "Saluni inahitaji angalau mmiliki mmoja anayetumika.",
-    "emailOrPhone": "Weka barua pepe au nambari ya simu."
+    "emailOrPhone": "Weka barua pepe au nambari ya simu.",
+    "slotTaken": "Mtu huyu tayari ana miadi wakati huo.",
+    "timeSkipped": "Wakati huo haupo siku hii kwa sababu saa zinabadilishwa.",
+    "alreadyCheckedOut": "Miadi hii tayari ina tiketi."
   },
   "auth": {
     "signInTitle": "Ingia ili kusimamia biashara yako",
@@ -495,5 +499,35 @@
     "statusSending": "Inatuma...",
     "statusDelivered": "Imetumwa",
     "statusFailed": "Imeshindikana"
+  },
+  "appointments": {
+    "title": "Miadi",
+    "add": "Miadi mpya",
+    "edit": "Hariri miadi",
+    "today": "Leo",
+    "previousDay": "Siku iliyotangulia",
+    "nextDay": "Siku inayofuata",
+    "time": "Saa",
+    "addService": "Ongeza huduma",
+    "serviceMissing": "Chagua angalau huduma moja.",
+    "notes": "Maelezo",
+    "empty": "Hakuna miadi siku hii",
+    "openTicket": "Fungua tiketi",
+    "reminder": "Tuma kikumbusho kwa WhatsApp",
+    "reminderText": "Kikumbusho: miadi yako ni {date} saa {time}.",
+    "action": {
+      "booked": "Rudisha kuwa imewekwa",
+      "arrived": "Weka alama amefika",
+      "completed": "Weka alama imekamilika",
+      "cancelled": "Ghairi miadi",
+      "no_show": "Weka alama hakufika"
+    },
+    "status": {
+      "booked": "Imewekwa",
+      "arrived": "Amefika",
+      "completed": "Imekamilika",
+      "cancelled": "Imeghairiwa",
+      "no_show": "Hakufika"
+    }
   }
 }

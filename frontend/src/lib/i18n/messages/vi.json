@@ -37,7 +37,8 @@
     "settings": "Cài đặt",
     "support": "Hỗ trợ",
     "logout": "Đăng xuất",
-    "toggleSidebar": "Bật/tắt thanh điều hướng"
+    "toggleSidebar": "Bật/tắt thanh điều hướng",
+    "appointments": "Lịch hẹn"
   },
   "roles": {
     "owner": "Chủ cửa hàng",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Hóa đơn này đã được thanh toán.",
     "overBalance": "Số tiền thanh toán lớn hơn số tiền còn nợ.",
     "needsOwner": "Salon cần ít nhất một chủ sở hữu đang hoạt động.",
-    "emailOrPhone": "Nhập email hoặc số điện thoại."
+    "emailOrPhone": "Nhập email hoặc số điện thoại.",
+    "slotTaken": "Người này đã có lịch hẹn vào giờ đó.",
+    "timeSkipped": "Giờ đó không tồn tại trong ngày này do đổi giờ.",
+    "alreadyCheckedOut": "Lịch hẹn này đã được lập phiếu."
   },
   "auth": {
     "signInTitle": "Đăng nhập để quản lý cửa hàng",
@@ -495,5 +499,35 @@
     "statusSending": "Đang gửi...",
     "statusDelivered": "Đã gửi",
     "statusFailed": "Thất bại"
+  },
+  "appointments": {
+    "title": "Lịch hẹn",
+    "add": "Lịch hẹn mới",
+    "edit": "Sửa lịch hẹn",
+    "today": "Hôm nay",
+    "previousDay": "Ngày trước",
+    "nextDay": "Ngày sau",
+    "time": "Giờ",
+    "addService": "Thêm dịch vụ",
+    "serviceMissing": "Chọn ít nhất một dịch vụ.",
+    "notes": "Ghi chú",
+    "empty": "Không có lịch hẹn trong ngày này",
+    "openTicket": "Mở phiếu",
+    "reminder": "Gửi lời nhắc qua WhatsApp",
+    "reminderText": "Nhắc lịch: bạn có hẹn vào {date} lúc {time}.",
+    "action": {
+      "booked": "Chuyển lại thành đã đặt",
+      "arrived": "Đánh dấu đã đến",
+      "completed": "Đánh dấu hoàn thành",
+      "cancelled": "Hủy lịch hẹn",
+      "no_show": "Đánh dấu không đến"
+    },
+    "status": {
+      "booked": "Đã đặt",
+      "arrived": "Đã đến",
+      "completed": "Đã hoàn thành",
+      "cancelled": "Đã hủy",
+      "no_show": "Không đến"
+    }
   }
 }

@@ -37,7 +37,8 @@
     "settings": "Configuración",
     "support": "Soporte",
     "logout": "Cerrar sesión",
-    "toggleSidebar": "Expandir/contraer menú"
+    "toggleSidebar": "Expandir/contraer menú",
+    "appointments": "Citas"
   },
   "roles": {
     "owner": "Propietario",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Esta factura ya está pagada.",
     "overBalance": "El pago supera el importe pendiente.",
     "needsOwner": "El salón necesita al menos un propietario activo.",
-    "emailOrPhone": "Introduce un correo electrónico o un número de teléfono."
+    "emailOrPhone": "Introduce un correo electrónico o un número de teléfono.",
+    "slotTaken": "Esta persona ya tiene una cita a esa hora.",
+    "timeSkipped": "Esa hora no existe este día por el cambio de hora.",
+    "alreadyCheckedOut": "Esta cita ya tiene un ticket."
   },
   "auth": {
     "signInTitle": "Iniciá sesión para administrar tu negocio",
@@ -495,5 +499,35 @@
     "statusSending": "Enviando...",
     "statusDelivered": "Enviado",
     "statusFailed": "Falló"
+  },
+  "appointments": {
+    "title": "Citas",
+    "add": "Nueva cita",
+    "edit": "Editar cita",
+    "today": "Hoy",
+    "previousDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "time": "Hora",
+    "addService": "Añadir un servicio",
+    "serviceMissing": "Elige al menos un servicio.",
+    "notes": "Notas",
+    "empty": "No hay citas este día",
+    "openTicket": "Abrir ticket",
+    "reminder": "Enviar recordatorio por WhatsApp",
+    "reminderText": "Recordatorio: tu cita es el {date} a las {time}.",
+    "action": {
+      "booked": "Volver a reservada",
+      "arrived": "Marcar llegada",
+      "completed": "Marcar como completada",
+      "cancelled": "Cancelar cita",
+      "no_show": "Marcar como no asistió"
+    },
+    "status": {
+      "booked": "Reservada",
+      "arrived": "Ha llegado",
+      "completed": "Completada",
+      "cancelled": "Cancelada",
+      "no_show": "No asistió"
+    }
   }
 }

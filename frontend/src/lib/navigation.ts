@@ -3,6 +3,7 @@ import type { PermissionId } from '@shared/permissions';
 /** Pages and the permission that opens each one. Settings filters its own tabs. */
 export const PAGE_PERMISSIONS: Record<string, PermissionId> = {
   '/pos': 'orders.use',
+  '/appointments': 'appointments.use',
   '/dashboard': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',

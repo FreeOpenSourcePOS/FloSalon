@@ -1,8 +1,9 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, type AuthedRequest } from '../services/authorization';
-import { returnStock, insertOrderItems, recalculateOrder, sendOrderError } from '../services/order-totals';
-import { generateOrderNumber, todayBounds } from '../services/store-context';
+import { returnStock, recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
+import { createOrder } from '../services/orders';
+import { todayBounds } from '../services/store-context';
 
 const router = Router();
 
@@ -63,14 +64,9 @@ router.get('/:id', (req: Request, res: Response) => {
 router.post('/', (req: Request, res: Response) => {
   try {
     const { customer_id, stylist_id, special_instructions, items } = req.body;
-    const db = getDatabase();
-    const order = withTxn(() => {
-      const { lastInsertRowid: orderId } = db.prepare(`
-        INSERT INTO orders (order_number, customer_id, user_id, stylist_id, special_instructions, status, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)
-      `).run(generateOrderNumber(), customer_id || null, (req as AuthedRequest).user!.userId, stylist_id || null, special_instructions || null, now(), now());
-      insertOrderItems(orderId, items, { customerId: customer_id, stylistId: stylist_id, isNewOrder: true });
-      return recalculateOrder(orderId);
+    const order = createOrder({
+      userId: (req as AuthedRequest).user!.userId,
+      customerId: customer_id, stylistId: stylist_id, specialInstructions: special_instructions, items,
     });
     res.status(201).json({ order: withItems(order) });
   } catch (error: any) {
@@ -136,6 +132,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(req.params.id) as any[];
           for (const item of items) returnStock(item.product_id, item.quantity);
           db.prepare('UPDATE orders SET status = ?, cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?').run(status, nowStr, reason ?? null, nowStr, req.params.id);
+          // Its appointment can be changed or checked out again.
+          db.prepare("UPDATE appointments SET order_id = NULL, status = 'arrived', updated_at = ? WHERE order_id = ?").run(nowStr, req.params.id);
           break;
         }
       }

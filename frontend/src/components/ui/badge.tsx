@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-const TONES = {
+export const TONES = {
   neutral: 'bg-[var(--secondary)] text-[var(--secondary-foreground)]',
   accent: 'bg-[var(--accent)] text-[var(--accent-foreground)]',
   success: 'bg-green-100 text-green-900 dark:bg-green-950 dark:text-green-200',

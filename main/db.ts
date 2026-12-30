@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 let db: Database.Database;
 
@@ -293,6 +293,9 @@ function runMigrations(): void {
   if (currentVersion < 2) {
     db.transaction(migrateToV2)();
   }
+  if (currentVersion < 3) {
+    db.transaction(migrateToV3)();
+  }
 
   console.log('[DB] Migrations complete');
 }
@@ -376,6 +379,46 @@ function migrateToV2(): void {
     setDefault.run(to, old?.value ?? '');
   }
   db.prepare("UPDATE settings SET value = '2' WHERE key = 'schema_version'").run();
+}
+
+/** v3: the appointment book. */
+function migrateToV3(): void {
+  db.exec(`
+    -- starts_at is always ISO UTC with milliseconds, so it sorts and compares as text.
+    CREATE TABLE IF NOT EXISTS appointments (
+      id TEXT PRIMARY KEY,
+      customer_id TEXT,
+      customer_name TEXT NOT NULL,
+      customer_phone TEXT,
+      staff_id TEXT NOT NULL,
+      starts_at TEXT NOT NULL,
+      duration_minutes INTEGER NOT NULL CHECK (duration_minutes > 0),
+      status TEXT NOT NULL DEFAULT 'booked'
+        CHECK (status IN ('booked', 'arrived', 'completed', 'cancelled', 'no_show')),
+      notes TEXT,
+      order_id INTEGER,
+      created_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (staff_id) REFERENCES users(id),
+      FOREIGN KEY (order_id) REFERENCES orders(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_appointments_start ON appointments(starts_at);
+    CREATE INDEX IF NOT EXISTS idx_appointments_staff_start ON appointments(staff_id, starts_at);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_appointments_order ON appointments(order_id) WHERE order_id IS NOT NULL;
+
+    CREATE TABLE IF NOT EXISTS appointment_services (
+      appointment_id TEXT NOT NULL,
+      sort_order INTEGER NOT NULL,
+      product_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      duration_minutes INTEGER NOT NULL DEFAULT 0,
+      price REAL NOT NULL DEFAULT 0,
+      PRIMARY KEY (appointment_id, sort_order),
+      FOREIGN KEY (appointment_id) REFERENCES appointments(id)
+    );
+  `);
+  db.prepare("UPDATE settings SET value = '3' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {

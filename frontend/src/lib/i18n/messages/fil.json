@@ -37,7 +37,8 @@
     "settings": "Mga Setting",
     "support": "Suporta",
     "logout": "Mag-sign Out",
-    "toggleSidebar": "I-toggle ang Sidebar"
+    "toggleSidebar": "I-toggle ang Sidebar",
+    "appointments": "Mga appointment"
   },
   "roles": {
     "owner": "May-ari",
@@ -66,7 +67,10 @@
     "alreadyPaid": "Bayad na ang bill na ito.",
     "overBalance": "Mas malaki ang bayad kaysa sa dapat bayaran.",
     "needsOwner": "Kailangan ng salon ng kahit isang aktibong may-ari.",
-    "emailOrPhone": "Maglagay ng email address o numero ng telepono."
+    "emailOrPhone": "Maglagay ng email address o numero ng telepono.",
+    "slotTaken": "May appointment na ang taong ito sa oras na iyon.",
+    "timeSkipped": "Walang ganoong oras sa araw na ito dahil sa pagbabago ng orasan.",
+    "alreadyCheckedOut": "May ticket na ang appointment na ito."
   },
   "auth": {
     "signInTitle": "Mag-sign In",
@@ -495,5 +499,35 @@
     "statusSending": "Ipinapadala...",
     "statusDelivered": "Naipadala",
     "statusFailed": "Nabigo"
+  },
+  "appointments": {
+    "title": "Mga appointment",
+    "add": "Bagong appointment",
+    "edit": "I-edit ang appointment",
+    "today": "Ngayon",
+    "previousDay": "Nakaraang araw",
+    "nextDay": "Susunod na araw",
+    "time": "Oras",
+    "addService": "Magdagdag ng serbisyo",
+    "serviceMissing": "Pumili ng kahit isang serbisyo.",
+    "notes": "Mga tala",
+    "empty": "Walang appointment sa araw na ito",
+    "openTicket": "Buksan ang ticket",
+    "reminder": "Magpadala ng paalala sa WhatsApp",
+    "reminderText": "Paalala: ang appointment mo ay sa {date}, {time}.",
+    "action": {
+      "booked": "Ibalik sa naka-book",
+      "arrived": "Markahan bilang dumating",
+      "completed": "Markahan bilang nakumpleto",
+      "cancelled": "Kanselahin ang appointment",
+      "no_show": "Markahan bilang hindi sumipot"
+    },
+    "status": {
+      "booked": "Naka-book",
+      "arrived": "Dumating",
+      "completed": "Nakumpleto",
+      "cancelled": "Kinansela",
+      "no_show": "Hindi sumipot"
+    }
   }
 }

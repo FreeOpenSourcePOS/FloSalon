@@ -37,7 +37,8 @@
     "settings": "Settings",
     "support": "Support",
     "logout": "Logout",
-    "toggleSidebar": "Toggle sidebar"
+    "toggleSidebar": "Toggle sidebar",
+    "appointments": "Appointments"
   },
   "roles": {
     "owner": "Owner",
@@ -66,7 +67,10 @@
     "alreadyPaid": "This bill is already paid.",
     "overBalance": "The payment is more than the amount due.",
     "needsOwner": "The salon needs at least one active owner.",
-    "emailOrPhone": "Enter an email address or a phone number."
+    "emailOrPhone": "Enter an email address or a phone number.",
+    "slotTaken": "This person already has an appointment at that time.",
+    "timeSkipped": "That time does not exist on this day because the clocks change.",
+    "alreadyCheckedOut": "This appointment is already checked out."
   },
   "auth": {
     "signInTitle": "Sign in to manage your business",
@@ -495,5 +499,35 @@
     "statusSending": "Sending...",
     "statusDelivered": "Sent",
     "statusFailed": "Failed"
+  },
+  "appointments": {
+    "title": "Appointments",
+    "add": "New appointment",
+    "edit": "Edit appointment",
+    "today": "Today",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "time": "Time",
+    "addService": "Add a service",
+    "serviceMissing": "Choose at least one service.",
+    "notes": "Notes",
+    "empty": "No appointments on this day",
+    "openTicket": "Open ticket",
+    "reminder": "Send WhatsApp reminder",
+    "reminderText": "Reminder: your appointment is on {date} at {time}.",
+    "action": {
+      "booked": "Set back to booked",
+      "arrived": "Mark as arrived",
+      "completed": "Mark as completed",
+      "cancelled": "Cancel appointment",
+      "no_show": "Mark as no-show"
+    },
+    "status": {
+      "booked": "Booked",
+      "arrived": "Arrived",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
+    }
   }
 }

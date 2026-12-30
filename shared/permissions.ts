@@ -10,6 +10,10 @@ const ALL_STAFF: readonly Role[] = ROLE_KEYS;
 export const PERMISSIONS = {
   'orders.use': ALL_STAFF,
   'orders.item.cancel': OWNER_MANAGER,
+  /** Seeing one's own appointments and marking them arrived or completed. */
+  'appointments.use': ALL_STAFF,
+  /** Everyone's appointments: booking, changing, cancelling and checking out. */
+  'appointments.manage': COUNTER,
   'bills.manage': COUNTER,
   'customers.use': ALL_STAFF,
   'customers.delete': OWNER_MANAGER,
