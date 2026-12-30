@@ -2,5 +2,5 @@ import { LabelHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn('text-sm font-medium mb-1 block', className)} {...props} />;
+  return <label className={cn('text-sm mb-1.5 block font-medium', className)} {...props} />;
 }

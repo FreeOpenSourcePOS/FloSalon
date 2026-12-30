@@ -25,7 +25,8 @@
     "stateCode": "Msimbo wa jimbo",
     "minutes": "dk {count}",
     "service": "Huduma",
-    "retail": "Bidhaa ya rejareja"
+    "retail": "Bidhaa ya rejareja",
+    "clear": "Futa"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Huduma maarufu leo",
     "noSales": "Hakuna mauzo bado leo",
     "staffPerformance": "Utendaji wa wafanyakazi leo",
-    "noStylists": "Bado hakuna wasusi"
+    "noStylists": "Bado hakuna wasusi",
+    "period": "Kipindi cha dashibodi",
+    "day": "Siku",
+    "month": "Mwezi",
+    "range": "Kipindi",
+    "selectDate": "Chagua tarehe",
+    "selectMonth": "Chagua mwezi",
+    "openDatePicker": "Fungua kichagua tarehe",
+    "openMonthPicker": "Fungua kichagua mwezi",
+    "periodStart": "Mwanzo wa kipindi",
+    "periodEnd": "Mwisho wa kipindi",
+    "sales": "Mauzo",
+    "averageTicket": "Wastani wa Thamani ya Oda",
+    "paymentMethods": "Njia za Malipo",
+    "viewAll": "Tazama zote",
+    "topStaff": "Wafanyakazi Bora",
+    "noData": "Hakuna data ya kutosha bado",
+    "changeVsLastWeek": "{percent}% dhidi ya siku kama hii wiki iliyopita",
+    "newVsLastWeek": "Mpya dhidi ya siku kama hii wiki iliyopita",
+    "sameAsLastWeek": "Hakuna mabadiliko dhidi ya siku kama hii wiki iliyopita"
   },
   "customers": {
     "title": "Wateja",
@@ -236,7 +256,8 @@
     "ticketSaved": "Tiketi {number} imehifadhiwa. Malipo yanaweza kupokelewa kaunta.",
     "savedUnpaid": "Tiketi {number} imehifadhiwa lakini haijalipwa. Pokea malipo kwenye Tiketi.",
     "checkoutFailed": "Malipo hayakukamilika",
-    "ticketComplete": "Malipo yamekamilika"
+    "ticketComplete": "Malipo yamekamilika",
+    "noPrinter": "Hakuna Printa"
   },
   "products": {
     "title": "Huduma na bidhaa",

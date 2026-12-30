@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { BadgeCheck, ChevronDown, Percent, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -11,13 +11,19 @@ import api from '@/lib/api';
 import { getCountryByCode, getLocalizedCountryName } from '@/lib/countries';
 import { LANGUAGES } from '@/lib/i18n/languages';
 import type { TaxPack, TaxPackList } from '@/lib/types';
+import { cn } from '@/lib/utils';
 import { usePrefsStore } from '@/store/prefs';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, Section } from '@/components/ui/card';
 import { Check, Field } from '@/components/ui/field';
+import { IconButton } from '@/components/ui/icon-button';
+import { IconTile } from '@/components/ui/icon-tile';
 import { Input } from '@/components/ui/input';
+import { Notice } from '@/components/ui/notice';
 import { Select } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
+import { SwitchRow } from '@/components/ui/switch';
 
 interface TaxSettings {
   tax_registered: boolean;
@@ -26,8 +32,6 @@ interface TaxSettings {
   tax_scheme: string;
   country: string;
 }
-
-const WARNING = 'rounded-md bg-amber-100 p-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200';
 
 export default function TaxTab() {
   const [settings, setSettings] = useState<TaxSettings | null>(null);
@@ -46,7 +50,8 @@ export default function TaxTab() {
   }, [loadPacks, apiError, tc]);
 
   return (
-    <div className="max-w-2xl space-y-4">
+    <div className="space-y-5">
+      {!settings && !packs && <Skeleton className="h-96 rounded-2xl" />}
       {settings && <Registration settings={settings} label={packs?.active?.registration_label} onSaved={setSettings} />}
       {packs && <PackPicker packs={packs} registered={settings?.tax_registered ?? true} onChange={setPacks} reload={loadPacks} />}
       {packs && <ManualSetup packs={packs} onSaved={setPacks} />}
@@ -75,31 +80,28 @@ function Registration({ settings, label, onSaved }: { settings: TaxSettings; lab
   }
 
   return (
-    <Card>
-      <CardContent className="pt-4">
-        <form onSubmit={save} className="space-y-3">
-          <h2 className="font-semibold">{t('registration')}</h2>
-          <Check id="tax_registered" label={t('registered')} checked={form.tax_registered} onChange={(tax_registered) => setForm({ ...form, tax_registered })} />
-          <Field label={idLabel} htmlFor="tax_number">
-            <Input id="tax_number" dir="ltr" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })} />
-          </Field>
-          {form.country === 'IN' && (
-            <div className="grid grid-cols-2 gap-3">
-              <Field label={tc('stateCode')} htmlFor="tax_state">
-                <Input id="tax_state" dir="ltr" inputMode="numeric" maxLength={2} value={form.state_code} onChange={(e) => setForm({ ...form, state_code: e.target.value })} />
-              </Field>
-              <Field label={t('scheme')} htmlFor="tax_scheme">
-                <Select id="tax_scheme" value={form.tax_scheme} onChange={(e) => setForm({ ...form, tax_scheme: e.target.value })}>
-                  <option value="regular">{t('schemeRegular')}</option>
-                  <option value="composition">{t('schemeComposition')}</option>
-                </Select>
-              </Field>
-            </div>
-          )}
-          <Button type="submit">{tc('save')}</Button>
-        </form>
-      </CardContent>
-    </Card>
+    <Section icon={BadgeCheck} color="emerald" title={t('registration')}>
+      <form onSubmit={save} className="space-y-4 p-5">
+        <SwitchRow id="tax_registered" label={t('registered')} checked={form.tax_registered} onChange={(tax_registered) => setForm({ ...form, tax_registered })} />
+        <Field label={idLabel} htmlFor="tax_number">
+          <Input id="tax_number" dir="ltr" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })} />
+        </Field>
+        {form.country === 'IN' && (
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={tc('stateCode')} htmlFor="tax_state">
+              <Input id="tax_state" dir="ltr" inputMode="numeric" maxLength={2} value={form.state_code} onChange={(e) => setForm({ ...form, state_code: e.target.value })} />
+            </Field>
+            <Field label={t('scheme')} htmlFor="tax_scheme">
+              <Select id="tax_scheme" value={form.tax_scheme} onChange={(e) => setForm({ ...form, tax_scheme: e.target.value })}>
+                <option value="regular">{t('schemeRegular')}</option>
+                <option value="composition">{t('schemeComposition')}</option>
+              </Select>
+            </Field>
+          </div>
+        )}
+        <Button type="submit">{tc('save')}</Button>
+      </form>
+    </Section>
   );
 }
 
@@ -156,21 +158,22 @@ function PackPicker({ packs, registered, onChange, reload }: {
   });
 
   return (
-    <Card>
-      <CardContent className="space-y-3 pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">{t('packsTitle', { country })}</h2>
-          <Button variant="outline" size="sm" onClick={checkUpdates} disabled={busy}>{t('checkUpdates')}</Button>
-        </div>
-        <p className="text-sm text-[var(--muted-foreground)]">{t('accountantHint')}</p>
-        {!packs.active && <p className="text-sm text-[var(--muted-foreground)]">{t('noneActive')}</p>}
-        {packs.active && !registered && <p role="status" className={WARNING}>{t('notRegisteredHint')}</p>}
-        {packs.available.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{t('noneAvailable', { country })}</p>}
+    <Section
+      icon={Percent}
+      color="amber"
+      title={t('packsTitle', { country })}
+      action={<Button variant="outline" size="sm" onClick={checkUpdates} disabled={busy}>{t('checkUpdates')}</Button>}
+    >
+      <div className="space-y-4 p-5">
+        <p className="text-sm text-muted-foreground">{t('accountantHint')}</p>
+        {!packs.active && <p className="text-sm text-muted-foreground">{t('noneActive')}</p>}
+        {packs.active && !registered && <Notice role="status"><p className="min-w-0 flex-1">{t('notRegisteredHint')}</p></Notice>}
+        {packs.available.length === 0 && <p className="text-sm text-muted-foreground">{t('noneAvailable', { country })}</p>}
         {packs.available.map((pack) => (
           <PackCard key={`${pack.id}@${pack.version}`} pack={pack} busy={busy} onActivate={activate} onTurnOff={turnOff} />
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </Section>
   );
 }
 
@@ -184,39 +187,39 @@ function PackCard({ pack, busy, onActivate, onTurnOff }: {
   const community = pack.source_type === 'community' && !manual;
 
   return (
-    <div className="space-y-2 rounded-md border border-[var(--border)] p-3 text-sm">
+    <div className={cn('space-y-3 rounded-xl border p-4 text-sm', pack.is_active ? 'border-ring' : 'border-border')}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{manual ? t('manualTitle') : pack.publisher}</span>
-        <bdi className="text-xs text-[var(--muted-foreground)]">v{pack.version}</bdi>
+        <span className="font-semibold">{manual ? t('manualTitle') : pack.publisher}</span>
+        <bdi className="text-xs text-muted-foreground">v{pack.version}</bdi>
         {pack.is_active && <Badge tone="success">{t('active')}</Badge>}
         {!manual && <Badge tone={community ? 'warning' : 'accent'}>{community ? t('community') : t('official')}</Badge>}
         {pack.expired && <Badge tone="danger">{t('expired')}</Badge>}
       </div>
-      {pack.expired && <p className={WARNING}>{t('expiredHint')}</p>}
-      <ul className="space-y-1">
+      {pack.expired && <Notice><p className="min-w-0 flex-1">{t('expiredHint')}</p></Notice>}
+      <ul className="divide-y divide-border rounded-xl bg-secondary px-3.5">
         {pack.categories.map((category) => (
-          <li key={category.id} className="flex justify-between gap-3">
+          <li key={category.id} className="flex items-center justify-between gap-3 py-2">
             <span>
               {category.label}
-              {category.kind_default?.map((kind) => <Badge key={kind} className="ms-2">{kind === 'service' ? t('defaultServices') : t('defaultProducts')}</Badge>)}
+              {category.kind_default?.map((kind) => <Badge key={kind} tone="accent" className="ms-2">{kind === 'service' ? t('defaultServices') : t('defaultProducts')}</Badge>)}
             </span>
-            <span>{number(category.rate)}%</span>
+            <span className="font-semibold tabular-nums">{number(category.rate)}%</span>
           </li>
         ))}
       </ul>
-      <p className="text-xs text-[var(--muted-foreground)]">{pack.inclusive_default ? t('inclusive') : t('exclusive')}</p>
+      <p className="text-xs text-muted-foreground">{pack.inclusive_default ? t('inclusive') : t('exclusive')}</p>
       {!manual && pack.effective_from && (
-        <p className="text-xs text-[var(--muted-foreground)]">
+        <p className="text-xs text-muted-foreground">
           {pack.effective_to
             ? t('effectiveRange', { from: date(pack.effective_from), to: date(pack.effective_to) })
             : t('effectiveFrom', { date: date(pack.effective_from) })}
         </p>
       )}
-      {pack.notes && <p className="text-xs text-[var(--muted-foreground)]" dir="auto">{pack.notes}</p>}
-      {pack.reviewed_at && <p className="text-xs text-[var(--muted-foreground)]">{t('reviewed', { date: date(pack.reviewed_at) })}</p>}
+      {pack.notes && <p className="text-xs text-muted-foreground" dir="auto">{pack.notes}</p>}
+      {pack.reviewed_at && <p className="text-xs text-muted-foreground">{t('reviewed', { date: date(pack.reviewed_at) })}</p>}
       {!!pack.sources?.length && (
         <div className="text-xs">
-          <span className="text-[var(--muted-foreground)]">{t('sources')}</span>
+          <span className="text-muted-foreground">{t('sources')}</span>
           <ul className="list-disc ps-5">
             {pack.sources.map((source) => (
               <li key={source} className="break-all" dir="auto">
@@ -227,7 +230,7 @@ function PackCard({ pack, busy, onActivate, onTurnOff }: {
         </div>
       )}
       {community && !pack.is_active && (
-        <div className="space-y-2 rounded-md bg-[var(--secondary)] p-3">
+        <div className="space-y-2.5 rounded-xl bg-secondary p-3.5">
           <p>{t('disclaimer')}</p>
           <Check id={`ack_${pack.id}_${pack.version}`} label={t('acknowledge')} checked={acknowledged} onChange={setAcknowledged} />
         </div>
@@ -296,62 +299,64 @@ function ManualSetup({ packs, onSaved }: { packs: TaxPackList; onSaved: (next: T
   );
 
   return (
-    <Card>
-      <CardContent className="pt-4">
-        <details>
-          <summary className="cursor-pointer font-semibold">{t('manualTitle')}</summary>
-          <form onSubmit={save} className="mt-3 space-y-4">
-            <p className="text-sm text-[var(--muted-foreground)]">{t('manualHint')}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={t('prices')} htmlFor="manual_inclusive">
-                <Select id="manual_inclusive" value={String(inclusive)} onChange={(e) => setInclusive(e.target.value === 'true')}>
-                  <option value="false">{t('exclusive')}</option>
-                  <option value="true">{t('inclusive')}</option>
-                </Select>
-              </Field>
-              <Field label={t('registrationLabel')} htmlFor="manual_label">
-                <Input id="manual_label" maxLength={60} placeholder="VAT No." value={label} onChange={(e) => setLabel(e.target.value)} />
-              </Field>
-            </div>
-            {categories.map((category, index) => (
-              <fieldset key={index} className="space-y-2 rounded-md border border-[var(--border)] p-3">
-                <div className="flex items-end gap-2">
-                  <Field label={t('categoryName')} htmlFor={`manual_category_${index}`} className="flex-1">
-                    <Input id={`manual_category_${index}`} value={category.label} onChange={(e) => update(index, (c) => ({ ...c, label: e.target.value }))} required />
+    <Card className="overflow-hidden">
+      <details className="group">
+        <summary className="flex list-none items-center gap-3 px-5 py-3.5 font-semibold outline-none transition-colors hover:bg-secondary/60 focus-visible:bg-secondary [&::-webkit-details-marker]:hidden">
+          <IconTile icon={SlidersHorizontal} color="blue" size="sm" />
+          <span className="flex-1">{t('manualTitle')}</span>
+          <ChevronDown aria-hidden="true" className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+        <form onSubmit={save} className="space-y-4 border-t border-border p-5">
+          <p className="text-sm text-muted-foreground">{t('manualHint')}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label={t('prices')} htmlFor="manual_inclusive">
+              <Select id="manual_inclusive" value={String(inclusive)} onChange={(e) => setInclusive(e.target.value === 'true')}>
+                <option value="false">{t('exclusive')}</option>
+                <option value="true">{t('inclusive')}</option>
+              </Select>
+            </Field>
+            <Field label={t('registrationLabel')} htmlFor="manual_label">
+              <Input id="manual_label" maxLength={60} placeholder="VAT No." value={label} onChange={(e) => setLabel(e.target.value)} />
+            </Field>
+          </div>
+          {categories.map((category, index) => (
+            <fieldset key={index} className="space-y-3 rounded-xl border border-border p-4">
+              <div className="flex items-end gap-2">
+                <Field label={t('categoryName')} htmlFor={`manual_category_${index}`} className="flex-1">
+                  <Input id={`manual_category_${index}`} value={category.label} onChange={(e) => update(index, (c) => ({ ...c, label: e.target.value }))} required />
+                </Field>
+                {categories.length > 1 && (
+                  <IconButton icon={Trash2} label={tc('remove')} size="icon" destructive onClick={() => removeCategory(index)} />
+                )}
+              </div>
+              {category.components.map((component, position) => (
+                <div key={position} className="flex items-end gap-2">
+                  <Field label={t('taxName')} htmlFor={`manual_name_${index}_${position}`} className="flex-1">
+                    <Input id={`manual_name_${index}_${position}`} value={component.label} onChange={(e) => update(index, (c) => ({ ...c, components: c.components.map((item, i) => (i === position ? { ...item, label: e.target.value } : item)) }))} />
                   </Field>
-                  {categories.length > 1 && (
-                    <Button type="button" variant="ghost" size="icon" aria-label={tc('remove')} onClick={() => removeCategory(index)}><Trash2 className="h-4 w-4" /></Button>
+                  <Field label={t('rate')} htmlFor={`manual_rate_${index}_${position}`} className="w-28">
+                    <Input id={`manual_rate_${index}_${position}`} type="number" min={0} max={100} step="any" value={component.rate} onChange={(e) => update(index, (c) => ({ ...c, components: c.components.map((item, i) => (i === position ? { ...item, rate: e.target.value } : item)) }))} required />
+                  </Field>
+                  {category.components.length > 1 && (
+                    <IconButton icon={Trash2} label={tc('remove')} size="icon" destructive onClick={() => update(index, (c) => ({ ...c, components: c.components.filter((_, i) => i !== position) }))} />
                   )}
                 </div>
-                {category.components.map((component, position) => (
-                  <div key={position} className="flex items-end gap-2">
-                    <Field label={t('taxName')} htmlFor={`manual_name_${index}_${position}`} className="flex-1">
-                      <Input id={`manual_name_${index}_${position}`} value={component.label} onChange={(e) => update(index, (c) => ({ ...c, components: c.components.map((item, i) => (i === position ? { ...item, label: e.target.value } : item)) }))} />
-                    </Field>
-                    <Field label={t('rate')} htmlFor={`manual_rate_${index}_${position}`} className="w-28">
-                      <Input id={`manual_rate_${index}_${position}`} type="number" min={0} max={100} step="any" value={component.rate} onChange={(e) => update(index, (c) => ({ ...c, components: c.components.map((item, i) => (i === position ? { ...item, rate: e.target.value } : item)) }))} required />
-                    </Field>
-                    {category.components.length > 1 && (
-                      <Button type="button" variant="ghost" size="icon" aria-label={tc('remove')} onClick={() => update(index, (c) => ({ ...c, components: c.components.filter((_, i) => i !== position) }))}><Trash2 className="h-4 w-4" /></Button>
-                    )}
-                  </div>
-                ))}
-                <Button type="button" variant="ghost" size="sm" onClick={() => update(index, (c) => ({ ...c, components: [...c.components, { label: '', rate: '' }] }))}>
-                  <Plus className="h-4 w-4" /> {t('addTax')}
-                </Button>
-              </fieldset>
-            ))}
-            <Button type="button" variant="outline" size="sm" onClick={() => setCategories((current) => [...current, newCategory()])}>
-              <Plus className="h-4 w-4" /> {t('addCategory')}
-            </Button>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {defaultSelect('manual_service', t('defaultServices'), serviceDefault, setServiceDefault)}
-              {defaultSelect('manual_product', t('defaultProducts'), productDefault, setProductDefault)}
-            </div>
-            <Button type="submit" disabled={busy}>{t('manualSave')}</Button>
-          </form>
-        </details>
-      </CardContent>
+              ))}
+              <Button type="button" variant="ghost" size="sm" onClick={() => update(index, (c) => ({ ...c, components: [...c.components, { label: '', rate: '' }] }))}>
+                <Plus className="h-4 w-4" /> {t('addTax')}
+              </Button>
+            </fieldset>
+          ))}
+          <Button type="button" variant="outline" size="sm" onClick={() => setCategories((current) => [...current, newCategory()])}>
+            <Plus className="h-4 w-4" /> {t('addCategory')}
+          </Button>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {defaultSelect('manual_service', t('defaultServices'), serviceDefault, setServiceDefault)}
+            {defaultSelect('manual_product', t('defaultProducts'), productDefault, setProductDefault)}
+          </div>
+          <Button type="submit" disabled={busy}>{t('manualSave')}</Button>
+        </form>
+      </details>
     </Card>
   );
 }

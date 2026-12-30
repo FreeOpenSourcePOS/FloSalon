@@ -25,7 +25,8 @@
     "stateCode": "राज्य कोड",
     "minutes": "{count} मिनेट",
     "service": "सेवा",
-    "retail": "बिक्री सामान"
+    "retail": "बिक्री सामान",
+    "clear": "खाली गर्नुहोस्"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "आजका लोकप्रिय सेवाहरू",
     "noSales": "आज पनि बिक्री छैन",
     "staffPerformance": "आजको कर्मचारी प्रदर्शन",
-    "noStylists": "अहिलेसम्म स्टाइलिस्ट छैनन्"
+    "noStylists": "अहिलेसम्म स्टाइलिस्ट छैनन्",
+    "period": "ड्यासबोर्ड अवधि",
+    "day": "दिन",
+    "month": "महिना",
+    "range": "अवधि",
+    "selectDate": "मिति चयन गर्नुहोस्",
+    "selectMonth": "महिना छान्नुहोस्",
+    "openDatePicker": "मिति पिकर खोल्नुहोस्",
+    "openMonthPicker": "महिना पिकर खोल्नुहोस्",
+    "periodStart": "अवधि सुरु",
+    "periodEnd": "अवधि समाप्ति",
+    "sales": "बिक्री",
+    "averageTicket": "औसत अर्डर मूल्य",
+    "paymentMethods": "भुक्तानी विधिहरू",
+    "viewAll": "सबै हेर्नुहोस्",
+    "topStaff": "शीर्ष कर्मचारी",
+    "noData": "अझै पर्याप्त डाटा छैन",
+    "changeVsLastWeek": "{percent}% vs गत हप्ताको सोही दिन",
+    "newVsLastWeek": "नयाँ बनाम गत हप्ताको सोही दिन",
+    "sameAsLastWeek": "गत हप्ताको उही दिनमा कुनै परिवर्तन छैन"
   },
   "customers": {
     "title": "ग्राहकहरु",
@@ -236,7 +256,8 @@
     "ticketSaved": "टिकट {number} सुरक्षित भयो। भुक्तानी काउन्टरमा लिन सकिन्छ।",
     "savedUnpaid": "टिकट {number} सुरक्षित छ तर भुक्तानी भएको छैन। टिकटहरू पृष्ठबाट भुक्तानी लिनुहोस्।",
     "checkoutFailed": "चेकआउट असफल भयो",
-    "ticketComplete": "भुक्तानी पूरा भयो"
+    "ticketComplete": "भुक्तानी पूरा भयो",
+    "noPrinter": "प्रिन्टर छैन"
   },
   "products": {
     "title": "सेवा र सामान",

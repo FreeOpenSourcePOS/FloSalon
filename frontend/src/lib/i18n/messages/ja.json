@@ -25,7 +25,8 @@
     "stateCode": "州コード",
     "minutes": "{count} 分",
     "service": "施術",
-    "retail": "店販商品"
+    "retail": "店販商品",
+    "clear": "クリア"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "本日の人気施術",
     "noSales": "今日はまだ売上がありません",
     "staffPerformance": "本日のスタッフ実績",
-    "noStylists": "スタイリストはまだいません"
+    "noStylists": "スタイリストはまだいません",
+    "period": "ダッシュボード期間",
+    "day": "日",
+    "month": "月",
+    "range": "期間",
+    "selectDate": "日付を選択",
+    "selectMonth": "月を選択",
+    "openDatePicker": "日付選択を開く",
+    "openMonthPicker": "月選択を開く",
+    "periodStart": "期間開始",
+    "periodEnd": "期間終了",
+    "sales": "売上",
+    "averageTicket": "平均注文額",
+    "paymentMethods": "支払い方法",
+    "viewAll": "すべて表示",
+    "topStaff": "優秀なスタッフ",
+    "noData": "まだデータが不足しています",
+    "changeVsLastWeek": "先週の同じ曜日と比べて{percent}%",
+    "newVsLastWeek": "先週の同じ曜日と比べて新規",
+    "sameAsLastWeek": "先週の同じ曜日と比べて変化なし"
   },
   "customers": {
     "title": "顧客",
@@ -236,7 +256,8 @@
     "ticketSaved": "伝票 {number} を保存しました。レジで会計できます。",
     "savedUnpaid": "伝票 {number} は保存済みですが未払いです。「伝票」から会計してください。",
     "checkoutFailed": "会計できませんでした",
-    "ticketComplete": "支払い完了"
+    "ticketComplete": "支払い完了",
+    "noPrinter": "プリンターなし"
   },
   "products": {
     "title": "施術と商品",

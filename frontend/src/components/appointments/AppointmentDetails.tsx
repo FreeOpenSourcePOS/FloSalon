@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MessageCircle } from 'lucide-react';
+import { CalendarDays, MessageCircle, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { FREES_THE_SLOT, NEXT_STATUS, STYLIST_STATUSES, type AppointmentStatus } from '@shared/appointments';
@@ -13,8 +13,10 @@ import { toE164 } from '@/lib/phone';
 import type { Appointment } from '@/lib/types';
 import { shareBillViaWhatsApp } from '@/lib/whatsapp-share';
 import { useAuthStore, useCan } from '@/store/auth';
+import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { IconTile } from '@/components/ui/icon-tile';
 import { STATUS_TONES } from './status';
 
 /** What was booked, and everything that can be done with it now. */
@@ -77,42 +79,47 @@ export function AppointmentDetails({ appointment, onChanged, onEdit }: {
 
   return (
     <div className="space-y-4 text-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="font-medium">{fullDate(localDate)}</div>
-          <div><bdi>{time(appointment.starts_at)} – {time(appointment.ends_at)}</bdi> ({tc('minutes', { count: number(appointment.duration_minutes) })})</div>
-          <div className="text-[var(--muted-foreground)]">{appointment.staff_name}</div>
-          {appointment.customer_phone && <bdi dir="ltr" className="text-[var(--muted-foreground)]">{appointment.customer_phone}</bdi>}
+      <div className="flex items-center gap-3">
+        <IconTile icon={CalendarDays} color="amber" />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">{fullDate(localDate)}</p>
+          <p><bdi>{time(appointment.starts_at)} – {time(appointment.ends_at)}</bdi> <span className="text-muted-foreground">({tc('minutes', { count: number(appointment.duration_minutes) })})</span></p>
         </div>
         <Badge tone={STATUS_TONES[appointment.status]}>{t(`status.${appointment.status}`)}</Badge>
       </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="flex items-center gap-2"><Avatar name={appointment.staff_name} /> {appointment.staff_name}</span>
+        {appointment.customer_phone && <span className="flex items-center gap-2 text-muted-foreground"><Phone aria-hidden="true" className="size-4" /> <bdi dir="ltr">{appointment.customer_phone}</bdi></span>}
+      </div>
 
-      <div className="space-y-1">
-        {appointment.services.map((service, index) => (
-          <div key={index} className="flex justify-between gap-3">
-            <span>{service.name}</span>
-            <span>{money(service.price)}</span>
-          </div>
-        ))}
-        <div className="flex justify-between border-t border-[var(--border)] pt-1 font-semibold">
-          <span>{tp('subtotal')}</span>
-          <span>{money(roundMoney(appointment.services.reduce((sum, service) => sum + service.price, 0)))}</span>
+      <div className="rounded-xl border border-border">
+        <ul className="space-y-2 p-4">
+          {appointment.services.map((service, index) => (
+            <li key={index} className="flex justify-between gap-3">
+              <span>{service.name}</span>
+              <span className="tabular-nums">{money(service.price)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-4 py-3">
+          <span className="font-semibold">{tp('subtotal')}</span>
+          <span className="text-lg font-bold tabular-nums">{money(roundMoney(appointment.services.reduce((sum, service) => sum + service.price, 0)))}</span>
         </div>
       </div>
 
-      {appointment.notes && <p className="whitespace-pre-wrap rounded-md bg-[var(--secondary)] p-3">{appointment.notes}</p>}
+      {appointment.notes && <p className="whitespace-pre-wrap rounded-xl bg-secondary p-3">{appointment.notes}</p>}
 
       {canManage && checkedOut && (
-        <Button className="w-full" onClick={() => router.push(`/orders?ticket=${appointment.order_id}`)}>
+        <Button size="xl" className="w-full" onClick={() => router.push(`/orders?ticket=${appointment.order_id}`)}>
           {t('openTicket')} <bdi>{appointment.order_number}</bdi>
         </Button>
       )}
       {canManage && !checkedOut && !freed && (
-        <Button className="w-full" disabled={busy} onClick={checkOut}>{tp('checkout')}</Button>
+        <Button size="xl" className="w-full" disabled={busy} onClick={checkOut}>{tp('checkout')}</Button>
       )}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {next.map((status) => (
-          <Button key={status} variant={status === 'cancelled' ? 'destructive' : 'outline'} disabled={busy} onClick={() => setStatus(status)}>
+          <Button key={status} variant="outline" className={status === 'cancelled' ? 'text-destructive' : undefined} disabled={busy} onClick={() => setStatus(status)}>
             {t(`action.${status}`)}
           </Button>
         ))}

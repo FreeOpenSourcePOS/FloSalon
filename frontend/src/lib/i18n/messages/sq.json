@@ -25,7 +25,8 @@
     "stateCode": "Kodi i njësisë federale",
     "minutes": "{count} min.",
     "service": "Shërbim",
-    "retail": "Produkt për shitje"
+    "retail": "Produkt për shitje",
+    "clear": "Pastro"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Shërbimet kryesore sot",
     "noSales": "Sot ende nuk ka shitje",
     "staffPerformance": "Performanca e stafit sot",
-    "noStylists": "Ende asnjë stilist"
+    "noStylists": "Ende asnjë stilist",
+    "period": "Periudha e panelit",
+    "day": "Dita",
+    "month": "Muaji",
+    "range": "Periudha",
+    "selectDate": "Zgjidhni datën",
+    "selectMonth": "Zgjidhni muajin",
+    "openDatePicker": "Hap zgjedhësin e datës",
+    "openMonthPicker": "Zgjedhësi i muajit të hapur",
+    "periodStart": "Fillimi i periudhës",
+    "periodEnd": "Fundi i periudhës",
+    "sales": "Shitjet",
+    "averageTicket": "Vlera mesatare e porosisë",
+    "paymentMethods": "Metodat e pagesës",
+    "viewAll": "Shih të gjitha",
+    "topStaff": "Stafi kryesor",
+    "noData": "Nuk ka ende të dhëna të mjaftueshme",
+    "changeVsLastWeek": "{percent}% kundrejt të njëjtës ditë të javës së kaluar",
+    "newVsLastWeek": "E re kundrejt të njëjtës ditë javën e kaluar",
+    "sameAsLastWeek": "Asnjë ndryshim krahasuar me të njëjtën ditë të javës së kaluar"
   },
   "customers": {
     "title": "Klientët",
@@ -236,7 +256,8 @@
     "ticketSaved": "Bileta {number} u ruajt. Pagesa mund të merret në arkë.",
     "savedUnpaid": "Bileta {number} u ruajt, por nuk është paguar. Merreni pagesën te Biletat.",
     "checkoutFailed": "Pagesa dështoi",
-    "ticketComplete": "Pagesa u krye"
+    "ticketComplete": "Pagesa u krye",
+    "noPrinter": "Nuk ka printer"
   },
   "products": {
     "title": "Shërbime dhe produkte",

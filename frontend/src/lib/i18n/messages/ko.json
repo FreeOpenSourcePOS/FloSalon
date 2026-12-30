@@ -25,7 +25,8 @@
     "stateCode": "주 코드",
     "minutes": "{count}분",
     "service": "시술",
-    "retail": "판매 상품"
+    "retail": "판매 상품",
+    "clear": "지우기"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "오늘의 인기 시술",
     "noSales": "오늘 아직 매출이 없습니다",
     "staffPerformance": "오늘의 직원 실적",
-    "noStylists": "아직 스타일리스트가 없습니다"
+    "noStylists": "아직 스타일리스트가 없습니다",
+    "period": "대시보드 기간",
+    "day": "일",
+    "month": "월",
+    "range": "기간",
+    "selectDate": "날짜 선택",
+    "selectMonth": "월 선택",
+    "openDatePicker": "날짜 선택 열기",
+    "openMonthPicker": "월 선택 열기",
+    "periodStart": "기간 시작",
+    "periodEnd": "기간 종료",
+    "sales": "매출",
+    "averageTicket": "객단가",
+    "paymentMethods": "결제 수단",
+    "viewAll": "전체 보기",
+    "topStaff": "우수 직원",
+    "noData": "데이터가 아직 부족합니다",
+    "changeVsLastWeek": "지난주 같은 요일 대비 {percent}%",
+    "newVsLastWeek": "지난주 같은 요일 대비 신규",
+    "sameAsLastWeek": "지난주 같은 요일 대비 변화 없음"
   },
   "customers": {
     "title": "고객",
@@ -236,7 +256,8 @@
     "ticketSaved": "티켓 {number}을(를) 저장했습니다. 카운터에서 결제할 수 있습니다.",
     "savedUnpaid": "티켓 {number}은(는) 저장되었지만 결제되지 않았습니다. 티켓 화면에서 결제하세요.",
     "checkoutFailed": "결제하지 못했습니다",
-    "ticketComplete": "결제 완료"
+    "ticketComplete": "결제 완료",
+    "noPrinter": "프린터 없음"
   },
   "products": {
     "title": "시술 및 상품",

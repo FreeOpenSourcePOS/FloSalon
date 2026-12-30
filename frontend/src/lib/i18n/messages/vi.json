@@ -25,7 +25,8 @@
     "stateCode": "Mã bang",
     "minutes": "{count} phút",
     "service": "Dịch vụ",
-    "retail": "Sản phẩm bán lẻ"
+    "retail": "Sản phẩm bán lẻ",
+    "clear": "Xóa"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Dịch vụ bán chạy hôm nay",
     "noSales": "Hôm nay chưa có doanh thu",
     "staffPerformance": "Hiệu suất nhân viên hôm nay",
-    "noStylists": "Chưa có thợ làm tóc"
+    "noStylists": "Chưa có thợ làm tóc",
+    "period": "Kỳ báo cáo",
+    "day": "Ngày",
+    "month": "Tháng",
+    "range": "Khoảng ngày",
+    "selectDate": "Chọn ngày",
+    "selectMonth": "Chọn tháng",
+    "openDatePicker": "Mở trình chọn ngày",
+    "openMonthPicker": "Mở trình chọn tháng",
+    "periodStart": "Bắt đầu kỳ",
+    "periodEnd": "Kết thúc kỳ",
+    "sales": "Doanh thu",
+    "averageTicket": "Giá trị đơn hàng trung bình",
+    "paymentMethods": "Phương thức thanh toán",
+    "viewAll": "Xem tất cả",
+    "topStaff": "Nhân viên bán hàng tốt nhất",
+    "noData": "Chưa đủ dữ liệu",
+    "changeVsLastWeek": "{percent}% so với cùng ngày tuần trước",
+    "newVsLastWeek": "Mới so với cùng ngày tuần trước",
+    "sameAsLastWeek": "Không đổi so với cùng ngày tuần trước"
   },
   "customers": {
     "title": "Khách hàng",
@@ -236,7 +256,8 @@
     "ticketSaved": "Đã lưu phiếu {number}. Có thể thu tiền tại quầy.",
     "savedUnpaid": "Phiếu {number} đã lưu nhưng chưa thanh toán. Hãy thu tiền trong mục Phiếu.",
     "checkoutFailed": "Thanh toán không thành công",
-    "ticketComplete": "Đã hoàn tất thanh toán"
+    "ticketComplete": "Đã hoàn tất thanh toán",
+    "noPrinter": "Không có máy in"
   },
   "products": {
     "title": "Dịch vụ và sản phẩm",

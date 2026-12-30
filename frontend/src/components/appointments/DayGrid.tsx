@@ -8,6 +8,7 @@ import { useFormat } from '@/hooks/useFormat';
 import type { Appointment } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
+import { Avatar } from '@/components/ui/avatar';
 import { TONES } from '@/components/ui/badge';
 import { STATUS_TONES } from './status';
 
@@ -76,17 +77,18 @@ export function DayGrid({ appointments, staff, dayStart, dayEnd, onOpen, onPick 
   }
 
   return (
-    <div className="overflow-auto max-h-[calc(100vh-9rem)] rounded-lg border border-[var(--border)] bg-[var(--card)]">
+    <div className="min-h-0 overflow-auto rounded-2xl border border-border bg-card shadow-sm">
       <div className="flex min-w-max">
-        <div className="sticky start-0 z-20 w-20 shrink-0 border-e border-[var(--border)] bg-[var(--card)]">
-          <div className="sticky top-0 z-10 h-10 border-b border-[var(--border)] bg-[var(--secondary)]" />
+        <div className="sticky start-0 z-20 w-20 shrink-0 border-e border-border bg-card">
+          <div className="sticky top-0 z-10 h-12 border-b border-border bg-secondary" />
           {rows.map((ms) => (
-            <div key={ms} style={{ height: HOUR_PX }} className="border-b border-[var(--border)] px-2 pt-1 text-xs text-[var(--muted-foreground)]"><bdi>{time(ms)}</bdi></div>
+            <div key={ms} style={{ height: HOUR_PX }} className="border-b border-border px-2 pt-1 text-xs text-muted-foreground"><bdi>{time(ms)}</bdi></div>
           ))}
         </div>
         {staff.map((person) => (
-          <div key={person.id} className="min-w-40 flex-1 border-e border-[var(--border)] last:border-e-0">
-            <div className="sticky top-0 z-10 flex h-10 items-center border-b border-[var(--border)] bg-[var(--secondary)] px-3 text-sm font-medium">
+          <div key={person.id} className="min-w-40 flex-1 border-e border-border last:border-e-0">
+            <div className="sticky top-0 z-10 flex h-12 items-center gap-2.5 border-b border-border bg-secondary px-3 text-sm font-semibold">
+              <Avatar name={person.name} />
               <span className="truncate">{person.name}</span>
             </div>
             <div
@@ -94,7 +96,7 @@ export function DayGrid({ appointments, staff, dayStart, dayEnd, onOpen, onPick 
               style={{ height }}
               onClick={onPick ? (event) => pick(event, person.id) : undefined}
             >
-              {rows.map((ms) => <div key={ms} style={{ height: HOUR_PX }} className="border-b border-[var(--border)]" />)}
+              {rows.map((ms) => <div key={ms} style={{ height: HOUR_PX }} className="border-b border-border" />)}
               {placeInLanes(appointments.filter((a) => a.staff_id === person.id)).map(({ item, lane, lanes }) => (
                 <button
                   key={item.id}
@@ -102,7 +104,7 @@ export function DayGrid({ appointments, staff, dayStart, dayEnd, onOpen, onPick 
                   onClick={(event) => { event.stopPropagation(); onOpen(item); }}
                   aria-label={`${time(item.starts_at)} ${item.customer_name}, ${t(`status.${item.status}`)}`}
                   className={cn(
-                    'absolute flex flex-col overflow-hidden rounded-md border border-[var(--card)] px-2 py-0.5 text-start text-xs leading-4 focus-visible:outline-2 focus-visible:outline-[var(--ring)]',
+                    'absolute flex flex-col flex-wrap content-start gap-x-3 overflow-hidden rounded-lg border border-card border-s-[3px] border-s-current px-2 py-0.5 text-start text-xs leading-4 outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
                     TONES[STATUS_TONES[item.status]],
                     FREES_THE_SLOT.includes(item.status) && 'line-through',
                   )}
@@ -113,6 +115,7 @@ export function DayGrid({ appointments, staff, dayStart, dayEnd, onOpen, onPick 
                     width: `${100 / lanes}%`,
                   }}
                 >
+                  {/* A line that does not fit wraps out of sight instead of being cut in half. */}
                   <span className="w-full shrink-0 truncate font-semibold">{item.customer_name}</span>
                   <span className="w-full shrink-0 truncate"><bdi>{time(item.starts_at)} – {time(item.ends_at)}</bdi></span>
                   <span className="w-full shrink-0 truncate">{item.services.map((service) => service.name).join(', ')}</span>

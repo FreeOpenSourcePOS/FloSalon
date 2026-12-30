@@ -32,6 +32,13 @@ function rangeParams(req: Request, today: string): [string, string] {
   return [from, to];
 }
 
+/** One `date`, or `start_date` to `end_date`; today when neither is given. */
+function periodParams(req: Request, today: string): [string, string] {
+  if (req.query.date === undefined || req.query.date === '') return rangeParams(req, today);
+  const date = dateParam(req.query.date, today);
+  return [date, date];
+}
+
 /** Bounds for named SQL parameters: `[start, end)` of the business days `from` to `to`, in UTC. */
 function bounds(from: string, to: string, ctx: SalesWindowContext) {
   return {
@@ -65,23 +72,25 @@ router.get('/daily-stats', handle(() => {
 router.get('/summary', handle((req) => {
   const ctx = storeContext();
   const db = getDatabase();
-  const date = dateParam(req.query.date, ctx.today);
-  const day = bounds(date, date, ctx);
-  const sales = buildSalesDataset(date, date, ctx).summary;
+  const [from, to] = periodParams(req, ctx.today);
+  const period = bounds(from, to, ctx);
+  const sales = buildSalesDataset(from, to, ctx).summary;
   return {
+    today: ctx.today,
     summary: {
-      date,
+      start_date: from,
+      end_date: to,
       orders: db.prepare(`
         SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS total
         FROM orders WHERE status != 'cancelled' AND ${during('created_at')}
-      `).get(day),
+      `).get(period),
       bills: { count: sales.paid_bill_count, total: sales.gross_collected, collected: sales.net_collected },
       customers: {
-        new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(day) as { n: number }).n,
+        new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(period) as { n: number }).n,
       },
       ordersByStatus: db.prepare(`
         SELECT status, COUNT(*) AS count FROM orders WHERE ${during('created_at')} GROUP BY status
-      `).all(day),
+      `).all(period),
       topPaymentMethods: sales.payment_methods,
     },
   };
@@ -114,7 +123,7 @@ router.get('/sales', handle((req) => {
 /** Work done by each person on paid bills, before order discounts. Lines without a person go to the ticket's stylist. */
 router.get('/staff-performance', handle((req) => {
   const ctx = storeContext();
-  const date = dateParam(req.query.date, ctx.today);
+  const [from, to] = periodParams(req, ctx.today);
   const rows = getDatabase().prepare(`
     WITH work AS (
       SELECT COALESCE(oi.performed_by_user_id, o.stylist_id) AS user_id, oi.quantity, oi.subtotal
@@ -130,13 +139,14 @@ router.get('/staff-performance', handle((req) => {
     WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
     GROUP BY u.id, u.name, u.role
     ORDER BY total_sales DESC, u.name
-  `).all(bounds(date, date, ctx)) as { total_sales: number }[];
+  `).all(bounds(from, to, ctx)) as { total_sales: number }[];
   return {
     performance: rows.map((row) => ({
       ...row,
       total_sales: new Decimal(row.total_sales).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP).toNumber(),
     })),
-    date,
+    start_date: from,
+    end_date: to,
   };
 }));
 

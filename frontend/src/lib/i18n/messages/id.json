@@ -25,7 +25,8 @@
     "stateCode": "Kode negara bagian",
     "minutes": "{count} menit",
     "service": "Layanan",
-    "retail": "Produk eceran"
+    "retail": "Produk eceran",
+    "clear": "Hapus"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Layanan terlaris hari ini",
     "noSales": "Belum ada penjualan hari ini",
     "staffPerformance": "Kinerja staf hari ini",
-    "noStylists": "Belum ada penata rambut"
+    "noStylists": "Belum ada penata rambut",
+    "period": "Periode dasbor",
+    "day": "Hari",
+    "month": "Bulan",
+    "range": "Rentang",
+    "selectDate": "Pilih tanggal",
+    "selectMonth": "Pilih bulan",
+    "openDatePicker": "Buka pemilih tanggal",
+    "openMonthPicker": "Buka pemilih bulan",
+    "periodStart": "Awal periode",
+    "periodEnd": "Akhir periode",
+    "sales": "Penjualan",
+    "averageTicket": "Rata-rata Nilai Pesanan",
+    "paymentMethods": "Metode Pembayaran",
+    "viewAll": "Lihat semua",
+    "topStaff": "Staf Teratas",
+    "noData": "Data belum cukup",
+    "changeVsLastWeek": "{percent}% dibandingkan hari yang sama minggu lalu",
+    "newVsLastWeek": "Baru dibandingkan hari yang sama minggu lalu",
+    "sameAsLastWeek": "Tidak ada perubahan dibandingkan hari yang sama minggu lalu"
   },
   "customers": {
     "title": "Pelanggan",
@@ -236,7 +256,8 @@
     "ticketSaved": "Tiket {number} disimpan. Pembayaran dapat diterima di kasir.",
     "savedUnpaid": "Tiket {number} disimpan tetapi belum dibayar. Terima pembayaran dari Tiket.",
     "checkoutFailed": "Checkout gagal",
-    "ticketComplete": "Pembayaran selesai"
+    "ticketComplete": "Pembayaran selesai",
+    "noPrinter": "Tidak Ada Printer"
   },
   "products": {
     "title": "Layanan dan produk",

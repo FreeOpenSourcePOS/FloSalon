@@ -1,5 +1,6 @@
 'use client';
 
+import { ClipboardList } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -8,22 +9,20 @@ import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import type { Order } from '@/lib/types';
+import { cn } from '@/lib/utils';
 import { useCan } from '@/store/auth';
 import { BillActions } from '@/components/tickets/BillActions';
 import { CashFields } from '@/components/tickets/CashFields';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
-import { Badge, type Tone } from '@/components/ui/badge';
+import { TICKET_TONES } from '@/components/tickets/status';
+import { Avatar, Person } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DataTable } from '@/components/ui/data-table';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
-
-const STATUS_TONES: Record<Order['status'], Tone> = {
-  pending: 'warning',
-  'in-service': 'accent',
-  completed: 'success',
-  cancelled: 'danger',
-};
+import { PageHeader } from '@/components/ui/page-header';
 
 export default function OrdersPage() {
   return <Suspense><Orders /></Suspense>;
@@ -37,7 +36,7 @@ function Orders() {
   const { money, number, dateTime } = useFormat();
   const canBill = useCan('bills.manage');
   const canCancel = useCan('orders.item.cancel');
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<Order[] | null>(null);
   // Another page can open a ticket here with ?ticket=<id>.
   const linkedId = Number(useSearchParams().get('ticket')) || null;
   const [selectedId, setSelectedId] = useState<number | null>(linkedId);
@@ -46,7 +45,7 @@ function Orders() {
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
-  const selected = orders.find((order) => order.id === selectedId) ?? null;
+  const selected = orders?.find((order) => order.id === selectedId) ?? null;
 
   const load = useCallback(async () => {
     try {
@@ -58,6 +57,7 @@ function Orders() {
       }
       setOrders(list);
     } catch (err) {
+      setOrders((current) => current ?? []);
       toast.error(apiError(err, tc('loadFailed')));
     }
   }, [apiError, tc, linkedId]);
@@ -116,69 +116,67 @@ function Orders() {
   const hasPayments = paid || (selected?.bill?.paid_amount ?? 0) > 0;
 
   return (
-    <div>
-      <h1 className="text-xl font-semibold mb-4">{t('title')}</h1>
+    <div className="mx-auto max-w-7xl space-y-5">
+      <PageHeader title={t('title')} />
 
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-        <table className="w-full text-sm">
-          <thead className="bg-[var(--secondary)]">
-            <tr>
-              <th className="p-3 text-start">{t('ticketNumber')}</th>
-              <th className="p-3 text-start">{t('customer')}</th>
-              <th className="p-3 text-start">{t('stylist')}</th>
-              <th className="p-3 text-start">{t('total')}</th>
-              <th className="p-3 text-start">{tc('status')}</th>
-              <th className="p-3 text-start">{t('created')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((o) => (
-              <tr key={o.id} className="border-t border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer" onClick={() => open(o)}>
-                <td className="p-3 font-medium">
-                  <button type="button" className="underline-offset-2 hover:underline"><bdi>{o.order_number}</bdi></button>
-                </td>
-                <td className="p-3">{o.customer?.name || '—'}</td>
-                <td className="p-3">{o.stylist?.name || '—'}</td>
-                <td className="p-3">{money(o.total)}</td>
-                <td className="p-3"><Badge tone={STATUS_TONES[o.status]}>{t(`status.${o.status}`)}</Badge></td>
-                <td className="p-3 text-[var(--muted-foreground)]">{dateTime(o.created_at)}</td>
-              </tr>
-            ))}
-            {orders.length === 0 && (
-              <tr>
-                <td colSpan={6} className="p-6 text-center text-[var(--muted-foreground)]">{t('empty')}</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        loading={!orders}
+        empty={orders?.length === 0}
+        icon={ClipboardList}
+        emptyText={t('empty')}
+        columns={[{ label: t('ticketNumber') }, { label: t('customer') }, { label: t('stylist') }, { label: t('created') }, { label: tc('status') }, { label: t('total'), end: true }]}
+      >
+        {orders?.map((o) => (
+          <tr key={o.id} className="cursor-pointer" onClick={() => open(o)}>
+            <td className="whitespace-nowrap font-medium">
+              <button type="button" className="rounded underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"><bdi>{o.order_number}</bdi></button>
+            </td>
+            <td>{o.customer?.name ? <Person name={o.customer.name} /> : '—'}</td>
+            <td>{o.stylist?.name || '—'}</td>
+            <td className="whitespace-nowrap text-muted-foreground"><bdi>{dateTime(o.created_at)}</bdi></td>
+            <td><Badge tone={TICKET_TONES[o.status]}>{t(`status.${o.status}`)}</Badge></td>
+            <td className="whitespace-nowrap text-end font-semibold tabular-nums">{money(o.total)}</td>
+          </tr>
+        ))}
+      </DataTable>
 
       <Modal open={!!selected} onClose={() => open(null)} title={selected?.order_number || ''}>
         {selected && (
           <div className="space-y-4">
-            <div className="space-y-1 text-sm">
-              {selected.items?.map((item) => (
-                <div key={item.id} className="flex justify-between gap-3">
-                  <span className={item.status === 'cancelled' ? 'line-through' : undefined}>{item.product_name} × {number(item.quantity)}</span>
-                  <span>{money(item.total)}</span>
-                </div>
-              ))}
+            <div className="flex items-center gap-3 text-sm">
+              {selected.customer?.name && <Avatar name={selected.customer.name} className="size-10 text-sm" />}
+              <div className="min-w-0 flex-1">
+                {selected.customer?.name && <p className="truncate font-medium">{selected.customer.name}</p>}
+                <p className="text-xs text-muted-foreground"><bdi>{dateTime(selected.created_at)}</bdi>{selected.stylist?.name && ` · ${selected.stylist.name}`}</p>
+              </div>
+              <Badge tone={TICKET_TONES[selected.status]}>{t(`status.${selected.status}`)}</Badge>
             </div>
-            <div className="border-t border-[var(--border)] pt-2 flex justify-between font-semibold">
-              <span>{t('total')}</span>
-              <span>{money(selected.total)}</span>
+            <div className="rounded-xl border border-border text-sm">
+              <ul className="space-y-2 p-4">
+                {selected.items?.map((item) => (
+                  <li key={item.id} className={cn('flex justify-between gap-3', item.status === 'cancelled' && 'text-muted-foreground line-through')}>
+                    <span>{item.product_name} <span className="text-muted-foreground">× {number(item.quantity)}</span></span>
+                    <span className="tabular-nums">{money(item.total)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-4 py-3">
+                <span className="font-semibold">{t('total')}</span>
+                <span className="text-lg font-bold tabular-nums">{money(selected.total)}</span>
+              </div>
             </div>
-            <div className="text-sm text-[var(--muted-foreground)]">
-              {tp('title')}: {tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">{tp('title')}</span>
+              <Badge tone={paid ? 'success' : 'warning'}>{tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}</Badge>
             </div>
 
             {isOpen && !paid && canBill && !cancelling && (
               <div className="space-y-3">
-                <Field label={tp('method')} htmlFor="order_payment_method" >
-                  <PaymentMethodSelect id="order_payment_method" value={method} onChange={setMethod} allowWallet={!!selected.customer} />
+                <Field label={tp('method')}>
+                  <PaymentMethodSelect value={method} onChange={setMethod} allowWallet={!!selected.customer} />
                 </Field>
                 {method === 'cash' && <CashFields id="order_cash" due={due} value={cash} onChange={setCash} />}
-                <Button className="w-full" onClick={() => takePayment(selected)} disabled={busy || cashShort}>{t('takePayment')}</Button>
+                <Button size="xl" className="w-full" onClick={() => takePayment(selected)} disabled={busy || cashShort}>{t('takePayment')}</Button>
               </div>
             )}
 
@@ -190,7 +188,7 @@ function Orders() {
                   <Button variant="outline" className="flex-1" disabled={busy} onClick={() => startService(selected)}>{t('startService')}</Button>
                 )}
                 {canCancel && !hasPayments && (
-                  <Button variant="destructive" className="flex-1" disabled={busy} onClick={() => setCancelling(true)}>{t('cancelTicket')}</Button>
+                  <Button variant="outline" className="flex-1 text-destructive" disabled={busy} onClick={() => setCancelling(true)}>{t('cancelTicket')}</Button>
                 )}
               </div>
             )}

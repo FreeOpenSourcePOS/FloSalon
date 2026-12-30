@@ -1,8 +1,8 @@
 'use client';
 
 import axios from 'axios';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Minus, Plus, Search, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CircleCheck, ReceiptText, Search, SearchX, UserRoundCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -14,14 +14,18 @@ import type { Bill, CartLine, Category, Customer, Order, Product, StaffMember } 
 import { cn } from '@/lib/utils';
 import { useAuthStore, useCan } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
+import { categoryTint, ProductTile } from '@/components/pos/ProductTile';
+import { TicketLine } from '@/components/pos/TicketLine';
 import { BillActions } from '@/components/tickets/BillActions';
 import { CashFields } from '@/components/tickets/CashFields';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
+import { Card } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
-import { Select } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface TaxSummary {
   inclusive_tax_amount?: number;
@@ -30,8 +34,8 @@ interface TaxSummary {
   total: number;
 }
 
-const chipClass = (active: boolean) =>
-  cn('px-3 py-1.5 rounded-full text-sm whitespace-nowrap', active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)]');
+const CHIP = 'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50';
+const CHIP_ON = 'border-primary bg-primary text-primary-foreground';
 
 export default function PosPage() {
   const t = useTranslations('pos');
@@ -47,6 +51,8 @@ export default function PosPage() {
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [stylists, setStylists] = useState<StaffMember[]>([]);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -77,12 +83,27 @@ export default function PosPage() {
       setStylists([...staff.filter((s) => s.role === 'stylist'), ...staff.filter((s) => s.role !== 'stylist')]);
     } catch (err) {
       toast.error(apiError(err, tc('loadFailed')));
+    } finally {
+      setLoaded(true);
     }
   }, [user, apiError, tc]);
 
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  // "/" jumps to the search, unless someone is typing or a dialog is open.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (target.closest('input:not([type=radio]), textarea, select, [contenteditable], [role=dialog], [role=menu]')) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const e164 = toE164(phone, country);
 
@@ -109,6 +130,10 @@ export default function PosPage() {
     if (search && !p.name.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
   });
+
+  const categoryById = new Map(categories.map((category) => [category.id, category]));
+  const inCart = new Map(cart.map((line) => [line.product.id, line.quantity]));
+  const pieces = cart.reduce((sum, line) => sum + line.quantity, 0);
 
   function addToCart(product: Product) {
     setCart((prev) => {
@@ -247,151 +272,168 @@ export default function PosPage() {
   }
 
   return (
-    <div className="flex gap-6 h-[calc(100vh-3rem)]">
+    <div className="flex h-full min-h-[30rem] gap-5">
       {/* Service / product browser */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <div className="relative mb-4">
-          <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-[var(--muted-foreground)]" />
-          <Input placeholder={t('search')} aria-label={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} className="ps-8" />
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <div className="relative shrink-0">
+          <Search aria-hidden="true" className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            ref={searchRef}
+            placeholder={t('search')}
+            aria-label={t('search')}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') { setSearch(''); e.currentTarget.blur(); } }}
+            className="h-11 rounded-xl ps-10 pe-12"
+          />
+          <kbd aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 flex h-6 min-w-6 -translate-y-1/2 items-center justify-center rounded-md border border-border bg-secondary font-sans text-xs text-muted-foreground">/</kbd>
         </div>
 
-        <div className="flex gap-2 mb-4 overflow-x-auto pb-1 shrink-0">
-          <button onClick={() => setActiveCategory(null)} className={chipClass(!activeCategory)}>{t('all')}</button>
-          {categories.map((c) => (
-            <button key={c.id} onClick={() => setActiveCategory(c.id)} className={chipClass(activeCategory === c.id)}>
-              {c.icon} {c.name}
-            </button>
-          ))}
+        <div className="flex max-h-21 shrink-0 flex-wrap gap-2 overflow-y-auto p-px">
+          <button type="button" aria-pressed={!activeCategory} onClick={() => setActiveCategory(null)} className={cn(CHIP, !activeCategory ? CHIP_ON : 'border-border bg-card hover:bg-secondary')}>{t('all')}</button>
+          {categories.map((c) => {
+            const active = activeCategory === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveCategory(c.id)}
+                className={cn(CHIP, active ? CHIP_ON : 'hover:brightness-95 dark:hover:brightness-125')}
+                style={active ? undefined : { backgroundColor: categoryTint(c.color, 10), borderColor: categoryTint(c.color, 35) }}
+              >
+                {c.icon && <span aria-hidden="true">{c.icon}</span>}{c.name}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3 overflow-y-auto pe-1">
-          {filteredProducts.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => addToCart(p)}
-              className="text-start rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 hover:border-[var(--primary)] transition-colors"
-            >
-              <div className="font-medium text-sm line-clamp-2">{p.name}</div>
-              <div className="text-xs text-[var(--muted-foreground)]">
-                {p.kind === 'service' ? tc('minutes', { count: number(p.service_duration_minutes) }) : tc('retail')}
-              </div>
-              <div className="mt-1 font-semibold">{money(p.price)}</div>
-            </button>
-          ))}
-        </div>
+        {loaded && filteredProducts.length === 0 ? (
+          <EmptyState icon={SearchX} text={tc('noResults')} className="flex-1" />
+        ) : (
+          <div className="-m-1 grid min-h-0 flex-1 auto-rows-max grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3 overflow-y-auto p-1 pb-2">
+            {!loaded && Array.from({ length: 10 }, (_, index) => <Skeleton key={index} className="h-40 rounded-2xl" />)}
+            {filteredProducts.map((p) => (
+              <ProductTile
+                key={p.id}
+                product={p}
+                category={p.category_id === null ? undefined : categoryById.get(p.category_id)}
+                inCart={inCart.get(p.id) ?? 0}
+                onAdd={() => addToCart(p)}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Ticket */}
-      <div className="w-96 shrink-0 flex flex-col overflow-y-auto border-s border-[var(--border)] ps-6 pe-1">
-        <h2 className="font-semibold mb-3">{t('ticket')}</h2>
-        <div className="flex-1 min-h-36 overflow-y-auto space-y-3">
-          {cart.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{t('empty')}</p>}
-          {cart.map((l) => (
-            <div key={l.product.id} className="text-sm space-y-1.5">
-              <div className="flex items-center gap-2">
-                <div className="flex-1 min-w-0">
-                  <div className="truncate">{l.product.name}</div>
-                  <div className="text-[var(--muted-foreground)]">{money(l.product.price)} × {number(l.quantity)}</div>
-                </div>
-                <button onClick={() => updateQuantity(l.product.id, -1)} aria-label={t('decrease')} className="p-1 hover:bg-[var(--secondary)] rounded">
-                  <Minus className="h-3.5 w-3.5" />
-                </button>
-                <span className="w-5 text-center">{number(l.quantity)}</span>
-                <button onClick={() => updateQuantity(l.product.id, 1)} aria-label={t('increase')} className="p-1 hover:bg-[var(--secondary)] rounded">
-                  <Plus className="h-3.5 w-3.5" />
-                </button>
-                <button onClick={() => setCart((prev) => prev.filter((line) => line.product.id !== l.product.id))} aria-label={tc('remove')} className="p-1 hover:bg-[var(--secondary)] text-[var(--destructive)] rounded">
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              {l.product.kind === 'service' && (
-                <Select value={l.stylist_id || ''} aria-label={t('assignStylist')} onChange={(e) => updateStylist(l.product.id, e.target.value)} className="h-8 text-xs">
-                  <option value="">{t('assignStylist')}</option>
-                  {stylistsFor(l.product).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </Select>
-              )}
-            </div>
-          ))}
+      <Card className="flex w-80 shrink-0 flex-col overflow-y-auto xl:w-96">
+        <div className="flex h-13 shrink-0 items-center gap-2 border-b border-border px-4">
+          <h2 className="font-semibold">{t('ticket')}</h2>
+          {pieces > 0 && <Badge tone="accent" className="tabular-nums">{number(pieces)}</Badge>}
+          {pieces > 0 && (
+            <Button variant="ghost" size="sm" className="ms-auto -me-2 text-muted-foreground" disabled={checkingOut} onClick={() => setCart([])}>{tc('clear')}</Button>
+          )}
         </div>
 
-        <div className="border-t border-[var(--border)] mt-3 pt-3 space-y-3">
-          <Field label={t('customerPhone')} htmlFor="pos_phone">
-            <PhoneInput id="pos_phone" value={phone} onChange={setPhone} defaultCountry={country} />
-          </Field>
-          {customer && <p className="text-sm font-medium">{customer.name}</p>}
+        <div className="shrink-0 space-y-2 border-b border-border px-4 py-3">
+          <PhoneInput id="pos_phone" value={phone} onChange={setPhone} defaultCountry={country} placeholder={t('customerPhone')} />
+          {customer && (
+            <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
+              <UserRoundCheck aria-hidden="true" className="size-4 shrink-0" />
+              <span className="truncate">{customer.name}</span>
+            </p>
+          )}
           {e164 && !customer && (
             <Input placeholder={t('customerName')} aria-label={t('customerName')} value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
           )}
+        </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <Field label={`${tb('discount')} %`} htmlFor="pos_discount">
-              <Input
-                id="pos_discount"
-                type="number"
-                min={0}
-                max={100}
-                value={discountPercent}
-                onChange={(e) => setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value) || 0)))}
+        {cart.length === 0 ? (
+          <EmptyState icon={ReceiptText} text={t('empty')} className="min-h-36 flex-1" />
+        ) : (
+          <ul className="min-h-36 flex-1 space-y-2 overflow-y-auto p-3">
+            {cart.map((l) => (
+              <TicketLine
+                key={l.product.id}
+                line={l}
+                stylists={stylistsFor(l.product)}
+                onQuantity={(delta) => updateQuantity(l.product.id, delta)}
+                onStylist={(id) => updateStylist(l.product.id, id)}
+                onRemove={() => setCart((prev) => prev.filter((line) => line.product.id !== l.product.id))}
               />
-            </Field>
-            {canBill && (
-              <Field label={tp('method')} htmlFor="pos_payment">
-                <PaymentMethodSelect id="pos_payment" value={paymentMethod} onChange={setPaymentMethod} allowWallet={!!customer} />
-              </Field>
-            )}
-          </div>
+            ))}
+          </ul>
+        )}
 
-          <div className="flex justify-between text-sm">
-            <span>{t('subtotal')}</span>
-            <span>{money(subtotal)}</span>
-          </div>
-          {discountAmount > 0 && (
-            <div className="flex justify-between text-sm text-[var(--muted-foreground)]">
-              <span>{tb('discount')}</span>
-              <span>-{money(discountAmount)}</span>
+        <div className="shrink-0 space-y-3 border-t border-border px-4 py-3">
+          <dl className="space-y-1.5 text-sm tabular-nums">
+            <Row label={t('subtotal')} value={money(subtotal)} />
+            <div className="flex items-center justify-between gap-3">
+              <dt><label htmlFor="pos_discount">{tb('discount')}</label></dt>
+              <dd className="flex items-center gap-3">
+                <span className="relative">
+                  <Input
+                    id="pos_discount"
+                    type="number"
+                    min={0}
+                    max={100}
+                    value={discountPercent}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value) || 0)))}
+                    className="h-8 w-18 pe-7 text-end"
+                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
+                </span>
+                {discountAmount > 0 && <span className="text-emerald-700 dark:text-emerald-300">−{money(discountAmount)}</span>}
+              </dd>
             </div>
-          )}
-          {tax?.tax_breakdown.map((line) => (
-            <div key={`${line.title}_${line.rate}`} className="flex justify-between text-sm text-[var(--muted-foreground)]">
-              <span>{line.title} {number(line.rate)}%</span>
-              <span>{money(line.amount)}</span>
+            {tax?.tax_breakdown.map((line) => (
+              <Row key={`${line.title}_${line.rate}`} muted label={`${line.title} ${number(line.rate)}%`} value={money(line.amount)} />
+            ))}
+            {!!tax?.round_off && <Row muted label={tb('roundOff')} value={money(tax.round_off)} />}
+            <div className="flex items-baseline justify-between border-t border-dashed border-border pt-2.5">
+              <dt className="text-base font-semibold">{tb('total')}</dt>
+              <dd className="text-2xl font-bold tracking-tight">{money(total)}</dd>
             </div>
-          ))}
-          {!!tax?.round_off && (
-            <div className="flex justify-between text-sm text-[var(--muted-foreground)]">
-              <span>{tb('roundOff')}</span>
-              <span>{money(tax.round_off)}</span>
-            </div>
-          )}
-          <div className="flex justify-between font-semibold text-lg">
-            <span>{tb('total')}</span>
-            <span>{money(total)}</span>
-          </div>
+          </dl>
+          {!!tax?.inclusive_tax_amount && <p className="text-xs text-muted-foreground">{t('taxIncluded')} ({money(tax.inclusive_tax_amount)})</p>}
 
-          {!!tax?.inclusive_tax_amount && <p className="text-xs text-[var(--muted-foreground)]">{t('taxIncluded')} ({money(tax.inclusive_tax_amount)})</p>}
+          {canBill && <PaymentMethodSelect value={paymentMethod} onChange={setPaymentMethod} allowWallet={!!customer} />}
           {payingCash && cart.length > 0 && <CashFields id="pos_cash" due={total} value={cash} onChange={setCash} />}
-
-          <Button className="w-full sticky bottom-0" size="lg" disabled={cart.length === 0 || checkingOut || cashShort || (canBill && !tax)} onClick={submit}>
+        </div>
+        <div className="sticky bottom-0 shrink-0 bg-card px-4 pb-4">
+          <Button className="w-full tabular-nums" size="xl" disabled={cart.length === 0 || checkingOut || cashShort || (canBill && !tax)} onClick={submit}>
             {checkingOut ? t('processing') : canBill ? t('checkout') : t('saveTicket')}
           </Button>
         </div>
-      </div>
+      </Card>
 
-      <Modal open={!!finished} onClose={() => setFinished(null)} title={t('ticketComplete')}>
+      <Modal open={!!finished} onClose={() => setFinished(null)} title={t('ticketComplete')} className="max-w-md">
         {finished && (
-          <div className="space-y-4">
-            <div className="flex items-baseline justify-between">
-              <bdi className="text-sm text-[var(--muted-foreground)]">{finished.order.order_number}</bdi>
-              <span className="text-2xl font-semibold">{money(finished.bill.total)}</span>
+          <div className="space-y-5">
+            <div className="flex flex-col items-center gap-1 text-center">
+              <CircleCheck aria-hidden="true" className="size-12 text-emerald-600 animate-in zoom-in-50 dark:text-emerald-400" />
+              <span className="mt-1 text-3xl font-bold tabular-nums tracking-tight">{money(finished.bill.total)}</span>
+              <bdi className="text-sm text-muted-foreground">{finished.order.order_number}</bdi>
             </div>
             {finished.change > 0 && (
-              <p className="rounded-md bg-[var(--accent)] p-3 text-lg font-semibold text-[var(--accent-foreground)]">{tp('change', { amount: money(finished.change) })}</p>
+              <p className="rounded-xl bg-accent p-3 text-center text-lg font-semibold tabular-nums text-accent-foreground">{tp('change', { amount: money(finished.change) })}</p>
             )}
             <BillActions order={finished.order} bill={finished.bill} customerPhone={finished.phone} />
-            <Button className="w-full" onClick={() => setFinished(null)}>{tc('done')}</Button>
+            <Button className="w-full" size="xl" onClick={() => setFinished(null)}>{tc('done')}</Button>
           </div>
         )}
       </Modal>
+    </div>
+  );
+}
+
+function Row({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
+  return (
+    <div className={cn('flex justify-between gap-3', muted && 'text-muted-foreground')}>
+      <dt className="min-w-0 truncate">{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }

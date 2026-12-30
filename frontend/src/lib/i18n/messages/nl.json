@@ -25,7 +25,8 @@
     "stateCode": "Staatscode",
     "minutes": "{count} min.",
     "service": "Behandeling",
-    "retail": "Verkoopproduct"
+    "retail": "Verkoopproduct",
+    "clear": "Wissen"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Topbehandelingen vandaag",
     "noSales": "Vandaag nog geen verkoop",
     "staffPerformance": "Prestaties van het personeel vandaag",
-    "noStylists": "Nog geen stylisten"
+    "noStylists": "Nog geen stylisten",
+    "period": "Dashboardperiode",
+    "day": "Dag",
+    "month": "Maand",
+    "range": "Periode",
+    "selectDate": "Datum selecteren",
+    "selectMonth": "Selecteer maand",
+    "openDatePicker": "Datumkiezer openen",
+    "openMonthPicker": "Maandkiezer openen",
+    "periodStart": "Begin van de periode",
+    "periodEnd": "Einde periode",
+    "sales": "Verkoop",
+    "averageTicket": "Gemiddelde bestelwaarde",
+    "paymentMethods": "Betaalmethoden",
+    "viewAll": "Bekijk alles",
+    "topStaff": "Beste medewerkers",
+    "noData": "Nog niet genoeg gegevens",
+    "changeVsLastWeek": "{percent}% versus dezelfde dag vorige week",
+    "newVsLastWeek": "Nieuw versus dezelfde dag vorige week",
+    "sameAsLastWeek": "Geen verandering ten opzichte van dezelfde dag vorige week"
   },
   "customers": {
     "title": "Klanten",
@@ -236,7 +256,8 @@
     "ticketSaved": "Bon {number} is opgeslagen. Er kan aan de kassa worden betaald.",
     "savedUnpaid": "Bon {number} is opgeslagen maar niet betaald. Reken af via Bonnen.",
     "checkoutFailed": "Afrekenen mislukt",
-    "ticketComplete": "Betaling voltooid"
+    "ticketComplete": "Betaling voltooid",
+    "noPrinter": "Geen printer"
   },
   "products": {
     "title": "Behandelingen en producten",

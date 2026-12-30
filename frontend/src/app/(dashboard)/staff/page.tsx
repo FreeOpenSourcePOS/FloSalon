@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Pencil, Plus, UserRoundCheck, UserRoundX, UsersRound } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { PASSWORD_MIN_LENGTH } from '@shared/password-policy';
@@ -12,11 +12,16 @@ import { isPhoneOk } from '@/lib/phone';
 import type { Category, Role, StaffMember } from '@/lib/types';
 import { useAuthStore, useCan } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
+import { Person } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DataTable } from '@/components/ui/data-table';
 import { Check, Field } from '@/components/ui/field';
+import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
+import { PageHeader } from '@/components/ui/page-header';
+import { SearchInput } from '@/components/ui/search-input';
 import { Select } from '@/components/ui/select';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', password: '', role: 'stylist' as Role, pin: '', category_ids: [] as string[] };
@@ -29,7 +34,7 @@ export default function StaffPage() {
   const apiError = useApiError();
   const country = useAuthStore((state) => state.tenant?.country) || '';
   const canManageOwners = useCan('staff.privileged.manage');
-  const [staff, setStaff] = useState<StaffMember[]>([]);
+  const [staff, setStaff] = useState<StaffMember[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<StaffMember | null>(null);
@@ -43,6 +48,7 @@ export default function StaffPage() {
       const { data } = await api.get('/staff', { params: search.trim() ? { search: search.trim() } : {} });
       setStaff(data.staff);
     } catch (err) {
+      setStaff((current) => current ?? []);
       toast.error(apiError(err, tc('loadFailed')));
     }
   }, [search, apiError, tc]);
@@ -102,64 +108,42 @@ export default function StaffPage() {
     categories.filter((category) => ids.includes(category.id)).map((category) => category.name).join(', ');
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <Button onClick={() => openForm(null)}>
-          <Plus className="h-4 w-4" /> {t('add')}
-        </Button>
-      </div>
+    <div className="mx-auto max-w-7xl space-y-5">
+      <PageHeader title={t('title')}>
+        <Button onClick={() => openForm(null)}><Plus className="size-4" /> {t('add')}</Button>
+      </PageHeader>
+      <SearchInput label={t('search')} value={search} onChange={setSearch} className="max-w-md" />
 
-      <div className="relative mb-4 max-w-sm">
-        <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-[var(--muted-foreground)]" />
-        <Input placeholder={t('search')} aria-label={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} className="ps-8" />
-      </div>
-
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-        <table className="w-full text-sm">
-          <thead className="bg-[var(--secondary)]">
-            <tr>
-              <th className="p-3 text-start">{tc('name')}</th>
-              <th className="p-3 text-start">{tc('phone')}</th>
-              <th className="p-3 text-start">{tc('email')}</th>
-              <th className="p-3 text-start">{t('role')}</th>
-              <th className="p-3 text-start">{t('categories')}</th>
-              <th className="p-3 text-start">{tc('status')}</th>
-              <th className="p-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {staff.map((s) => (
-              <tr key={s.id} className="border-t border-[var(--border)] hover:bg-[var(--secondary)]">
-                <td className="p-3 font-medium">{s.name}</td>
-                <td className="p-3"><bdi dir="ltr">{s.phone || '—'}</bdi></td>
-                <td className="p-3"><bdi dir="ltr">{s.email || '—'}</bdi></td>
-                <td className="p-3">{tr(s.role)}{s.has_pin && <Badge className="ms-2">PIN</Badge>}</td>
-                <td className="p-3 text-[var(--muted-foreground)]">{categoryNames(s.category_ids) || t('allCategories')}</td>
-                <td className="p-3">
-                  <Badge tone={s.is_active === 1 ? 'success' : 'neutral'}>{s.is_active === 1 ? tc('active') : tc('inactive')}</Badge>
-                </td>
-                <td className="p-3 text-end space-x-3 whitespace-nowrap rtl:space-x-reverse">
-                  {(s.role !== 'owner' || canManageOwners) && (
-                    <>
-                      <button className="text-sm underline" onClick={() => openForm(s)}>{tc('edit')}</button>
-                      <button className="text-sm underline" onClick={() => toggleActive(s)}>
-                        {s.is_active === 1 ? t('deactivate') : t('reactivate')}
-                      </button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {staff.length === 0 && (
-              <tr><td colSpan={7} className="p-6 text-center text-[var(--muted-foreground)]">{tc('noResults')}</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        loading={!staff}
+        empty={staff?.length === 0}
+        icon={UsersRound}
+        emptyText={tc('noResults')}
+        columns={[{ label: tc('name') }, { label: tc('phone') }, { label: t('role') }, { label: t('categories') }, { label: tc('status') }, { label: '' }]}
+      >
+        {staff?.map((s) => (
+          <tr key={s.id}>
+            <td><Person name={s.name} note={s.email && <bdi dir="ltr">{s.email}</bdi>} /></td>
+            <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{s.phone || '—'}</bdi></td>
+            <td className="whitespace-nowrap">{tr(s.role)}{s.has_pin && <Badge className="ms-2">PIN</Badge>}</td>
+            <td className="text-muted-foreground">{categoryNames(s.category_ids) || t('allCategories')}</td>
+            <td><Badge tone={s.is_active === 1 ? 'success' : 'neutral'}>{s.is_active === 1 ? tc('active') : tc('inactive')}</Badge></td>
+            <td className="whitespace-nowrap text-end">
+              {(s.role !== 'owner' || canManageOwners) && (
+                <>
+                  <IconButton icon={Pencil} label={tc('edit')} name={s.name} onClick={() => openForm(s)} />
+                  {s.is_active === 1
+                    ? <IconButton icon={UserRoundX} label={t('deactivate')} name={s.name} destructive onClick={() => toggleActive(s)} />
+                    : <IconButton icon={UserRoundCheck} label={t('reactivate')} name={s.name} onClick={() => toggleActive(s)} />}
+                </>
+              )}
+            </td>
+          </tr>
+        ))}
+      </DataTable>
 
       <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <Field label={tc('name')} htmlFor="staff_name">
             <Input id="staff_name" value={form.name} onChange={(e) => set({ name: e.target.value })} required />
           </Field>
@@ -189,8 +173,8 @@ export default function StaffPage() {
           {categories.length > 0 && (
             <fieldset>
               <legend className="text-sm font-medium">{t('categories')}</legend>
-              <p className="mb-2 text-xs text-[var(--muted-foreground)]">{t('categoriesHint')}</p>
-              <div className="grid max-h-40 grid-cols-2 gap-2 overflow-y-auto">
+              <p className="mb-2 text-xs text-muted-foreground">{t('categoriesHint')}</p>
+              <div className="grid max-h-40 grid-cols-2 gap-2.5 overflow-y-auto rounded-xl border border-border p-3.5">
                 {categories.map((category) => (
                   <Check
                     key={category.id}
@@ -205,7 +189,7 @@ export default function StaffPage() {
               </div>
             </fieldset>
           )}
-          <Button type="submit" className="w-full">{tc('save')}</Button>
+          <Button type="submit" size="lg" className="w-full">{tc('save')}</Button>
         </form>
       </Modal>
     </div>

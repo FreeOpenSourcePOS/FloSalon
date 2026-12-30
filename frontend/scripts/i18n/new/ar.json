@@ -46,6 +46,7 @@
   "setup.subtitle": "أنشئ حساب المالك واختر منطقتك.",
   "setup.salonName": "اسم الصالون",
   "setup.signInHint": "يمكنك تسجيل الدخول ببريدك الإلكتروني أو رقم هاتفك.",
+  "dashboard.salesToday": "مبيعات اليوم",
   "dashboard.loadFailed": "تعذّر تحميل لوحة المعلومات.",
   "dashboard.tickets": "تذاكر اليوم",
   "dashboard.inService": "قيد الخدمة الآن",

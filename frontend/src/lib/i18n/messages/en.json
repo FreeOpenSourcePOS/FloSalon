@@ -25,7 +25,8 @@
     "stateCode": "State code",
     "minutes": "{count} min",
     "service": "Service",
-    "retail": "Retail product"
+    "retail": "Retail product",
+    "clear": "Clear"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Top services today",
     "noSales": "No sales yet today",
     "staffPerformance": "Staff performance today",
-    "noStylists": "No stylists yet"
+    "noStylists": "No stylists yet",
+    "period": "Dashboard period",
+    "day": "Day",
+    "month": "Month",
+    "range": "Range",
+    "selectDate": "Select date",
+    "selectMonth": "Select month",
+    "openDatePicker": "Open date picker",
+    "openMonthPicker": "Open month picker",
+    "periodStart": "Period start",
+    "periodEnd": "Period end",
+    "sales": "Sales",
+    "averageTicket": "Average ticket",
+    "paymentMethods": "Payment methods",
+    "viewAll": "View all",
+    "topStaff": "Top staff",
+    "noData": "Not enough data yet",
+    "changeVsLastWeek": "{percent}% vs same day last week",
+    "newVsLastWeek": "New vs same day last week",
+    "sameAsLastWeek": "No change vs same day last week"
   },
   "customers": {
     "title": "Customers",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} saved. The counter can take the payment.",
     "savedUnpaid": "Ticket {number} is saved but not paid. Take the payment from Tickets.",
     "checkoutFailed": "Checkout failed",
-    "ticketComplete": "Payment complete"
+    "ticketComplete": "Payment complete",
+    "noPrinter": "No printer"
   },
   "products": {
     "title": "Services and products",

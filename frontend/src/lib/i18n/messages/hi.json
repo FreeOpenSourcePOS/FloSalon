@@ -25,7 +25,8 @@
     "stateCode": "राज्य कोड",
     "minutes": "{count} मिनट",
     "service": "सेवा",
-    "retail": "बिक्री उत्पाद"
+    "retail": "बिक्री उत्पाद",
+    "clear": "साफ़ करें"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "आज की प्रमुख सेवाएँ",
     "noSales": "आज तक कोई बिक्री नहीं",
     "staffPerformance": "आज कर्मचारियों का प्रदर्शन",
-    "noStylists": "अभी कोई स्टाइलिस्ट नहीं"
+    "noStylists": "अभी कोई स्टाइलिस्ट नहीं",
+    "period": "डैशबोर्ड अवधि",
+    "day": "दिन",
+    "month": "महीना",
+    "range": "अवधि",
+    "selectDate": "दिनांक चुनें",
+    "selectMonth": "महीना चुनें",
+    "openDatePicker": "खुली तिथि चयनकर्ता",
+    "openMonthPicker": "माह चयनकर्ता खोलें",
+    "periodStart": "अवधि प्रारंभ",
+    "periodEnd": "अवधि समाप्त",
+    "sales": "बिक्री",
+    "averageTicket": "औसत ऑर्डर मूल्य",
+    "paymentMethods": "भुगतान के तरीके",
+    "viewAll": "सभी देखें",
+    "topStaff": "शीर्ष कर्मचारी",
+    "noData": "अभी पर्याप्त डेटा नहीं है",
+    "changeVsLastWeek": "{percent}% बनाम पिछले सप्ताह का समान दिन",
+    "newVsLastWeek": "नया बनाम पिछले सप्ताह का वही दिन",
+    "sameAsLastWeek": "पिछले सप्ताह के समान दिन की तुलना में कोई परिवर्तन नहीं"
   },
   "customers": {
     "title": "ग्राहक",
@@ -236,7 +256,8 @@
     "ticketSaved": "टिकट {number} सहेजा गया। भुगतान काउंटर पर लिया जा सकता है।",
     "savedUnpaid": "टिकट {number} सहेजा गया है, पर भुगतान नहीं हुआ। भुगतान टिकट पेज से लें।",
     "checkoutFailed": "चेकआउट नहीं हो सका",
-    "ticketComplete": "भुगतान पूर्ण"
+    "ticketComplete": "भुगतान पूर्ण",
+    "noPrinter": "कोई प्रिंटर नहीं"
   },
   "products": {
     "title": "सेवाएँ और उत्पाद",

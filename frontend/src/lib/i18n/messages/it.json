@@ -25,7 +25,8 @@
     "stateCode": "Codice dello stato",
     "minutes": "{count} min.",
     "service": "Servizio",
-    "retail": "Prodotto in vendita"
+    "retail": "Prodotto in vendita",
+    "clear": "Cancella"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Servizi più richiesti oggi",
     "noSales": "Nessuna vendita ancora oggi",
     "staffPerformance": "Rendimento del personale oggi",
-    "noStylists": "Ancora nessuno stilista"
+    "noStylists": "Ancora nessuno stilista",
+    "period": "Periodo dashboard",
+    "day": "Giorno",
+    "month": "Mese",
+    "range": "Intervallo",
+    "selectDate": "Seleziona data",
+    "selectMonth": "Seleziona mese",
+    "openDatePicker": "Apri selettore data",
+    "openMonthPicker": "Apri selettore mese",
+    "periodStart": "Inizio periodo",
+    "periodEnd": "Fine periodo",
+    "sales": "Vendite",
+    "averageTicket": "Valore medio ordine",
+    "paymentMethods": "Metodi di pagamento",
+    "viewAll": "Visualizza tutto",
+    "topStaff": "Personale principale",
+    "noData": "Dati insufficienti",
+    "changeVsLastWeek": "{percent}% rispetto allo stesso giorno della settimana scorsa",
+    "newVsLastWeek": "Nuovo rispetto allo stesso giorno della settimana scorsa",
+    "sameAsLastWeek": "Nessuna variazione rispetto allo stesso giorno della settimana scorsa"
   },
   "customers": {
     "title": "Clienti",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} salvato. Il pagamento può essere incassato alla cassa.",
     "savedUnpaid": "Il ticket {number} è salvato ma non pagato. Incassalo da Ticket.",
     "checkoutFailed": "Incasso non riuscito",
-    "ticketComplete": "Pagamento completato"
+    "ticketComplete": "Pagamento completato",
+    "noPrinter": "Nessuna stampante"
   },
   "products": {
     "title": "Servizi e prodotti",

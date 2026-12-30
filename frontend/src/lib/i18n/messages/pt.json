@@ -25,7 +25,8 @@
     "stateCode": "Código do estado",
     "minutes": "{count} min.",
     "service": "Serviço",
-    "retail": "Produto de venda"
+    "retail": "Produto de venda",
+    "clear": "Limpar"
   },
   "nav": {
     "pos": "PDV",
@@ -104,7 +105,26 @@
     "topServices": "Serviços mais vendidos hoje",
     "noSales": "Nenhuma venda hoje ainda",
     "staffPerformance": "Desempenho da equipe hoje",
-    "noStylists": "Nenhum cabeleireiro ainda"
+    "noStylists": "Nenhum cabeleireiro ainda",
+    "period": "Período do painel",
+    "day": "Dia",
+    "month": "Mês",
+    "range": "Período",
+    "selectDate": "Selecionar data",
+    "selectMonth": "Selecionar mês",
+    "openDatePicker": "Abrir seletor de data",
+    "openMonthPicker": "Abrir seletor de mês",
+    "periodStart": "Início do período",
+    "periodEnd": "Fim do período",
+    "sales": "Vendas",
+    "averageTicket": "Valor Médio do Pedido",
+    "paymentMethods": "Formas de Pagamento",
+    "viewAll": "Ver tudo",
+    "topStaff": "Principais Funcionários",
+    "noData": "Dados insuficientes ainda",
+    "changeVsLastWeek": "{percent}% vs. mesmo dia da semana passada",
+    "newVsLastWeek": "Novo vs. mesmo dia da semana passada",
+    "sameAsLastWeek": "Sem alteração vs. mesmo dia da semana passada"
   },
   "customers": {
     "title": "Clientes",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} salvo. O pagamento pode ser recebido no caixa.",
     "savedUnpaid": "O ticket {number} foi salvo, mas não foi pago. Receba o pagamento em Tickets.",
     "checkoutFailed": "Falha ao finalizar a venda",
-    "ticketComplete": "Pagamento concluído"
+    "ticketComplete": "Pagamento concluído",
+    "noPrinter": "Sem Impressora"
   },
   "products": {
     "title": "Serviços e produtos",

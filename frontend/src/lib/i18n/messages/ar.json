@@ -25,7 +25,8 @@
     "stateCode": "رمز الولاية",
     "minutes": "{count} دقائق",
     "service": "خدمة",
-    "retail": "منتج للبيع"
+    "retail": "منتج للبيع",
+    "clear": "مسح"
   },
   "nav": {
     "pos": "نقطة البيع",
@@ -97,14 +98,33 @@
   "dashboard": {
     "title": "لوحة التحكم",
     "loadFailed": "تعذّر تحميل لوحة المعلومات.",
-    "salesToday": "عروض اليوم",
+    "salesToday": "مبيعات اليوم",
     "tickets": "تذاكر اليوم",
     "inService": "قيد الخدمة الآن",
     "newCustomers": "العملاء الجدد",
     "topServices": "أكثر الخدمات طلبًا اليوم",
     "noSales": "لم تتم أي مبيعات حتى الآن اليوم",
     "staffPerformance": "أداء الموظفين اليوم",
-    "noStylists": "لا يوجد مصففون بعد"
+    "noStylists": "لا يوجد مصففون بعد",
+    "period": "فترة لوحة المعلومات",
+    "day": "اليوم",
+    "month": "الشهر",
+    "range": "النطاق",
+    "selectDate": "اختر التاريخ",
+    "selectMonth": "اختر الشهر",
+    "openDatePicker": "فتح أداة اختيار التاريخ",
+    "openMonthPicker": "فتح أداة اختيار الشهر",
+    "periodStart": "بداية الفترة",
+    "periodEnd": "نهاية الفترة",
+    "sales": "المبيعات",
+    "averageTicket": "متوسط قيمة الطلب",
+    "paymentMethods": "طرق الدفع",
+    "viewAll": "عرض الكل",
+    "topStaff": "كبار الموظفين",
+    "noData": "لا توجد بيانات كافية حتى الآن",
+    "changeVsLastWeek": "{percent}% مقارنةً بنفس اليوم من الأسبوع الماضي",
+    "newVsLastWeek": "الأرقام الجديدة مقارنةً بنفس اليوم من الأسبوع الماضي",
+    "sameAsLastWeek": "لا تغيير مقارنة بنفس اليوم من الأسبوع الماضي"
   },
   "customers": {
     "title": "العملاء",
@@ -236,7 +256,8 @@
     "ticketSaved": "حُفظت التذكرة {number}. يمكن استلام الدفعة عند الصندوق.",
     "savedUnpaid": "حُفظت التذكرة {number} لكنها غير مدفوعة. استلم الدفعة من صفحة التذاكر.",
     "checkoutFailed": "تعذّر إتمام الدفع",
-    "ticketComplete": "اكتمل الدفع"
+    "ticketComplete": "اكتمل الدفع",
+    "noPrinter": "لا توجد طابعة"
   },
   "products": {
     "title": "الخدمات والمنتجات",

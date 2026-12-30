@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
 import { cn } from '@/lib/utils';
@@ -12,47 +14,59 @@ import LoyaltyTab from '@/components/settings/LoyaltyTab';
 import PrintersTab from '@/components/settings/PrintersTab';
 import SupportTab from '@/components/settings/SupportTab';
 import TaxTab from '@/components/settings/TaxTab';
+import { PageHeader } from '@/components/ui/page-header';
 
 const TABS = [
-  { key: 'business', permission: 'settings.manage', Panel: BusinessTab },
-  { key: 'appearance', permission: 'settings.manage', Panel: AppearanceTab },
-  { key: 'tax', permission: 'tax.manage', Panel: TaxTab },
-  { key: 'loyalty', permission: 'settings.manage', Panel: LoyaltyTab },
-  { key: 'printers', permission: 'printers.manage', Panel: PrintersTab },
-  { key: 'phoneAccess', permission: 'mobile-access.manage', Panel: ConnectTab },
-  { key: 'support', permission: 'support.use', Panel: SupportTab },
-] as const satisfies readonly { key: string; permission: PermissionId; Panel: React.ComponentType }[];
+  { key: 'business', icon: Store, permission: 'settings.manage', Panel: BusinessTab },
+  { key: 'appearance', icon: Palette, permission: 'settings.manage', Panel: AppearanceTab },
+  { key: 'tax', icon: Percent, permission: 'tax.manage', Panel: TaxTab },
+  { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
+  { key: 'printers', icon: Printer, permission: 'printers.manage', Panel: PrintersTab },
+  { key: 'phoneAccess', icon: Smartphone, permission: 'mobile-access.manage', Panel: ConnectTab },
+  { key: 'support', icon: LifeBuoy, permission: 'support.use', Panel: SupportTab },
+] as const satisfies readonly { key: string; icon: LucideIcon; permission: PermissionId; Panel: React.ComponentType }[];
 
 export default function SettingsPage() {
+  return <Suspense><Settings /></Suspense>;
+}
+
+function Settings() {
   const t = useTranslations('settings');
   const permissions = useAuthStore((state) => state.user?.permissions) ?? [];
   const tabs = TABS.filter((entry) => permissions.includes(entry.permission));
-  const [selected, setSelected] = useState<string | null>(null);
+  // Other places open a tab with ?tab=<key>.
+  const linked = useSearchParams().get('tab');
+  const [selected, setSelected] = useState<string | null>(linked);
+  useEffect(() => setSelected(linked), [linked]);
   const active = tabs.find((entry) => entry.key === selected) ?? tabs[0];
   if (!active) return null;
 
   return (
-    <div>
-      <h1 className="text-xl font-semibold mb-4">{tabs.length > 1 ? t('title') : t(`tabs.${active.key}`)}</h1>
-      {tabs.length > 1 && (
-        <div role="tablist" className="flex flex-wrap gap-x-2 mb-4 border-b border-[var(--border)]">
-          {tabs.map((entry) => (
-            <button
-              key={entry.key}
-              role="tab"
-              aria-selected={entry === active}
-              onClick={() => setSelected(entry.key)}
-              className={cn(
-                'px-3 py-2 text-sm font-medium border-b-2 -mb-px',
-                entry === active ? 'border-[var(--primary)] text-[var(--foreground)]' : 'border-transparent text-[var(--muted-foreground)]'
-              )}
-            >
-              {t(`tabs.${entry.key}`)}
-            </button>
-          ))}
-        </div>
-      )}
-      <active.Panel />
+    <div className="mx-auto max-w-6xl space-y-5">
+      <PageHeader title={tabs.length > 1 ? t('title') : t(`tabs.${active.key}`)} />
+      <div className={cn('grid items-start gap-5', tabs.length > 1 && 'lg:grid-cols-[13rem_minmax(0,1fr)]')}>
+        {tabs.length > 1 && (
+          <div role="tablist" aria-label={t('title')} className="flex flex-wrap gap-1 lg:sticky lg:top-0 lg:flex-col">
+            {tabs.map((entry) => (
+              <button
+                key={entry.key}
+                type="button"
+                role="tab"
+                aria-selected={entry === active}
+                onClick={() => setSelected(entry.key)}
+                className={cn(
+                  'flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-start text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  entry === active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                )}
+              >
+                <entry.icon aria-hidden="true" className="size-4 shrink-0" />
+                {t(`tabs.${entry.key}`)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div role={tabs.length > 1 ? 'tabpanel' : undefined} aria-label={tabs.length > 1 ? t(`tabs.${active.key}`) : undefined} className="min-w-0"><active.Panel /></div>
+      </div>
     </div>
   );
 }

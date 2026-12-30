@@ -25,7 +25,8 @@
     "stateCode": "邦代码",
     "minutes": "{count} 分钟",
     "service": "服务",
-    "retail": "零售商品"
+    "retail": "零售商品",
+    "clear": "清除"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "今日热门服务",
     "noSales": "今天还没有销售",
     "staffPerformance": "今日员工业绩",
-    "noStylists": "还没有造型师"
+    "noStylists": "还没有造型师",
+    "period": "仪表盘周期",
+    "day": "日",
+    "month": "月",
+    "range": "日期范围",
+    "selectDate": "选择日期",
+    "selectMonth": "选择月份",
+    "openDatePicker": "打开日期选择器",
+    "openMonthPicker": "打开月份选择器",
+    "periodStart": "周期开始",
+    "periodEnd": "周期结束",
+    "sales": "销售",
+    "averageTicket": "客单价",
+    "paymentMethods": "支付方式",
+    "viewAll": "查看全部",
+    "topStaff": "优秀员工",
+    "noData": "数据不足",
+    "changeVsLastWeek": "较上周同日 {percent}%",
+    "newVsLastWeek": "较上周同日新增",
+    "sameAsLastWeek": "较上周同日无变化"
   },
   "customers": {
     "title": "顾客",
@@ -236,7 +256,8 @@
     "ticketSaved": "小票 {number} 已保存，可在收银台收款。",
     "savedUnpaid": "小票 {number} 已保存但未付款，请在“小票”中收款。",
     "checkoutFailed": "结账失败",
-    "ticketComplete": "付款完成"
+    "ticketComplete": "付款完成",
+    "noPrinter": "无打印机"
   },
   "products": {
     "title": "服务和商品",

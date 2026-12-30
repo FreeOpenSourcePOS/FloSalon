@@ -25,7 +25,8 @@
     "stateCode": "Eyalet kodu",
     "minutes": "{count} dk.",
     "service": "Hizmet",
-    "retail": "Perakende ürün"
+    "retail": "Perakende ürün",
+    "clear": "Temizle"
   },
   "nav": {
     "pos": "Satış Noktası",
@@ -104,7 +105,26 @@
     "topServices": "Bugünün en çok satan hizmetleri",
     "noSales": "Bugün henüz satış yapılmadı",
     "staffPerformance": "Bugünkü personel performansı",
-    "noStylists": "Henüz stilist yok"
+    "noStylists": "Henüz stilist yok",
+    "period": "Dönem Görünümü",
+    "day": "Gün",
+    "month": "Ay",
+    "range": "Aralık",
+    "selectDate": "Tarih Seçin",
+    "selectMonth": "Ay Seçin",
+    "openDatePicker": "Tarih seçiciyi aç",
+    "openMonthPicker": "Ay seçiciyi aç",
+    "periodStart": "Dönem başlangıcı",
+    "periodEnd": "Dönem bitişi",
+    "sales": "Satışlar",
+    "averageTicket": "Ortalama Sipariş Tutarı",
+    "paymentMethods": "Ödeme Yöntemleri",
+    "viewAll": "Tümünü Gör",
+    "topStaff": "En Çok Satış Yapan Personel",
+    "noData": "Henüz yeterli veri yok",
+    "changeVsLastWeek": "Geçen haftanın aynı gününe göre {percent}%",
+    "newVsLastWeek": "Geçen haftanın aynı gününe göre yeni",
+    "sameAsLastWeek": "Geçen haftanın aynı gününe göre değişiklik yok"
   },
   "customers": {
     "title": "Müşteriler",
@@ -236,7 +256,8 @@
     "ticketSaved": "{number} numaralı fiş kaydedildi. Ödeme kasada alınabilir.",
     "savedUnpaid": "{number} numaralı fiş kaydedildi ancak ödenmedi. Ödemeyi Fişler bölümünden alın.",
     "checkoutFailed": "Ödeme işlemi başarısız oldu",
-    "ticketComplete": "Ödeme tamamlandı"
+    "ticketComplete": "Ödeme tamamlandı",
+    "noPrinter": "Yazıcı Yok"
   },
   "products": {
     "title": "Hizmetler ve ürünler",

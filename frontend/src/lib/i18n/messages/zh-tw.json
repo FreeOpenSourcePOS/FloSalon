@@ -25,7 +25,8 @@
     "stateCode": "邦代碼",
     "minutes": "{count} 分鐘",
     "service": "服務",
-    "retail": "零售商品"
+    "retail": "零售商品",
+    "clear": "清除"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "今日熱門服務",
     "noSales": "今天還沒有銷售",
     "staffPerformance": "今日員工業績",
-    "noStylists": "還沒有造型師"
+    "noStylists": "還沒有造型師",
+    "period": "儀表盤週期",
+    "day": "日",
+    "month": "月",
+    "range": "日期範圍",
+    "selectDate": "選擇日期",
+    "selectMonth": "選擇月份",
+    "openDatePicker": "開啟日期選擇器",
+    "openMonthPicker": "開啟月份選擇器",
+    "periodStart": "週期開始",
+    "periodEnd": "週期結束",
+    "sales": "銷售",
+    "averageTicket": "客單價",
+    "paymentMethods": "支付方式",
+    "viewAll": "檢視全部",
+    "topStaff": "優秀員工",
+    "noData": "資料不足",
+    "changeVsLastWeek": "較上週同日 {percent}%",
+    "newVsLastWeek": "較上週同日新增",
+    "sameAsLastWeek": "較上週同日無變化"
   },
   "customers": {
     "title": "顧客",
@@ -236,7 +256,8 @@
     "ticketSaved": "單據 {number} 已儲存，可在櫃檯收款。",
     "savedUnpaid": "單據 {number} 已儲存但尚未付款，請在「單據」中收款。",
     "checkoutFailed": "結帳失敗",
-    "ticketComplete": "付款完成"
+    "ticketComplete": "付款完成",
+    "noPrinter": "無印表機"
   },
   "products": {
     "title": "服務和商品",

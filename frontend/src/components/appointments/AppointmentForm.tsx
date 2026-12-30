@@ -11,10 +11,13 @@ import { isPhoneOk, toE164 } from '@/lib/phone';
 import type { Appointment, AppointmentService, Customer, Product, StaffMember } from '@/lib/types';
 import { useAuthStore } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
+import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
+import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 
 export interface Slot { staffId: string; date: string; time: string }
 
@@ -109,12 +112,13 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
   }
 
   return (
-    <form onSubmit={save} className="space-y-3">
+    <form onSubmit={save} className="space-y-4">
       {linked ? (
-        <div className="flex items-center justify-between gap-3 rounded-md bg-[var(--secondary)] p-3 text-sm">
-          <div className="min-w-0">
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-secondary p-3 text-sm">
+          <Avatar name={linked.name} className="size-9 text-xs" />
+          <div className="min-w-0 flex-1">
             <div className="truncate font-medium">{linked.name}</div>
-            {linked.phone && <bdi dir="ltr" className="text-[var(--muted-foreground)]">{linked.phone}</bdi>}
+            {linked.phone && <bdi dir="ltr" className="text-muted-foreground">{linked.phone}</bdi>}
           </div>
           <Button type="button" variant="outline" size="sm" onClick={() => { setLinked(null); setName(''); setPhone(''); }}>{tc('remove')}</Button>
         </div>
@@ -127,11 +131,11 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
             <PhoneInput id="appointment_phone" value={phone} onChange={setPhone} defaultCountry={country} />
           </Field>
           {matches.length > 0 && (
-            <div role="group" aria-label={tn('customers')} className="divide-y divide-[var(--border)] rounded-md border border-[var(--border)]">
+            <div role="group" aria-label={tn('customers')} className="divide-y divide-border overflow-hidden rounded-xl border border-border">
               {matches.map((customer) => (
-                <button key={customer.id} type="button" onClick={() => setLinked(customer)} className="flex w-full justify-between gap-3 px-3 py-2 text-start text-sm hover:bg-[var(--secondary)]">
+                <button key={customer.id} type="button" onClick={() => setLinked(customer)} className="flex w-full justify-between gap-3 px-3.5 py-2.5 text-start text-sm outline-none transition-colors hover:bg-secondary focus-visible:bg-secondary">
                   <span className="truncate">{customer.name}</span>
-                  <bdi dir="ltr" className="text-[var(--muted-foreground)]">{customer.phone}</bdi>
+                  <bdi dir="ltr" className="text-muted-foreground">{customer.phone}</bdi>
                 </button>
               ))}
             </div>
@@ -140,21 +144,18 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
       )}
 
       <Field label={tn('services')} htmlFor="appointment_service">
-        {services.map((service, index) => (
-          <div key={index} className="mb-1 flex items-center gap-2 text-sm">
-            <span className="min-w-0 flex-1 truncate">{service.name}</span>
-            <span className="text-[var(--muted-foreground)]">{tc('minutes', { count: number(service.duration_minutes) })}</span>
-            <span>{money(service.price)}</span>
-            <button
-              type="button"
-              aria-label={`${tc('remove')} ${service.name}`}
-              onClick={() => changeServices(services.filter((_, other) => other !== index), -service.duration_minutes)}
-              className="rounded p-1 text-[var(--destructive)] hover:bg-[var(--secondary)]"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        ))}
+        {services.length > 0 && (
+          <ul className="mb-2 divide-y divide-border rounded-xl border border-border text-sm">
+            {services.map((service, index) => (
+              <li key={index} className="flex items-center gap-3 py-1.5 ps-3.5 pe-1.5">
+                <span className="min-w-0 flex-1 truncate font-medium">{service.name}</span>
+                <span className="text-muted-foreground">{tc('minutes', { count: number(service.duration_minutes) })}</span>
+                <span className="tabular-nums">{money(service.price)}</span>
+                <IconButton icon={Trash2} label={tc('remove')} name={service.name} destructive onClick={() => changeServices(services.filter((_, other) => other !== index), -service.duration_minutes)} />
+              </li>
+            ))}
+          </ul>
+        )}
         <Select id="appointment_service" value="" onChange={(e) => addService(e.target.value)}>
           <option value="">{t('addService')}</option>
           {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -182,16 +183,15 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
       </div>
 
       <Field label={t('notes')} htmlFor="appointment_notes">
-        <textarea
+        <Textarea
           id="appointment_notes"
           rows={2}
           maxLength={2000}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full rounded-md border border-[var(--input)] bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--ring)]"
         />
       </Field>
-      <Button type="submit" className="w-full" disabled={saving}>{tc('save')}</Button>
+      <Button type="submit" size="lg" className="w-full" disabled={saving}>{tc('save')}</Button>
     </form>
   );
 }
