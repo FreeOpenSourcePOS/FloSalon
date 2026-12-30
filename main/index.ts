@@ -96,6 +96,12 @@ let isQuitting = false;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
+const assetPath = (file: string): string =>
+  path.join(isDev ? path.join(__dirname, '../../assets') : path.join(process.resourcesPath, 'assets'), file);
+
+/** Window and taskbar icon on Windows and Linux; macOS uses the app bundle's icon. */
+const windowIcon = assetPath(process.platform === 'win32' ? 'icon.ico' : 'icons/256x256.png');
+
 function createWindow(): void {
   mainWindow = new BrowserWindow({
     width: 1400,
@@ -103,6 +109,7 @@ function createWindow(): void {
     minWidth: 1024,
     minHeight: 768,
     title: 'FloSalon',
+    icon: windowIcon,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -125,7 +132,7 @@ function createWindow(): void {
     if (isLocal) {
       return {
         action: 'allow',
-        overrideBrowserWindowOptions: { width: 1280, height: 800, title: 'FloSalon', webPreferences: { contextIsolation: true, nodeIntegration: false } },
+        overrideBrowserWindowOptions: { width: 1280, height: 800, title: 'FloSalon', icon: windowIcon, webPreferences: { contextIsolation: true, nodeIntegration: false } },
       };
     }
     if (/^(https?|mailto):/i.test(url)) shell.openExternal(url);
@@ -152,13 +159,14 @@ function createWindow(): void {
 }
 
 function createTray(): void {
-  const iconPath = isDev
-    ? path.join(__dirname, '../../assets/icon.png')
-    : path.join(process.resourcesPath, 'assets/icon.png');
+  // macOS tints the "Template" image for the menu bar; Windows picks a size from the .ico.
+  const iconPath = assetPath(
+    process.platform === 'darwin' ? 'trayTemplate.png' : process.platform === 'win32' ? 'icon.ico' : 'icons/32x32.png',
+  );
 
   try {
     const icon = nativeImage.createFromPath(iconPath);
-    tray = new Tray(icon.resize({ width: 16, height: 16 }));
+    tray = new Tray(icon);
 
     const contextMenu = Menu.buildFromTemplate([
       { label: 'Open FloSalon', click: () => mainWindow?.show() },
