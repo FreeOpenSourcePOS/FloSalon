@@ -5,10 +5,12 @@
  *
  * A text comes from scripts/i18n/new/<language>.json when it is there, else from the FloCafe text named in
  * scripts/i18n/reuse.json. A key whose English text equals that of a translated key shares its translation.
+ * The "receipt" group also goes to main/printers/receipt-labels.json, from which the server prints.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RECEIPT_LABELS_FILE, receiptLabels } from './i18n/receipt-labels.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const messagesDir = path.join(here, '../src/lib/i18n/messages');
@@ -43,6 +45,8 @@ for (const language of languages) {
   }));
   writeFileSync(path.join(messagesDir, `${language}.json`), `${JSON.stringify(translate(english), null, 2)}\n`);
 }
+
+writeFileSync(RECEIPT_LABELS_FILE, receiptLabels(languages));
 
 if (missing.length) {
   console.error(`Not translated, English kept:\n${missing.join('\n')}`);

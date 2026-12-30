@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RECEIPT_LABELS_FILE, receiptLabels } from './i18n/receipt-labels.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/lib/i18n');
 const flatten = (tree, prefix = '') => Object.entries(tree).flatMap(([key, value]) =>
@@ -27,6 +28,10 @@ for (const language of files) {
     else if (/flo ?cafe/i.test(translated)) problems.push(`${language}: names FloCafe in ${key}`);
   }
   for (const key of texts.keys()) if (!english.has(key)) problems.push(`${language}: extra ${key}`);
+}
+
+if (!problems.length && readFileSync(RECEIPT_LABELS_FILE, 'utf8').replace(/\r\n/g, '\n') !== receiptLabels(registered)) {
+  problems.push('main/printers/receipt-labels.json is out of date: run i18n:build');
 }
 
 if (problems.length) {

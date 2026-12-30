@@ -22,6 +22,8 @@ export const osPrintersSupported = (): boolean => !isMasBuild;
 
 const CONNECT_TIMEOUT_MS = 5000;
 const WRITE_TIMEOUT_MS = 10_000;
+/** Printers take data at printing speed, so long images and many copies need longer. */
+const SLOWEST_BYTES_PER_MS = 10;
 const DRAIN_TIMEOUT_MS = 600;
 
 export async function printViaNetwork(host: string, port: number, data: Buffer): Promise<DispatchResult> {
@@ -32,7 +34,8 @@ export async function printViaNetwork(host: string, port: number, data: Buffer):
       const socket = await openSocket(host.trim(), port, CONNECT_TIMEOUT_MS);
       try {
         await new Promise<void>((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error('The printer stopped accepting data; part of the page may have printed')), WRITE_TIMEOUT_MS);
+          const timer = setTimeout(() => reject(new Error('The printer stopped accepting data; part of the page may have printed')),
+            WRITE_TIMEOUT_MS + data.length / SLOWEST_BYTES_PER_MS);
           const done = (error?: Error | null) => {
             clearTimeout(timer);
             if (error) reject(error);
