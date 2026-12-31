@@ -61,7 +61,7 @@ test('each choice of starting data', async (t) => {
   assert.ok(booked.every((appointment) => appointment.staff_name.startsWith('Demo Stylist')));
 
   // A restart adds nothing.
-  app.db.getDatabase().exec('DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM products; DELETE FROM categories;');
+  app.db.getDatabase().exec('DELETE FROM visit_events; DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM products; DELETE FROM categories;');
   app.db.closeDatabase();
   app.db.initDatabase();
   assert.deepEqual([counts(app).categories, counts(app).products], [0, 0]);

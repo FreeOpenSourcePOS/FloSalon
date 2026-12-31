@@ -6,6 +6,7 @@
  */
 import { getDatabase } from '../db';
 import { hasPermission } from './authorization';
+import type { PresentedVisit } from './visit-read';
 
 export const seesAll = (userId: string): boolean => hasPermission(userId, 'records.view-all');
 
@@ -32,6 +33,35 @@ export function onVisit(staffId: string, visitId: unknown, lineId?: unknown): bo
   return !!getDatabase().prepare(`SELECT 1 FROM appointment_services
     WHERE appointment_id = ? AND staff_id = ? AND status != 'removed' ${lineId === undefined ? '' : 'AND id = ?'}`)
     .get(visitId, staffId, ...(lineId === undefined ? [] : [lineId]));
+}
+
+/**
+ * A visit for someone who reads only their own work: their lines, who the client is and the notes. No
+ * prices, bills or history of the client, and nothing about other people's lines. Fields are listed here,
+ * so that one added to a visit stays private until it is added on purpose.
+ */
+export function ownVisit(staffId: string, visit: PresentedVisit) {
+  const lines = visit.lines.filter((line) => line.staff_id === staffId).map(({ price: _price, ...line }) => line);
+  const starts = lines.flatMap((line) => (line.starts_at ? [line.starts_at] : [])).sort();
+  const ends = lines.flatMap((line) => (line.ends_at ? [line.ends_at] : [])).sort();
+  const start = starts[0] ?? visit.starts_at;
+  const end = ends[ends.length - 1] ?? visit.ends_at;
+  const {
+    id, customer_name, customer_phone, customer_notes, notes, business_date, status, visit_status, source, token, arrived_at, version,
+  } = visit;
+  return {
+    id, customer_name, customer_phone, customer_notes, notes, business_date, status, visit_status, source, token, arrived_at, version,
+    staff_id: lines[0]?.staff_id ?? null,
+    staff_name: lines[0]?.staff_name ?? null,
+    starts_at: start,
+    ends_at: end,
+    local_start: lines.find((line) => line.starts_at === start)?.local_start ?? visit.local_start,
+    duration_minutes: Math.round((Date.parse(end) - Date.parse(start)) / 60_000),
+    services: lines.map((line) => ({
+      product_id: line.service_id, name: line.name, duration_minutes: line.duration + line.processing + line.finishing,
+    })),
+    lines,
+  };
 }
 
 export function customerFor(userId: string, customer: any): any {

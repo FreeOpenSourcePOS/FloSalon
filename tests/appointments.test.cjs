@@ -51,7 +51,7 @@ test('one person cannot be booked twice at a time', async () => {
   assert.equal((await app.call('PUT', `/appointments/${first.id}`, { notes: 'x' })).status, 409);
   const taker = await book({ customer_name: 'Lena' });
   assert.equal((await status(first.id, 'booked')).status, 409);
-  ok(await status(taker.id, 'no_show'));
+  ok(await status(taker.id, 'cancelled'));
   ok(await status(first.id, 'booked'));
   assert.equal((await status(first.id, 'nonsense')).status, 400);
   assert.equal((await status(taker.id, 'completed')).status, 409);
@@ -106,7 +106,8 @@ test('stylists only reach their own appointments', async () => {
   assert.equal((await status(other.id, 'arrived', asMina)).status, 404);
   for (const value of ['cancelled', 'no_show', 'booked']) assert.equal((await status(own.id, value, asMina)).status, 403, value);
   ok(await status(own.id, 'arrived', asMina));
-  assert.equal(ok(await status(own.id, 'completed', asMina)).appointment.status, 'completed');
+  assert.equal((await status(own.id, 'completed', asMina)).status, 403);
+  assert.equal(ok(await status(own.id, 'completed', asCashier)).appointment.status, 'completed');
 });
 
 test('an appointment becomes one ticket, at the booked prices', async () => {
@@ -164,7 +165,7 @@ test('times follow the store time zone, its business day and daylight saving', a
   assert.equal(iso('2027-10-03', '02:15', 'Australia/Lord_Howe'), null);
 
   app.db.upsertSettings({ timezone: 'America/New_York', business_day_start_time: '05:00' });
-  assert.equal((await create({ starts_at: '2027-03-14T02:30' })).status, 400);
+  assert.equal((await create({ starts_at: '2027-03-14T02:30' })).body.clashes[0].type, 'time_skipped');
   // 01:30 to 03:30 on the wall is one hour, because the clock skips 02:00 to 03:00.
   await book({ starts_at: '2027-03-14T01:30' });
   assert.equal((await create({ starts_at: '2027-03-14T03:29', duration_minutes: 10 })).status, 409);
@@ -176,6 +177,7 @@ test('times follow the store time zone, its business day and daylight saving', a
   // The second 01:30 of the autumn night keeps its instant when other fields change.
   const night = await book({ starts_at: '2027-11-07T01:30' });
   sql().prepare("UPDATE appointments SET starts_at = '2027-11-07T06:30:00.000Z' WHERE id = ?").run(night.id);
+  sql().prepare("UPDATE appointment_services SET starts_at = '2027-11-07T06:30:00.000Z' WHERE appointment_id = ?").run(night.id);
   const same = ok(await app.call('PUT', `/appointments/${night.id}`, { starts_at: '2027-11-07T01:30', notes: 'late' })).appointment;
   assert.equal(same.starts_at, '2027-11-07T06:30:00.000Z');
 });

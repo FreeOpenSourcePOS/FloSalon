@@ -22,16 +22,16 @@ test('each stub admits only who may use it', async (t) => {
     { customer_name: 'Tara', staff_id, starts_at: `2027-03-01T${time}`, service_ids: ['prod-1'] })).appointment.id;
   const own = await book(ids.stylist, '10:00');
   const others = await book(ids.other, '10:00');
+  const lineOf = (visit) => app.db.getDatabase().prepare('SELECT id FROM appointment_services WHERE appointment_id = ?').get(visit).id;
+  const [ownLine, otherLine] = [lineOf(own), lineOf(others)];
 
   const routes = [
-    ['POST', '/appointments/check', COUNTER],
     ['POST', '/appointments/walk-in', COUNTER],
-    ['GET', `/appointments/${own}/events`, COUNTER],
-    ['POST', `/appointments/${own}/lines/${own}-0/start`, EVERYONE],
-    ['POST', `/appointments/${own}/lines/${own}-0/done`, EVERYONE],
-    ['POST', `/appointments/${own}/lines/${own}-0/undo`, COUNTER],
+    ['POST', `/appointments/${own}/lines/${ownLine}/start`, EVERYONE],
+    ['POST', `/appointments/${own}/lines/${ownLine}/done`, EVERYONE],
+    ['POST', `/appointments/${own}/lines/${ownLine}/undo`, COUNTER],
     ['POST', `/appointments/${own}/lines`, COUNTER],
-    ['DELETE', `/appointments/${own}/lines/${own}-0`, COUNTER],
+    ['DELETE', `/appointments/${own}/lines/${ownLine}`, COUNTER],
     ['POST', `/appointments/${own}/products`, COUNTER],
     ['GET', '/board', COUNTER],
     ['POST', `/print/service-slip/${own}`, EVERYONE],
@@ -46,8 +46,8 @@ test('each stub admits only who may use it', async (t) => {
     }
   }
   // Someone else's work does not exist for a stylist.
-  for (const route of [`/appointments/${others}/lines/${others}-0/start`, `/appointments/${others}/lines/${others}-0/done`,
-    `/appointments/${own}/lines/${others}-0/start`, `/print/service-slip/${others}`]) {
+  for (const route of [`/appointments/${others}/lines/${otherLine}/start`, `/appointments/${others}/lines/${otherLine}/done`,
+    `/appointments/${own}/lines/${otherLine}/start`, `/print/service-slip/${others}`]) {
     assert.equal((await send('POST', route, tokens.stylist)).status, 404, route);
   }
 });

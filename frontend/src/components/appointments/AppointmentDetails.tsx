@@ -37,8 +37,11 @@ export function AppointmentDetails({ appointment, onChanged, onEdit }: {
   const [busy, setBusy] = useState(false);
 
   const freed = FREES_THE_SLOT.includes(appointment.status);
-  const checkedOut = appointment.order_id !== null;
-  const next = checkedOut ? [] : NEXT_STATUS[appointment.status].filter((status) => canManage || STYLIST_STATUSES.includes(status));
+  // Staff who see only their own work get no ticket, prices or anything to do after arrival.
+  const checkedOut = appointment.order_id != null;
+  const started = Date.parse(appointment.starts_at) < Date.now();
+  const next = checkedOut ? [] : NEXT_STATUS[appointment.status].filter((status) =>
+    (canManage || (appointment.status === 'booked' && STYLIST_STATUSES.includes(status))) && (status !== 'no_show' || started));
   const phone = toE164(appointment.customer_phone || '', tenant?.country || '');
   const localDate = appointment.local_start.slice(0, 10);
 
@@ -97,14 +100,16 @@ export function AppointmentDetails({ appointment, onChanged, onEdit }: {
           {appointment.services.map((service, index) => (
             <li key={index} className="flex justify-between gap-3">
               <span>{service.name}</span>
-              <span className="tabular-nums">{money(service.price)}</span>
+              {canManage && <span className="tabular-nums">{money(service.price)}</span>}
             </li>
           ))}
         </ul>
-        <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-4 py-3">
-          <span className="font-semibold">{tp('subtotal')}</span>
-          <span className="text-lg font-bold tabular-nums">{money(roundMoney(appointment.services.reduce((sum, service) => sum + service.price, 0)))}</span>
-        </div>
+        {canManage && (
+          <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-4 py-3">
+            <span className="font-semibold">{tp('subtotal')}</span>
+            <span className="text-lg font-bold tabular-nums">{money(roundMoney(appointment.services.reduce((sum, service) => sum + service.price, 0)))}</span>
+          </div>
+        )}
       </div>
 
       {appointment.notes && <p className="whitespace-pre-wrap rounded-xl bg-secondary p-3">{appointment.notes}</p>}

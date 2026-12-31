@@ -11,7 +11,7 @@ export const NEXT_STATUS: Record<AppointmentStatus, readonly AppointmentStatus[]
 };
 
 /** What a person without `appointments.manage` may set on their own appointments. */
-export const STYLIST_STATUSES: readonly AppointmentStatus[] = ['arrived', 'completed'];
+export const STYLIST_STATUSES: readonly AppointmentStatus[] = ['arrived'];
 
 /** These do not occupy the staff member's time. */
 export const FREES_THE_SLOT: readonly AppointmentStatus[] = ['cancelled', 'no_show'];

@@ -19,7 +19,12 @@ async function state() {
   for (const route of ['daily-stats', 'summary', 'sales', 'staff-performance', 'top-services']) reports[route] = await get(`/reports/${route}`);
   const printer = sql().prepare('SELECT * FROM printers LIMIT 1').get();
   return {
-    appointments: (await get(`/appointments?start_date=${DAY}&end_date=2027-03-05`)).appointments,
+    // Version 7 stored no version numbers, and of a line only the service, its price and its time.
+    appointments: (await get(`/appointments?start_date=${DAY}&end_date=2027-03-05`)).appointments
+      .map(({ version: _version, lines, ...visit }) => ({
+        // One person per visit, too: who does the first line is in `staff_id`.
+        ...visit, lines: lines.map((l) => [l.service_id, l.name, l.price, l.starts_at, l.duration, l.status]),
+      })),
     orders: await get('/orders'),
     // Version 7 has no version numbers, and only the last change as the day someone left.
     staff: (await get('/staff')).staff.map(({ version: _version, left_on: _left, ...person }) => person),
@@ -53,7 +58,8 @@ before(async () => {
   await status((await book('12:00')).id, 'arrived');
   await status((await book('13:00')).id, 'completed');
   await status((await book('14:00')).id, 'cancelled');
-  await status((await book('15:00')).id, 'no_show');
+  // A no-show can only be set after the start time, and this day is still to come.
+  sql().prepare("UPDATE appointments SET status = 'no_show' WHERE id = ?").run((await book('15:00')).id);
   await book('10:00', { staff_id: 'demo-staff-1' });
   const paid = await book('16:00', { staff_id: ravi, service_ids: ['prod-6', 'prod-6'], customer_phone: '+12025550123' });
   const { order } = ok(await app.call('POST', `/appointments/${paid.id}/checkout`));
