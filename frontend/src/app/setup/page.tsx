@@ -19,11 +19,14 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
+/** Chromium still uses some old time zone names, such as Asia/Calcutta for Asia/Kolkata. */
+const browserZone = (timeZone?: string) => new Intl.DateTimeFormat('en', { timeZone }).resolvedOptions().timeZone;
+
 /** The country this computer's time zone belongs to, or its locale's region. */
 function guessCountry() {
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timezone = browserZone();
   const region = new Intl.Locale(navigator.language).region;
-  return COUNTRIES.find((country) => country.timezone === timezone) ?? getCountryByCode(region || '') ?? COUNTRIES[0];
+  return COUNTRIES.find((country) => browserZone(country.timezone) === timezone) ?? getCountryByCode(region || '') ?? COUNTRIES[0];
 }
 
 export default function SetupPage() {
