@@ -73,6 +73,19 @@
     "timeSkipped": "因時鐘調整，這一天沒有這個時間。",
     "alreadyCheckedOut": "此預約已開立單據。"
   },
+  "checks": {
+    "required": "請填寫此欄位。",
+    "email": "請輸入完整的電子郵件地址，例如 name@example.com。",
+    "tooShort": "請至少使用 {min} 個字元。",
+    "min": "必須大於或等於 {min}。",
+    "max": "必須小於或等於 {max}。",
+    "number": "請檢查這個數字。",
+    "spacesRemoved": "已移除多餘的空格。",
+    "passwordSpace": "此密碼的開頭或結尾有空格。",
+    "phoneShort": "位數不足。例如：{example}",
+    "phoneLong": "位數過多。例如：{example}",
+    "phoneInvalid": "不是有效的電話號碼。例如：{example}"
+  },
   "auth": {
     "signInTitle": "登入以管理您的商家",
     "emailOrPhone": "電子郵件或電話號碼",

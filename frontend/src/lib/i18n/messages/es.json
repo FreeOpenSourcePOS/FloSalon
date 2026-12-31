@@ -73,6 +73,19 @@
     "timeSkipped": "Esa hora no existe este día por el cambio de hora.",
     "alreadyCheckedOut": "Esta cita ya tiene un ticket."
   },
+  "checks": {
+    "required": "Completa este campo.",
+    "email": "Introduce un correo completo, como name@example.com.",
+    "tooShort": "Usa al menos {min} caracteres.",
+    "min": "Debe ser {min} o más.",
+    "max": "Debe ser {max} o menos.",
+    "number": "Revisa este número.",
+    "spacesRemoved": "Se quitaron los espacios de más.",
+    "passwordSpace": "Esta contraseña empieza o termina con un espacio.",
+    "phoneShort": "Faltan dígitos. Ejemplo: {example}",
+    "phoneLong": "Sobran dígitos. Ejemplo: {example}",
+    "phoneInvalid": "No es un número de teléfono válido. Ejemplo: {example}"
+  },
   "auth": {
     "signInTitle": "Iniciá sesión para administrar tu negocio",
     "emailOrPhone": "Correo o número de teléfono",

@@ -1,4 +1,4 @@
-import { getExampleNumber, parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
+import { getExampleNumber, parseIncompletePhoneNumber, parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
 import examples from 'libphonenumber-js/mobile/examples';
 import { dialCodeFor, parsePhoneParts, stripPhoneDigits } from '@shared/phone';
 
@@ -18,6 +18,21 @@ export function isPhoneOk(value: string, country: string): boolean {
 export function phoneExample(country: string): string {
   const example = getExampleNumber(country as CountryCode, examples);
   return example ? example.formatInternational().slice(example.countryCallingCode.length + 1).trim() : '';
+}
+
+/** Drops what no phone number has, such as letters, and turns Arabic and Persian digits into 0 to 9. */
+export function cleanPhone(text: string): string {
+  return Array.from(text, (char) => (/[\s().-]/.test(char) ? char : parseIncompletePhoneNumber(char))).join('');
+}
+
+/** What is wrong with a number typed for a country, or null. An empty one is fine. */
+export function phoneProblem(national: string, country: string): 'long' | 'short' | 'invalid' | null {
+  const digits = stripPhoneDigits(national).length;
+  if (!digits || toE164(national, country)) return null;
+  const dialCode = national.trim().startsWith('+') ? stripPhoneDigits(dialCodeFor(country)).length : 0;
+  const expected = stripPhoneDigits(phoneExample(country)).length;
+  if (!expected) return 'invalid';
+  return digits - dialCode > expected ? 'long' : digits - dialCode < expected ? 'short' : 'invalid';
 }
 
 /** Splits a stored number into the country and the national part shown in the input. */

@@ -196,5 +196,16 @@
   "appointments.status.no_show": "आएनन्",
   "errors.slotTaken": "यस व्यक्तिको त्यस समयमा पहिले नै अपोइन्टमेन्ट छ।",
   "errors.timeSkipped": "घडीको समय परिवर्तनका कारण यस दिन त्यो समय हुँदैन।",
-  "errors.alreadyCheckedOut": "यस अपोइन्टमेन्टको टिकट पहिले नै बनिसकेको छ।"
+  "errors.alreadyCheckedOut": "यस अपोइन्टमेन्टको टिकट पहिले नै बनिसकेको छ।",
+  "checks.required": "यो भर्नुहोस्।",
+  "checks.email": "पूरा इमेल ठेगाना लेख्नुहोस्, जस्तै name@example.com।",
+  "checks.tooShort": "कम्तीमा {min} अक्षर प्रयोग गर्नुहोस्।",
+  "checks.min": "{min} वा बढी हुनुपर्छ।",
+  "checks.max": "{max} वा कम हुनुपर्छ।",
+  "checks.number": "यो सङ्ख्या जाँच्नुहोस्।",
+  "checks.spacesRemoved": "बढी खाली ठाउँ हटाइयो।",
+  "checks.passwordSpace": "यो पासवर्डको सुरु वा अन्त्यमा खाली ठाउँ छ।",
+  "checks.phoneShort": "अङ्क कम छन्। उदाहरण: {example}",
+  "checks.phoneLong": "अङ्क बढी छन्। उदाहरण: {example}",
+  "checks.phoneInvalid": "यो फोन नम्बर मिलेन। उदाहरण: {example}"
 }

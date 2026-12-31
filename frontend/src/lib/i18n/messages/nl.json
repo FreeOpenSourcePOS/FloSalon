@@ -73,6 +73,19 @@
     "timeSkipped": "Dat tijdstip bestaat op deze dag niet, omdat de klok wordt verzet.",
     "alreadyCheckedOut": "Voor deze afspraak is al een bon gemaakt."
   },
+  "checks": {
+    "required": "Vul dit in.",
+    "email": "Voer een volledig e-mailadres in, zoals name@example.com.",
+    "tooShort": "Gebruik minstens {min} tekens.",
+    "min": "Moet {min} of meer zijn.",
+    "max": "Moet {max} of minder zijn.",
+    "number": "Controleer dit getal.",
+    "spacesRemoved": "Overbodige spaties verwijderd.",
+    "passwordSpace": "Dit wachtwoord begint of eindigt met een spatie.",
+    "phoneShort": "Te weinig cijfers. Voorbeeld: {example}",
+    "phoneLong": "Te veel cijfers. Voorbeeld: {example}",
+    "phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}"
+  },
   "auth": {
     "signInTitle": "Meld u aan om uw bedrijf te beheren",
     "emailOrPhone": "E-mailadres of telefoonnummer",

@@ -196,5 +196,16 @@
   "appointments.status.no_show": "未到",
   "errors.slotTaken": "此人在該時段已有預約。",
   "errors.timeSkipped": "因時鐘調整，這一天沒有這個時間。",
-  "errors.alreadyCheckedOut": "此預約已開立單據。"
+  "errors.alreadyCheckedOut": "此預約已開立單據。",
+  "checks.required": "請填寫此欄位。",
+  "checks.email": "請輸入完整的電子郵件地址，例如 name@example.com。",
+  "checks.tooShort": "請至少使用 {min} 個字元。",
+  "checks.min": "必須大於或等於 {min}。",
+  "checks.max": "必須小於或等於 {max}。",
+  "checks.number": "請檢查這個數字。",
+  "checks.spacesRemoved": "已移除多餘的空格。",
+  "checks.passwordSpace": "此密碼的開頭或結尾有空格。",
+  "checks.phoneShort": "位數不足。例如：{example}",
+  "checks.phoneLong": "位數過多。例如：{example}",
+  "checks.phoneInvalid": "不是有效的電話號碼。例如：{example}"
 }

@@ -73,6 +73,19 @@
     "timeSkipped": "That time does not exist on this day because the clocks change.",
     "alreadyCheckedOut": "This appointment is already checked out."
   },
+  "checks": {
+    "required": "Fill this in.",
+    "email": "Enter a full email address, like name@example.com.",
+    "tooShort": "Use at least {min} characters.",
+    "min": "Must be {min} or more.",
+    "max": "Must be {max} or less.",
+    "number": "Check this number.",
+    "spacesRemoved": "Extra spaces removed.",
+    "passwordSpace": "This password starts or ends with a space.",
+    "phoneShort": "Too few digits. Example: {example}",
+    "phoneLong": "Too many digits. Example: {example}",
+    "phoneInvalid": "Not a valid phone number. Example: {example}"
+  },
   "auth": {
     "signInTitle": "Sign in to manage your business",
     "emailOrPhone": "Email or phone number",

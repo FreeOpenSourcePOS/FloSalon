@@ -196,5 +196,16 @@
   "appointments.status.no_show": "نہیں آئے",
   "errors.slotTaken": "اس وقت اس شخص کی پہلے سے ایک اپائنٹمنٹ ہے۔",
   "errors.timeSkipped": "گھڑی کا وقت بدلنے کی وجہ سے اس دن یہ وقت موجود نہیں۔",
-  "errors.alreadyCheckedOut": "اس اپائنٹمنٹ کا ٹکٹ پہلے ہی بن چکا ہے۔"
+  "errors.alreadyCheckedOut": "اس اپائنٹمنٹ کا ٹکٹ پہلے ہی بن چکا ہے۔",
+  "checks.required": "اسے پُر کریں۔",
+  "checks.email": "مکمل ای میل پتہ لکھیں، جیسے name@example.com۔",
+  "checks.tooShort": "کم از کم {min} حروف استعمال کریں۔",
+  "checks.min": "{min} یا اس سے زیادہ ہونا چاہیے۔",
+  "checks.max": "{max} یا اس سے کم ہونا چاہیے۔",
+  "checks.number": "یہ عدد چیک کریں۔",
+  "checks.spacesRemoved": "اضافی خالی جگہیں ہٹا دی گئیں۔",
+  "checks.passwordSpace": "اس پاس ورڈ کے شروع یا آخر میں خالی جگہ ہے۔",
+  "checks.phoneShort": "ہندسے کم ہیں۔ مثال: {example}",
+  "checks.phoneLong": "ہندسے زیادہ ہیں۔ مثال: {example}",
+  "checks.phoneInvalid": "یہ فون نمبر درست نہیں ہے۔ مثال: {example}"
 }

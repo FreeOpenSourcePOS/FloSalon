@@ -196,5 +196,16 @@
   "appointments.status.no_show": "आले नाहीत",
   "errors.slotTaken": "या व्यक्तीची त्या वेळी आधीच अपॉइंटमेंट आहे.",
   "errors.timeSkipped": "घड्याळाची वेळ बदलल्यामुळे या दिवशी ती वेळ नाही.",
-  "errors.alreadyCheckedOut": "या अपॉइंटमेंटचे तिकीट आधीच तयार झाले आहे."
+  "errors.alreadyCheckedOut": "या अपॉइंटमेंटचे तिकीट आधीच तयार झाले आहे.",
+  "checks.required": "हे भरा.",
+  "checks.email": "पूर्ण ईमेल पत्ता लिहा, जसे name@example.com.",
+  "checks.tooShort": "किमान {min} अक्षरे वापरा.",
+  "checks.min": "{min} किंवा त्यापेक्षा जास्त असावे.",
+  "checks.max": "{max} किंवा त्यापेक्षा कमी असावे.",
+  "checks.number": "ही संख्या तपासा.",
+  "checks.spacesRemoved": "जास्तीच्या मोकळ्या जागा काढल्या.",
+  "checks.passwordSpace": "या पासवर्डच्या सुरुवातीला किंवा शेवटी मोकळी जागा आहे.",
+  "checks.phoneShort": "अंक कमी आहेत. उदाहरण: {example}",
+  "checks.phoneLong": "अंक जास्त आहेत. उदाहरण: {example}",
+  "checks.phoneInvalid": "हा फोन नंबर बरोबर नाही. उदाहरण: {example}"
 }

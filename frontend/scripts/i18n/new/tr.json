@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Gelmedi",
   "errors.slotTaken": "Bu kişinin o saatte zaten bir randevusu var.",
   "errors.timeSkipped": "Saatler değiştiği için bu gün o saat yok.",
-  "errors.alreadyCheckedOut": "Bu randevu için zaten fiş oluşturuldu."
+  "errors.alreadyCheckedOut": "Bu randevu için zaten fiş oluşturuldu.",
+  "checks.required": "Bu alanı doldurun.",
+  "checks.email": "Tam bir e-posta adresi girin, örneğin name@example.com.",
+  "checks.tooShort": "En az {min} karakter kullanın.",
+  "checks.min": "{min} veya daha fazla olmalı.",
+  "checks.max": "{max} veya daha az olmalı.",
+  "checks.number": "Bu sayıyı kontrol edin.",
+  "checks.spacesRemoved": "Fazla boşluklar silindi.",
+  "checks.passwordSpace": "Bu parola boşlukla başlıyor veya bitiyor.",
+  "checks.phoneShort": "Eksik rakam var. Örnek: {example}",
+  "checks.phoneLong": "Fazla rakam var. Örnek: {example}",
+  "checks.phoneInvalid": "Geçerli bir telefon numarası değil. Örnek: {example}"
 }

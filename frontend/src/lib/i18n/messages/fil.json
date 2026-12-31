@@ -73,6 +73,19 @@
     "timeSkipped": "Walang ganoong oras sa araw na ito dahil sa pagbabago ng orasan.",
     "alreadyCheckedOut": "May ticket na ang appointment na ito."
   },
+  "checks": {
+    "required": "Punan ito.",
+    "email": "Ilagay ang buong email address, tulad ng name@example.com.",
+    "tooShort": "Gumamit ng hindi bababa sa {min} character.",
+    "min": "Dapat ay {min} o higit pa.",
+    "max": "Dapat ay {max} o mas mababa.",
+    "number": "Pakisuri ang numerong ito.",
+    "spacesRemoved": "Inalis ang mga sobrang espasyo.",
+    "passwordSpace": "Nagsisimula o nagtatapos sa espasyo ang password na ito.",
+    "phoneShort": "Kulang ang mga digit. Halimbawa: {example}",
+    "phoneLong": "Sobra ang mga digit. Halimbawa: {example}",
+    "phoneInvalid": "Hindi wastong numero ng telepono. Halimbawa: {example}"
+  },
   "auth": {
     "signInTitle": "Mag-sign In",
     "emailOrPhone": "Email o numero ng telepono",

@@ -73,6 +73,19 @@
     "timeSkipped": "Wakati huo haupo siku hii kwa sababu saa zinabadilishwa.",
     "alreadyCheckedOut": "Miadi hii tayari ina tiketi."
   },
+  "checks": {
+    "required": "Jaza hapa.",
+    "email": "Weka barua pepe kamili, kama name@example.com.",
+    "tooShort": "Tumia angalau herufi {min}.",
+    "min": "Lazima iwe {min} au zaidi.",
+    "max": "Lazima iwe {max} au chini.",
+    "number": "Angalia nambari hii.",
+    "spacesRemoved": "Nafasi za ziada zimeondolewa.",
+    "passwordSpace": "Nenosiri hili linaanza au kuishia na nafasi.",
+    "phoneShort": "Tarakimu hazitoshi. Mfano: {example}",
+    "phoneLong": "Tarakimu ni nyingi mno. Mfano: {example}",
+    "phoneInvalid": "Nambari ya simu si sahihi. Mfano: {example}"
+  },
   "auth": {
     "signInTitle": "Ingia ili kusimamia biashara yako",
     "emailOrPhone": "Barua pepe au nambari ya simu",

@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Bai zo ba",
   "errors.slotTaken": "Wannan mutum yana da wani alƙawari a wannan lokacin.",
   "errors.timeSkipped": "Babu wannan lokacin a wannan rana saboda sauyin agogo.",
-  "errors.alreadyCheckedOut": "An riga an yi wa wannan alƙawari tikiti."
+  "errors.alreadyCheckedOut": "An riga an yi wa wannan alƙawari tikiti.",
+  "checks.required": "Cika wannan.",
+  "checks.email": "Shigar da cikakken adireshin imel, kamar name@example.com.",
+  "checks.tooShort": "Yi amfani da aƙalla haruffa {min}.",
+  "checks.min": "Dole ya kai {min} ko fiye.",
+  "checks.max": "Dole ya zama {max} ko ƙasa da haka.",
+  "checks.number": "Duba wannan lambar.",
+  "checks.spacesRemoved": "An cire ƙarin sarari.",
+  "checks.passwordSpace": "Wannan kalmar sirri tana farawa ko ƙarewa da sarari.",
+  "checks.phoneShort": "Lambobin sun yi kaɗan. Misali: {example}",
+  "checks.phoneLong": "Lambobin sun yi yawa. Misali: {example}",
+  "checks.phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}"
 }

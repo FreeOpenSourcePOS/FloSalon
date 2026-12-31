@@ -73,6 +73,19 @@
     "timeSkipped": "Saatler değiştiği için bu gün o saat yok.",
     "alreadyCheckedOut": "Bu randevu için zaten fiş oluşturuldu."
   },
+  "checks": {
+    "required": "Bu alanı doldurun.",
+    "email": "Tam bir e-posta adresi girin, örneğin name@example.com.",
+    "tooShort": "En az {min} karakter kullanın.",
+    "min": "{min} veya daha fazla olmalı.",
+    "max": "{max} veya daha az olmalı.",
+    "number": "Bu sayıyı kontrol edin.",
+    "spacesRemoved": "Fazla boşluklar silindi.",
+    "passwordSpace": "Bu parola boşlukla başlıyor veya bitiyor.",
+    "phoneShort": "Eksik rakam var. Örnek: {example}",
+    "phoneLong": "Fazla rakam var. Örnek: {example}",
+    "phoneInvalid": "Geçerli bir telefon numarası değil. Örnek: {example}"
+  },
   "auth": {
     "signInTitle": "Giriş Yap",
     "emailOrPhone": "E-posta veya telefon numarası",

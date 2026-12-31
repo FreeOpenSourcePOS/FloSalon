@@ -196,5 +196,16 @@
   "appointments.status.no_show": "未到",
   "errors.slotTaken": "此人在该时段已有预约。",
   "errors.timeSkipped": "因时钟调整，这一天没有这个时间。",
-  "errors.alreadyCheckedOut": "此预约已开小票。"
+  "errors.alreadyCheckedOut": "此预约已开小票。",
+  "checks.required": "请填写此项。",
+  "checks.email": "请输入完整的邮箱地址，例如 name@example.com。",
+  "checks.tooShort": "请至少使用 {min} 个字符。",
+  "checks.min": "必须大于或等于 {min}。",
+  "checks.max": "必须小于或等于 {max}。",
+  "checks.number": "请检查这个数字。",
+  "checks.spacesRemoved": "已删除多余的空格。",
+  "checks.passwordSpace": "此密码的开头或结尾有空格。",
+  "checks.phoneShort": "位数不足。例如：{example}",
+  "checks.phoneLong": "位数过多。例如：{example}",
+  "checks.phoneInvalid": "不是有效的电话号码。例如：{example}"
 }

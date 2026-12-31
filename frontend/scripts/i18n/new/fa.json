@@ -196,5 +196,16 @@
   "appointments.status.no_show": "نیامد",
   "errors.slotTaken": "این شخص در آن ساعت نوبت دیگری دارد.",
   "errors.timeSkipped": "به دلیل تغییر ساعت، این زمان در این روز وجود ندارد.",
-  "errors.alreadyCheckedOut": "برای این نوبت قبلاً قبض صادر شده است."
+  "errors.alreadyCheckedOut": "برای این نوبت قبلاً قبض صادر شده است.",
+  "checks.required": "این قسمت را پر کنید.",
+  "checks.email": "نشانی ایمیل کامل را وارد کنید، مانند name@example.com.",
+  "checks.tooShort": "دست‌کم {min} نویسه به کار ببرید.",
+  "checks.min": "باید {min} یا بیشتر باشد.",
+  "checks.max": "باید {max} یا کمتر باشد.",
+  "checks.number": "این عدد را بررسی کنید.",
+  "checks.spacesRemoved": "فاصله‌های اضافی حذف شد.",
+  "checks.passwordSpace": "این گذرواژه با فاصله شروع یا تمام می‌شود.",
+  "checks.phoneShort": "تعداد رقم‌ها کم است. نمونه: {example}",
+  "checks.phoneLong": "تعداد رقم‌ها زیاد است. نمونه: {example}",
+  "checks.phoneInvalid": "شماره تلفن معتبر نیست. نمونه: {example}"
 }

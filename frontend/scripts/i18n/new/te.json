@@ -196,5 +196,16 @@
   "appointments.status.no_show": "రాలేదు",
   "errors.slotTaken": "ఆ సమయంలో ఈ వ్యక్తికి ఇప్పటికే అపాయింట్‌మెంట్ ఉంది.",
   "errors.timeSkipped": "గడియారం మార్పు వల్ల ఈ రోజు ఆ సమయం ఉండదు.",
-  "errors.alreadyCheckedOut": "ఈ అపాయింట్‌మెంట్‌కు ఇప్పటికే టికెట్ ఉంది."
+  "errors.alreadyCheckedOut": "ఈ అపాయింట్‌మెంట్‌కు ఇప్పటికే టికెట్ ఉంది.",
+  "checks.required": "దీన్ని పూరించండి.",
+  "checks.email": "పూర్తి ఇమెయిల్ చిరునామా రాయండి, ఉదా. name@example.com.",
+  "checks.tooShort": "కనీసం {min} అక్షరాలు వాడండి.",
+  "checks.min": "{min} లేదా అంతకంటే ఎక్కువ ఉండాలి.",
+  "checks.max": "{max} లేదా అంతకంటే తక్కువ ఉండాలి.",
+  "checks.number": "ఈ సంఖ్యను సరిచూడండి.",
+  "checks.spacesRemoved": "అదనపు ఖాళీలు తీసివేయబడ్డాయి.",
+  "checks.passwordSpace": "ఈ పాస్‌వర్డ్ మొదట్లో లేదా చివర్లో ఖాళీ ఉంది.",
+  "checks.phoneShort": "అంకెలు తక్కువగా ఉన్నాయి. ఉదాహరణ: {example}",
+  "checks.phoneLong": "అంకెలు ఎక్కువగా ఉన్నాయి. ఉదాహరణ: {example}",
+  "checks.phoneInvalid": "ఇది సరైన ఫోన్ నంబర్ కాదు. ఉదాహరణ: {example}"
 }

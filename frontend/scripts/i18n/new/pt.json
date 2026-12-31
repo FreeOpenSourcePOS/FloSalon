@@ -197,5 +197,16 @@
   "appointments.status.no_show": "Não compareceu",
   "errors.slotTaken": "Esta pessoa já tem um agendamento nesse horário.",
   "errors.timeSkipped": "Esse horário não existe neste dia por causa da mudança de hora.",
-  "errors.alreadyCheckedOut": "Este agendamento já tem um ticket."
+  "errors.alreadyCheckedOut": "Este agendamento já tem um ticket.",
+  "checks.required": "Preencha este campo.",
+  "checks.email": "Digite um e-mail completo, como name@example.com.",
+  "checks.tooShort": "Use pelo menos {min} caracteres.",
+  "checks.min": "Deve ser {min} ou mais.",
+  "checks.max": "Deve ser {max} ou menos.",
+  "checks.number": "Verifique este número.",
+  "checks.spacesRemoved": "Espaços extras removidos.",
+  "checks.passwordSpace": "Esta senha começa ou termina com um espaço.",
+  "checks.phoneShort": "Faltam dígitos. Exemplo: {example}",
+  "checks.phoneLong": "Há dígitos demais. Exemplo: {example}",
+  "checks.phoneInvalid": "Número de telefone inválido. Exemplo: {example}"
 }

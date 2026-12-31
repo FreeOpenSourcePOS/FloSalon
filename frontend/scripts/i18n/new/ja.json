@@ -196,5 +196,16 @@
   "appointments.status.no_show": "無断キャンセル",
   "errors.slotTaken": "この担当者にはその時刻に別の予約があります。",
   "errors.timeSkipped": "時計の切り替えのため、この日にその時刻はありません。",
-  "errors.alreadyCheckedOut": "この予約はすでに伝票になっています。"
+  "errors.alreadyCheckedOut": "この予約はすでに伝票になっています。",
+  "checks.required": "入力してください。",
+  "checks.email": "name@example.com のように、メールアドレスをすべて入力してください。",
+  "checks.tooShort": "{min}文字以上にしてください。",
+  "checks.min": "{min}以上にしてください。",
+  "checks.max": "{max}以下にしてください。",
+  "checks.number": "この数値を確認してください。",
+  "checks.spacesRemoved": "余分なスペースを削除しました。",
+  "checks.passwordSpace": "このパスワードは先頭または末尾にスペースがあります。",
+  "checks.phoneShort": "桁数が足りません。例：{example}",
+  "checks.phoneLong": "桁数が多すぎます。例：{example}",
+  "checks.phoneInvalid": "有効な電話番号ではありません。例：{example}"
 }

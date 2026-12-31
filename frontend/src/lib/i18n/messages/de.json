@@ -73,6 +73,19 @@
     "timeSkipped": "Diese Uhrzeit gibt es an diesem Tag wegen der Zeitumstellung nicht.",
     "alreadyCheckedOut": "Für diesen Termin gibt es bereits ein Ticket."
   },
+  "checks": {
+    "required": "Bitte ausfüllen.",
+    "email": "Vollständige E-Mail-Adresse eingeben, z. B. name@example.com.",
+    "tooShort": "Mindestens {min} Zeichen verwenden.",
+    "min": "Muss mindestens {min} sein.",
+    "max": "Darf höchstens {max} sein.",
+    "number": "Bitte diese Zahl prüfen.",
+    "spacesRemoved": "Überflüssige Leerzeichen entfernt.",
+    "passwordSpace": "Dieses Passwort beginnt oder endet mit einem Leerzeichen.",
+    "phoneShort": "Zu wenige Ziffern. Beispiel: {example}",
+    "phoneLong": "Zu viele Ziffern. Beispiel: {example}",
+    "phoneInvalid": "Keine gültige Telefonnummer. Beispiel: {example}"
+  },
   "auth": {
     "signInTitle": "Melden Sie sich an, um Ihr Geschäft zu verwalten",
     "emailOrPhone": "E-Mail oder Telefonnummer",
