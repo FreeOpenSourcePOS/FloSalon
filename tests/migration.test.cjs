@@ -72,3 +72,32 @@ test('a v2 database gets the appointment book and keeps its tickets', () => {
   }
   db.closeDatabase();
 });
+
+test('a v4 database gets the recovery and terms columns', () => {
+  db.initDatabase();
+  let live = db.getDatabase();
+  const toV4 = () => live.exec(`ALTER TABLE users DROP COLUMN recovery_pin_hash; ALTER TABLE users DROP COLUMN terms_accepted_at;
+    ALTER TABLE users DROP COLUMN terms_version; UPDATE settings SET value = '4' WHERE key = 'schema_version';`);
+  // As an older version left a database nobody had signed up on.
+  const addSeed = () => live.exec(`INSERT OR IGNORE INTO categories (id, name) VALUES ('cat-1', 'Hair');
+    INSERT OR IGNORE INTO products (id, category_id, name) VALUES ('prod-1', 'cat-1', 'Haircut');`);
+  const count = (table) => live.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+  const restart = () => { db.closeDatabase(); db.initDatabase(); live = db.getDatabase(); };
+  // The earlier tests left their users behind.
+  live.exec('DELETE FROM users; DELETE FROM products; DELETE FROM categories;');
+
+  addSeed();
+  toV4();
+  restart();
+  assert.deepEqual([count('products'), count('categories')], [0, 0]);
+
+  addSeed();
+  live.exec("INSERT INTO users (id, name, email, password, role) VALUES ('u4', 'Owner', 'v4@example.com', 'hash', 'owner')");
+  toV4();
+  restart();
+  assert.equal(db.getSettingValue('schema_version'), String(db.SCHEMA_VERSION));
+  assert.deepEqual([count('products'), count('categories')], [1, 1]);
+  const owner = live.prepare("SELECT * FROM users WHERE id = 'u4'").get();
+  assert.deepEqual([owner.recovery_pin_hash, owner.terms_accepted_at, owner.terms_version], [null, null, null]);
+  db.closeDatabase();
+});

@@ -1,5 +1,13 @@
 {
   "common.loading": "common.loading",
+  "setup.modeRestore": "settings.restoreFromFile",
+  "setup.confirmPassword": "setup.confirmPassword",
+  "setup.passwordMismatch": "setup.passwordsMismatch",
+  "setup.dataDemo": "setup.demoLabel",
+  "setup.dataEmpty": "setup.emptyLabel",
+  "recovery.newPassword": "auth.recoverNewPasswordLabel",
+  "recovery.confirmNewPassword": "auth.recoverConfirmPasswordLabel",
+  "recovery.back": "auth.recoverBackToLogin",
   "common.save": "common.save",
   "common.saved": "audit.verb.saved",
   "common.saveFailed": "common.saveFailed",
