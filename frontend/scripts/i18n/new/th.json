@@ -24,6 +24,7 @@
   "receipt.thanks": "ขอบคุณ!",
   "receipt.plainWarning": "พิมพ์หน้านี้เป็นข้อความธรรมดา เพราะไม่สามารถวาดเป็นภาพได้",
   "common.loadFailed": "โหลดข้อมูลไม่ได้ โปรดลองอีกครั้ง",
+  "common.notLive": "ไม่ได้อัปเดตสด",
   "common.countryCode": "รหัสประเทศ",
   "common.stateCode": "รหัสรัฐ",
   "common.service": "บริการ",

@@ -26,7 +26,8 @@
     "minutes": "minti {count}",
     "service": "Aiki",
     "retail": "Kayan sayarwa",
-    "clear": "Share"
+    "clear": "Share",
+    "notLive": "Ba kai tsaye ba"
   },
   "nav": {
     "pos": "POS",

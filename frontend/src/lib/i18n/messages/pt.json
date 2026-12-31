@@ -26,7 +26,8 @@
     "minutes": "{count} min.",
     "service": "Serviço",
     "retail": "Produto de venda",
-    "clear": "Limpar"
+    "clear": "Limpar",
+    "notLive": "Sem atualização ao vivo"
   },
   "nav": {
     "pos": "PDV",

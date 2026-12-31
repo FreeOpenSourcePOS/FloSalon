@@ -24,6 +24,7 @@
   "receipt.thanks": "سپاسگزاریم!",
   "receipt.plainWarning": "صفحه به‌صورت متن ساده چاپ شد، چون رسم آن به‌صورت تصویر ممکن نبود.",
   "common.loadFailed": "بارگیری داده‌ها ممکن نشد. دوباره تلاش کنید.",
+  "common.notLive": "زنده نیست",
   "common.countryCode": "کد کشور",
   "common.stateCode": "کد ایالت",
   "common.service": "خدمت",

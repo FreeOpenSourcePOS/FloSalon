@@ -26,7 +26,8 @@
     "minutes": "{count} நிமி",
     "service": "சேவை",
     "retail": "சில்லறைப் பொருள்",
-    "clear": "அழி"
+    "clear": "அழி",
+    "notLive": "நேரலையில் இல்லை"
   },
   "nav": {
     "pos": "POS",

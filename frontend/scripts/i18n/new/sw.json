@@ -24,6 +24,7 @@
   "receipt.thanks": "Asante!",
   "receipt.plainWarning": "Ukurasa ulichapishwa kama maandishi ya kawaida kwa sababu haukuweza kuchorwa kama picha.",
   "common.loadFailed": "Data haikuweza kupakiwa. Jaribu tena.",
+  "common.notLive": "Si moja kwa moja",
   "common.countryCode": "Msimbo wa nchi",
   "common.stateCode": "Msimbo wa jimbo",
   "common.service": "Huduma",

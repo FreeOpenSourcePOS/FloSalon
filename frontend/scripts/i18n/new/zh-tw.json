@@ -24,6 +24,7 @@
   "receipt.thanks": "謝謝惠顧！",
   "receipt.plainWarning": "無法將頁面繪製為圖像，因此已以純文字列印。",
   "common.loadFailed": "無法載入資料，請再試一次。",
+  "common.notLive": "非即時",
   "common.countryCode": "國家/地區代碼",
   "common.stateCode": "邦代碼",
   "common.service": "服務",

@@ -24,6 +24,7 @@
   "receipt.thanks": "Спасибо!",
   "receipt.plainWarning": "Страница напечатана простым текстом, так как её не удалось отрисовать как изображение.",
   "common.loadFailed": "Не удалось загрузить данные. Повторите попытку.",
+  "common.notLive": "Нет обновления в реальном времени",
   "common.countryCode": "Код страны",
   "common.stateCode": "Код штата",
   "common.service": "Услуга",

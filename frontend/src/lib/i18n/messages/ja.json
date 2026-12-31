@@ -26,7 +26,8 @@
     "minutes": "{count} 分",
     "service": "施術",
     "retail": "店販商品",
-    "clear": "クリア"
+    "clear": "クリア",
+    "notLive": "ライブ更新停止中"
   },
   "nav": {
     "pos": "POS",

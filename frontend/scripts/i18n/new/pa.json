@@ -24,6 +24,7 @@
   "receipt.thanks": "ਧੰਨਵਾਦ!",
   "receipt.plainWarning": "ਪੰਨਾ ਚਿੱਤਰ ਵਜੋਂ ਨਹੀਂ ਬਣ ਸਕਿਆ, ਇਸ ਲਈ ਇਹ ਸਾਦੇ ਟੈਕਸਟ ਵਿੱਚ ਛਾਪਿਆ ਗਿਆ।",
   "common.loadFailed": "ਡਾਟਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "common.notLive": "ਲਾਈਵ ਨਹੀਂ",
   "common.countryCode": "ਦੇਸ਼ ਕੋਡ",
   "common.stateCode": "ਰਾਜ ਕੋਡ",
   "common.service": "ਸੇਵਾ",

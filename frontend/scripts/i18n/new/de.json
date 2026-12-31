@@ -24,6 +24,7 @@
   "receipt.thanks": "Vielen Dank!",
   "receipt.plainWarning": "Die Seite wurde als einfacher Text gedruckt, weil sie nicht als Bild erstellt werden konnte.",
   "common.loadFailed": "Die Daten konnten nicht geladen werden. Versuchen Sie es erneut.",
+  "common.notLive": "Nicht live",
   "common.countryCode": "Ländervorwahl",
   "common.stateCode": "Bundesstaat-Code",
   "common.service": "Dienstleistung",

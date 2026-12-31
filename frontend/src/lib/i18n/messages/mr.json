@@ -26,7 +26,8 @@
     "minutes": "{count} मिनिटे",
     "service": "सेवा",
     "retail": "विक्री उत्पादन",
-    "clear": "पुसा"
+    "clear": "पुसा",
+    "notLive": "लाइव्ह नाही"
   },
   "nav": {
     "pos": "POS",

@@ -24,6 +24,7 @@
   "receipt.thanks": "धन्यवाद!",
   "receipt.plainWarning": "पृष्ठलाई चित्रका रूपमा बनाउन नसकिएकाले सादा पाठमा छापियो।",
   "common.loadFailed": "डाटा लोड गर्न सकिएन। फेरि प्रयास गर्नुहोस्।",
+  "common.notLive": "लाइभ छैन",
   "common.countryCode": "देश कोड",
   "common.stateCode": "राज्य कोड",
   "common.service": "सेवा",

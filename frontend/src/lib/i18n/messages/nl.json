@@ -26,7 +26,8 @@
     "minutes": "{count} min.",
     "service": "Behandeling",
     "retail": "Verkoopproduct",
-    "clear": "Wissen"
+    "clear": "Wissen",
+    "notLive": "Niet live"
   },
   "nav": {
     "pos": "POS",

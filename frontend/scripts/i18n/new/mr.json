@@ -24,6 +24,7 @@
   "receipt.thanks": "धन्यवाद!",
   "receipt.plainWarning": "पान चित्र म्हणून तयार करता आले नाही, म्हणून ते साध्या मजकुरात छापले.",
   "common.loadFailed": "डेटा लोड करता आला नाही. पुन्हा प्रयत्न करा.",
+  "common.notLive": "लाइव्ह नाही",
   "common.countryCode": "देश कोड",
   "common.stateCode": "राज्य कोड",
   "common.service": "सेवा",

@@ -26,7 +26,8 @@
     "minutes": "{count} menit",
     "service": "Layanan",
     "retail": "Barang eceran",
-    "clear": "Busak"
+    "clear": "Busak",
+    "notLive": "Ora langsung"
   },
   "nav": {
     "pos": "POS",

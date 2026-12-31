@@ -24,6 +24,7 @@
   "receipt.thanks": "Terima kasih!",
   "receipt.plainWarning": "Halaman dicetak sebagai teks biasa karena tidak dapat digambar sebagai gambar.",
   "common.loadFailed": "Data tidak dapat dimuat. Coba lagi.",
+  "common.notLive": "Tidak langsung",
   "common.countryCode": "Kode negara",
   "common.stateCode": "Kode negara bagian",
   "common.service": "Layanan",

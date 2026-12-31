@@ -26,7 +26,8 @@
     "minutes": "dk {count}",
     "service": "Huduma",
     "retail": "Bidhaa ya rejareja",
-    "clear": "Futa"
+    "clear": "Futa",
+    "notLive": "Si moja kwa moja"
   },
   "nav": {
     "pos": "POS",

@@ -24,6 +24,7 @@
   "receipt.thanks": "Merci !",
   "receipt.plainWarning": "La page a été imprimée en texte simple, car elle n’a pas pu être dessinée en image.",
   "common.loadFailed": "Impossible de charger les données. Réessayez.",
+  "common.notLive": "Pas en direct",
   "common.countryCode": "Indicatif du pays",
   "common.stateCode": "Code de l’État",
   "common.service": "Prestation",

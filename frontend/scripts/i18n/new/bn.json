@@ -24,6 +24,7 @@
   "receipt.thanks": "ধন্যবাদ!",
   "receipt.plainWarning": "পাতাটি ছবি হিসেবে আঁকা যায়নি, তাই সাধারণ লেখায় ছাপা হয়েছে।",
   "common.loadFailed": "ডেটা লোড করা যায়নি। আবার চেষ্টা করুন।",
+  "common.notLive": "লাইভ নয়",
   "common.countryCode": "দেশের কোড",
   "common.stateCode": "রাজ্য কোড",
   "common.service": "সেবা",

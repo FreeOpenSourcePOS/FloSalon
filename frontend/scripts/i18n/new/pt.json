@@ -24,6 +24,7 @@
   "receipt.thanks": "Obrigado!",
   "receipt.plainWarning": "A página foi impressa como texto simples porque não foi possível gerá-la como imagem.",
   "common.loadFailed": "Não foi possível carregar os dados. Tente novamente.",
+  "common.notLive": "Sem atualização ao vivo",
   "common.countryCode": "Código do país",
   "common.stateCode": "Código do estado",
   "common.service": "Serviço",

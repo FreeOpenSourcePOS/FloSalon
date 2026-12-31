@@ -26,7 +26,8 @@
     "minutes": "{count} min",
     "service": "Service",
     "retail": "Retail product",
-    "clear": "Clear"
+    "clear": "Clear",
+    "notLive": "Not live"
   },
   "nav": {
     "pos": "POS",

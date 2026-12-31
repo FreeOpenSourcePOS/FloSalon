@@ -24,6 +24,7 @@
   "receipt.thanks": "감사합니다!",
   "receipt.plainWarning": "페이지를 이미지로 그릴 수 없어 일반 텍스트로 인쇄했습니다.",
   "common.loadFailed": "데이터를 불러올 수 없습니다. 다시 시도하세요.",
+  "common.notLive": "실시간 아님",
   "common.countryCode": "국가 번호",
   "common.stateCode": "주 코드",
   "common.service": "시술",

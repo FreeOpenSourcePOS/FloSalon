@@ -24,6 +24,7 @@
   "receipt.thanks": "நன்றி!",
   "receipt.plainWarning": "பக்கத்தைப் படமாக வரைய முடியாததால், அது எளிய உரையாக அச்சிடப்பட்டது.",
   "common.loadFailed": "தரவை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.",
+  "common.notLive": "நேரலையில் இல்லை",
   "common.countryCode": "நாட்டுக் குறியீடு",
   "common.stateCode": "மாநிலக் குறியீடு",
   "common.service": "சேவை",

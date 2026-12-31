@@ -26,7 +26,8 @@
     "minutes": "{count} ਮਿੰਟ",
     "service": "ਸੇਵਾ",
     "retail": "ਵਿਕਰੀ ਉਤਪਾਦ",
-    "clear": "ਸਾਫ਼ ਕਰੋ"
+    "clear": "ਸਾਫ਼ ਕਰੋ",
+    "notLive": "ਲਾਈਵ ਨਹੀਂ"
   },
   "nav": {
     "pos": "POS",

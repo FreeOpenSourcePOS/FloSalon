@@ -24,6 +24,7 @@
   "receipt.thanks": "谢谢惠顾！",
   "receipt.plainWarning": "无法将页面绘制为图像，因此已按纯文本打印。",
   "common.loadFailed": "无法加载数据，请重试。",
+  "common.notLive": "非实时",
   "common.countryCode": "国家/地区代码",
   "common.stateCode": "邦代码",
   "common.service": "服务",
