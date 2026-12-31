@@ -92,7 +92,8 @@ export function registerRoutes(app: Express): void {
   for (const action of ['cancel', 'restore'] as const) {
     app.patch(`/api/orders/:orderId/items/:itemId/${action}`, requirePermission('orders.item.cancel'), (req, res) => {
       try {
-        res.json({ order: setItemCancelled(String(req.params.orderId), String(req.params.itemId), action === 'cancel') });
+        const userId = (req as AuthedRequest).user!.userId;
+        res.json({ order: setItemCancelled(String(req.params.orderId), String(req.params.itemId), action === 'cancel', userId) });
       } catch (error: any) {
         sendOrderError(res, error);
       }

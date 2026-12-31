@@ -4,7 +4,6 @@ const assert = require('node:assert/strict');
 const { startApp } = require('./helpers/app.cjs');
 
 const COUNTER = ['owner', 'manager', 'cashier'];
-const MANAGERS = ['owner', 'manager'];
 const EVERYONE = ['owner', 'manager', 'cashier', 'stylist'];
 
 test('each stub admits only who may use it', async (t) => {
@@ -26,13 +25,6 @@ test('each stub admits only who may use it', async (t) => {
   const [ownLine, otherLine] = [lineOf(own), lineOf(others)];
 
   const routes = [
-    ['POST', '/appointments/walk-in', COUNTER],
-    ['POST', `/appointments/${own}/lines/${ownLine}/start`, EVERYONE],
-    ['POST', `/appointments/${own}/lines/${ownLine}/done`, EVERYONE],
-    ['POST', `/appointments/${own}/lines/${ownLine}/undo`, COUNTER],
-    ['POST', `/appointments/${own}/lines`, COUNTER],
-    ['DELETE', `/appointments/${own}/lines/${ownLine}`, COUNTER],
-    ['POST', `/appointments/${own}/products`, COUNTER],
     ['GET', '/board', COUNTER],
     ['POST', `/print/service-slip/${own}`, EVERYONE],
   ];

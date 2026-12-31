@@ -1,9 +1,9 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, type AuthedRequest } from '../services/authorization';
-import { returnStock, recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
-import { releaseTicket } from '../services/appointments';
-import { createOrder } from '../services/orders';
+import { recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
+import { cancelTicket, createOrder, hasPayments, isPaid } from '../services/orders';
+import { followAdded, releaseTicket } from '../services/visit-ticket';
 import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
@@ -98,8 +98,11 @@ router.post('/:id/items', (req: Request, res: Response) => {
     }
     const { items, stylist_id } = req.body;
     const updated = withTxn(() => {
+      const { last } = db.prepare('SELECT COALESCE(MAX(id), 0) AS last FROM order_items').get() as { last: number };
       insertOrderItems(order.id, items, { customerId: order.customer_id, stylistId: stylist_id, isNewOrder: false });
-      return recalculateOrder(order.id);
+      const totalled = recalculateOrder(order.id);
+      followAdded(order.id, last, userOf(req));
+      return totalled;
     });
     res.json({ order: withItems(updated) });
   } catch (error: any) {
@@ -125,10 +128,11 @@ router.patch('/:id/status', (req: Request, res: Response) => {
       if (!hasPermission((req as AuthedRequest).user!.userId, 'orders.item.cancel')) {
         return res.status(403).json({ error: 'You do not have permission to cancel orders' });
       }
-      if (db.prepare("SELECT id FROM bills WHERE order_id = ? AND (payment_status = 'paid' OR paid_amount > 0)").get(order.id)) {
+      if (hasPayments(order.id)) {
         return res.status(409).json({ error: 'This order has payments and cannot be cancelled' });
       }
     }
+    if (status === 'in-service' && isPaid(order.id)) return res.status(409).json({ error: 'This order is paid' });
 
     const nowStr = now();
 
@@ -141,14 +145,10 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           db.prepare('UPDATE orders SET status = ?, completed_at = ?, updated_at = ? WHERE id = ?').run(status, nowStr, nowStr, req.params.id);
           db.prepare(`UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')`).run(nowStr, req.params.id);
           break;
-        case 'cancelled': {
-          // Items cancelled one by one have already gone back to stock.
-          const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(req.params.id) as any[];
-          for (const item of items) returnStock(item.product_id, item.quantity);
-          db.prepare('UPDATE orders SET status = ?, cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?').run(status, nowStr, reason ?? null, nowStr, req.params.id);
-          releaseTicket(req.params.id, nowStr);
+        case 'cancelled':
+          cancelTicket(order.id, reason ?? null, nowStr);
+          releaseTicket(order.id);
           break;
-        }
       }
 
       const updatedOrder = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id) as any;

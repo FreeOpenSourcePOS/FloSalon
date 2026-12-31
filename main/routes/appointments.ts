@@ -12,11 +12,11 @@ import { readRow } from '../services/visit-read';
 const router = Router();
 const manage = requirePermission('appointments.manage');
 
-const actorId = (req: Request) => (req as AuthedRequest).user!.userId;
+export const actorId = (req: Request) => (req as AuthedRequest).user!.userId;
 /** The person a request is limited to: stylists only reach their own appointments. */
-const limitedTo = (req: Request) => (hasPermission(actorId(req), 'appointments.manage') ? undefined : actorId(req));
+export const limitedTo = (req: Request) => (hasPermission(actorId(req), 'appointments.manage') ? undefined : actorId(req));
 
-const handle = (work: (req: Request) => unknown, status = 200) => (req: Request, res: Response): void => {
+export const handle = (work: (req: Request) => unknown, status = 200) => (req: Request, res: Response): void => {
   try {
     res.status(status).json(work(req));
   } catch (error: any) {

@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson } from '../db';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { sendOrderError, setItemCancelled } from '../services/order-totals';
+import { isPaid } from '../services/orders';
 import { canSeeOrder } from '../services/visibility';
 
 const router = Router();
@@ -20,6 +21,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
     // Restoring re-totals the order and needs a permission.
     if (item.status === 'cancelled') return res.status(409).json({ error: 'This item is cancelled. Restore it first.' });
 
+    if (isPaid(item.order_id)) return res.status(409).json({ error: 'This order is paid' });
+
     db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(status, now(), req.params.id);
 
     const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(item.order_id) as any;
@@ -34,7 +37,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
 for (const action of ['cancel', 'restore'] as const) {
   router.patch(`/:orderId/items/:itemId/${action}`, requirePermission('orders.item.cancel'), (req: Request, res: Response) => {
     try {
-      res.json({ order: setItemCancelled(req.params.orderId, req.params.itemId, action === 'cancel') });
+      const userId = (req as AuthedRequest).user!.userId;
+      res.json({ order: setItemCancelled(req.params.orderId, req.params.itemId, action === 'cancel', userId) });
     } catch (error: any) {
       sendOrderError(res, error);
     }

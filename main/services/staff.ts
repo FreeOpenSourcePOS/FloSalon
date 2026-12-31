@@ -90,7 +90,11 @@ export function applyMoves(moves: Move[], from: string, userId: string): void {
   const at = now();
   for (const { line, to } of moves) {
     db.prepare('UPDATE appointment_services SET staff_id = ?, requested = 0 WHERE id = ?').run(to, line.id);
-    if (line.order_item_id) db.prepare('UPDATE order_items SET performed_by_user_id = ?, updated_at = ? WHERE id = ?').run(to, at, line.order_item_id);
+    // A paid ticket stays as it was.
+    if (line.order_item_id) {
+      db.prepare(`UPDATE order_items SET performed_by_user_id = ?, updated_at = ? WHERE id = ?
+        AND order_id NOT IN (SELECT order_id FROM bills WHERE payment_status = 'paid')`).run(to, at, line.order_item_id);
+    }
     db.prepare(`INSERT INTO visit_events (id, appointment_id, at, user_id, type, data) VALUES (?, ?, ?, ?, 'staff_changed', ?)`)
       .run(randomUUID(), line.visit_id, at, userId, JSON.stringify({ line: line.id, from, to }));
   }
