@@ -25,7 +25,8 @@
     "stateCode": "Código de estado",
     "minutes": "{count} min.",
     "service": "Servicio",
-    "retail": "Producto de venta"
+    "retail": "Producto de venta",
+    "clear": "Borrar"
   },
   "nav": {
     "pos": "Punto de Venta",
@@ -104,7 +105,26 @@
     "topServices": "Servicios más vendidos hoy",
     "noSales": "Aún no hay ventas hoy",
     "staffPerformance": "Rendimiento del personal hoy",
-    "noStylists": "Aún no hay estilistas"
+    "noStylists": "Aún no hay estilistas",
+    "period": "Período del panel",
+    "day": "Día",
+    "month": "Mes",
+    "range": "Rango",
+    "selectDate": "Seleccionar fecha",
+    "selectMonth": "Seleccionar mes",
+    "openDatePicker": "Abrir selector de fecha",
+    "openMonthPicker": "Abrir selector de mes",
+    "periodStart": "Inicio del período",
+    "periodEnd": "Fin del período",
+    "sales": "Ventas",
+    "averageTicket": "Valor Prom. de Pedido",
+    "paymentMethods": "Métodos de Pago",
+    "viewAll": "Ver todos",
+    "topStaff": "Mejor Personal",
+    "noData": "Aún no hay suficientes datos",
+    "changeVsLastWeek": "{percent}% frente al mismo día de la semana pasada",
+    "newVsLastWeek": "Nuevo frente al mismo día de la semana pasada",
+    "sameAsLastWeek": "Sin cambios frente al mismo día de la semana pasada"
   },
   "customers": {
     "title": "Clientes",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} guardado. Se puede cobrar en caja.",
     "savedUnpaid": "El ticket {number} está guardado pero sin pagar. Cóbralo desde Tickets.",
     "checkoutFailed": "No se pudo completar el cobro",
-    "ticketComplete": "Pago completado"
+    "ticketComplete": "Pago completado",
+    "noPrinter": "Sin impresora"
   },
   "products": {
     "title": "Servicios y productos",

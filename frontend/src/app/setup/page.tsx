@@ -9,13 +9,13 @@ import { COUNTRIES, getCountryByCode } from '@/lib/countries';
 import { isPhoneOk } from '@/lib/phone';
 import { useAuthStore } from '@/store/auth';
 import { usePrefsStore } from '@/store/prefs';
-import { Brand } from '@/components/Brand';
+import { AuthScreen } from '@/components/AuthScreen';
 import { CurrencySelect } from '@/components/CurrencySelect';
+import { CountryPicker } from '@/components/CountryPicker';
 import { PhoneInput } from '@/components/PhoneInput';
-import { CountrySelect, LanguageSelect } from '@/components/RegionSelects';
+import { LanguageSelect } from '@/components/RegionSelects';
 import { TimeZoneSelect } from '@/components/TimeZoneSelect';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
@@ -66,47 +66,40 @@ export default function SetupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <Card className="w-full max-w-xl">
-        <CardContent className="pt-6">
-          <Brand />
-          <h1 className="text-lg font-semibold">{t('title')}</h1>
-          <p className="mb-6 text-sm text-[var(--muted-foreground)]">{t('subtitle')}</p>
-          <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-            <Field label={tr('language')} htmlFor="language">
-              <LanguageSelect id="language" value={language} onChange={(value) => void apply({ language: value })} />
-            </Field>
-            <Field label={tr('country')} htmlFor="country">
-              <CountrySelect id="country" value={form.country} onChange={changeCountry} />
-            </Field>
-            <Field label={tr('currency')} htmlFor="currency">
-              <CurrencySelect id="currency" value={form.currency} recommendedCurrency={getCountryByCode(form.country)?.currency} locale={language} onChange={(currency) => set({ currency })} />
-            </Field>
-            <Field label={tr('timezone')} htmlFor="timezone">
-              <TimeZoneSelect id="timezone" value={form.timezone} onChange={(timezone) => set({ timezone })} />
-            </Field>
-            <Field label={t('salonName')} htmlFor="business_name" className="sm:col-span-2">
-              <Input id="business_name" value={form.business_name} onChange={(e) => set({ business_name: e.target.value })} required autoFocus />
-            </Field>
-            <Field label={t('yourName')} htmlFor="name">
-              <Input id="name" autoComplete="name" value={form.name} onChange={(e) => set({ name: e.target.value })} required />
-            </Field>
-            <Field label={t('phone')} htmlFor="phone">
-              <PhoneInput id="phone" value={form.phone} onChange={(phone) => set({ phone })} defaultCountry={form.country} />
-            </Field>
-            <Field label={t('email')} htmlFor="email">
-              <Input id="email" type="email" dir="ltr" autoComplete="email" value={form.email} onChange={(e) => set({ email: e.target.value })} required />
-            </Field>
-            <Field label={t('password')} htmlFor="password">
-              <Input id="password" type="password" autoComplete="new-password" value={form.password} onChange={(e) => set({ password: e.target.value })} required minLength={PASSWORD_MIN_LENGTH} />
-            </Field>
-            <p className="text-xs text-[var(--muted-foreground)] sm:col-span-2">{t('signInHint')}</p>
-            <Button type="submit" className="w-full sm:col-span-2" disabled={loading}>
-              {loading ? t('creating') : t('create')}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+    <AuthScreen title={t('title')} subtitle={t('subtitle')} className="max-w-2xl">
+      <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+        <Field label={tr('language')} htmlFor="language">
+          <LanguageSelect id="language" value={language} onChange={(value) => void apply({ language: value })} />
+        </Field>
+        <Field label={tr('country')} htmlFor="country">
+          <CountryPicker id="country" label={tr('country')} value={form.country} onChange={changeCountry} />
+        </Field>
+        <Field label={tr('currency')} htmlFor="currency">
+          <CurrencySelect id="currency" value={form.currency} recommendedCurrency={getCountryByCode(form.country)?.currency} locale={language} onChange={(currency) => set({ currency })} />
+        </Field>
+        <Field label={tr('timezone')} htmlFor="timezone">
+          <TimeZoneSelect id="timezone" value={form.timezone} onChange={(timezone) => set({ timezone })} />
+        </Field>
+        <Field label={t('salonName')} htmlFor="business_name" className="sm:col-span-2">
+          <Input id="business_name" value={form.business_name} onChange={(e) => set({ business_name: e.target.value })} required autoFocus />
+        </Field>
+        <Field label={t('yourName')} htmlFor="name">
+          <Input id="name" autoComplete="name" value={form.name} onChange={(e) => set({ name: e.target.value })} required />
+        </Field>
+        <Field label={t('phone')} htmlFor="phone">
+          <PhoneInput id="phone" value={form.phone} onChange={(phone) => set({ phone })} defaultCountry={form.country} />
+        </Field>
+        <Field label={t('email')} htmlFor="email">
+          <Input id="email" type="email" dir="ltr" autoComplete="email" value={form.email} onChange={(e) => set({ email: e.target.value })} required />
+        </Field>
+        <Field label={t('password')} htmlFor="password">
+          <Input id="password" type="password" autoComplete="new-password" value={form.password} onChange={(e) => set({ password: e.target.value })} required minLength={PASSWORD_MIN_LENGTH} />
+        </Field>
+        <p className="text-xs text-muted-foreground sm:col-span-2">{t('signInHint')}</p>
+        <Button type="submit" size="xl" className="w-full sm:col-span-2" disabled={loading}>
+          {loading ? t('creating') : t('create')}
+        </Button>
+      </form>
+    </AuthScreen>
   );
 }

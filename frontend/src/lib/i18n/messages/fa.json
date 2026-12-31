@@ -25,7 +25,8 @@
     "stateCode": "کد ایالت",
     "minutes": "{count} دقیقه",
     "service": "خدمت",
-    "retail": "کالای فروشی"
+    "retail": "کالای فروشی",
+    "clear": "پاک کردن"
   },
   "nav": {
     "pos": "صندوق فروش",
@@ -104,7 +105,26 @@
     "topServices": "خدمات برتر امروز",
     "noSales": "امروز هنوز فروشی انجام نشده است",
     "staffPerformance": "عملکرد کارکنان امروز",
-    "noStylists": "هنوز آرایشگری ثبت نشده است"
+    "noStylists": "هنوز آرایشگری ثبت نشده است",
+    "period": "دوره پیشخوان",
+    "day": "روز",
+    "month": "ماه",
+    "range": "بازه",
+    "selectDate": "تاریخ را برگزینید",
+    "selectMonth": "ماه را برگزینید",
+    "openDatePicker": "باز کردن انتخابگر تاریخ",
+    "openMonthPicker": "باز کردن انتخابگر ماه",
+    "periodStart": "شروع دوره",
+    "periodEnd": "پایان دوره",
+    "sales": "فروش‌ها",
+    "averageTicket": "میانگین ارزش سفارش",
+    "paymentMethods": "روش‌های پرداخت",
+    "viewAll": "دیدن همه",
+    "topStaff": "برترین کارکنان",
+    "noData": "هنوز داده کافی نیست",
+    "changeVsLastWeek": "{percent}٪ نسبت به همان روز هفته قبل",
+    "newVsLastWeek": "جدید نسبت به همان روز هفته قبل",
+    "sameAsLastWeek": "بدون تغییر نسبت به همان روز هفته قبل"
   },
   "customers": {
     "title": "مشتریان",
@@ -236,7 +256,8 @@
     "ticketSaved": "قبض {number} ذخیره شد. پرداخت را می‌توان در صندوق دریافت کرد.",
     "savedUnpaid": "قبض {number} ذخیره شده اما پرداخت نشده است. پرداخت را از بخش قبض‌ها دریافت کنید.",
     "checkoutFailed": "تسویه انجام نشد",
-    "ticketComplete": "پرداخت انجام شد"
+    "ticketComplete": "پرداخت انجام شد",
+    "noPrinter": "بدون چاپگر"
   },
   "products": {
     "title": "خدمات و کالاها",

@@ -25,7 +25,8 @@
     "stateCode": "ریاست کا کوڈ",
     "minutes": "{count} منٹ",
     "service": "خدمت",
-    "retail": "فروخت کی چیز"
+    "retail": "فروخت کی چیز",
+    "clear": "صاف کریں"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "آج کی مقبول خدمات",
     "noSales": "آج ابھی کوئی فروخت نہیں",
     "staffPerformance": "آج عملے کی کارکردگی",
-    "noStylists": "ابھی کوئی اسٹائلسٹ نہیں"
+    "noStylists": "ابھی کوئی اسٹائلسٹ نہیں",
+    "period": "ڈیش بورڈ کا مدت",
+    "day": "دن",
+    "month": "ماہ",
+    "range": "مدت",
+    "selectDate": "تاریخ منتخب کریں",
+    "selectMonth": "ماہ منتخب کریں",
+    "openDatePicker": "تاریخ کا انتخاب کریں",
+    "openMonthPicker": "ماہ کا انتخاب کریں",
+    "periodStart": "مدت کا آغاز",
+    "periodEnd": "مدت کا اختتام",
+    "sales": "فروخت",
+    "averageTicket": "اوسط آرڈر کی مالیت",
+    "paymentMethods": "ادائیگی کے طریقے",
+    "viewAll": "سب دیکھیں",
+    "topStaff": "نمایاں ملازمین",
+    "noData": "ابھی کافی ڈیٹا نہیں",
+    "changeVsLastWeek": "پچھلے ہفتے کے اِسی دن سے {percent}% تبدیلی",
+    "newVsLastWeek": "پچھلے ہفتے کے اِسی دن کے مقابلے میں نئے",
+    "sameAsLastWeek": "پچھلے ہفتے کے اِسی دن کے مقابلے میں کوئی تبدیلی نہیں"
   },
   "customers": {
     "title": "گاہک",
@@ -236,7 +256,8 @@
     "ticketSaved": "ٹکٹ {number} محفوظ ہو گیا۔ ادائیگی کاؤنٹر پر لی جا سکتی ہے۔",
     "savedUnpaid": "ٹکٹ {number} محفوظ ہے مگر ادا نہیں ہوا۔ ادائیگی ٹکٹ کے صفحے سے لیں۔",
     "checkoutFailed": "ادائیگی مکمل نہیں ہو سکی",
-    "ticketComplete": "ادائیگی مکمل"
+    "ticketComplete": "ادائیگی مکمل",
+    "noPrinter": "کوئی پرنٹر نہیں"
   },
   "products": {
     "title": "خدمات اور مصنوعات",

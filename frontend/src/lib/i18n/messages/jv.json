@@ -25,7 +25,8 @@
     "stateCode": "Kode negara bagian",
     "minutes": "{count} menit",
     "service": "Layanan",
-    "retail": "Barang eceran"
+    "retail": "Barang eceran",
+    "clear": "Busak"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Layanan paling laris dina iki",
     "noSales": "Durung ana dodolan dina iki",
     "staffPerformance": "Kinerja staf dina iki",
-    "noStylists": "Durung ana juru rias rambut"
+    "noStylists": "Durung ana juru rias rambut",
+    "period": "Periode dasbor",
+    "day": "Dina",
+    "month": "Sasi",
+    "range": "Rentang",
+    "selectDate": "Pilih tanggal",
+    "selectMonth": "Pilih sasi",
+    "openDatePicker": "Bukak pamilih tanggal",
+    "openMonthPicker": "Bukak pamilih sasi",
+    "periodStart": "Wiwitan periode",
+    "periodEnd": "Pungkasan periode",
+    "sales": "Dodolan",
+    "averageTicket": "Rata-rata Biji Pesenan",
+    "paymentMethods": "Cara Mbayar",
+    "viewAll": "Deleng kabeh",
+    "topStaff": "Staf Paling dhuwur",
+    "noData": "Data durung cukup",
+    "changeVsLastWeek": "{percent}% dibandhingake dina sing padha minggu kepungkur",
+    "newVsLastWeek": "Anyar dibandhingake dina sing padha minggu kepungkur",
+    "sameAsLastWeek": "Ora ana owah-owahan dibandhingake dina sing padha minggu kepungkur"
   },
   "customers": {
     "title": "Pelanggan",
@@ -236,7 +256,8 @@
     "ticketSaved": "Tiket {number} disimpen. Pambayaran bisa ditampa ing kasir.",
     "savedUnpaid": "Tiket {number} disimpen nanging durung dibayar. Tampa pambayaran saka Tiket.",
     "checkoutFailed": "Checkout gagal",
-    "ticketComplete": "Pembayaran rampung"
+    "ticketComplete": "Pembayaran rampung",
+    "noPrinter": "ora ana Printer"
   },
   "products": {
     "title": "Layanan lan barang",

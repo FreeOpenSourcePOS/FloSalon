@@ -33,7 +33,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
   // Rendering a page the user is being sent away from would fire requests the API refuses.
   if (loading || redirect) {
     return (
-      <div className="flex h-screen items-center justify-center text-sm text-[var(--muted-foreground)]">
+      <div className="flex h-screen items-center justify-center text-sm text-muted-foreground">
         {t('loading')}
       </div>
     );

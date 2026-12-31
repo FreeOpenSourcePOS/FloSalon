@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { LifeBuoy, MessagesSquare } from 'lucide-react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
@@ -12,10 +13,12 @@ import { useAuthStore, useCan } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
 import { Badge, type Tone } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Section } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Check, Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 
 const CATEGORIES = ['general', 'bug', 'printer', 'account', 'tax', 'feature'] as const;
 const SEVERITIES = ['low', 'normal', 'high', 'urgent'] as const;
@@ -110,85 +113,82 @@ export default function SupportTab() {
   }
 
   return (
-    <div className="grid max-w-5xl items-start gap-4 lg:grid-cols-2">
-      <Card>
-        <CardContent className="pt-4">
-          <h2 className="mb-3 font-semibold">{t('raise')}</h2>
-          <form onSubmit={submit} className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <Field label={t('category')} htmlFor="ticket_category">
-                <Select id="ticket_category" value={form.category} onChange={(e) => set({ category: e.target.value })}>
-                  {CATEGORIES.map((key) => <option key={key} value={key}>{t(`categories.${key}`)}</option>)}
-                </Select>
-              </Field>
-              <Field label={t('urgency')} htmlFor="ticket_severity">
-                <Select id="ticket_severity" value={form.severity} onChange={(e) => set({ severity: e.target.value })}>
-                  {SEVERITIES.map((key) => <option key={key} value={key}>{t(`urgencies.${key}`)}</option>)}
-                </Select>
-              </Field>
-            </div>
-            <Field label={t('subject')} htmlFor="ticket_subject">
-              <Input id="ticket_subject" maxLength={255} value={form.subject} onChange={(e) => set({ subject: e.target.value })} required />
+    <div className="grid items-start gap-5 xl:grid-cols-[3fr_2fr]">
+      <Section icon={LifeBuoy} color="accent" title={t('raise')}>
+        <form onSubmit={submit} className="space-y-4 p-5">
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t('category')} htmlFor="ticket_category">
+              <Select id="ticket_category" value={form.category} onChange={(e) => set({ category: e.target.value })}>
+                {CATEGORIES.map((key) => <option key={key} value={key}>{t(`categories.${key}`)}</option>)}
+              </Select>
             </Field>
-            <Field label={t('message')} htmlFor="ticket_message">
-              <textarea
-                id="ticket_message"
-                rows={5}
-                maxLength={20000}
-                value={form.message}
-                onChange={(e) => set({ message: e.target.value })}
-                required
-                className="w-full rounded-md border border-[var(--input)] bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--ring)]"
-              />
+            <Field label={t('urgency')} htmlFor="ticket_severity">
+              <Select id="ticket_severity" value={form.severity} onChange={(e) => set({ severity: e.target.value })}>
+                {SEVERITIES.map((key) => <option key={key} value={key}>{t(`urgencies.${key}`)}</option>)}
+              </Select>
             </Field>
-            <Field label={t('contactName')} htmlFor="ticket_name">
-              <Input id="ticket_name" value={contact.contact_name} onChange={(e) => setContact({ ...contact, contact_name: e.target.value })} />
-            </Field>
-            <Field label={tc('email')} htmlFor="ticket_email">
-              <Input id="ticket_email" type="email" dir="ltr" value={contact.contact_email} onChange={(e) => setContact({ ...contact, contact_email: e.target.value })} />
-            </Field>
-            <Field label={tc('phone')} htmlFor="ticket_phone">
-              <PhoneInput id="ticket_phone" value={contact.contact_phone} onChange={(contact_phone) => setContact((current) => ({ ...current, contact_phone }))} defaultCountry={country} />
-            </Field>
-            <div>
-              <Check id="ticket_diagnostics" label={t('diagnostics')} checked={form.include_diagnostics} onChange={(include_diagnostics) => set({ include_diagnostics })} />
-              <p className="mt-1 text-xs text-[var(--muted-foreground)]">{t('diagnosticsHint')}</p>
-            </div>
-            <div className="space-y-2 rounded-md bg-[var(--secondary)] p-3 text-sm">
-              <p>{t('disclosure')}</p>
-              <p>{t('disclosureFirst')}</p>
-            </div>
-            <Button type="submit" disabled={sending}>{sending ? t('submitting') : t('submit')}</Button>
-          </form>
-        </CardContent>
-      </Card>
+          </div>
+          <Field label={t('subject')} htmlFor="ticket_subject">
+            <Input id="ticket_subject" maxLength={255} value={form.subject} onChange={(e) => set({ subject: e.target.value })} required />
+          </Field>
+          <Field label={t('message')} htmlFor="ticket_message">
+            <Textarea
+              id="ticket_message"
+              rows={5}
+              maxLength={20000}
+              value={form.message}
+              onChange={(e) => set({ message: e.target.value })}
+              required
+            />
+          </Field>
+          <Field label={t('contactName')} htmlFor="ticket_name">
+            <Input id="ticket_name" value={contact.contact_name} onChange={(e) => setContact({ ...contact, contact_name: e.target.value })} />
+          </Field>
+          <Field label={tc('email')} htmlFor="ticket_email">
+            <Input id="ticket_email" type="email" dir="ltr" value={contact.contact_email} onChange={(e) => setContact({ ...contact, contact_email: e.target.value })} />
+          </Field>
+          <Field label={tc('phone')} htmlFor="ticket_phone">
+            <PhoneInput id="ticket_phone" value={contact.contact_phone} onChange={(contact_phone) => setContact((current) => ({ ...current, contact_phone }))} defaultCountry={country} />
+          </Field>
+          <div>
+            <Check id="ticket_diagnostics" label={t('diagnostics')} checked={form.include_diagnostics} onChange={(include_diagnostics) => set({ include_diagnostics })} />
+            <p className="mt-1 text-xs text-muted-foreground">{t('diagnosticsHint')}</p>
+          </div>
+          <div className="space-y-2 rounded-xl bg-secondary p-3.5 text-xs">
+            <p>{t('disclosure')}</p>
+            <p>{t('disclosureFirst')}</p>
+          </div>
+          <Button type="submit" disabled={sending}>{sending ? t('submitting') : t('submit')}</Button>
+        </form>
+      </Section>
 
       {canSeeTickets && (
-        <Card>
-          <CardContent className="space-y-3 pt-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-semibold">{t('earlier')}</h2>
-              {tickets.some((ticket) => ticket.status === 'failed' || ticket.status === 'pending') && (
-                <Button variant="outline" size="sm" onClick={retry}>{t('retry')}</Button>
-              )}
-            </div>
-            {tickets.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{t('none')}</p>}
+        <Section
+          icon={MessagesSquare}
+          color="blue"
+          title={t('earlier')}
+          action={tickets.some((ticket) => ticket.status === 'failed' || ticket.status === 'pending') && (
+            <Button variant="outline" size="sm" onClick={retry}>{t('retry')}</Button>
+          )}
+        >
+          {tickets.length === 0 && <EmptyState icon={MessagesSquare} text={t('none')} className="min-h-44" />}
+          <div className="divide-y divide-border">
             {tickets.map((ticket) => {
               const status = STATUS[ticket.status];
               return (
-                <div key={ticket.client_ticket_id} className="space-y-1 rounded-md border border-[var(--border)] p-3 text-sm">
+                <div key={ticket.client_ticket_id} className="space-y-1 px-5 py-3.5 text-sm">
                   <div className="flex items-start justify-between gap-2">
                     <span className="min-w-0 break-words font-medium">{ticket.subject}</span>
                     <Badge tone={status?.tone}>{status ? t(status.key) : ticket.status}</Badge>
                   </div>
-                  <div className="text-xs text-[var(--muted-foreground)]">{dateTime(ticket.created_at)}</div>
+                  <div className="text-xs text-muted-foreground">{dateTime(ticket.created_at)}</div>
                   {ticket.support_code && <div>{t('supportCode')}: <bdi className="select-all font-mono font-medium">{ticket.support_code}</bdi></div>}
-                  {ticket.status !== 'delivered' && ticket.last_error && <div className="text-xs text-[var(--destructive)]"><bdi>{ticket.last_error}</bdi></div>}
+                  {ticket.status !== 'delivered' && ticket.last_error && <div className="text-xs text-destructive"><bdi>{ticket.last_error}</bdi></div>}
                 </div>
               );
             })}
-          </CardContent>
-        </Card>
+          </div>
+        </Section>
       )}
     </div>
   );

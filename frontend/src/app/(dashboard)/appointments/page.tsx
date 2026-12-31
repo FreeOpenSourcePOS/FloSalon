@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -15,8 +15,13 @@ import { DayGrid } from '@/components/appointments/DayGrid';
 import { STATUS_TONES } from '@/components/appointments/status';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Card } from '@/components/ui/card';
+import { DateInput } from '@/components/ui/date-input';
+import { EmptyState } from '@/components/ui/empty-state';
+import { IconButton } from '@/components/ui/icon-button';
 import { Modal } from '@/components/ui/modal';
+import { PageHeader } from '@/components/ui/page-header';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface Day {
   today: string;
@@ -33,6 +38,7 @@ export default function AppointmentsPage() {
   const t = useTranslations('appointments');
   const tb = useTranslations('bill');
   const tc = useTranslations('common');
+  const td = useTranslations('dashboard');
   const apiError = useApiError();
   const { fullDate, time } = useFormat();
   const user = useAuthStore((state) => state.user);
@@ -93,38 +99,31 @@ export default function AppointmentsPage() {
   }
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
+    <div className="mx-auto max-w-[100rem] space-y-5 lg:flex lg:h-full lg:flex-col lg:gap-5 lg:space-y-0">
+      <PageHeader title={t('title')} note={day ? <bdi>{fullDate(day.start_date)}</bdi> : ''}>
         {day && (
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="icon" aria-label={t('previousDay')} onClick={() => load(shiftDate(day.start_date, -1))}>
-              <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" />
-            </Button>
-            <Button variant="outline" size="icon" aria-label={t('nextDay')} onClick={() => load(shiftDate(day.start_date, 1))}>
-              <ChevronRight className="h-4 w-4 rtl:-scale-x-100" />
-            </Button>
+            <IconButton icon={ChevronLeft} label={t('previousDay')} variant="outline" size="icon" className="[&_svg]:rtl:-scale-x-100" onClick={() => load(shiftDate(day.start_date, -1))} />
             <Button variant="outline" disabled={day.start_date === day.today} onClick={() => load()}>{t('today')}</Button>
-            <Input
+            <IconButton icon={ChevronRight} label={t('nextDay')} variant="outline" size="icon" className="[&_svg]:rtl:-scale-x-100" onClick={() => load(shiftDate(day.start_date, 1))} />
+            <DateInput
               key={day.start_date}
-              type="date"
               aria-label={tb('date')}
+              pickerLabel={td('openDatePicker')}
               defaultValue={day.start_date}
               onChange={(e) => { if (e.target.value >= '2000-01-01') void load(e.target.value); }}
-              className="w-40"
             />
           </div>
         )}
         {canManage && day && (
-          <Button className="ms-auto" onClick={() => create()}><Plus className="h-4 w-4" /> {t('add')}</Button>
+          <Button onClick={() => create()}><Plus className="size-4" /> {t('add')}</Button>
         )}
-      </div>
+      </PageHeader>
 
-      {!day && <p className="text-sm text-[var(--muted-foreground)]">{tc('loading')}</p>}
+      {!day && <Skeleton className="h-96 rounded-2xl" />}
       {day && (
         <>
-          <p className="mb-3 text-sm font-medium" aria-live="polite">{fullDate(day.start_date)}</p>
-          <div className="hidden lg:block">
+          <div className="hidden min-h-0 flex-1 flex-col lg:flex">
             <DayGrid
               appointments={appointments}
               staff={[...columns].map(([id, name]) => ({ id, name }))}
@@ -134,22 +133,24 @@ export default function AppointmentsPage() {
               onPick={canManage ? create : undefined}
             />
           </div>
-          <div className="space-y-2 lg:hidden">
-            {appointments.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{t('empty')}</p>}
+          <div className="space-y-3 lg:hidden">
+            {appointments.length === 0 && <Card><EmptyState icon={CalendarDays} text={t('empty')} className="min-h-72" /></Card>}
             {appointments.map((appointment) => (
               <button
                 key={appointment.id}
                 type="button"
                 onClick={() => setOpenId(appointment.id)}
-                className="block w-full rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-start text-sm hover:border-[var(--primary)]"
+                className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card px-4 py-3 text-start text-sm shadow-sm outline-none transition-colors hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold"><bdi>{time(appointment.starts_at)} – {time(appointment.ends_at)}</bdi></span>
-                  <Badge tone={STATUS_TONES[appointment.status]}>{t(`status.${appointment.status}`)}</Badge>
+                <span className="w-18 shrink-0 tabular-nums">
+                  <span className="block font-semibold"><bdi>{time(appointment.starts_at)}</bdi></span>
+                  <span className="block text-xs text-muted-foreground"><bdi>{time(appointment.ends_at)}</bdi></span>
                 </span>
-                <span className="block font-medium">{appointment.customer_name}</span>
-                <span className="block text-[var(--muted-foreground)]">{appointment.services.map((service) => service.name).join(', ')}</span>
-                <span className="block text-[var(--muted-foreground)]">{appointment.staff_name}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{appointment.customer_name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{appointment.services.map((service) => service.name).join(', ')} · {appointment.staff_name}</span>
+                </span>
+                <Badge tone={STATUS_TONES[appointment.status]}>{t(`status.${appointment.status}`)}</Badge>
               </button>
             ))}
           </div>

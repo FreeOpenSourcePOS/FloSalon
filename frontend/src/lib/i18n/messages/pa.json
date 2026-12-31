@@ -25,7 +25,8 @@
     "stateCode": "ਰਾਜ ਕੋਡ",
     "minutes": "{count} ਮਿੰਟ",
     "service": "ਸੇਵਾ",
-    "retail": "ਵਿਕਰੀ ਉਤਪਾਦ"
+    "retail": "ਵਿਕਰੀ ਉਤਪਾਦ",
+    "clear": "ਸਾਫ਼ ਕਰੋ"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "ਅੱਜ ਦੀਆਂ ਪ੍ਰਮੁੱਖ ਸੇਵਾਵਾਂ",
     "noSales": "ਅੱਜ ਅਜੇ ਕੋਈ ਵਿਕਰੀ ਨਹੀਂ",
     "staffPerformance": "ਅੱਜ ਸਟਾਫ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ",
-    "noStylists": "ਹਾਲੇ ਕੋਈ ਸਟਾਈਲਿਸਟ ਨਹੀਂ"
+    "noStylists": "ਹਾਲੇ ਕੋਈ ਸਟਾਈਲਿਸਟ ਨਹੀਂ",
+    "period": "ਡੈਸ਼ਬੋਰਡ ਮਿਆਦ",
+    "day": "ਦਿਨ",
+    "month": "ਮਹੀਨਾ",
+    "range": "ਮਿਆਦ",
+    "selectDate": "ਮਿਤੀ ਚੁਣੋ",
+    "selectMonth": "ਮਹੀਨਾ ਚੁਣੋ",
+    "openDatePicker": "ਮਿਤੀ ਚੋਣਕਾਰ ਖੋਲ੍ਹੋ",
+    "openMonthPicker": "ਮਹੀਨਾ ਚੋਣਕਾਰ ਖੋਲ੍ਹੋ",
+    "periodStart": "ਮਿਆਦ ਸ਼ੁਰੂ",
+    "periodEnd": "ਮਿਆਦ ਖਤਮ",
+    "sales": "ਵਿਕਰੀ",
+    "averageTicket": "ਔਸਤ ਆਰਡਰ ਮੁੱਲ",
+    "paymentMethods": "ਭੁਗਤਾਨ ਵਿਧੀਆਂ",
+    "viewAll": "ਸਭ ਦੇਖੋ",
+    "topStaff": "ਚੋਟੀ ਦਾ ਸਟਾਫ",
+    "noData": "ਅਜੇ ਲੋੜੀਂਦਾ ਡਾਟਾ ਨਹੀਂ ਹੈ",
+    "changeVsLastWeek": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਦੇ ਉਸੇ ਦਿਨ ਦੇ ਮੁਕਾਬਲੇ {percent}%",
+    "newVsLastWeek": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਦੇ ਉਸੇ ਦਿਨ ਦੇ ਮੁਕਾਬਲੇ ਨਵਾਂ",
+    "sameAsLastWeek": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਦੇ ਉਸੇ ਦਿਨ ਦੇ ਮੁਕਾਬਲੇ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ"
   },
   "customers": {
     "title": "ਗਾਹਕ",
@@ -236,7 +256,8 @@
     "ticketSaved": "ਟਿਕਟ {number} ਸੰਭਾਲੀ ਗਈ। ਭੁਗਤਾਨ ਕਾਊਂਟਰ ਉੱਤੇ ਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
     "savedUnpaid": "ਟਿਕਟ {number} ਸੰਭਾਲੀ ਗਈ ਹੈ ਪਰ ਭੁਗਤਾਨ ਨਹੀਂ ਹੋਇਆ। ਭੁਗਤਾਨ ਟਿਕਟਾਂ ਪੰਨੇ ਤੋਂ ਲਓ।",
     "checkoutFailed": "ਚੈੱਕਆਊਟ ਅਸਫਲ ਰਿਹਾ",
-    "ticketComplete": "ਭੁਗਤਾਨ ਪੂਰਾ ਹੋਇਆ"
+    "ticketComplete": "ਭੁਗਤਾਨ ਪੂਰਾ ਹੋਇਆ",
+    "noPrinter": "ਕੋਈ ਪ੍ਰਿੰਟਰ ਨਹੀਂ"
   },
   "products": {
     "title": "ਸੇਵਾਵਾਂ ਅਤੇ ਉਤਪਾਦ",

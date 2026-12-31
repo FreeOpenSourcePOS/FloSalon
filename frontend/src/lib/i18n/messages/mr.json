@@ -25,7 +25,8 @@
     "stateCode": "राज्य कोड",
     "minutes": "{count} मिनिटे",
     "service": "सेवा",
-    "retail": "विक्री उत्पादन"
+    "retail": "विक्री उत्पादन",
+    "clear": "पुसा"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "आजच्या लोकप्रिय सेवा",
     "noSales": "आज अद्याप कोणतीही विक्री नाही",
     "staffPerformance": "आजची कर्मचारी कामगिरी",
-    "noStylists": "अजून स्टायलिस्ट नाहीत"
+    "noStylists": "अजून स्टायलिस्ट नाहीत",
+    "period": "डॅशबोर्ड कालावधी",
+    "day": "दिवस",
+    "month": "महिना",
+    "range": "कालावधी",
+    "selectDate": "तारीख निवडा",
+    "selectMonth": "महिना निवडा",
+    "openDatePicker": "तारीख निवडक उघडा",
+    "openMonthPicker": "महिना निवडक उघडा",
+    "periodStart": "कालावधी सुरुवात",
+    "periodEnd": "कालावधी समाप्ती",
+    "sales": "विक्री",
+    "averageTicket": "सरासरी ऑर्डर मूल्य",
+    "paymentMethods": "पेमेंट पद्धती",
+    "viewAll": "सर्व पहा",
+    "topStaff": "शीर्ष कर्मचारी",
+    "noData": "अद्याप पुरेसा डेटा उपलब्ध नाही",
+    "changeVsLastWeek": "मागील आठवड्याच्या याच दिवसाच्या तुलनेत {percent}%",
+    "newVsLastWeek": "मागील आठवड्याच्या याच दिवसाच्या तुलनेत नवीन",
+    "sameAsLastWeek": "मागील आठवड्याच्या याच दिवसाच्या तुलनेत कोणताही बदल नाही"
   },
   "customers": {
     "title": "ग्राहक",
@@ -236,7 +256,8 @@
     "ticketSaved": "तिकीट {number} सेव्ह झाले. पेमेंट काउंटरवर घेता येईल.",
     "savedUnpaid": "तिकीट {number} सेव्ह झाले आहे पण पेमेंट झालेले नाही. तिकिटे पानावरून पेमेंट घ्या.",
     "checkoutFailed": "चेकआउट अयशस्वी",
-    "ticketComplete": "पेमेंट पूर्ण"
+    "ticketComplete": "पेमेंट पूर्ण",
+    "noPrinter": "कोणताही प्रिंटर नाही"
   },
   "products": {
     "title": "सेवा आणि उत्पादने",

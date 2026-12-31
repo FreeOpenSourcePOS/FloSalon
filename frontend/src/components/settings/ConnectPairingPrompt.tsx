@@ -49,19 +49,19 @@ export default function ConnectPairingPrompt() {
 
   // No close button or click-away: the request needs an answer. Only a lost connection to the POS lets it be hidden.
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-      <div role="alertdialog" aria-modal="true" aria-labelledby="pairing_title" className="w-full max-w-sm space-y-4 rounded-lg bg-[var(--card)] p-5 shadow-lg">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 animate-in fade-in-0">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="pairing_title" className="w-full max-w-sm space-y-5 rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-xl duration-200 animate-in zoom-in-95">
         <div>
-          <h2 id="pairing_title" className="text-base font-semibold">{t('requestTitle')}</h2>
-          <p className="text-sm text-[var(--muted-foreground)]">{t('requestFrom', { name: attempt.device_name, platform: attempt.platform })}</p>
+          <h2 id="pairing_title" className="text-lg font-semibold">{t('requestTitle')}</h2>
+          <p className="text-sm text-muted-foreground">{t('requestFrom', { name: attempt.device_name, platform: attempt.platform })}</p>
         </div>
         {attempt.sas ? (
-          <div className="space-y-2 text-center">
+          <div className="space-y-2 rounded-xl bg-secondary p-4 text-center">
             <p dir="ltr" className="font-mono text-4xl font-bold tracking-[0.3em]">{attempt.sas}</p>
             <p className="text-sm">{t('requestCompare')}</p>
           </div>
         ) : (
-          <p className="flex items-center justify-center gap-2 text-sm text-[var(--muted-foreground)]">
+          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Loader2 size={16} className="animate-spin" /> {t('requestWaiting')}
           </p>
         )}

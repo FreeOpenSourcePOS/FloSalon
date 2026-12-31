@@ -25,7 +25,8 @@
     "stateCode": "Code ng estado",
     "minutes": "{count} minuto",
     "service": "Serbisyo",
-    "retail": "Produktong pangbenta"
+    "retail": "Produktong pangbenta",
+    "clear": "I-clear"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Nangungunang serbisyo ngayong araw",
     "noSales": "Wala pang mga sales today",
     "staffPerformance": "Performance ng staff ngayong araw",
-    "noStylists": "Wala pang stylist"
+    "noStylists": "Wala pang stylist",
+    "period": "View ng Panahon",
+    "day": "Araw",
+    "month": "Buwan",
+    "range": "Saklaw",
+    "selectDate": "Pumili ng Petsa",
+    "selectMonth": "Pumili ng Buwan",
+    "openDatePicker": "Buksan ang pagpili ng petsa",
+    "openMonthPicker": "Buksan ang pagpili ng buwan",
+    "periodStart": "Simula ng panahon",
+    "periodEnd": "Wakas ng panahon",
+    "sales": "Benta",
+    "averageTicket": "Average na Halaga ng Order",
+    "paymentMethods": "Bayad Methods",
+    "viewAll": "Tingnan Lahat",
+    "topStaff": "Nangungunang Staff",
+    "noData": "Hindi pa sapat ang data",
+    "changeVsLastWeek": "{percent}% kumpara sa parehong araw noong nakaraang linggo",
+    "newVsLastWeek": "Bago kumpara sa parehong araw noong nakaraang linggo",
+    "sameAsLastWeek": "Walang pagbabago kumpara sa parehong araw noong nakaraang linggo"
   },
   "customers": {
     "title": "Mga Customer",
@@ -236,7 +256,8 @@
     "ticketSaved": "Na-save ang ticket {number}. Puwedeng magbayad sa counter.",
     "savedUnpaid": "Na-save ang ticket {number} pero hindi pa bayad. Tanggapin ang bayad sa Mga ticket.",
     "checkoutFailed": "Hindi natuloy ang checkout",
-    "ticketComplete": "Kumpleto na ang bayad"
+    "ticketComplete": "Kumpleto na ang bayad",
+    "noPrinter": "Walang Printer"
   },
   "products": {
     "title": "Mga serbisyo at produkto",

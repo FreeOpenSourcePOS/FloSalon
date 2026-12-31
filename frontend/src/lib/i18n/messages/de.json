@@ -25,7 +25,8 @@
     "stateCode": "Bundesstaat-Code",
     "minutes": "{count} Min.",
     "service": "Dienstleistung",
-    "retail": "Verkaufsprodukt"
+    "retail": "Verkaufsprodukt",
+    "clear": "Leeren"
   },
   "nav": {
     "pos": "Kasse",
@@ -104,7 +105,26 @@
     "topServices": "Top-Leistungen heute",
     "noSales": "Heute noch keine Verkäufe",
     "staffPerformance": "Leistung des Teams heute",
-    "noStylists": "Noch keine Stylisten"
+    "noStylists": "Noch keine Stylisten",
+    "period": "Dashboard-Zeitraum",
+    "day": "Tag",
+    "month": "Monat",
+    "range": "Zeitraum",
+    "selectDate": "Datum auswählen",
+    "selectMonth": "Monat auswählen",
+    "openDatePicker": "Datumsauswahl öffnen",
+    "openMonthPicker": "Monatsauswahl öffnen",
+    "periodStart": "Periodenbeginn",
+    "periodEnd": "Periodenende",
+    "sales": "Umsatz",
+    "averageTicket": "Durchschnittlicher Bestellwert",
+    "paymentMethods": "Zahlungsarten",
+    "viewAll": "Alle anzeigen",
+    "topStaff": "Top Personal",
+    "noData": "Noch nicht genügend Daten vorhanden",
+    "changeVsLastWeek": "{percent} % gegenüber demselben Wochentag der letzten Woche",
+    "newVsLastWeek": "Neu gegenüber demselben Wochentag der letzten Woche",
+    "sameAsLastWeek": "Keine Änderung gegenüber demselben Wochentag der letzten Woche"
   },
   "customers": {
     "title": "Kunden",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} gespeichert. Die Zahlung kann an der Kasse erfolgen.",
     "savedUnpaid": "Ticket {number} ist gespeichert, aber nicht bezahlt. Kassieren Sie es unter „Tickets“.",
     "checkoutFailed": "Bezahlvorgang fehlgeschlagen",
-    "ticketComplete": "Zahlung abgeschlossen"
+    "ticketComplete": "Zahlung abgeschlossen",
+    "noPrinter": "Kein Drucker"
   },
   "products": {
     "title": "Leistungen und Produkte",

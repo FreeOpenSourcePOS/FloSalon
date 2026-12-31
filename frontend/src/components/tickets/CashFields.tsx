@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
-import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 /** Cash handed over and the change to give back. Only the bill amount is recorded as paid. */
 export function CashFields({ id, due, value, onChange }: { id: string; due: number; value: string; onChange: (value: string) => void }) {
@@ -11,12 +11,13 @@ export function CashFields({ id, due, value, onChange }: { id: string; due: numb
   const { money, moneyStep, roundMoney } = useFormat();
   const change = roundMoney(Number(value) - due);
   return (
-    <div className="flex items-end gap-3">
-      <Field label={t('cashReceived')} htmlFor={id} className="flex-1">
-        <Input id={id} type="number" min={0} step={moneyStep} value={value} onChange={(e) => onChange(e.target.value)} />
-      </Field>
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <Label htmlFor={id} className="mb-0">{t('cashReceived')}</Label>
+        <Input id={id} type="number" min={0} step={moneyStep} value={value} onChange={(e) => onChange(e.target.value)} className="w-32 text-end tabular-nums" />
+      </div>
       {value !== '' && (
-        <p className={`flex-1 pb-1.5 text-sm font-medium ${change < 0 ? 'text-[var(--destructive)]' : ''}`} role="status">
+        <p className={`text-end text-sm font-semibold tabular-nums ${change < 0 ? 'text-destructive' : ''}`} role="status">
           {change < 0 ? t('stillDue', { amount: money(-change) }) : t('change', { amount: money(change) })}
         </p>
       )}

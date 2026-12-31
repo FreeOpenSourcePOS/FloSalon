@@ -15,12 +15,19 @@ import {
   LifeBuoy,
   LogOut,
   PanelLeft,
+  ChevronsUpDown,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
 import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
-import { useAuthStore } from '@/store/auth';
+import { getLanguageDirection } from '@/lib/i18n/languages';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/store/auth';
+import { usePrefsStore } from '@/store/prefs';
+import { Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu';
+import { Tooltip } from '@/components/ui/tooltip';
 
 const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
@@ -41,7 +48,8 @@ export default function Sidebar() {
 
   useEffect(() => {
     const stored = localStorage.getItem('sidebar_collapsed');
-    if (stored === 'true') setCollapsed(true);
+    // Small screens start with the icons only, to leave room for the work.
+    if (stored === 'true' || (stored === null && window.innerWidth < 1100)) setCollapsed(true);
   }, []);
 
   const toggle = () => {
@@ -58,58 +66,73 @@ export default function Sidebar() {
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
       : { ...item, label: t(item.label) });
 
+  const rtl = getLanguageDirection(usePrefsStore((state) => state.language)) === 'rtl';
+  const beside = rtl ? 'left' : 'right';
+  const store = tenant?.business_name || 'FloSalon';
+  const rowClass = cn(
+    'flex h-9 w-full items-center gap-3 rounded-lg text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
+    collapsed ? 'justify-center' : 'px-3',
+  );
+
   return (
     <aside
       className={cn(
-        'flex flex-col h-screen sticky top-0 bg-[var(--sidebar)] border-e border-[var(--sidebar-border)] transition-all duration-200',
+        'flex h-full shrink-0 flex-col border-e border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200',
         collapsed ? 'w-16' : 'w-56'
       )}
     >
-      <div className="flex items-center justify-between p-3 border-b border-[var(--sidebar-border)]">
-        {!collapsed && (
-          <div className="min-w-0 me-2">
-            <div className="font-semibold truncate">{tenant?.business_name || 'FloSalon'}</div>
-            <div className="text-xs text-[var(--muted-foreground)] truncate">{user?.name}</div>
-          </div>
-        )}
-        <button onClick={toggle} className="p-1.5 rounded-md hover:bg-[var(--sidebar-accent)] shrink-0" title={t('toggleSidebar')} aria-label={t('toggleSidebar')}>
-          <PanelLeft className="h-4 w-4 rtl:-scale-x-100" />
-        </button>
+      <div className={cn('flex items-center gap-2.5 p-3', collapsed && 'flex-col')}>
+        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary font-semibold text-sidebar-primary-foreground shadow-sm">
+          {[...store.trim()][0]?.toUpperCase()}
+        </span>
+        {!collapsed && <span className="min-w-0 flex-1 truncate font-semibold" title={store}>{store}</span>}
+        <Tooltip text={t('toggleSidebar')} side={beside}>
+          <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label={t('toggleSidebar')} aria-expanded={!collapsed} className="text-muted-foreground">
+            <PanelLeft className="size-4 rtl:-scale-x-100" />
+          </Button>
+        </Tooltip>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-2 space-y-1">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
         {items.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                active
-                  ? 'bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)]'
-                  : 'text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]'
-              )}
-              title={collapsed ? item.label : undefined}
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              {!collapsed && <span className="truncate">{item.label}</span>}
-            </Link>
+            <Tooltip key={item.href} text={item.label} side={beside} disabled={!collapsed}>
+              <Link
+                href={item.href}
+                aria-label={collapsed ? item.label : undefined}
+                aria-current={active ? 'page' : undefined}
+                className={cn(rowClass, active ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'hover:bg-sidebar-accent/60')}
+              >
+                <Icon className="size-4 shrink-0" />
+                {!collapsed && <span className="truncate">{item.label}</span>}
+              </Link>
+            </Tooltip>
           );
         })}
       </nav>
 
-      <div className="p-2 border-t border-[var(--sidebar-border)]">
-        <button
-          onClick={logout}
-          className="flex items-center gap-3 w-full rounded-md px-3 py-2 text-sm font-medium text-[var(--sidebar-foreground)] hover:bg-[var(--sidebar-accent)]"
-          title={collapsed ? t('logout') : undefined}
-        >
-          <LogOut className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
-          {!collapsed && <span>{t('logout')}</span>}
-        </button>
-      </div>
+      {user && (
+        <div className="p-3">
+          <Menu>
+            <MenuTrigger aria-label={user.name} className={cn(rowClass, 'h-11 data-[state=open]:bg-sidebar-accent', collapsed ? '' : 'bg-sidebar-accent/50 px-2 hover:bg-sidebar-accent')}>
+              <Avatar name={user.name} className="bg-sidebar-primary text-sidebar-primary-foreground" />
+              {!collapsed && (
+                <>
+                  <span className="min-w-0 flex-1 truncate text-start">{user.name}</span>
+                  <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" />
+                </>
+              )}
+            </MenuTrigger>
+            <MenuContent side="top" align="start">
+              <MenuItem asChild><Link href="/settings?tab=support"><LifeBuoy /> {t('support')}</Link></MenuItem>
+              <MenuSeparator />
+              <MenuItem destructive onSelect={logout}><LogOut className="rtl:-scale-x-100" /> {t('logout')}</MenuItem>
+            </MenuContent>
+          </Menu>
+        </div>
+      )}
     </aside>
   );
 }

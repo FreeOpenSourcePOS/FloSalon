@@ -1,5 +1,6 @@
 'use client';
 
+import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
 import { useId, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
@@ -9,14 +10,13 @@ import { accentColor, accents, DEFAULT_ACCENT } from '@/lib/theme-palette.mjs';
 import { cn } from '@/lib/utils';
 import { usePrefsStore, type ThemeMode } from '@/store/prefs';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-
-const optionClass = (active: boolean) =>
-  cn('inline-flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm', active ? 'border-[var(--ring)] bg-[var(--accent)] text-[var(--accent-foreground)]' : 'border-[var(--border)]');
+import { Section } from '@/components/ui/card';
+import { Segmented } from '@/components/ui/segmented';
 
 export default function AppearanceTab() {
   const t = useTranslations('appearance');
   const tc = useTranslations('common');
+  const ts = useTranslations('settings');
   const apiError = useApiError();
   const { accent, mode, apply } = usePrefsStore();
   const [saving, setSaving] = useState(false);
@@ -43,25 +43,37 @@ export default function AppearanceTab() {
   }
 
   return (
-    <Card className="max-w-2xl">
-      <CardContent className="space-y-6 pt-4">
-        <p className="text-sm text-[var(--muted-foreground)]">{t('storeWide')}</p>
+    <Section icon={Palette} color="accent" title={ts('tabs.appearance')}>
+      <div className="space-y-6 p-5">
+        <p className="text-sm text-muted-foreground">{t('storeWide')}</p>
         <div>
-          <h2 className="mb-2 text-sm font-medium">{t('theme')}</h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t('theme')}>
-            {(['light', 'dark', 'system'] as const).map((option) => (
-              <button key={option} type="button" aria-pressed={mode === option} disabled={saving} className={optionClass(mode === option)} onClick={() => void save({ mode: option })}>
-                {t(option)}
-              </button>
-            ))}
-          </div>
+          <h3 className="mb-2.5 text-sm font-medium">{t('theme')}</h3>
+          <Segmented<ThemeMode>
+            label={t('theme')}
+            value={mode}
+            onChange={(next) => { if (!saving) void save({ mode: next }); }}
+            className="[&>label]:min-h-9"
+            options={[{ value: 'light', label: t('light'), icon: Sun }, { value: 'dark', label: t('dark'), icon: Moon }, { value: 'system', label: t('system'), icon: Monitor }]}
+          />
         </div>
         <div>
-          <h2 className="mb-2 text-sm font-medium">{t('accent')}</h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t('accent')}>
+          <h3 className="mb-2.5 text-sm font-medium">{t('accent')}</h3>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="group" aria-label={t('accent')}>
             {(Object.keys(accents) as (keyof typeof accents)[]).map((key) => (
-              <button key={key} type="button" aria-pressed={accent === key} disabled={saving} className={optionClass(accent === key)} onClick={() => void save({ accent: key })}>
-                <span aria-hidden="true" className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: accents[key] }} />
+              <button
+                key={key}
+                type="button"
+                aria-pressed={accent === key}
+                disabled={saving}
+                onClick={() => void save({ accent: key })}
+                className={cn(
+                  'flex min-h-12 items-center gap-3 rounded-xl border px-3 text-start text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  accent === key ? 'border-ring bg-accent text-accent-foreground' : 'border-border hover:bg-secondary',
+                )}
+              >
+                <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full border border-black/10 text-white" style={{ backgroundColor: accents[key] }}>
+                  {accent === key && <Check className="size-3.5" />}
+                </span>
                 {t(`colors.${key}`)}
               </button>
             ))}
@@ -73,14 +85,14 @@ export default function AppearanceTab() {
               type="color"
               value={draft ?? color}
               onChange={(event) => setDraft(event.target.value.toUpperCase())}
-              className="h-9 w-14 cursor-pointer rounded-md border border-[var(--input)] bg-transparent p-1"
+              className="h-9 w-14 cursor-pointer rounded-lg border border-input bg-transparent p-1"
             />
             {draft && draft !== color && <Button size="sm" disabled={saving} onClick={() => void save({ accent: draft })}>{t('useColor')}</Button>}
             {accent !== DEFAULT_ACCENT && <Button variant="ghost" size="sm" disabled={saving} onClick={() => void save({ accent: DEFAULT_ACCENT })}>{t('reset')}</Button>}
           </div>
-          <p className="mt-2 text-xs text-[var(--muted-foreground)]">{t('contrastHint')}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t('contrastHint')}</p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </Section>
   );
 }

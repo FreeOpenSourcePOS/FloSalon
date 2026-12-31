@@ -9,12 +9,15 @@ import type { Product, Category, TaxPack } from '@/lib/types';
 import { useCan } from '@/store/auth';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DataTable } from '@/components/ui/data-table';
+import { IconButton } from '@/components/ui/icon-button';
+import { IconTile } from '@/components/ui/icon-tile';
 import { Input } from '@/components/ui/input';
-import { Field } from '@/components/ui/field';
-import { Label } from '@/components/ui/label';
+import { Check, Field } from '@/components/ui/field';
 import { Select } from '@/components/ui/select';
 import { Modal } from '@/components/ui/modal';
-import { Plus } from 'lucide-react';
+import { PageHeader } from '@/components/ui/page-header';
+import { Package, Pencil, Plus, Scissors, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const EMPTY_FORM = {
@@ -30,7 +33,7 @@ export default function ServicesPage() {
   const { money, number, moneyStep } = useFormat();
   const canSeeTax = useCan('tax.manage');
   const [pack, setPack] = useState<TaxPack | null>(null);
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
@@ -42,6 +45,7 @@ export default function ServicesPage() {
       setProducts(p.data.products);
       setCategories(c.data.categories);
     } catch (err) {
+      setProducts((current) => current ?? []);
       toast.error(apiError(err, tc('loadFailed')));
     }
   }, [apiError, tc]);
@@ -115,53 +119,42 @@ export default function ServicesPage() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" /> {tc('add')}
-        </Button>
-      </div>
+    <div className="mx-auto max-w-7xl space-y-5">
+      <PageHeader title={t('title')}>
+        <Button onClick={openCreate}><Plus className="size-4" /> {tc('add')}</Button>
+      </PageHeader>
 
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-        <table className="w-full text-sm">
-          <thead className="bg-[var(--secondary)]">
-            <tr>
-              <th className="p-3 text-start">{tc('name')}</th>
-              <th className="p-3 text-start">{t('type')}</th>
-              <th className="p-3 text-start">{t('category')}</th>
-              <th className="p-3 text-start">{t('price')}</th>
-              <th className="p-3 text-start">{t('details')}</th>
-              <th className="p-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id} className="border-t border-[var(--border)] hover:bg-[var(--secondary)]">
-                <td className="p-3 font-medium">{p.name}</td>
-                <td className="p-3">
-                  <Badge tone={p.kind === 'service' ? 'accent' : 'neutral'}>{p.kind === 'service' ? tc('service') : tc('retail')}</Badge>
-                </td>
-                <td className="p-3">{p.category?.name || '—'}</td>
-                <td className="p-3">{money(p.price)}</td>
-                <td className="p-3 text-[var(--muted-foreground)]">
-                  {p.kind === 'service' ? tc('minutes', { count: number(p.service_duration_minutes) }) : (p.track_inventory === 1 ? t('inStock', { count: number(p.stock_quantity) }) : '—')}
-                </td>
-                <td className="p-3 text-end space-x-3 whitespace-nowrap rtl:space-x-reverse">
-                  <button className="text-sm underline" onClick={() => openEdit(p)}>{tc('edit')}</button>
-                  <button className="text-sm underline text-[var(--destructive)]" onClick={() => handleDelete(p.id)}>{tc('delete')}</button>
-                </td>
-              </tr>
-            ))}
-            {products.length === 0 && (
-              <tr><td colSpan={6} className="p-6 text-center text-[var(--muted-foreground)]">{t('empty')}</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        loading={!products}
+        empty={products?.length === 0}
+        icon={Scissors}
+        emptyText={t('empty')}
+        columns={[{ label: tc('name') }, { label: t('type') }, { label: t('category') }, { label: t('details') }, { label: t('price'), end: true }, { label: '' }]}
+      >
+        {products?.map((p) => (
+          <tr key={p.id}>
+            <td>
+              <span className="flex min-w-40 items-center gap-3 font-medium">
+                <IconTile icon={p.kind === 'service' ? Scissors : Package} color={p.kind === 'service' ? 'accent' : 'blue'} size="sm" />
+                {p.name}
+              </span>
+            </td>
+            <td><Badge tone={p.kind === 'service' ? 'accent' : 'neutral'}>{p.kind === 'service' ? tc('service') : tc('retail')}</Badge></td>
+            <td>{p.category?.name || '—'}</td>
+            <td className="whitespace-nowrap text-muted-foreground">
+              {p.kind === 'service' ? tc('minutes', { count: number(p.service_duration_minutes) }) : (p.track_inventory === 1 ? t('inStock', { count: number(p.stock_quantity) }) : '—')}
+            </td>
+            <td className="whitespace-nowrap text-end font-semibold tabular-nums">{money(p.price)}</td>
+            <td className="whitespace-nowrap text-end">
+              <IconButton icon={Pencil} label={tc('edit')} name={p.name} onClick={() => openEdit(p)} />
+              <IconButton icon={Trash2} label={tc('delete')} name={p.name} destructive onClick={() => handleDelete(p.id)} />
+            </td>
+          </tr>
+        ))}
+      </DataTable>
 
       <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <Field label={t('type')} htmlFor="product_kind">
             <Select id="product_kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
               <option value="service">{t('kindService')}</option>
@@ -192,10 +185,7 @@ export default function ServicesPage() {
               <Field label="SKU" htmlFor="product_sku">
                 <Input id="product_sku" value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} />
               </Field>
-              <div className="flex items-center gap-2">
-                <input type="checkbox" id="track_inventory" checked={form.track_inventory} onChange={(e) => setForm({ ...form, track_inventory: e.target.checked })} />
-                <Label htmlFor="track_inventory" className="!mb-0">{t('trackStock')}</Label>
-              </div>
+              <Check id="track_inventory" label={t('trackStock')} checked={form.track_inventory} onChange={(track_inventory) => setForm({ ...form, track_inventory })} />
               {form.track_inventory && (
                 <div className="grid grid-cols-2 gap-3">
                   <Field label={t('stockQuantity')} htmlFor="product_stock">
@@ -233,7 +223,7 @@ export default function ServicesPage() {
               </Field>
             )}
           </div>
-          <Button type="submit" className="w-full">{tc('save')}</Button>
+          <Button type="submit" size="lg" className="w-full">{tc('save')}</Button>
         </form>
       </Modal>
     </div>

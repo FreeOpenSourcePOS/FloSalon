@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Pencil, Plus, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -11,10 +11,15 @@ import { isPhoneOk } from '@/lib/phone';
 import type { Customer } from '@/lib/types';
 import { useAuthStore } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
+import { Person } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { DataTable } from '@/components/ui/data-table';
 import { Field } from '@/components/ui/field';
+import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
+import { PageHeader } from '@/components/ui/page-header';
+import { SearchInput } from '@/components/ui/search-input';
 
 const EMPTY_FORM = { name: '', phone: '', email: '', address: '', gstin: '', customer_state_code: '' };
 
@@ -25,7 +30,7 @@ export default function CustomersPage() {
   const apiError = useApiError();
   const { money, number } = useFormat();
   const country = useAuthStore((state) => state.tenant?.country) || '';
-  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [customers, setCustomers] = useState<Customer[] | null>(null);
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<Customer | null>(null);
   const [open, setOpen] = useState(false);
@@ -37,6 +42,7 @@ export default function CustomersPage() {
       const { data } = await api.get('/customers', { params: search.trim() ? { search: search.trim() } : {} });
       setCustomers(data.data);
     } catch (err) {
+      setCustomers((current) => current ?? []);
       toast.error(apiError(err, tc('loadFailed')));
     }
   }, [search, apiError, tc]);
@@ -75,53 +81,33 @@ export default function CustomersPage() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <Button onClick={() => openForm(null)}>
-          <Plus className="h-4 w-4" /> {t('add')}
-        </Button>
-      </div>
+    <div className="mx-auto max-w-7xl space-y-5">
+      <PageHeader title={t('title')}>
+        <Button onClick={() => openForm(null)}><Plus className="size-4" /> {t('add')}</Button>
+      </PageHeader>
+      <SearchInput label={t('search')} value={search} onChange={setSearch} className="max-w-md" />
 
-      <div className="relative mb-4 max-w-sm">
-        <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-[var(--muted-foreground)]" />
-        <Input placeholder={t('search')} aria-label={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} className="ps-8" />
-      </div>
-
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
-        <table className="w-full text-sm">
-          <thead className="bg-[var(--secondary)] text-start">
-            <tr>
-              <th className="p-3 text-start">{tc('name')}</th>
-              <th className="p-3 text-start">{tc('phone')}</th>
-              <th className="p-3 text-start">{t('visits')}</th>
-              <th className="p-3 text-start">{t('totalSpent')}</th>
-              <th className="p-3 text-start">{t('points')}</th>
-              <th className="p-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {customers.map((c) => (
-              <tr key={c.id} className="border-t border-[var(--border)] hover:bg-[var(--secondary)]">
-                <td className="p-3 font-medium">{c.name}</td>
-                <td className="p-3"><bdi dir="ltr">{c.phone || '—'}</bdi></td>
-                <td className="p-3">{number(c.visits_count ?? 0)}</td>
-                <td className="p-3">{money(c.total_spent || 0)}</td>
-                <td className="p-3">{number(c.loyalty_points)}</td>
-                <td className="p-3 text-end">
-                  <button className="text-sm underline" onClick={() => openForm(c)}>{tc('edit')}</button>
-                </td>
-              </tr>
-            ))}
-            {customers.length === 0 && (
-              <tr><td colSpan={6} className="p-6 text-center text-[var(--muted-foreground)]">{t('empty')}</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        loading={!customers}
+        empty={customers?.length === 0}
+        icon={Users}
+        emptyText={t('empty')}
+        columns={[{ label: tc('name') }, { label: tc('phone') }, { label: t('visits'), end: true }, { label: t('points'), end: true }, { label: t('totalSpent'), end: true }, { label: '' }]}
+      >
+        {customers?.map((c) => (
+          <tr key={c.id}>
+            <td><Person name={c.name} note={c.email && <bdi dir="ltr">{c.email}</bdi>} /></td>
+            <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{c.phone || '—'}</bdi></td>
+            <td className="text-end tabular-nums">{number(c.visits_count ?? 0)}</td>
+            <td className="text-end tabular-nums">{number(c.loyalty_points)}</td>
+            <td className="whitespace-nowrap text-end font-semibold tabular-nums">{money(c.total_spent || 0)}</td>
+            <td className="text-end"><IconButton icon={Pencil} label={tc('edit')} name={c.name} onClick={() => openForm(c)} /></td>
+          </tr>
+        ))}
+      </DataTable>
 
       <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <Field label={tc('name')} htmlFor="customer_name">
             <Input id="customer_name" value={form.name} onChange={(e) => set({ name: e.target.value })} required />
           </Field>
@@ -144,7 +130,7 @@ export default function CustomersPage() {
               </Field>
             </div>
           )}
-          <Button type="submit" className="w-full">{tc('save')}</Button>
+          <Button type="submit" size="lg" className="w-full">{tc('save')}</Button>
         </form>
       </Modal>
     </div>

@@ -5,8 +5,8 @@
 import Decimal from 'decimal.js';
 import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
-import { getDatabase } from '../db';
-import { buildSalesDataset, type SalesWindowContext } from '../services/sales-dataset';
+import { getDatabase, parseDbTimestamp } from '../db';
+import { buildSalesDataset, windowOf } from '../services/sales-dataset';
 import { storeContext } from '../services/store-context';
 
 const router = Router();
@@ -32,12 +32,17 @@ function rangeParams(req: Request, today: string): [string, string] {
   return [from, to];
 }
 
-/** Bounds for named SQL parameters: `[start, end)` of the business days `from` to `to`, in UTC. */
-function bounds(from: string, to: string, ctx: SalesWindowContext) {
-  return {
-    start: dayBoundsInTimezone(from, ctx.timezone, ctx.businessDayStart)[0],
-    end: dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1],
-  };
+/** One `date`, or `start_date` to `end_date`; today when neither is given. */
+function periodParams(req: Request, today: string): [string, string] {
+  if (req.query.date === undefined || req.query.date === '') return rangeParams(req, today);
+  const date = dateParam(req.query.date, today);
+  return [date, date];
+}
+
+/** The moment on `date` that is as far into its business day as now is into today's. */
+function sameTimeOn(date: string, ctx: ReturnType<typeof storeContext>): string {
+  const startOf = (day: string) => parseDbTimestamp(dayBoundsInTimezone(day, ctx.timezone, ctx.businessDayStart)[0]).getTime();
+  return new Date(startOf(date) + Date.now() - startOf(ctx.today)).toISOString().slice(0, 19).replace('T', ' ');
 }
 
 // datetime() because timestamps are stored both as ISO and as `YYYY-MM-DD HH:MM:SS`.
@@ -62,26 +67,30 @@ router.get('/daily-stats', handle(() => {
   };
 }));
 
+/** With `so_far=1` the last day stops at the present time of day. */
 router.get('/summary', handle((req) => {
-  const ctx = storeContext();
+  const store = storeContext();
   const db = getDatabase();
-  const date = dateParam(req.query.date, ctx.today);
-  const day = bounds(date, date, ctx);
-  const sales = buildSalesDataset(date, date, ctx).summary;
+  const [from, to] = periodParams(req, store.today);
+  const ctx = req.query.so_far === '1' ? { ...store, until: sameTimeOn(to, store) } : store;
+  const period = windowOf(from, to, ctx);
+  const sales = buildSalesDataset(from, to, ctx).summary;
   return {
+    today: ctx.today,
     summary: {
-      date,
+      start_date: from,
+      end_date: to,
       orders: db.prepare(`
         SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS total
         FROM orders WHERE status != 'cancelled' AND ${during('created_at')}
-      `).get(day),
+      `).get(period),
       bills: { count: sales.paid_bill_count, total: sales.gross_collected, collected: sales.net_collected },
       customers: {
-        new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(day) as { n: number }).n,
+        new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(period) as { n: number }).n,
       },
       ordersByStatus: db.prepare(`
         SELECT status, COUNT(*) AS count FROM orders WHERE ${during('created_at')} GROUP BY status
-      `).all(day),
+      `).all(period),
       topPaymentMethods: sales.payment_methods,
     },
   };
@@ -91,7 +100,7 @@ router.get('/sales', handle((req) => {
   const ctx = storeContext();
   const db = getDatabase();
   const [from, to] = rangeParams(req, ctx.today);
-  const range = bounds(from, to, ctx);
+  const range = windowOf(from, to, ctx);
   const sales = buildSalesDataset(from, to, ctx);
   const count = (sql: string) => (db.prepare(sql).get(range) as { n: number }).n;
   return {
@@ -114,7 +123,7 @@ router.get('/sales', handle((req) => {
 /** Work done by each person on paid bills, before order discounts. Lines without a person go to the ticket's stylist. */
 router.get('/staff-performance', handle((req) => {
   const ctx = storeContext();
-  const date = dateParam(req.query.date, ctx.today);
+  const [from, to] = periodParams(req, ctx.today);
   const rows = getDatabase().prepare(`
     WITH work AS (
       SELECT COALESCE(oi.performed_by_user_id, o.stylist_id) AS user_id, oi.quantity, oi.subtotal
@@ -130,13 +139,14 @@ router.get('/staff-performance', handle((req) => {
     WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
     GROUP BY u.id, u.name, u.role
     ORDER BY total_sales DESC, u.name
-  `).all(bounds(date, date, ctx)) as { total_sales: number }[];
+  `).all(windowOf(from, to, ctx)) as { total_sales: number }[];
   return {
     performance: rows.map((row) => ({
       ...row,
       total_sales: new Decimal(row.total_sales).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP).toNumber(),
     })),
-    date,
+    start_date: from,
+    end_date: to,
   };
 }));
 

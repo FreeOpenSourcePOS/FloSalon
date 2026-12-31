@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Plus, Search } from 'lucide-react';
+import { Banknote, Pencil, Plus, Printer as PrinterIcon, RefreshCw, Search, SearchX, Star, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -11,11 +11,15 @@ import { sendPrintJob, webUsbAvailable } from '@/lib/printing';
 import type { CutMode, Printer, PrinterProfile } from '@/lib/types';
 import { Badge, type Tone } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Section } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Check, Field } from '@/components/ui/field';
+import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
+import { Notice } from '@/components/ui/notice';
 import { Select } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type Status = 'online' | 'offline' | 'unknown' | 'paper_out' | 'cover_open';
 
@@ -34,7 +38,7 @@ export default function PrintersTab() {
   const tc = useTranslations('common');
   const apiError = useApiError();
   const { number } = useFormat();
-  const [printers, setPrinters] = useState<Printer[]>([]);
+  const [printers, setPrinters] = useState<Printer[] | null>(null);
   const [profiles, setProfiles] = useState<PrinterProfile[]>([]);
   const [statuses, setStatuses] = useState<Record<string, Status | 'checking'>>({});
   const [installed, setInstalled] = useState<{ name: string }[]>([]);
@@ -58,6 +62,7 @@ export default function PrintersTab() {
       setPrinters(list);
       for (const printer of list) if (printer.connection_type !== 'webusb' && !needsQueue(printer)) void checkStatus(printer.id);
     } catch (err) {
+      setPrinters((current) => current ?? []);
       toast.error(apiError(err, tc('loadFailed')));
     }
   }, [apiError, tc, checkStatus]);
@@ -154,67 +159,71 @@ export default function PrintersTab() {
   const connectionLabel = { usb: t('connectionUsb'), network: t('connectionNetwork'), webusb: t('connectionWebUsb') };
 
   return (
-    <div className="max-w-2xl space-y-4">
-      <Card>
-        <CardContent className="space-y-3 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">{t('title')}</h2>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={discover} disabled={searching}>
-                <Search className="h-4 w-4" /> {searching ? t('searching') : t('discover')}
-              </Button>
-              <Button size="sm" onClick={() => openForm(null)}><Plus className="h-4 w-4" /> {t('add')}</Button>
-            </div>
-          </div>
-          <p className="text-xs text-[var(--muted-foreground)]">{t('latinOnly')}</p>
-          {printers.map((p) => {
+    <div className="space-y-5">
+      <Section
+        icon={PrinterIcon}
+        color="blue"
+        title={t('title')}
+        action={(
+          <>
+            <Button variant="outline" size="sm" onClick={discover} disabled={searching}>
+              <Search className="size-4" /> {searching ? t('searching') : t('discover')}
+            </Button>
+            <Button size="sm" onClick={() => openForm(null)}><Plus className="size-4" /> {t('add')}</Button>
+          </>
+        )}
+      >
+        {!printers && <Skeleton className="m-5 h-24" />}
+        {printers?.length === 0 && <EmptyState icon={PrinterIcon} text={t('empty')} className="min-h-52" />}
+        <ul className="divide-y divide-border">
+          {printers?.map((p) => {
             const status = statuses[p.id];
             const unset = needsQueue(p);
             return (
-              <div key={p.id} className="space-y-2 rounded-md border border-[var(--border)] p-3 text-sm">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium">{p.name}</span>
-                  {p.is_default === 1 && <Badge tone="accent">{t('default')}</Badge>}
-                  {status && !unset && <Badge tone={status === 'checking' ? 'neutral' : STATUS_TONES[status]}>{t(`status.${status}`)}</Badge>}
-                </div>
-                <div className="text-xs text-[var(--muted-foreground)]">
-                  {connectionLabel[p.connection_type]}
-                  {p.connection_type === 'network' && <> · <bdi>{`${p.ip_address}:${p.port}`}</bdi></>}
-                  {p.usb_device_path && <> · <bdi>{p.usb_device_path}</bdi></>}
-                  {' · '}<bdi>{p.paper_width}</bdi>
-                  {p.effective_columns && ` · ${t('columnCount', { cols: number(p.effective_columns) })}`}
+              <li key={p.id} className="space-y-3 px-5 py-4 text-sm">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <div className="min-w-48 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold">{p.name}</span>
+                      {p.is_default === 1 && <Badge tone="accent">{t('default')}</Badge>}
+                      {status && !unset && <Badge tone={status === 'checking' ? 'neutral' : STATUS_TONES[status]}>{t(`status.${status}`)}</Badge>}
+                    </div>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {connectionLabel[p.connection_type]}
+                      {p.connection_type === 'network' && <> · <bdi>{`${p.ip_address}:${p.port}`}</bdi></>}
+                      {p.usb_device_path && <> · <bdi>{p.usb_device_path}</bdi></>}
+                      {' · '}<bdi>{p.paper_width}</bdi>
+                      {p.effective_columns && ` · ${t('columnCount', { cols: number(p.effective_columns) })}`}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    {!unset && <Button variant="outline" size="sm" className="me-1" onClick={() => send(`/printers/${p.id}/test`, t('testSent'))}>{t('test')}</Button>}
+                    {!unset && p.cash_drawer_enabled === 1 && <IconButton icon={Banknote} label={t('openDrawer')} name={p.name} onClick={() => send(`/printers/${p.id}/open-drawer`, t('drawerSent'))} />}
+                    {!unset && p.connection_type !== 'webusb' && <IconButton icon={RefreshCw} label={t('checkStatus')} name={p.name} onClick={() => void checkStatus(p.id)} />}
+                    {p.is_default !== 1 && <IconButton icon={Star} label={t('makeDefault')} name={p.name} onClick={() => makeDefault(p)} />}
+                    <IconButton icon={Pencil} label={tc('edit')} name={p.name} onClick={() => openForm(p)} />
+                    <IconButton icon={Trash2} label={tc('remove')} name={p.name} destructive onClick={() => remove(p)} />
+                  </div>
                 </div>
                 {unset && (
-                  <div className="flex flex-wrap items-center gap-2 rounded-md bg-amber-100 p-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-                    <AlertTriangle className="h-4 w-4 shrink-0" />
-                    <span className="flex-1">{t('queueMissing')}</span>
+                  <Notice>
+                    <span className="min-w-0 flex-1">{t('queueMissing')}</span>
                     <Button size="sm" onClick={() => openForm(p)}>{t('choosePrinter')}</Button>
-                  </div>
+                  </Notice>
                 )}
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  {!unset && <button className="underline" onClick={() => send(`/printers/${p.id}/test`, t('testSent'))}>{t('test')}</button>}
-                  {!unset && p.cash_drawer_enabled === 1 && (
-                    <button className="underline" onClick={() => send(`/printers/${p.id}/open-drawer`, t('drawerSent'))}>{t('openDrawer')}</button>
-                  )}
-                  {!unset && p.connection_type !== 'webusb' && <button className="underline" onClick={() => void checkStatus(p.id)}>{t('checkStatus')}</button>}
-                  {p.is_default !== 1 && <button className="underline" onClick={() => makeDefault(p)}>{t('makeDefault')}</button>}
-                  <button className="underline" onClick={() => openForm(p)}>{tc('edit')}</button>
-                  <button className="text-[var(--destructive)] underline" onClick={() => remove(p)}>{tc('remove')}</button>
-                </div>
-              </div>
+              </li>
             );
           })}
-          {printers.length === 0 && <p className="text-sm text-[var(--muted-foreground)]">{t('empty')}</p>}
-        </CardContent>
-      </Card>
+        </ul>
+        <p className="border-t border-border px-5 py-3 text-xs text-muted-foreground">{t('latinOnly')}</p>
+      </Section>
 
       {found && (
-        <Card>
-          <CardContent className="space-y-2 pt-4 text-sm">
-            <h2 className="font-semibold">{t('foundTitle')}</h2>
-            {found.length === 0 && <p className="text-[var(--muted-foreground)]">{t('foundNone')}</p>}
+        <Section icon={Search} color="violet" title={t('foundTitle')}>
+          {found.length === 0 && <EmptyState icon={SearchX} text={t('foundNone')} className="min-h-40" />}
+          <ul className="divide-y divide-border">
             {found.map((entry) => (
-              <div key={`${entry.ip_address}:${entry.port}`} className="flex items-center justify-between gap-3">
+              <li key={`${entry.ip_address}:${entry.port}`} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                 <bdi>{entry.name ? `${entry.name} · ` : ''}{entry.ip_address}:{entry.port}</bdi>
                 <Button
                   variant="outline"
@@ -223,14 +232,14 @@ export default function PrintersTab() {
                 >
                   {tc('add')}
                 </Button>
-              </div>
+              </li>
             ))}
-          </CardContent>
-        </Card>
+          </ul>
+        </Section>
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
-        <form onSubmit={savePrinter} className="space-y-3">
+        <form onSubmit={savePrinter} className="space-y-4">
           <Field label={t('connection')} htmlFor="printer_connection">
             <Select id="printer_connection" value={form.connection_type} onChange={(e) => set({ connection_type: e.target.value })}>
               <option value="usb">{t('connectionUsb')}</option>
@@ -287,11 +296,11 @@ export default function PrintersTab() {
             </Field>
           </div>
           <Check id="printer_drawer" label={t('drawer')} checked={form.cash_drawer_enabled} disabled={profile?.drawer === false} onChange={(cash_drawer_enabled) => set({ cash_drawer_enabled })} />
-          <Button type="submit" className="w-full">{tc('save')}</Button>
+          <Button type="submit" size="lg" className="w-full">{tc('save')}</Button>
         </form>
       </Modal>
 
-      <p className="text-xs text-[var(--muted-foreground)]" dir="ltr">Printer profiles from escpos-printer-db (CC BY 4.0)</p>
+      <p className="text-xs text-muted-foreground" dir="ltr">Printer profiles from escpos-printer-db (CC BY 4.0)</p>
     </div>
   );
 }

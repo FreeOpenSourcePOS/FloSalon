@@ -1,13 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { COUNTRIES, getLocalizedCountryName, sortCountriesByLocalizedName } from '@/lib/countries';
-import { LANGUAGES } from '@/lib/i18n/languages';
-import { dialCodeFor, joinPhone, splitPhone } from '@/lib/phone';
-import { usePrefsStore } from '@/store/prefs';
+import { joinPhone, splitPhone } from '@/lib/phone';
+import { CountryPicker } from '@/components/CountryPicker';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 
 interface PhoneInputProps {
   id?: string;
@@ -16,11 +13,12 @@ interface PhoneInputProps {
   onChange: (value: string) => void;
   defaultCountry: string;
   required?: boolean;
+  /** Names the field where there is no visible label. */
+  placeholder?: string;
 }
 
-export function PhoneInput({ id, value, onChange, defaultCountry, required }: PhoneInputProps) {
+export function PhoneInput({ id, value, onChange, defaultCountry, required, placeholder }: PhoneInputProps) {
   const t = useTranslations('common');
-  const locale = LANGUAGES[usePrefsStore((state) => state.language)].locale;
   const [parts, setParts] = useState(() => splitPhone(value, defaultCountry));
   const [picked, setPicked] = useState(false);
   const reported = useRef(value);
@@ -46,29 +44,16 @@ export function PhoneInput({ id, value, onChange, defaultCountry, required }: Ph
     onChange(reported.current);
   };
 
-  const options = useMemo(
-    () => sortCountriesByLocalizedName(COUNTRIES, locale).map((entry) => (
-      <option key={entry.code} value={entry.code}>{`${dialCodeFor(entry.code)} ${getLocalizedCountryName(entry.code, locale)}`}</option>
-    )),
-    [locale],
-  );
-
   return (
     <div className="flex gap-2" dir="ltr">
-      <Select
-        value={country}
-        onChange={(event) => { setPicked(true); report(event.target.value, parts.national); }}
-        aria-label={t('countryCode')}
-        className="w-28 shrink-0"
-      >
-        {options}
-      </Select>
+      <CountryPicker label={t('countryCode')} dialCodes value={country} onChange={(code) => { setPicked(true); report(code, parts.national); }} />
       <Input
         id={id}
         type="tel"
         inputMode="tel"
         autoComplete="off"
-        aria-label={t('phone')}
+        aria-label={placeholder ?? t('phone')}
+        placeholder={placeholder}
         value={parts.national}
         onChange={(event) => report(country, event.target.value)}
         required={required}

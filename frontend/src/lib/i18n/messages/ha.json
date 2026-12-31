@@ -25,7 +25,8 @@
     "stateCode": "Lambar jiha",
     "minutes": "minti {count}",
     "service": "Aiki",
-    "retail": "Kayan sayarwa"
+    "retail": "Kayan sayarwa",
+    "clear": "Share"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Manyan ayyukan yau",
     "noSales": "Babu ciniki tukuna a yau",
     "staffPerformance": "Ƙoƙarin ma'aikata a yau",
-    "noStylists": "Babu mai gyaran gashi tukuna"
+    "noStylists": "Babu mai gyaran gashi tukuna",
+    "period": "Lokacin allon bayani",
+    "day": "Rana",
+    "month": "Wata",
+    "range": "Zango",
+    "selectDate": "Zaɓi rana",
+    "selectMonth": "Zaɓi wata",
+    "openDatePicker": "Buɗe maɓallin zaɓar rana",
+    "openMonthPicker": "Buɗe maɓallin zaɓar wata",
+    "periodStart": "Farkon lokaci",
+    "periodEnd": "Ƙarshen lokaci",
+    "sales": "Ciniki",
+    "averageTicket": "Matsakaicin Kimar Oda",
+    "paymentMethods": "Hanyoyin Biyan Kuɗi",
+    "viewAll": "Duba duka",
+    "topStaff": "Ma'aikatan da Suka Fi Kwazo",
+    "noData": "Babu isassun bayanai tukuna",
+    "changeVsLastWeek": "{percent}% idan aka kwatanta da irin wannan ranar a makon jiya",
+    "newVsLastWeek": "Sabo idan aka kwatanta da irin wannan ranar a makon jiya",
+    "sameAsLastWeek": "Babu sauyi idan aka kwatanta da irin wannan ranar a makon jiya"
   },
   "customers": {
     "title": "Abokan ciniki",
@@ -236,7 +256,8 @@
     "ticketSaved": "An adana tikiti {number}. Za a iya karɓar kuɗi a kanta.",
     "savedUnpaid": "An adana tikiti {number} amma ba a biya ba. Karɓi kuɗin daga shafin Tikiti.",
     "checkoutFailed": "Biyan bai yi nasara ba",
-    "ticketComplete": "An kammala biya"
+    "ticketComplete": "An kammala biya",
+    "noPrinter": "Babu Firinta"
   },
   "products": {
     "title": "Ayyuka da kaya",

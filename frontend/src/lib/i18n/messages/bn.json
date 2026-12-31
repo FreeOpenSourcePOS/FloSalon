@@ -25,7 +25,8 @@
     "stateCode": "রাজ্য কোড",
     "minutes": "{count} মিনিট",
     "service": "সেবা",
-    "retail": "বিক্রয় পণ্য"
+    "retail": "বিক্রয় পণ্য",
+    "clear": "মুছুন"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "আজকের জনপ্রিয় সেবা",
     "noSales": "আজ পর্যন্ত কোন বিক্রয়",
     "staffPerformance": "আজকের কর্মীদের কাজ",
-    "noStylists": "এখনও কোনো স্টাইলিস্ট নেই"
+    "noStylists": "এখনও কোনো স্টাইলিস্ট নেই",
+    "period": "ড্যাশবোর্ড সময়কাল",
+    "day": "দিন",
+    "month": "মাস",
+    "range": "পরিসীমা",
+    "selectDate": "তারিখ নির্বাচন করুন",
+    "selectMonth": "মাস নির্বাচন করুন",
+    "openDatePicker": "তারিখ পিকার খুলুন",
+    "openMonthPicker": "মাস পিকার খুলুন",
+    "periodStart": "পিরিয়ড শুরু",
+    "periodEnd": "পিরিয়ড শেষ",
+    "sales": "বিক্রয়",
+    "averageTicket": "গড় অর্ডার মান",
+    "paymentMethods": "পেমেন্ট পদ্ধতি",
+    "viewAll": "সব দেখুন",
+    "topStaff": "শীর্ষ স্টাফ",
+    "noData": "এখনও যথেষ্ট ডেটা নেই",
+    "changeVsLastWeek": "{percent}% বনাম গত সপ্তাহের একই দিনে",
+    "newVsLastWeek": "গত সপ্তাহের একই দিনে নতুন বনাম",
+    "sameAsLastWeek": "গত সপ্তাহে একই দিন বনাম কোন পরিবর্তন"
   },
   "customers": {
     "title": "গ্রাহকদের",
@@ -236,7 +256,8 @@
     "ticketSaved": "টিকিট {number} সংরক্ষিত হয়েছে। কাউন্টারে পেমেন্ট নেওয়া যাবে।",
     "savedUnpaid": "টিকিট {number} সংরক্ষিত, কিন্তু পেমেন্ট হয়নি। টিকিট পাতা থেকে পেমেন্ট নিন।",
     "checkoutFailed": "চেকআউট ব্যর্থ হয়েছে",
-    "ticketComplete": "পেমেন্ট সম্পন্ন"
+    "ticketComplete": "পেমেন্ট সম্পন্ন",
+    "noPrinter": "কোনো প্রিন্টার নেই"
   },
   "products": {
     "title": "সেবা ও পণ্য",

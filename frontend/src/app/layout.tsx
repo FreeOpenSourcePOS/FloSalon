@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import AuthGuard from "@/components/layout/AuthGuard";
@@ -22,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
@@ -32,7 +33,7 @@ export default function RootLayout({
         </Providers>
         <Toaster
           position="top-center"
-          toastOptions={{ style: { background: "var(--card)", color: "var(--card-foreground)", border: "1px solid var(--border)" } }}
+          toastOptions={{ style: { background: "var(--card)", color: "var(--card-foreground)", border: "1px solid var(--border)", borderRadius: "0.875rem", fontSize: "0.875rem" } }}
         />
       </body>
     </html>

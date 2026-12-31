@@ -25,7 +25,8 @@
     "stateCode": "Code de l’État",
     "minutes": "{count} min.",
     "service": "Prestation",
-    "retail": "Produit en vente"
+    "retail": "Produit en vente",
+    "clear": "Effacer"
   },
   "nav": {
     "pos": "POS",
@@ -104,7 +105,26 @@
     "topServices": "Prestations les plus vendues aujourd’hui",
     "noSales": "Aucune vente aujourd’hui",
     "staffPerformance": "Performance du personnel aujourd’hui",
-    "noStylists": "Aucun coiffeur pour le moment"
+    "noStylists": "Aucun coiffeur pour le moment",
+    "period": "Période du tableau de bord",
+    "day": "Jour",
+    "month": "Mois",
+    "range": "Période",
+    "selectDate": "Sélectionner une date",
+    "selectMonth": "Sélectionner un mois",
+    "openDatePicker": "Ouvrir le sélecteur de date",
+    "openMonthPicker": "Ouvrir le sélecteur de mois",
+    "periodStart": "Début de période",
+    "periodEnd": "Fin de période",
+    "sales": "Ventes",
+    "averageTicket": "Panier moyen",
+    "paymentMethods": "Modes de paiement",
+    "viewAll": "Tout afficher",
+    "topStaff": "Meilleurs employés",
+    "noData": "Pas encore assez de données",
+    "changeVsLastWeek": "{percent} % par rapport au même jour la semaine dernière",
+    "newVsLastWeek": "Nouveau par rapport au même jour la semaine dernière",
+    "sameAsLastWeek": "Aucun changement par rapport au même jour la semaine dernière"
   },
   "customers": {
     "title": "Clients",
@@ -236,7 +256,8 @@
     "ticketSaved": "Ticket {number} enregistré. Le paiement peut se faire à la caisse.",
     "savedUnpaid": "Le ticket {number} est enregistré mais pas payé. Encaissez-le depuis Tickets.",
     "checkoutFailed": "L’encaissement a échoué",
-    "ticketComplete": "Paiement terminé"
+    "ticketComplete": "Paiement terminé",
+    "noPrinter": "Aucune imprimante"
   },
   "products": {
     "title": "Prestations et produits",
