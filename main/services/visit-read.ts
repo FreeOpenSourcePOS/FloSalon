@@ -19,12 +19,6 @@ const DAY_MS = 86_400_000;
 const MAX_RANGE_DAYS = 92;
 const SEARCH_LIMIT = 50;
 
-/** The old screen knows five statuses. `visit_status` has the stored one. */
-const OLD_STATUS: Record<VisitStatus, string> = {
-  booked: 'booked', confirmed: 'booked', arrived: 'arrived', in_service: 'arrived', done: 'completed',
-  cancelled: 'cancelled', no_show: 'no_show',
-};
-
 /** Clashes a booking can only have on purpose do not call for attention. */
 const ON_PURPOSE: ClashType[] = ['staff_busy', 'cleanup_only', 'client_busy'];
 const OPEN: VisitStatus[] = ['booked', 'confirmed', 'arrived', 'in_service'];
@@ -168,7 +162,6 @@ export function presentVisits(rows: VisitRow[]) {
 
   return rows.map((row) => {
     const all = lines.get(row.id)!.map(presentLine);
-    const first = all.find((line) => line.staff_id);
     const total = row.order_total ?? 0;
     return {
       id: row.id,
@@ -177,20 +170,12 @@ export function presentVisits(rows: VisitRow[]) {
       customer_phone: row.customer_phone,
       customer_notes: row.customer_notes,
       notes: row.notes,
-      // The old screen's one person and list of services, beside the lines.
-      staff_id: first?.staff_id ?? null,
-      staff_name: first?.staff_name ?? null,
-      services: all.map((line) => ({
-        product_id: line.service_id, name: line.name, price: line.price,
-        duration_minutes: line.duration + line.processing + line.finishing,
-      })),
       lines: all,
       starts_at: row.starts_at,
       ends_at: new Date(Date.parse(row.starts_at) + row.duration_minutes * 60_000).toISOString(),
       local_start: localTime(row.starts_at, timezone),
       business_date: row.business_date,
       duration_minutes: row.duration_minutes,
-      status: OLD_STATUS[row.status],
       visit_status: row.status,
       // A ticket with no bill yet is all still to pay.
       stage: visitStage(row.status, row.order_id ? bills.get(row.order_id) ?? [{ total, paid: 0 }] : []),
@@ -278,10 +263,9 @@ export function listAppointments(query: Record<string, unknown>, ownStaffId?: st
     values.push(staffId);
   }
   if (query.status !== undefined && query.status !== '') {
-    const status = query.status === 'completed' ? 'done' : query.status;
-    if (!VISIT_STATUSES.includes(status as VisitStatus)) fail('Invalid status');
+    if (!VISIT_STATUSES.includes(query.status as VisitStatus)) fail('Invalid status');
     where.push('a.status = ?');
-    values.push(status);
+    values.push(query.status);
   }
   const rows = getDatabase()
     .prepare(`${SELECT} WHERE ${where.join(' AND ')}

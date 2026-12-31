@@ -1,5 +1,5 @@
-import type { AppointmentStatus } from '@shared/appointments';
 import type { PermissionId, Role } from '@shared/permissions';
+import type { CancelReason, ClashType, LineStatus, VisitSource, VisitStage, VisitStatus } from '@shared/scheduling-types';
 
 export type { Role };
 
@@ -230,32 +230,65 @@ export interface StaffService {
   duration_minutes: number | null;
 }
 
-export interface AppointmentService {
-  product_id: string;
+/** One service of a visit: its person, time and room. */
+export interface VisitLine {
+  id: string;
+  service_id: string;
   name: string;
-  duration_minutes: number;
-  /** The price when it was booked, which the ticket will use. */
-  price: number;
+  /** Left out for someone who reads only their own work. */
+  price?: number;
+  staff_id: string | null;
+  staff_name: string | null;
+  requested: boolean;
+  resource_id: string | null;
+  resource_name: string | null;
+  starts_at: string | null;
+  /** Wall time in the store's time zone, `YYYY-MM-DDTHH:MM`. */
+  local_start: string | null;
+  ends_at: string | null;
+  duration: number;
+  processing: number;
+  finishing: number;
+  cleanup: number;
+  status: LineStatus;
+  started_at: string | null;
+  done_at: string | null;
 }
 
-export interface Appointment {
+/** A visit as the API answers it. The optional fields are only for those who manage appointments. */
+export interface Visit {
   id: string;
-  customer_id: string | null;
+  customer_id?: string | null;
   customer_name: string;
   customer_phone: string | null;
-  staff_id: string;
-  staff_name: string;
+  customer_notes: string | null;
+  notes: string | null;
+  lines: VisitLine[];
   starts_at: string;
   ends_at: string;
-  /** Wall time in the store's time zone, `YYYY-MM-DDTHH:MM`. */
   local_start: string;
   business_date: string;
   duration_minutes: number;
-  status: AppointmentStatus;
-  notes: string | null;
-  order_id: number | null;
-  order_number: string | null;
-  services: AppointmentService[];
+  visit_status: VisitStatus;
+  stage?: VisitStage;
+  source: VisitSource;
+  token: number | null;
+  arrived_at: string | null;
+  cancel_reason?: CancelReason | null;
+  group_id?: string | null;
+  one_ticket?: boolean;
+  order_id?: number | null;
+  order_ids?: number[];
+  order_number?: string | null;
+  version: number;
+  client_record?: ClientRecord | null;
+  needs_attention?: boolean;
+  attention?: ClashType[];
+}
+
+export interface ClientRecord {
+  no_shows: number;
+  late_cancels: number;
 }
 
 export interface CartLine {

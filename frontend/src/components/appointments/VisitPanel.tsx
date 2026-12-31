@@ -1,0 +1,217 @@
+'use client';
+
+/**
+ * The open visit: client, services and everything that may be done now. What a role, the status or the time
+ * does not allow has no button; the server checks again.
+ */
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { MessageCircle, Phone } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { useTranslations } from 'use-intl';
+import { statusRefusal } from '@shared/scheduling';
+import type { VisitStatus } from '@shared/scheduling-types';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Notice } from '@/components/ui/notice';
+import { Select } from '@/components/ui/select';
+import { useFormat } from '@/hooks/useFormat';
+import api from '@/lib/api';
+import { toE164 } from '@/lib/phone';
+import type { Visit, VisitLine } from '@/lib/types';
+import { shareBillViaWhatsApp } from '@/lib/whatsapp-share';
+import { useAuthStore, useCan } from '@/store/auth';
+import { History } from './History';
+import { LineRow } from './LineRow';
+import type { Choices, Schedule } from './model';
+import { ReasonDialog, type Answer, type Asking } from './ReasonDialog';
+import { stageKey, STATUS_ICONS, STATUS_TONES } from './status';
+import { useAct } from './useAct';
+
+const ACTIONS = [
+  ['arrived', 'arrived'], ['confirmed', 'confirmed'], ['booked', 'booked'], ['in_service', 'reopen'],
+  ['no_show', 'no_show'], ['cancelled', 'cancelled'],
+] as const;
+
+export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAgain, onAddPerson }: {
+  visit: Visit;
+  schedule: Schedule;
+  choices: Choices;
+  reload: () => Promise<void>;
+  onEdit: () => void;
+  onBookAgain: () => void;
+  onAddPerson: () => void;
+}) {
+  const t = useTranslations('calendar');
+  const tc = useTranslations('common');
+  const tb = useTranslations('bill');
+  const tp = useTranslations('pos');
+  const router = useRouter();
+  const { fullDate, time, money, roundMoney } = useFormat();
+  const tenant = useAuthStore((state) => state.tenant);
+  const user = useAuthStore((state) => state.user);
+  const canManage = useCan('appointments.manage');
+  const canCancelItem = useCan('orders.item.cancel');
+  const act = useAct(reload);
+  const [asking, setAsking] = useState<Asking | null>(null);
+
+  const status = visit.visit_status;
+  const gone = status === 'cancelled' || status === 'no_show';
+  const paid = visit.stage === 'paid' || visit.stage === 'part_paid';
+  const tickets = visit.order_ids ?? (visit.order_id ? [visit.order_id] : []);
+  const phone = toE164(visit.customer_phone || '', tenant?.country || '');
+  const StatusIcon = STATUS_ICONS[status];
+  const path = `/appointments/${visit.id}`;
+
+  /** A ticketed visit changes through its ticket and its lines, not by setting a status. */
+  const allowed = (to: VisitStatus) => !visit.order_id
+    && to !== status
+    && (canManage || to === 'arrived')
+    && !(to === 'arrived' && status === 'in_service')
+    && !(to === 'in_service' && status !== 'done')
+    && statusRefusal(
+      { ...visit, customer_id: visit.customer_id ?? null, status },
+      { to, actor: { can_manage: canManage, staff_id: user?.id ?? null }, now: new Date(), paid, cancelReason: 'client_cancelled' },
+      { ...schedule, services: [], visits: [] },
+    ) === null;
+
+  const setStatus = (to: VisitStatus, answer?: Answer) => act.run((extra) => api.patch(`${path}/status`, {
+    status: to, version: visit.version, ...(answer?.reason ? { reason: answer.reason } : {}), ...(answer?.note ? { note: answer.note } : {}), ...extra,
+  }), () => toast.success(tc('saved')));
+
+  const action = (to: VisitStatus) => {
+    if (to === 'cancelled') setAsking({ kind: 'cancel' });
+    else if (to === 'no_show') setAsking({ kind: 'no_show' });
+    else void setStatus(to);
+  };
+
+  function answered(answer: Answer) {
+    const asked = asking!;
+    setAsking(null);
+    if (asked.kind !== 'remove') return void setStatus(asked.kind === 'cancel' ? 'cancelled' : 'no_show', answer);
+    void act.run(() => api.delete(`${path}/lines/${asked.lineId}`, { data: { version: visit.version, reason: answer.note } }));
+  }
+
+  const lineActions = (line: VisitLine) => {
+    const mine = canManage || line.staff_id === user?.id;
+    const url = `${path}/lines/${line.id}`;
+    const open = !gone && !paid;
+    return {
+      onStart: open && mine && line.status === 'pending' && status !== 'done'
+        ? () => void act.run((extra) => api.post(`${url}/start`, extra)) : undefined,
+      onDone: open && mine && line.status === 'in_progress' ? () => void act.run(() => api.post(`${url}/done`, {})) : undefined,
+      onUndo: open && canManage && (line.status === 'in_progress' || (line.status === 'done' && !!line.started_at))
+        ? () => void act.run(() => api.post(`${url}/undo`, { version: visit.version })) : undefined,
+      onRemove: open && canManage && visit.lines.length > 1 && (line.status === 'pending' || canCancelItem)
+        ? () => setAsking({ kind: 'remove', lineId: line.id, name: line.name }) : undefined,
+    };
+  };
+
+  const addService = (serviceId: string) => act.run((extra) => api.post(`${path}/lines`, {
+    version: visit.version, lines: [{ service_id: serviceId, staff_id: 'any', after_previous: true }], ...extra,
+  }));
+
+  const checkOut = () => act.run(
+    () => api.post(`${path}/checkout`, {}),
+    ({ data }) => router.push(`/orders?ticket=${data.order.id}`),
+  );
+
+  async function whatsapp(lines: string[]) {
+    const opened = await shareBillViaWhatsApp({ businessName: tenant?.business_name || 'FloSalon', lines }, phone!).catch(() => false);
+    if (!opened) toast.error(tb('whatsappFailed'));
+  }
+
+  return (
+    <div className="space-y-4 text-sm">
+      <div className="flex flex-wrap items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">{fullDate(visit.business_date)}</p>
+          <p className="text-muted-foreground"><bdi>{time(visit.starts_at)} – {time(visit.ends_at)}</bdi>{visit.token !== null && ` · #${visit.token}`}</p>
+        </div>
+        <Badge tone={STATUS_TONES[status]}><StatusIcon aria-hidden="true" className="size-3" /> {t(stageKey(status, visit.stage))}</Badge>
+      </div>
+
+      {!!visit.attention?.length && (
+        <Notice>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{t('needsAttention')}</span>
+            {visit.attention.map((type) => <span key={type} className="block">{t(`clash.${type}`)}</span>)}
+          </span>
+        </Notice>
+      )}
+
+      {phone && (
+        <div className="flex flex-wrap items-center gap-2">
+          <bdi dir="ltr" className="me-auto text-muted-foreground">{visit.customer_phone}</bdi>
+          <Button variant="outline" size="sm" onClick={() => { window.location.href = `tel:${phone}`; }}>
+            <Phone aria-hidden="true" className="size-4" /> {t('call')}
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => void whatsapp([])}>
+            <MessageCircle aria-hidden="true" className="size-4" /> {t('whatsapp')}
+          </Button>
+        </div>
+      )}
+      {visit.client_record && (visit.client_record.no_shows > 0 || visit.client_record.late_cancels > 0) && (
+        <p className="text-xs text-muted-foreground">
+          {t('noShows', { count: visit.client_record.no_shows })} · {t('lateCancels', { count: visit.client_record.late_cancels })}
+        </p>
+      )}
+      {visit.customer_notes && <p className="whitespace-pre-wrap rounded-xl bg-amber-100 px-3 py-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">{visit.customer_notes}</p>}
+      {visit.notes && <p className="whitespace-pre-wrap rounded-xl bg-secondary px-3 py-2">{visit.notes}</p>}
+
+      <div className="rounded-xl border border-border">
+        <ul className="divide-y divide-border">
+          {visit.lines.map((line) => <LineRow key={line.id} line={line} {...lineActions(line)} />)}
+        </ul>
+        {canManage && (
+          <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-3 py-2">
+            <span className="font-semibold">{tb('total')}</span>
+            <span className="text-base font-bold tabular-nums">{money(roundMoney(visit.lines.reduce((sum, line) => sum + (line.price ?? 0), 0)))}</span>
+          </div>
+        )}
+      </div>
+
+      {canManage && !gone && (
+        <Select aria-label={t('addService')} value="" disabled={act.busy} onChange={(e) => void addService(e.target.value)}>
+          <option value="">{t('addService')}</option>
+          {choices.products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}
+        </Select>
+      )}
+
+      {canManage && tickets.map((id) => (
+        <Button key={id} size="lg" className="w-full" onClick={() => router.push(`/orders?ticket=${id}`)}>
+          {t('openTicket')} {id === visit.order_id && <bdi>{visit.order_number}</bdi>}
+        </Button>
+      ))}
+      {canManage && !visit.order_id && !gone && (
+        <Button size="lg" className="w-full" disabled={act.busy} onClick={() => void checkOut()}>{tp('checkout')}</Button>
+      )}
+
+      <div className="flex flex-wrap gap-2">
+        {ACTIONS.filter(([to]) => !(to === 'booked' && gone) && allowed(to)).map(([to, label]) => (
+          <Button key={to} variant="outline" size="sm" disabled={act.busy} className={to === 'cancelled' ? 'text-destructive' : undefined} onClick={() => action(to)}>
+            {t(`action.${label}`)}
+          </Button>
+        ))}
+        {canManage && gone && allowed('booked') && (
+          <Button variant="outline" size="sm" disabled={act.busy} onClick={() => void setStatus('booked')}>{t('action.again')}</Button>
+        )}
+        {canManage && status === 'done' && <Button variant="outline" size="sm" onClick={onBookAgain}>{t('action.again')}</Button>}
+        {canManage && !gone && !visit.order_id && <Button variant="outline" size="sm" onClick={onEdit}>{tc('edit')}</Button>}
+        {canManage && !gone && <Button variant="outline" size="sm" onClick={onAddPerson}>{t('addPerson')}</Button>}
+        {canManage && phone && (status === 'booked' || status === 'confirmed') && (
+          <Button variant="outline" size="sm" onClick={() => void whatsapp([
+            t('reminderText', { date: fullDate(visit.business_date), time: time(visit.starts_at) }),
+            visit.lines.map((line) => line.name).join(', '),
+          ])}>
+            {t('reminder')}
+          </Button>
+        )}
+      </div>
+
+      {canManage && <History visitId={visit.id} version={visit.version} />}
+      <ReasonDialog asking={asking} onAnswer={answered} onClose={() => setAsking(null)} />
+      {act.dialog}
+    </div>
+  );
+}

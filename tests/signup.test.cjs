@@ -58,7 +58,7 @@ test('each choice of starting data', async (t) => {
     [['Demo Stylist Anu', 'stylist', 1, null], ['Demo Stylist Ben', 'stylist', 1, null]]);
   const booked = (await app.call('GET', '/appointments', undefined, token)).body.appointments;
   assert.equal(booked.length, 3);
-  assert.ok(booked.every((appointment) => appointment.staff_name.startsWith('Demo Stylist')));
+  assert.ok(booked.every((appointment) => appointment.lines.every((line) => line.staff_name.startsWith('Demo Stylist'))));
 
   // A restart adds nothing.
   app.db.getDatabase().exec('DELETE FROM visit_events; DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM products; DELETE FROM categories;');

@@ -10,7 +10,6 @@ import { acceptClashes, dateOf, draftVisit, object, text } from './visit-draft';
 import { BookingError, fail } from './visit-errors';
 import { addEvent, snapshot } from './visit-events';
 import { readGroup } from './visit-group';
-import { isOldShape } from './visit-old-shape';
 import { clientEnd, type StoredLine } from './visit-plan';
 import { getVisit, readRow, type VisitRow } from './visit-read';
 import type { ScheduleData } from '../../shared/scheduling-types';
@@ -85,7 +84,7 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
     const row = id === undefined ? undefined : readRow(id);
     if (row?.order_id) fail('This appointment is already checked out', 409);
     if (row && (row.status === 'cancelled' || row.status === 'no_show')) fail('Book this appointment again before changing it', 409);
-    if (row && !isOldShape(body) && body.version !== row.version) throw new StaleError(getVisit(row.id));
+    if (row && body.version !== row.version) throw new StaleError(getVisit(row.id));
 
     const customer = readCustomer(body, row);
     const notes = body.notes === undefined ? row?.notes ?? null : text(body.notes, 'Notes', 2000);
@@ -95,7 +94,7 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
       const line = draft.nobody[0];
       throw new BookingError({ code: 'nobody_free', line }, `Nobody is free for ${draft.lines[line].name} at this time`);
     }
-    const accepted = acceptClashes(body, draft.clashes, userId, isOldShape(body));
+    const accepted = acceptClashes(body, draft.clashes, userId);
 
     const before = row ? snapshot(row.id) : null;
     const db = getDatabase();
