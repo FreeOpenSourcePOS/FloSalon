@@ -4,7 +4,7 @@
 
 1. On a branch, set the version with `npm version X.Y.Z --no-git-tag-version` in the root and in `frontend/`, and write `docs/releases/X.Y.Z.md`. That file becomes the release text.
 2. Open a pull request. [release.yml](../.github/workflows/release.yml) builds the installers on Windows, macOS and Linux and starts each app. The Mac build there is not signed by Apple.
-3. After the merge, tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`. The same workflow signs and notarizes the Mac build and puts everything in a **draft** release.
+3. After the merge, tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`. The same workflow signs and notarizes the Mac build, if the Apple secrets below are set, and puts everything in a **draft** release.
 4. Try the installers from the draft, then publish it. Installed apps look for updates in the latest published release.
 
 The signed Mac build needs five repository secrets, the same ones FloCafe uses:
@@ -17,7 +17,7 @@ The signed Mac build needs five repository secrets, the same ones FloCafe uses:
 | `APPLE_API_KEY_ID` | Its key ID |
 | `APPLE_API_ISSUER` | Its issuer ID |
 
-Without them the Mac job of a tag stops, and no draft is made. After adding them, run the failed jobs again.
+If any of them is missing, the Mac job of a tag shows a warning and builds no Mac installers. The draft then has the Windows and Linux files, and its text says that the Mac installers follow later. After adding the secrets, release the next version to add a Mac build.
 
 ## Stores
 
