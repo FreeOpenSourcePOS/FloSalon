@@ -1,7 +1,6 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import * as fs from 'fs';
-import * as os from 'os';
 import * as path from 'path';
 import { finished } from 'stream';
 import { v4 as uuidv4 } from 'uuid';
@@ -12,6 +11,7 @@ import { normalizeOptionalPhone } from '../lib/phone';
 import { PERMISSIONS, roleHasPermission, type PermissionId } from '../../shared/permissions';
 import { PASSWORD_POLICY_MESSAGE, validatePassword } from '../../shared/password-policy';
 import { RECOVERY_PIN_MESSAGE, STARTING_DATA, TERMS_VERSION, validateRecoveryPin, type StartingData } from '../../shared/signup';
+import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { isFromThisComputer } from '../security/loopback';
 import { checkBackupFile, NOT_A_BACKUP } from '../services/backup-file';
 import { seedStartingData } from '../services/starting-data';
@@ -245,7 +245,7 @@ router.post('/setup/restore', async (req: Request, res: Response) => {
 
   let folder: string | undefined;
   try {
-    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'flosalon-restore-'));
+    folder = createTempFolder('restore');
     const file = path.join(folder, 'backup.db');
     if (!(await receiveFile(req, file))) return refuse(413, 'The backup file is too large');
     const problem = checkBackupFile(file);
@@ -259,7 +259,7 @@ router.post('/setup/restore', async (req: Request, res: Response) => {
     console.error('[Auth] Restore failed:', error);
     refuse(500, 'The backup could not be restored');
   } finally {
-    if (folder) fs.rmSync(folder, { recursive: true, force: true });
+    if (folder) await removeTempFolder(folder);
   }
 });
 

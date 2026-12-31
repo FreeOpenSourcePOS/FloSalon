@@ -5,9 +5,8 @@ import {
   tenantBusinessDayStartTime,
 } from '../db';
 import { insertOldAppointments } from '../services/appointment-lines';
+import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { markBackupSaved } from '../services/backups';
-import * as fs from 'fs';
-import * as os from 'os';
 import * as path from 'path';
 
 const router = Router();
@@ -220,9 +219,9 @@ router.get('/backup', async (req: Request, res: Response) => {
 /** A copy of the database as a backup file, without the recovery PINs. */
 router.get('/download', async (req: Request, res: Response) => {
   let folder: string | undefined;
-  const clean = () => { if (folder) fs.rmSync(folder, { recursive: true, force: true }); };
+  const clean = () => { if (folder) void removeTempFolder(folder); };
   try {
-    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'flosalon-download-'));
+    folder = createTempFolder('download');
     const file = path.join(folder, 'download.db');
     await createBackup(file);
     const copy = new Database(file);
