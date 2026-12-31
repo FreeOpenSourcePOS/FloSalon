@@ -1,4 +1,5 @@
-import { parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
+import { getExampleNumber, parsePhoneNumber, type CountryCode } from 'libphonenumber-js';
+import examples from 'libphonenumber-js/mobile/examples';
 import { dialCodeFor, parsePhoneParts, stripPhoneDigits } from '@shared/phone';
 
 export { dialCodeFor };
@@ -11,6 +12,12 @@ export function toE164(value: string, country: string): string | null {
 /** Empty counts as valid; check required numbers separately. */
 export function isPhoneOk(value: string, country: string): boolean {
   return !value.trim() || toE164(value, country) !== null;
+}
+
+/** A mobile number as it is typed after the dial code, such as `81234 56789` for India. */
+export function phoneExample(country: string): string {
+  const example = getExampleNumber(country as CountryCode, examples);
+  return example ? example.formatInternational().slice(example.countryCallingCode.length + 1).trim() : '';
 }
 
 /** Splits a stored number into the country and the national part shown in the input. */

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
-import { joinPhone, splitPhone } from '@/lib/phone';
+import { joinPhone, phoneExample, splitPhone, toE164 } from '@/lib/phone';
 import { CountryPicker } from '@/components/CountryPicker';
 import { Input } from '@/components/ui/input';
 
@@ -13,7 +13,7 @@ interface PhoneInputProps {
   onChange: (value: string) => void;
   defaultCountry: string;
   required?: boolean;
-  /** Names the field where there is no visible label. */
+  /** Names the field where there is no visible label. Without it the box shows an example number. */
   placeholder?: string;
 }
 
@@ -44,6 +44,15 @@ export function PhoneInput({ id, value, onChange, defaultCountry, required, plac
     onChange(reported.current);
   };
 
+  // A number that was wrong for the old default country may be right for the new one.
+  const lastDefault = useRef(defaultCountry);
+  useEffect(() => {
+    const previous = lastDefault.current;
+    lastDefault.current = defaultCountry;
+    if (previous === defaultCountry || picked || !parts.national || parts.country !== previous) return;
+    if (!toE164(parts.national, previous)) report(defaultCountry, parts.national);
+  });
+
   return (
     <div className="flex gap-2" dir="ltr">
       <CountryPicker label={t('countryCode')} dialCodes value={country} onChange={(code) => { setPicked(true); report(code, parts.national); }} />
@@ -53,7 +62,7 @@ export function PhoneInput({ id, value, onChange, defaultCountry, required, plac
         inputMode="tel"
         autoComplete="off"
         aria-label={placeholder ?? t('phone')}
-        placeholder={placeholder}
+        placeholder={placeholder ?? phoneExample(country)}
         value={parts.national}
         onChange={(event) => report(country, event.target.value)}
         required={required}
