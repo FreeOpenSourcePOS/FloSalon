@@ -53,7 +53,17 @@
     "assistant": "Asistente",
     "accountant": "Contable"
   },
-  "payments": {},
+  "payments": {
+    "received": "Pagos recibidos",
+    "correct": "Corregir",
+    "changeTo": "Cambiar a",
+    "reason": "Motivo",
+    "corrected": "Pago corregido",
+    "removed": "Pago eliminado",
+    "tip": "Propina {amount}",
+    "other": "Otro",
+    "retry": "Reintentar"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

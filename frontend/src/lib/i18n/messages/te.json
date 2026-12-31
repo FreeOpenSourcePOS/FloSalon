@@ -53,7 +53,17 @@
     "assistant": "సహాయకులు",
     "accountant": "అకౌంటెంట్"
   },
-  "payments": {},
+  "payments": {
+    "received": "అందిన చెల్లింపులు",
+    "correct": "సరిచేయండి",
+    "changeTo": "దీనికి మార్చండి",
+    "reason": "కారణం",
+    "corrected": "చెల్లింపు సరిచేయబడింది",
+    "removed": "చెల్లింపు తీసివేయబడింది",
+    "tip": "టిప్ {amount}",
+    "other": "ఇతర",
+    "retry": "మళ్లీ ప్రయత్నించండి"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

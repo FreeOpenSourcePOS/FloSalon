@@ -53,7 +53,17 @@
     "assistant": "Katuwang",
     "accountant": "Accountant"
   },
-  "payments": {},
+  "payments": {
+    "received": "Mga natanggap na bayad",
+    "correct": "Itama",
+    "changeTo": "Palitan ng",
+    "reason": "Dahilan",
+    "corrected": "Naitama ang bayad",
+    "removed": "Inalis ang bayad",
+    "tip": "Tip {amount}",
+    "other": "Iba pa",
+    "retry": "Subukan muli"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

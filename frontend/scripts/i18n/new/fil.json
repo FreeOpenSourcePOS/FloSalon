@@ -1,4 +1,13 @@
 {
+  "payments.received": "Mga natanggap na bayad",
+  "payments.correct": "Itama",
+  "payments.changeTo": "Palitan ng",
+  "payments.reason": "Dahilan",
+  "payments.corrected": "Naitama ang bayad",
+  "payments.removed": "Inalis ang bayad",
+  "payments.tip": "Tip {amount}",
+  "payments.other": "Iba pa",
+  "payments.retry": "Subukan muli",
   "nav.cash": "Pagsasara ng araw",
   "nav.pay": "Bayad sa staff",
   "nav.audit": "Talaan ng aktibidad",

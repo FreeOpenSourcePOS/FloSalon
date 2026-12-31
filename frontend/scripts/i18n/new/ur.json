@@ -1,4 +1,13 @@
 {
+  "payments.received": "موصول ادائیگیاں",
+  "payments.correct": "درست کریں",
+  "payments.changeTo": "اس میں بدلیں",
+  "payments.reason": "وجہ",
+  "payments.corrected": "ادائیگی درست کر دی گئی",
+  "payments.removed": "ادائیگی ہٹا دی گئی",
+  "payments.tip": "ٹِپ {amount}",
+  "payments.other": "دیگر",
+  "payments.retry": "دوبارہ کوشش کریں",
   "nav.cash": "دن کی بندش",
   "nav.pay": "ادائیگی",
   "nav.audit": "سرگرمی کا لاگ",

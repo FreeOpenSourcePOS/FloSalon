@@ -53,7 +53,17 @@
     "assistant": "Asistan",
     "accountant": "Muhasebeci"
   },
-  "payments": {},
+  "payments": {
+    "received": "Alınan ödemeler",
+    "correct": "Düzelt",
+    "changeTo": "Şuna değiştir",
+    "reason": "Neden",
+    "corrected": "Ödeme düzeltildi",
+    "removed": "Ödeme kaldırıldı",
+    "tip": "Bahşiş {amount}",
+    "other": "Diğer",
+    "retry": "Tekrar dene"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

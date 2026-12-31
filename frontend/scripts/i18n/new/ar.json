@@ -1,4 +1,13 @@
 {
+  "payments.received": "المدفوعات المستلمة",
+  "payments.correct": "تصحيح",
+  "payments.changeTo": "تغيير إلى",
+  "payments.reason": "السبب",
+  "payments.corrected": "تم تصحيح الدفعة",
+  "payments.removed": "تمت إزالة الدفعة",
+  "payments.tip": "إكرامية {amount}",
+  "payments.other": "أخرى",
+  "payments.retry": "حاول مرة أخرى",
   "nav.cash": "إقفال اليوم",
   "nav.pay": "المستحقات",
   "nav.audit": "سجل النشاط",

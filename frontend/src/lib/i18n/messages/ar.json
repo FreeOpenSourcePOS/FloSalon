@@ -53,7 +53,17 @@
     "assistant": "مساعد",
     "accountant": "محاسب"
   },
-  "payments": {},
+  "payments": {
+    "received": "المدفوعات المستلمة",
+    "correct": "تصحيح",
+    "changeTo": "تغيير إلى",
+    "reason": "السبب",
+    "corrected": "تم تصحيح الدفعة",
+    "removed": "تمت إزالة الدفعة",
+    "tip": "إكرامية {amount}",
+    "other": "أخرى",
+    "retry": "حاول مرة أخرى"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

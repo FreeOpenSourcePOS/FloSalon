@@ -1,4 +1,13 @@
 {
+  "payments.received": "Отримані платежі",
+  "payments.correct": "Виправити",
+  "payments.changeTo": "Змінити на",
+  "payments.reason": "Причина",
+  "payments.corrected": "Платіж виправлено",
+  "payments.removed": "Платіж вилучено",
+  "payments.tip": "Чайові {amount}",
+  "payments.other": "Інше",
+  "payments.retry": "Спробувати ще раз",
   "nav.cash": "Закриття дня",
   "nav.pay": "Виплати",
   "nav.audit": "Журнал дій",

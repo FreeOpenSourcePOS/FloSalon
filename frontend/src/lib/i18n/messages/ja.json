@@ -53,7 +53,17 @@
     "assistant": "アシスタント",
     "accountant": "会計担当"
   },
-  "payments": {},
+  "payments": {
+    "received": "受け取った支払い",
+    "correct": "訂正",
+    "changeTo": "変更先",
+    "reason": "理由",
+    "corrected": "支払いを訂正しました",
+    "removed": "支払いを削除しました",
+    "tip": "チップ {amount}",
+    "other": "その他",
+    "retry": "再試行"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

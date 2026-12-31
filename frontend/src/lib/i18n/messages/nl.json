@@ -53,7 +53,17 @@
     "assistant": "Assistent",
     "accountant": "Boekhouder"
   },
-  "payments": {},
+  "payments": {
+    "received": "Ontvangen betalingen",
+    "correct": "Corrigeren",
+    "changeTo": "Wijzigen in",
+    "reason": "Reden",
+    "corrected": "Betaling gecorrigeerd",
+    "removed": "Betaling verwijderd",
+    "tip": "Fooi {amount}",
+    "other": "Overig",
+    "retry": "Opnieuw proberen"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

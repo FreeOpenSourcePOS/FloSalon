@@ -53,7 +53,17 @@
     "assistant": "معاون",
     "accountant": "اکاؤنٹنٹ"
   },
-  "payments": {},
+  "payments": {
+    "received": "موصول ادائیگیاں",
+    "correct": "درست کریں",
+    "changeTo": "اس میں بدلیں",
+    "reason": "وجہ",
+    "corrected": "ادائیگی درست کر دی گئی",
+    "removed": "ادائیگی ہٹا دی گئی",
+    "tip": "ٹِپ {amount}",
+    "other": "دیگر",
+    "retry": "دوبارہ کوشش کریں"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

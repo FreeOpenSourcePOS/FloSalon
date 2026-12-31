@@ -1,4 +1,13 @@
 {
+  "payments.received": "ਮਿਲੇ ਭੁਗਤਾਨ",
+  "payments.correct": "ਸੁਧਾਰੋ",
+  "payments.changeTo": "ਇਸ ਵਿੱਚ ਬਦਲੋ",
+  "payments.reason": "ਕਾਰਨ",
+  "payments.corrected": "ਭੁਗਤਾਨ ਸੁਧਾਰਿਆ ਗਿਆ",
+  "payments.removed": "ਭੁਗਤਾਨ ਹਟਾਇਆ ਗਿਆ",
+  "payments.tip": "ਟਿਪ {amount}",
+  "payments.other": "ਹੋਰ",
+  "payments.retry": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "nav.cash": "ਦਿਨ ਬੰਦ ਕਰਨਾ",
   "nav.pay": "ਭੁਗਤਾਨ",
   "nav.audit": "ਸਰਗਰਮੀ ਲਾਗ",

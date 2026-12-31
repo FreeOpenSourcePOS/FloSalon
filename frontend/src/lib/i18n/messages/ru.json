@@ -53,7 +53,17 @@
     "assistant": "Ассистент",
     "accountant": "Бухгалтер"
   },
-  "payments": {},
+  "payments": {
+    "received": "Полученные платежи",
+    "correct": "Исправить",
+    "changeTo": "Заменить на",
+    "reason": "Причина",
+    "corrected": "Платёж исправлен",
+    "removed": "Платёж удалён",
+    "tip": "Чаевые {amount}",
+    "other": "Другое",
+    "retry": "Повторить"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

@@ -53,7 +53,17 @@
     "assistant": "Asisten",
     "accountant": "Akuntan"
   },
-  "payments": {},
+  "payments": {
+    "received": "Pambayaran sing ditampa",
+    "correct": "Benerake",
+    "changeTo": "Ganti dadi",
+    "reason": "Alesan",
+    "corrected": "Pambayaran wis dibenerake",
+    "removed": "Pambayaran wis dibusak",
+    "tip": "Tip {amount}",
+    "other": "Liyane",
+    "retry": "Coba maneh"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

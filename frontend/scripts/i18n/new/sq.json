@@ -1,4 +1,13 @@
 {
+  "payments.received": "Pagesat e marra",
+  "payments.correct": "Korrigjo",
+  "payments.changeTo": "Ndrysho në",
+  "payments.reason": "Arsyeja",
+  "payments.corrected": "Pagesa u korrigjua",
+  "payments.removed": "Pagesa u hoq",
+  "payments.tip": "Bakshish {amount}",
+  "payments.other": "Tjetër",
+  "payments.retry": "Provo përsëri",
   "nav.cash": "Mbyllja e ditës",
   "nav.pay": "Pagesat e stafit",
   "nav.audit": "Regjistri i veprimtarisë",

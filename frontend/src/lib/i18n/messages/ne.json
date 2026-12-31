@@ -53,7 +53,17 @@
     "assistant": "सहायक",
     "accountant": "लेखापाल"
   },
-  "payments": {},
+  "payments": {
+    "received": "प्राप्त भुक्तानीहरू",
+    "correct": "सच्याउनुहोस्",
+    "changeTo": "यसमा बदल्नुहोस्",
+    "reason": "कारण",
+    "corrected": "भुक्तानी सच्याइयो",
+    "removed": "भुक्तानी हटाइयो",
+    "tip": "टिप {amount}",
+    "other": "अन्य",
+    "retry": "फेरि प्रयास गर्नुहोस्"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

@@ -53,7 +53,17 @@
     "assistant": "Mataimaki",
     "accountant": "Akawu"
   },
-  "payments": {},
+  "payments": {
+    "received": "Kuɗin da aka karɓa",
+    "correct": "Gyara",
+    "changeTo": "Canja zuwa",
+    "reason": "Dalili",
+    "corrected": "An gyara biyan",
+    "removed": "An cire biyan",
+    "tip": "Kyauta {amount}",
+    "other": "Wani",
+    "retry": "Sake gwadawa"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

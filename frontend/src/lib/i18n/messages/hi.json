@@ -53,7 +53,17 @@
     "assistant": "सहायक",
     "accountant": "लेखाकार"
   },
-  "payments": {},
+  "payments": {
+    "received": "मिले भुगतान",
+    "correct": "सुधारें",
+    "changeTo": "इसमें बदलें",
+    "reason": "कारण",
+    "corrected": "भुगतान सुधारा गया",
+    "removed": "भुगतान हटाया गया",
+    "tip": "टिप {amount}",
+    "other": "अन्य",
+    "retry": "फिर कोशिश करें"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

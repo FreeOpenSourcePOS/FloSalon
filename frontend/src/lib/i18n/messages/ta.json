@@ -53,7 +53,17 @@
     "assistant": "உதவியாளர்",
     "accountant": "கணக்காளர்"
   },
-  "payments": {},
+  "payments": {
+    "received": "பெறப்பட்ட கட்டணங்கள்",
+    "correct": "திருத்து",
+    "changeTo": "இதற்கு மாற்று",
+    "reason": "காரணம்",
+    "corrected": "கட்டணம் திருத்தப்பட்டது",
+    "removed": "கட்டணம் நீக்கப்பட்டது",
+    "tip": "டிப் {amount}",
+    "other": "மற்றவை",
+    "retry": "மீண்டும் முயற்சிக்கவும்"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

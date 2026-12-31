@@ -53,7 +53,17 @@
     "assistant": "Msaidizi",
     "accountant": "Mhasibu"
   },
-  "payments": {},
+  "payments": {
+    "received": "Malipo yaliyopokelewa",
+    "correct": "Sahihisha",
+    "changeTo": "Badilisha kuwa",
+    "reason": "Sababu",
+    "corrected": "Malipo yamesahihishwa",
+    "removed": "Malipo yameondolewa",
+    "tip": "Bakshishi {amount}",
+    "other": "Nyingine",
+    "retry": "Jaribu tena"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

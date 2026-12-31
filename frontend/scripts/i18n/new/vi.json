@@ -1,4 +1,13 @@
 {
+  "payments.received": "Thanh toán đã nhận",
+  "payments.correct": "Sửa",
+  "payments.changeTo": "Đổi thành",
+  "payments.reason": "Lý do",
+  "payments.corrected": "Đã sửa thanh toán",
+  "payments.removed": "Đã xóa thanh toán",
+  "payments.tip": "Tiền boa {amount}",
+  "payments.other": "Khác",
+  "payments.retry": "Thử lại",
   "nav.cash": "Chốt ngày",
   "nav.pay": "Thù lao",
   "nav.audit": "Nhật ký hoạt động",

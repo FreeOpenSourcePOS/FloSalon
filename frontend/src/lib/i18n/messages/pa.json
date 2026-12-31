@@ -53,7 +53,17 @@
     "assistant": "ਸਹਾਇਕ",
     "accountant": "ਲੇਖਾਕਾਰ"
   },
-  "payments": {},
+  "payments": {
+    "received": "ਮਿਲੇ ਭੁਗਤਾਨ",
+    "correct": "ਸੁਧਾਰੋ",
+    "changeTo": "ਇਸ ਵਿੱਚ ਬਦਲੋ",
+    "reason": "ਕਾਰਨ",
+    "corrected": "ਭੁਗਤਾਨ ਸੁਧਾਰਿਆ ਗਿਆ",
+    "removed": "ਭੁਗਤਾਨ ਹਟਾਇਆ ਗਿਆ",
+    "tip": "ਟਿਪ {amount}",
+    "other": "ਹੋਰ",
+    "retry": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

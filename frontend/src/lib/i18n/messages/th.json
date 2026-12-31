@@ -53,7 +53,17 @@
     "assistant": "ผู้ช่วย",
     "accountant": "นักบัญชี"
   },
-  "payments": {},
+  "payments": {
+    "received": "การชำระเงินที่ได้รับ",
+    "correct": "แก้ไข",
+    "changeTo": "เปลี่ยนเป็น",
+    "reason": "เหตุผล",
+    "corrected": "แก้ไขการชำระเงินแล้ว",
+    "removed": "ลบการชำระเงินแล้ว",
+    "tip": "ทิป {amount}",
+    "other": "อื่น ๆ",
+    "retry": "ลองอีกครั้ง"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

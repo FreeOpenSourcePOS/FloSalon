@@ -53,7 +53,17 @@
     "assistant": "Assistant",
     "accountant": "Accountant"
   },
-  "payments": {},
+  "payments": {
+    "received": "Payments received",
+    "correct": "Correct",
+    "changeTo": "Change to",
+    "reason": "Reason",
+    "corrected": "Payment corrected",
+    "removed": "Payment removed",
+    "tip": "Tip {amount}",
+    "other": "Other",
+    "retry": "Try again"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

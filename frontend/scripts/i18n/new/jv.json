@@ -1,4 +1,13 @@
 {
+  "payments.received": "Pambayaran sing ditampa",
+  "payments.correct": "Benerake",
+  "payments.changeTo": "Ganti dadi",
+  "payments.reason": "Alesan",
+  "payments.corrected": "Pambayaran wis dibenerake",
+  "payments.removed": "Pambayaran wis dibusak",
+  "payments.tip": "Tip {amount}",
+  "payments.other": "Liyane",
+  "payments.retry": "Coba maneh",
   "nav.cash": "Tutup dina",
   "nav.pay": "Bayaran staf",
   "nav.audit": "Cathetan kagiyatan",

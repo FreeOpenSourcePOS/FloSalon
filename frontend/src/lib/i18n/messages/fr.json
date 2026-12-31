@@ -53,7 +53,17 @@
     "assistant": "Assistant",
     "accountant": "Comptable"
   },
-  "payments": {},
+  "payments": {
+    "received": "Paiements reçus",
+    "correct": "Corriger",
+    "changeTo": "Remplacer par",
+    "reason": "Motif",
+    "corrected": "Paiement corrigé",
+    "removed": "Paiement supprimé",
+    "tip": "Pourboire {amount}",
+    "other": "Autre",
+    "retry": "Réessayer"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

@@ -1,4 +1,13 @@
 {
+  "payments.received": "Malipo yaliyopokelewa",
+  "payments.correct": "Sahihisha",
+  "payments.changeTo": "Badilisha kuwa",
+  "payments.reason": "Sababu",
+  "payments.corrected": "Malipo yamesahihishwa",
+  "payments.removed": "Malipo yameondolewa",
+  "payments.tip": "Bakshishi {amount}",
+  "payments.other": "Nyingine",
+  "payments.retry": "Jaribu tena",
   "nav.cash": "Kufunga siku",
   "nav.pay": "Malipo ya wafanyakazi",
   "nav.audit": "Kumbukumbu ya shughuli",

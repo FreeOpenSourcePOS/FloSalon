@@ -53,7 +53,17 @@
     "assistant": "Ndihmës",
     "accountant": "Kontabilist"
   },
-  "payments": {},
+  "payments": {
+    "received": "Pagesat e marra",
+    "correct": "Korrigjo",
+    "changeTo": "Ndrysho në",
+    "reason": "Arsyeja",
+    "corrected": "Pagesa u korrigjua",
+    "removed": "Pagesa u hoq",
+    "tip": "Bakshish {amount}",
+    "other": "Tjetër",
+    "retry": "Provo përsëri"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

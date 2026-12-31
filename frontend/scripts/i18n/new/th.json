@@ -1,4 +1,13 @@
 {
+  "payments.received": "การชำระเงินที่ได้รับ",
+  "payments.correct": "แก้ไข",
+  "payments.changeTo": "เปลี่ยนเป็น",
+  "payments.reason": "เหตุผล",
+  "payments.corrected": "แก้ไขการชำระเงินแล้ว",
+  "payments.removed": "ลบการชำระเงินแล้ว",
+  "payments.tip": "ทิป {amount}",
+  "payments.other": "อื่น ๆ",
+  "payments.retry": "ลองอีกครั้ง",
   "nav.cash": "ปิดยอดประจำวัน",
   "nav.pay": "ค่าตอบแทน",
   "nav.audit": "บันทึกกิจกรรม",

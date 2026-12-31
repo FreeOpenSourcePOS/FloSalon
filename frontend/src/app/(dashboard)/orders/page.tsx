@@ -2,7 +2,7 @@
 
 import { ClipboardList } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -10,9 +10,10 @@ import { useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import type { Order } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, requestId } from '@/lib/utils';
 import { useCan } from '@/store/auth';
 import { BillActions } from '@/components/tickets/BillActions';
+import { BillPayments } from '@/components/tickets/BillPayments';
 import { CashFields } from '@/components/tickets/CashFields';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
 import { TICKET_TONES } from '@/components/tickets/status';
@@ -47,6 +48,8 @@ function Orders() {
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  // Sent again when a payment is tried again, so it is not taken twice.
+  const paymentRequest = useRef('');
   const selected = orders?.find((order) => order.id === selectedId) ?? null;
 
   const load = useCallback(async (quiet = false) => {
@@ -76,6 +79,7 @@ function Orders() {
     setReason('');
     setMethod('cash');
     setCash('');
+    paymentRequest.current = '';
   }
 
   async function run(work: () => Promise<unknown>, success: string) {
@@ -107,9 +111,11 @@ function Orders() {
   const takePayment = (order: Order) => run(async () => {
     const { data } = await api.post('/bills/generate', { order_id: order.id });
     // The API records at most the balance and says how much change to give back.
+    paymentRequest.current ||= requestId();
     const { data: paidRes } = await api.post(`/bills/${data.bill.id}/payment`, {
-      method, amount: method === 'cash' && cash !== '' ? Number(cash) : data.bill.balance,
+      method, amount: method === 'cash' && cash !== '' ? Number(cash) : data.bill.balance, client_request_id: paymentRequest.current,
     });
+    paymentRequest.current = '';
     if (paidRes.change > 0) toast(tp('change', { amount: money(paidRes.change) }), { duration: 15_000 });
   }, t('paymentRecorded'));
 
@@ -159,6 +165,7 @@ function Orders() {
             </div>
             <div className="rounded-xl border border-border text-sm">
               <ul className="space-y-2 p-4">
+                {/* Who did each line goes in its row here, while unpaid. */}
                 {selected.items?.map((item) => (
                   <li key={item.id} className={cn('flex justify-between gap-3', item.status === 'cancelled' && 'text-muted-foreground line-through')}>
                     <span>{item.product_name} <span className="text-muted-foreground">× {number(item.quantity)}</span></span>
@@ -175,9 +182,11 @@ function Orders() {
               <span className="text-muted-foreground">{tp('title')}</span>
               <Badge tone={paid ? 'success' : 'warning'}>{tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}</Badge>
             </div>
+            {canBill && selected.bill && hasPayments && <BillPayments key={selected.bill.id} bill={selected.bill} onChanged={() => load(true)} />}
 
             {isOpen && !paid && canBill && !cancelling && (
               <div className="space-y-3">
+                {/* The discount button goes here. */}
                 <Field label={tp('method')}>
                   <PaymentMethodSelect value={method} onChange={setMethod} allowWallet={!!selected.customer} />
                 </Field>
@@ -187,6 +196,7 @@ function Orders() {
             )}
 
             {selected.bill && <BillActions key={selected.id} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
+            {/* On a paid ticket, "Add tip" and the refund button go here. */}
 
             {isOpen && !paid && !cancelling && (
               <div className="flex gap-2">

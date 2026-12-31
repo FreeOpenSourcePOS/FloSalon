@@ -53,7 +53,17 @@
     "assistant": "Assistenz",
     "accountant": "Buchhaltung"
   },
-  "payments": {},
+  "payments": {
+    "received": "Erhaltene Zahlungen",
+    "correct": "Korrigieren",
+    "changeTo": "Ändern in",
+    "reason": "Grund",
+    "corrected": "Zahlung korrigiert",
+    "removed": "Zahlung entfernt",
+    "tip": "Trinkgeld {amount}",
+    "other": "Sonstige",
+    "retry": "Erneut versuchen"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

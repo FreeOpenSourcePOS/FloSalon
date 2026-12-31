@@ -1,4 +1,13 @@
 {
+  "payments.received": "Erhaltene Zahlungen",
+  "payments.correct": "Korrigieren",
+  "payments.changeTo": "Ändern in",
+  "payments.reason": "Grund",
+  "payments.corrected": "Zahlung korrigiert",
+  "payments.removed": "Zahlung entfernt",
+  "payments.tip": "Trinkgeld {amount}",
+  "payments.other": "Sonstige",
+  "payments.retry": "Erneut versuchen",
   "nav.cash": "Tagesabschluss",
   "nav.pay": "Vergütung",
   "nav.audit": "Aktivitätsprotokoll",

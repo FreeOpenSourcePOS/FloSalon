@@ -1,4 +1,13 @@
 {
+  "payments.received": "已收款項",
+  "payments.correct": "更正",
+  "payments.changeTo": "改為",
+  "payments.reason": "原因",
+  "payments.corrected": "付款已更正",
+  "payments.removed": "付款已移除",
+  "payments.tip": "小費 {amount}",
+  "payments.other": "其他",
+  "payments.retry": "重試",
   "nav.cash": "日結",
   "nav.pay": "薪酬",
   "nav.audit": "操作紀錄",

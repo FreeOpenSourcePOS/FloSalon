@@ -53,7 +53,17 @@
     "assistant": "助理",
     "accountant": "會計"
   },
-  "payments": {},
+  "payments": {
+    "received": "已收款項",
+    "correct": "更正",
+    "changeTo": "改為",
+    "reason": "原因",
+    "corrected": "付款已更正",
+    "removed": "付款已移除",
+    "tip": "小費 {amount}",
+    "other": "其他",
+    "retry": "重試"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

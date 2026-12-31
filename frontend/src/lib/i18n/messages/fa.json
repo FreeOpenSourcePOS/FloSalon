@@ -53,7 +53,17 @@
     "assistant": "دستیار",
     "accountant": "حسابدار"
   },
-  "payments": {},
+  "payments": {
+    "received": "پرداخت‌های دریافتی",
+    "correct": "اصلاح",
+    "changeTo": "تغییر به",
+    "reason": "دلیل",
+    "corrected": "پرداخت اصلاح شد",
+    "removed": "پرداخت حذف شد",
+    "tip": "انعام {amount}",
+    "other": "سایر",
+    "retry": "دوباره تلاش کنید"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

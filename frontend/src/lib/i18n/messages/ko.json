@@ -53,7 +53,17 @@
     "assistant": "보조",
     "accountant": "회계 담당"
   },
-  "payments": {},
+  "payments": {
+    "received": "받은 결제",
+    "correct": "정정",
+    "changeTo": "변경할 방법",
+    "reason": "사유",
+    "corrected": "결제를 정정했습니다",
+    "removed": "결제를 삭제했습니다",
+    "tip": "팁 {amount}",
+    "other": "기타",
+    "retry": "다시 시도"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

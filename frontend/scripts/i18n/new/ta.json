@@ -1,4 +1,13 @@
 {
+  "payments.received": "பெறப்பட்ட கட்டணங்கள்",
+  "payments.correct": "திருத்து",
+  "payments.changeTo": "இதற்கு மாற்று",
+  "payments.reason": "காரணம்",
+  "payments.corrected": "கட்டணம் திருத்தப்பட்டது",
+  "payments.removed": "கட்டணம் நீக்கப்பட்டது",
+  "payments.tip": "டிப் {amount}",
+  "payments.other": "மற்றவை",
+  "payments.retry": "மீண்டும் முயற்சிக்கவும்",
   "nav.cash": "நாள் முடிப்பு",
   "nav.pay": "ஊதியம்",
   "nav.audit": "செயல்பாட்டுப் பதிவு",

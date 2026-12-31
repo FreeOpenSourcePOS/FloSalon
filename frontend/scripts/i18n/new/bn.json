@@ -1,4 +1,13 @@
 {
+  "payments.received": "প্রাপ্ত পেমেন্ট",
+  "payments.correct": "সংশোধন",
+  "payments.changeTo": "যাতে বদলাবেন",
+  "payments.reason": "কারণ",
+  "payments.corrected": "পেমেন্ট সংশোধন হয়েছে",
+  "payments.removed": "পেমেন্ট সরানো হয়েছে",
+  "payments.tip": "টিপ {amount}",
+  "payments.other": "অন্যান্য",
+  "payments.retry": "আবার চেষ্টা করুন",
   "nav.cash": "দিন বন্ধ",
   "nav.pay": "পারিশ্রমিক",
   "nav.audit": "কার্যকলাপের লগ",

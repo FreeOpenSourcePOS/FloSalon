@@ -1,4 +1,13 @@
 {
+  "payments.received": "받은 결제",
+  "payments.correct": "정정",
+  "payments.changeTo": "변경할 방법",
+  "payments.reason": "사유",
+  "payments.corrected": "결제를 정정했습니다",
+  "payments.removed": "결제를 삭제했습니다",
+  "payments.tip": "팁 {amount}",
+  "payments.other": "기타",
+  "payments.retry": "다시 시도",
   "nav.cash": "일 마감",
   "nav.pay": "정산",
   "nav.audit": "활동 기록",

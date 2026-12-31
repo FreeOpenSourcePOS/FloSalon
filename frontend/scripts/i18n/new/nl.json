@@ -1,4 +1,13 @@
 {
+  "payments.received": "Ontvangen betalingen",
+  "payments.correct": "Corrigeren",
+  "payments.changeTo": "Wijzigen in",
+  "payments.reason": "Reden",
+  "payments.corrected": "Betaling gecorrigeerd",
+  "payments.removed": "Betaling verwijderd",
+  "payments.tip": "Fooi {amount}",
+  "payments.other": "Overig",
+  "payments.retry": "Opnieuw proberen",
   "nav.cash": "Dagafsluiting",
   "nav.pay": "Uitbetaling",
   "nav.audit": "Activiteitenlogboek",

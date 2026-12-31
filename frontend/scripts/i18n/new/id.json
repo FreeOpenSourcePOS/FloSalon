@@ -1,4 +1,13 @@
 {
+  "payments.received": "Pembayaran diterima",
+  "payments.correct": "Koreksi",
+  "payments.changeTo": "Ubah ke",
+  "payments.reason": "Alasan",
+  "payments.corrected": "Pembayaran dikoreksi",
+  "payments.removed": "Pembayaran dihapus",
+  "payments.tip": "Tip {amount}",
+  "payments.other": "Lainnya",
+  "payments.retry": "Coba lagi",
   "nav.cash": "Tutup hari",
   "nav.pay": "Upah staf",
   "nav.audit": "Log aktivitas",

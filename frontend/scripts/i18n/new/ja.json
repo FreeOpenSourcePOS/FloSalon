@@ -1,4 +1,13 @@
 {
+  "payments.received": "受け取った支払い",
+  "payments.correct": "訂正",
+  "payments.changeTo": "変更先",
+  "payments.reason": "理由",
+  "payments.corrected": "支払いを訂正しました",
+  "payments.removed": "支払いを削除しました",
+  "payments.tip": "チップ {amount}",
+  "payments.other": "その他",
+  "payments.retry": "再試行",
   "nav.cash": "日次締め",
   "nav.pay": "報酬",
   "nav.audit": "操作履歴",

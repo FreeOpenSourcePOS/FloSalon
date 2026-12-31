@@ -1,4 +1,13 @@
 {
+  "payments.received": "Alınan ödemeler",
+  "payments.correct": "Düzelt",
+  "payments.changeTo": "Şuna değiştir",
+  "payments.reason": "Neden",
+  "payments.corrected": "Ödeme düzeltildi",
+  "payments.removed": "Ödeme kaldırıldı",
+  "payments.tip": "Bahşiş {amount}",
+  "payments.other": "Diğer",
+  "payments.retry": "Tekrar dene",
   "nav.cash": "Gün kapanışı",
   "nav.pay": "Hakediş",
   "nav.audit": "İşlem kaydı",

@@ -1,4 +1,13 @@
 {
+  "payments.received": "Kuɗin da aka karɓa",
+  "payments.correct": "Gyara",
+  "payments.changeTo": "Canja zuwa",
+  "payments.reason": "Dalili",
+  "payments.corrected": "An gyara biyan",
+  "payments.removed": "An cire biyan",
+  "payments.tip": "Kyauta {amount}",
+  "payments.other": "Wani",
+  "payments.retry": "Sake gwadawa",
   "nav.cash": "Rufe ranar",
   "nav.pay": "Biyan ma’aikata",
   "nav.audit": "Tarihin ayyuka",

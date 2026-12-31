@@ -135,7 +135,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
         return res.status(409).json({ error: 'This order has payments and cannot be cancelled' });
       }
     }
-    if (status === 'in-service' && isPaid(order.id)) return res.status(409).json({ error: 'This order is paid' });
+    // A paid ticket keeps its status for good.
+    if (isPaid(order.id)) return res.status(409).json({ error: 'This order is paid' });
 
     const nowStr = now();
 

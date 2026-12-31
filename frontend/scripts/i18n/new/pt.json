@@ -1,4 +1,13 @@
 {
+  "payments.received": "Pagamentos recebidos",
+  "payments.correct": "Corrigir",
+  "payments.changeTo": "Alterar para",
+  "payments.reason": "Motivo",
+  "payments.corrected": "Pagamento corrigido",
+  "payments.removed": "Pagamento removido",
+  "payments.tip": "Gorjeta {amount}",
+  "payments.other": "Outro",
+  "payments.retry": "Tentar novamente",
   "nav.cash": "Fechamento do dia",
   "nav.pay": "Pagamentos à equipe",
   "nav.audit": "Registro de atividades",

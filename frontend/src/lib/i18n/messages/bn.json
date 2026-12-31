@@ -53,7 +53,17 @@
     "assistant": "সহকারী",
     "accountant": "হিসাবরক্ষক"
   },
-  "payments": {},
+  "payments": {
+    "received": "প্রাপ্ত পেমেন্ট",
+    "correct": "সংশোধন",
+    "changeTo": "যাতে বদলাবেন",
+    "reason": "কারণ",
+    "corrected": "পেমেন্ট সংশোধন হয়েছে",
+    "removed": "পেমেন্ট সরানো হয়েছে",
+    "tip": "টিপ {amount}",
+    "other": "অন্যান্য",
+    "retry": "আবার চেষ্টা করুন"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

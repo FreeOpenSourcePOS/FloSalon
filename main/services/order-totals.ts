@@ -8,6 +8,7 @@ import { getActivePack, getPackVersion } from './tax-packs';
 import { ownRateCategory, ownRatesPack } from './own-rates';
 import { ownTerms } from './staff';
 import { followItem } from './visit-ticket';
+import { onBillPaid } from './bill-hooks';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
@@ -465,6 +466,9 @@ export function completeOrder(orderId: number | bigint | string): void {
   const db = getDatabase();
   db.prepare("UPDATE orders SET status = 'completed', completed_at = ?, updated_at = ? WHERE id = ?").run(now(), now(), orderId);
   db.prepare("UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')").run(now(), orderId);
+  // Once per bill: only paying leads here, and a paid bill can be neither paid nor totalled again.
+  const bill = db.prepare("SELECT id FROM bills WHERE order_id = ? AND payment_status = 'paid'").get(orderId) as { id: number } | undefined;
+  if (bill) onBillPaid(bill.id);
 }
 
 /** Whole minor units (paise, fils, yen) of the store currency, so amounts compare exactly. */

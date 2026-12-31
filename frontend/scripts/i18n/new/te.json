@@ -1,4 +1,13 @@
 {
+  "payments.received": "అందిన చెల్లింపులు",
+  "payments.correct": "సరిచేయండి",
+  "payments.changeTo": "దీనికి మార్చండి",
+  "payments.reason": "కారణం",
+  "payments.corrected": "చెల్లింపు సరిచేయబడింది",
+  "payments.removed": "చెల్లింపు తీసివేయబడింది",
+  "payments.tip": "టిప్ {amount}",
+  "payments.other": "ఇతర",
+  "payments.retry": "మళ్లీ ప్రయత్నించండి",
   "nav.cash": "రోజు ముగింపు",
   "nav.pay": "చెల్లింపులు",
   "nav.audit": "కార్యకలాపాల లాగ్",

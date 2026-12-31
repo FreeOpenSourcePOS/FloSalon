@@ -1,4 +1,13 @@
 {
+  "payments.received": "मिले भुगतान",
+  "payments.correct": "सुधारें",
+  "payments.changeTo": "इसमें बदलें",
+  "payments.reason": "कारण",
+  "payments.corrected": "भुगतान सुधारा गया",
+  "payments.removed": "भुगतान हटाया गया",
+  "payments.tip": "टिप {amount}",
+  "payments.other": "अन्य",
+  "payments.retry": "फिर कोशिश करें",
   "nav.cash": "दिन बंद करना",
   "nav.pay": "भुगतान",
   "nav.audit": "गतिविधि लॉग",

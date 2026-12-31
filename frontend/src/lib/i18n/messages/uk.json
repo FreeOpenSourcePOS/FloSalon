@@ -53,7 +53,17 @@
     "assistant": "Асистент",
     "accountant": "Бухгалтер"
   },
-  "payments": {},
+  "payments": {
+    "received": "Отримані платежі",
+    "correct": "Виправити",
+    "changeTo": "Змінити на",
+    "reason": "Причина",
+    "corrected": "Платіж виправлено",
+    "removed": "Платіж вилучено",
+    "tip": "Чайові {amount}",
+    "other": "Інше",
+    "retry": "Спробувати ще раз"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

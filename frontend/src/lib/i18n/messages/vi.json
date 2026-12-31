@@ -53,7 +53,17 @@
     "assistant": "Phụ việc",
     "accountant": "Kế toán"
   },
-  "payments": {},
+  "payments": {
+    "received": "Thanh toán đã nhận",
+    "correct": "Sửa",
+    "changeTo": "Đổi thành",
+    "reason": "Lý do",
+    "corrected": "Đã sửa thanh toán",
+    "removed": "Đã xóa thanh toán",
+    "tip": "Tiền boa {amount}",
+    "other": "Khác",
+    "retry": "Thử lại"
+  },
   "discounts": {},
   "cash": {},
   "refunds": {},

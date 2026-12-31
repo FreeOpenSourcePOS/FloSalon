@@ -1,4 +1,13 @@
 {
+  "payments.received": "Полученные платежи",
+  "payments.correct": "Исправить",
+  "payments.changeTo": "Заменить на",
+  "payments.reason": "Причина",
+  "payments.corrected": "Платёж исправлен",
+  "payments.removed": "Платёж удалён",
+  "payments.tip": "Чаевые {amount}",
+  "payments.other": "Другое",
+  "payments.retry": "Повторить",
   "nav.cash": "Закрытие дня",
   "nav.pay": "Выплаты",
   "nav.audit": "Журнал действий",

@@ -1,4 +1,13 @@
 {
+  "payments.received": "پرداخت‌های دریافتی",
+  "payments.correct": "اصلاح",
+  "payments.changeTo": "تغییر به",
+  "payments.reason": "دلیل",
+  "payments.corrected": "پرداخت اصلاح شد",
+  "payments.removed": "پرداخت حذف شد",
+  "payments.tip": "انعام {amount}",
+  "payments.other": "سایر",
+  "payments.retry": "دوباره تلاش کنید",
   "nav.cash": "بستن روز",
   "nav.pay": "دستمزد",
   "nav.audit": "گزارش فعالیت",
