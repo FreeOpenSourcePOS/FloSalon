@@ -40,14 +40,25 @@
     "support": "지원",
     "logout": "로그아웃",
     "toggleSidebar": "사이드바 전환",
-    "appointments": "예약"
+    "appointments": "예약",
+    "cash": "일 마감",
+    "pay": "정산",
+    "audit": "활동 기록"
   },
   "roles": {
     "owner": "사장님",
     "manager": "관리자",
     "cashier": "프런트",
-    "stylist": "직원(본인 업무)"
+    "stylist": "직원(본인 업무)",
+    "assistant": "보조",
+    "accountant": "회계 담당"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "국가",
     "currency": "통화",
@@ -444,7 +455,9 @@
       "phoneAccess": "휴대폰 접속",
       "backup": "백업",
       "support": "지원",
-      "workingHours": "근무시간"
+      "workingHours": "근무시간",
+      "discounts": "할인",
+      "commission": "수수료"
     }
   },
   "business": {

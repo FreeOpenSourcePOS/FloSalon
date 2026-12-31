@@ -40,14 +40,25 @@
     "support": "ฝ่ายสนับสนุน",
     "logout": "ออกจากระบบ",
     "toggleSidebar": "เปิดหรือปิดแถบด้านข้าง",
-    "appointments": "นัดหมาย"
+    "appointments": "นัดหมาย",
+    "cash": "ปิดยอดประจำวัน",
+    "pay": "ค่าตอบแทน",
+    "audit": "บันทึกกิจกรรม"
   },
   "roles": {
     "owner": "เจ้าของ",
     "manager": "ผู้จัดการ",
     "cashier": "แผนกต้อนรับ",
-    "stylist": "พนักงาน (งานของตน)"
+    "stylist": "พนักงาน (งานของตน)",
+    "assistant": "ผู้ช่วย",
+    "accountant": "นักบัญชี"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "ประเทศ",
     "currency": "สกุลเงิน",
@@ -444,7 +455,9 @@
       "phoneAccess": "การเข้าถึงทางโทรศัพท์",
       "backup": "สำรองข้อมูล",
       "support": "ฝ่ายสนับสนุน",
-      "workingHours": "เวลาทำงาน"
+      "workingHours": "เวลาทำงาน",
+      "discounts": "ส่วนลด",
+      "commission": "ค่าคอมมิชชัน"
     }
   },
   "business": {

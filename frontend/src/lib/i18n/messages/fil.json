@@ -40,14 +40,25 @@
     "support": "Suporta",
     "logout": "Mag-sign Out",
     "toggleSidebar": "I-toggle ang Sidebar",
-    "appointments": "Mga appointment"
+    "appointments": "Mga appointment",
+    "cash": "Pagsasara ng araw",
+    "pay": "Bayad sa staff",
+    "audit": "Talaan ng aktibidad"
   },
   "roles": {
     "owner": "May-ari",
     "manager": "Manager",
     "cashier": "Front desk",
-    "stylist": "Staff (sariling trabaho)"
+    "stylist": "Staff (sariling trabaho)",
+    "assistant": "Katuwang",
+    "accountant": "Accountant"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Bansa",
     "currency": "Currency",
@@ -444,7 +455,9 @@
       "phoneAccess": "Access sa telepono",
       "backup": "Backup",
       "support": "Suporta",
-      "workingHours": "Oras ng trabaho"
+      "workingHours": "Oras ng trabaho",
+      "discounts": "Mga diskwento",
+      "commission": "Komisyon"
     }
   },
   "business": {

@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Tagesabschluss",
+  "nav.pay": "Vergütung",
+  "nav.audit": "Aktivitätsprotokoll",
+  "roles.assistant": "Assistenz",
+  "roles.accountant": "Buchhaltung",
+  "settings.tabs.discounts": "Rabatte",
+  "settings.tabs.commission": "Provision",
   "schedule.defaults": "Ohne Einrichtung ist der Salon täglich von 09:00 bis 21:00 geöffnet, und Mitarbeiter können in dieser Zeit gebucht werden.",
   "schedule.retry": "Erneut versuchen",
   "schedule.opening": "Öffnungszeiten",

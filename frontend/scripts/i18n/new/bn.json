@@ -1,4 +1,11 @@
 {
+  "nav.cash": "দিন বন্ধ",
+  "nav.pay": "পারিশ্রমিক",
+  "nav.audit": "কার্যকলাপের লগ",
+  "roles.assistant": "সহকারী",
+  "roles.accountant": "হিসাবরক্ষক",
+  "settings.tabs.discounts": "ছাড়",
+  "settings.tabs.commission": "কমিশন",
   "schedule.defaults": "কিছু সেট না করলে স্যালন প্রতিদিন 09:00 থেকে 21:00 পর্যন্ত খোলা থাকে এবং খোলা থাকাকালীন কর্মীদের বুক করা যায়।",
   "schedule.retry": "আবার চেষ্টা করুন",
   "schedule.opening": "খোলার সময়",

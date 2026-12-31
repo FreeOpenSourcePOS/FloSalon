@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Pagsasara ng araw",
+  "nav.pay": "Bayad sa staff",
+  "nav.audit": "Talaan ng aktibidad",
+  "roles.assistant": "Katuwang",
+  "roles.accountant": "Accountant",
+  "settings.tabs.discounts": "Mga diskwento",
+  "settings.tabs.commission": "Komisyon",
   "schedule.defaults": "Kung wala kang ise-set up, bukas ang salon mula 09:00 hanggang 21:00 araw-araw at maaaring i-book ang staff habang bukas ito.",
   "schedule.retry": "Subukan muli",
   "schedule.opening": "Oras ng pagbubukas",

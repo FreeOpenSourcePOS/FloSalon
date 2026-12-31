@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Gün kapanışı",
+  "nav.pay": "Hakediş",
+  "nav.audit": "İşlem kaydı",
+  "roles.assistant": "Asistan",
+  "roles.accountant": "Muhasebeci",
+  "settings.tabs.discounts": "İndirimler",
+  "settings.tabs.commission": "Komisyon",
   "schedule.defaults": "Hiçbir ayar yapmazsanız salon her gün 09:00 - 21:00 arası açıktır ve açık olduğu sürece personele randevu verilebilir.",
   "schedule.retry": "Tekrar dene",
   "schedule.opening": "Çalışma saatleri",

@@ -40,14 +40,25 @@
     "support": "Suporte",
     "logout": "Sair",
     "toggleSidebar": "Alternar barra lateral",
-    "appointments": "Agendamentos"
+    "appointments": "Agendamentos",
+    "cash": "Fechamento do dia",
+    "pay": "Pagamentos à equipe",
+    "audit": "Registro de atividades"
   },
   "roles": {
     "owner": "Proprietário",
     "manager": "Gerente",
     "cashier": "Recepção",
-    "stylist": "Equipe (próprio trabalho)"
+    "stylist": "Equipe (próprio trabalho)",
+    "assistant": "Assistente",
+    "accountant": "Contador"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "País",
     "currency": "Moeda",
@@ -444,7 +455,9 @@
       "phoneAccess": "Acesso pelo celular",
       "backup": "Backup",
       "support": "Suporte",
-      "workingHours": "Horários de trabalho"
+      "workingHours": "Horários de trabalho",
+      "discounts": "Descontos",
+      "commission": "Comissão"
     }
   },
   "business": {

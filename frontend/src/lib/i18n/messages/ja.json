@@ -40,14 +40,25 @@
     "support": "サポート",
     "logout": "ログアウト",
     "toggleSidebar": "サイドバーを切り替え",
-    "appointments": "予約"
+    "appointments": "予約",
+    "cash": "日次締め",
+    "pay": "報酬",
+    "audit": "操作履歴"
   },
   "roles": {
     "owner": "オーナー",
     "manager": "マネージャー",
     "cashier": "受付",
-    "stylist": "スタッフ（自分の仕事）"
+    "stylist": "スタッフ（自分の仕事）",
+    "assistant": "アシスタント",
+    "accountant": "会計担当"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "国",
     "currency": "通貨",
@@ -444,7 +455,9 @@
       "phoneAccess": "スマホからの利用",
       "backup": "バックアップ",
       "support": "サポート",
-      "workingHours": "勤務時間"
+      "workingHours": "勤務時間",
+      "discounts": "割引",
+      "commission": "歩合"
     }
   },
   "business": {

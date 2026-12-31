@@ -40,14 +40,25 @@
     "support": "Destek",
     "logout": "Çıkış Yap",
     "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",
-    "appointments": "Randevular"
+    "appointments": "Randevular",
+    "cash": "Gün kapanışı",
+    "pay": "Hakediş",
+    "audit": "İşlem kaydı"
   },
   "roles": {
     "owner": "İşletme Sahibi",
     "manager": "Müdür",
     "cashier": "Ön büro",
-    "stylist": "Personel (kendi işi)"
+    "stylist": "Personel (kendi işi)",
+    "assistant": "Asistan",
+    "accountant": "Muhasebeci"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Ülke",
     "currency": "Para Birimi",
@@ -444,7 +455,9 @@
       "phoneAccess": "Telefon erişimi",
       "backup": "Yedekleme",
       "support": "Destek",
-      "workingHours": "Çalışma saatleri"
+      "workingHours": "Çalışma saatleri",
+      "discounts": "İndirimler",
+      "commission": "Komisyon"
     }
   },
   "business": {

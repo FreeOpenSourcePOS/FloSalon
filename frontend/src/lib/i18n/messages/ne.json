@@ -40,14 +40,25 @@
     "support": "समर्थन",
     "logout": "लगआउट",
     "toggleSidebar": "साइडबार टगल गर्नुहोस्",
-    "appointments": "अपोइन्टमेन्ट"
+    "appointments": "अपोइन्टमेन्ट",
+    "cash": "दिन बन्द",
+    "pay": "पारिश्रमिक",
+    "audit": "गतिविधि लग"
   },
   "roles": {
     "owner": "मालिक",
     "manager": "प्रबन्धक",
     "cashier": "फ्रन्ट डेस्क",
-    "stylist": "कर्मचारी (आफ्नो काम)"
+    "stylist": "कर्मचारी (आफ्नो काम)",
+    "assistant": "सहायक",
+    "accountant": "लेखापाल"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "देश",
     "currency": "मुद्रा",
@@ -444,7 +455,9 @@
       "phoneAccess": "फोन पहुँच",
       "backup": "ब्याकअप",
       "support": "समर्थन",
-      "workingHours": "कामको समय"
+      "workingHours": "कामको समय",
+      "discounts": "छुट",
+      "commission": "कमिसन"
     }
   },
   "business": {

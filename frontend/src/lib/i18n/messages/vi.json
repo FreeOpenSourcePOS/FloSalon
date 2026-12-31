@@ -40,14 +40,25 @@
     "support": "Hỗ trợ",
     "logout": "Đăng xuất",
     "toggleSidebar": "Bật/tắt thanh điều hướng",
-    "appointments": "Lịch hẹn"
+    "appointments": "Lịch hẹn",
+    "cash": "Chốt ngày",
+    "pay": "Thù lao",
+    "audit": "Nhật ký hoạt động"
   },
   "roles": {
     "owner": "Chủ cửa hàng",
     "manager": "Quản lý",
     "cashier": "Quầy lễ tân",
-    "stylist": "Nhân viên (việc của mình)"
+    "stylist": "Nhân viên (việc của mình)",
+    "assistant": "Phụ việc",
+    "accountant": "Kế toán"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Quốc gia",
     "currency": "Tiền tệ",
@@ -444,7 +455,9 @@
       "phoneAccess": "Truy cập bằng điện thoại",
       "backup": "Sao lưu",
       "support": "Hỗ trợ",
-      "workingHours": "Giờ làm việc"
+      "workingHours": "Giờ làm việc",
+      "discounts": "Giảm giá",
+      "commission": "Hoa hồng"
     }
   },
   "business": {

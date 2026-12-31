@@ -40,14 +40,25 @@
     "support": "Підтримка",
     "logout": "Вийти",
     "toggleSidebar": "Перемкнути бічну панель",
-    "appointments": "Записи"
+    "appointments": "Записи",
+    "cash": "Закриття дня",
+    "pay": "Виплати",
+    "audit": "Журнал дій"
   },
   "roles": {
     "owner": "Власник",
     "manager": "Менеджер",
     "cashier": "Рецепція",
-    "stylist": "Персонал (своя робота)"
+    "stylist": "Персонал (своя робота)",
+    "assistant": "Асистент",
+    "accountant": "Бухгалтер"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Країна",
     "currency": "Валюта",
@@ -444,7 +455,9 @@
       "phoneAccess": "Доступ із телефону",
       "backup": "Резервні копії",
       "support": "Підтримка",
-      "workingHours": "Робочий час"
+      "workingHours": "Робочий час",
+      "discounts": "Знижки",
+      "commission": "Комісія"
     }
   },
   "business": {

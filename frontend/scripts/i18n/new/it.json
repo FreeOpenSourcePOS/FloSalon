@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Chiusura giornata",
+  "nav.pay": "Compensi",
+  "nav.audit": "Registro attività",
+  "roles.assistant": "Assistente",
+  "roles.accountant": "Contabile",
+  "settings.tabs.discounts": "Sconti",
+  "settings.tabs.commission": "Provvigioni",
   "schedule.defaults": "Se non imposti nulla, il salone è aperto dalle 09:00 alle 21:00 ogni giorno e il personale è prenotabile durante l’apertura.",
   "schedule.retry": "Riprova",
   "schedule.opening": "Orari di apertura",

@@ -1,4 +1,11 @@
 {
+  "nav.cash": "ปิดยอดประจำวัน",
+  "nav.pay": "ค่าตอบแทน",
+  "nav.audit": "บันทึกกิจกรรม",
+  "roles.assistant": "ผู้ช่วย",
+  "roles.accountant": "นักบัญชี",
+  "settings.tabs.discounts": "ส่วนลด",
+  "settings.tabs.commission": "ค่าคอมมิชชัน",
   "schedule.defaults": "หากไม่ตั้งค่าอะไร ร้านจะเปิด 09:00 ถึง 21:00 ทุกวัน และจองพนักงานได้ตลอดเวลาที่ร้านเปิด",
   "schedule.retry": "ลองอีกครั้ง",
   "schedule.opening": "เวลาเปิดร้าน",

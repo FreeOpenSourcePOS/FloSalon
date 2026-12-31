@@ -1,4 +1,11 @@
 {
+  "nav.cash": "日結",
+  "nav.pay": "薪酬",
+  "nav.audit": "操作紀錄",
+  "roles.assistant": "助理",
+  "roles.accountant": "會計",
+  "settings.tabs.discounts": "折扣",
+  "settings.tabs.commission": "抽成",
   "schedule.defaults": "如果不做任何設定，沙龍每天 09:00 至 21:00 營業，營業時間內都可預約員工。",
   "schedule.retry": "重試",
   "schedule.opening": "營業時間",

@@ -40,14 +40,25 @@
     "support": "समर्थन",
     "logout": "लॉगआउट करें",
     "toggleSidebar": "साइडबार दिखाएँ/छिपाएँ",
-    "appointments": "अपॉइंटमेंट"
+    "appointments": "अपॉइंटमेंट",
+    "cash": "दिन बंद करना",
+    "pay": "भुगतान",
+    "audit": "गतिविधि लॉग"
   },
   "roles": {
     "owner": "स्वामी",
     "manager": "प्रबंधक",
     "cashier": "फ़्रंट डेस्क",
-    "stylist": "कर्मचारी (अपना काम)"
+    "stylist": "कर्मचारी (अपना काम)",
+    "assistant": "सहायक",
+    "accountant": "लेखाकार"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "देश",
     "currency": "मुद्रा",
@@ -444,7 +455,9 @@
       "phoneAccess": "फ़ोन एक्सेस",
       "backup": "बैकअप",
       "support": "समर्थन",
-      "workingHours": "काम का समय"
+      "workingHours": "काम का समय",
+      "discounts": "छूट",
+      "commission": "कमीशन"
     }
   },
   "business": {

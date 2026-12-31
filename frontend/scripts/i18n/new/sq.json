@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Mbyllja e ditës",
+  "nav.pay": "Pagesat e stafit",
+  "nav.audit": "Regjistri i veprimtarisë",
+  "roles.assistant": "Ndihmës",
+  "roles.accountant": "Kontabilist",
+  "settings.tabs.discounts": "Zbritjet",
+  "settings.tabs.commission": "Komisioni",
   "schedule.defaults": "Nëse nuk konfiguroni asgjë, salloni është hapur nga 09:00 deri në 21:00 çdo ditë dhe stafi mund të rezervohet gjatë kësaj kohe.",
   "schedule.retry": "Provo përsëri",
   "schedule.opening": "Orari i hapjes",

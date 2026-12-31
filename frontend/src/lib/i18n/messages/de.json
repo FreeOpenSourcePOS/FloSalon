@@ -40,14 +40,25 @@
     "support": "Support",
     "logout": "Abmelden",
     "toggleSidebar": "Seitenleiste umschalten",
-    "appointments": "Termine"
+    "appointments": "Termine",
+    "cash": "Tagesabschluss",
+    "pay": "Vergütung",
+    "audit": "Aktivitätsprotokoll"
   },
   "roles": {
     "owner": "Inhaber",
     "manager": "Manager",
     "cashier": "Empfang",
-    "stylist": "Personal (eigene Arbeit)"
+    "stylist": "Personal (eigene Arbeit)",
+    "assistant": "Assistenz",
+    "accountant": "Buchhaltung"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Land",
     "currency": "Währung",
@@ -444,7 +455,9 @@
       "phoneAccess": "Handyzugriff",
       "backup": "Sicherung",
       "support": "Support",
-      "workingHours": "Arbeitszeiten"
+      "workingHours": "Arbeitszeiten",
+      "discounts": "Rabatte",
+      "commission": "Provision"
     }
   },
   "business": {

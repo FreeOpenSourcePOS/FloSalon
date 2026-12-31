@@ -40,14 +40,25 @@
     "support": "Support",
     "logout": "Logout",
     "toggleSidebar": "Toggle sidebar",
-    "appointments": "Appointments"
+    "appointments": "Appointments",
+    "cash": "Day close",
+    "pay": "Pay",
+    "audit": "Activity log"
   },
   "roles": {
     "owner": "Owner",
     "manager": "Manager",
     "cashier": "Front desk",
-    "stylist": "Staff (own work)"
+    "stylist": "Staff (own work)",
+    "assistant": "Assistant",
+    "accountant": "Accountant"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Country",
     "currency": "Currency",
@@ -444,7 +455,9 @@
       "phoneAccess": "Phone access",
       "backup": "Backup",
       "support": "Support",
-      "workingHours": "Working hours"
+      "workingHours": "Working hours",
+      "discounts": "Discounts",
+      "commission": "Commission"
     }
   },
   "business": {

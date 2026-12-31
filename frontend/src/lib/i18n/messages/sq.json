@@ -40,14 +40,25 @@
     "support": "Mbështetja",
     "logout": "Dil",
     "toggleSidebar": "Ndërro sidebar-in",
-    "appointments": "Takimet"
+    "appointments": "Takimet",
+    "cash": "Mbyllja e ditës",
+    "pay": "Pagesat e stafit",
+    "audit": "Regjistri i veprimtarisë"
   },
   "roles": {
     "owner": "Pronar",
     "manager": "Menaxher",
     "cashier": "Recepsioni",
-    "stylist": "Staf (puna e vet)"
+    "stylist": "Staf (puna e vet)",
+    "assistant": "Ndihmës",
+    "accountant": "Kontabilist"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Vend",
     "currency": "Monedhë",
@@ -444,7 +455,9 @@
       "phoneAccess": "Qasja nga telefoni",
       "backup": "Kopje rezervë",
       "support": "Mbështetja",
-      "workingHours": "Orari i punës"
+      "workingHours": "Orari i punës",
+      "discounts": "Zbritjet",
+      "commission": "Komisioni"
     }
   },
   "business": {

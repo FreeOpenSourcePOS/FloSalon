@@ -5,6 +5,8 @@ import {
   tenantBusinessDayStartTime,
 } from '../db';
 import { insertOldAppointments } from '../services/appointment-lines';
+import { insertAuditRows } from '../services/audit';
+import { backfillMoney } from '../services/money-backfill';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { markBackupSaved } from '../services/backups';
 import * as path from 'path';
@@ -17,6 +19,13 @@ const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
 const IMPORT_ORDER = [
   'staff', 'staff_services', 'resources', 'opening_hours', 'shift_patterns', 'shift_changes', 'time_blocks',
   'appointment_groups', 'appointments', 'appointment_services', 'visit_events',
+  'cash_days', 'cash_day_reports', 'expense_categories', 'payouts', 'cash_movements', 'refunds', 'refund_lines',
+  'payments', 'tip_entries', 'order_item_staff', 'commission_rules', 'commission_entries',
+];
+/** The money rows of v9, apart from the log. They point at tickets and bills, which an older file replaces. */
+const MONEY_TABLES = [
+  'payments', 'refunds', 'refund_lines', 'cash_days', 'cash_day_reports', 'cash_movements', 'order_item_staff',
+  'commission_rules', 'commission_entries', 'tip_entries', 'payouts',
 ];
 
 /**
@@ -113,6 +122,12 @@ router.post('/import', async (req: Request, res: Response) => {
       // Exports do not carry recovery PINs, so the ones here are kept.
       const pins = db.prepare('SELECT id, recovery_pin_hash AS hash FROM users WHERE recovery_pin_hash IS NOT NULL').all() as { id: string; hash: string }[];
       const legacy = !(importSchemaVersion >= 8);
+      const beforeMoney = !(importSchemaVersion >= 9);
+      if (beforeMoney) {
+        for (const table of MONEY_TABLES) db.exec(`DELETE FROM ${table}`);
+        db.exec('DELETE FROM expense_categories WHERE key IS NULL');
+        if (Array.isArray(importData.loyalty_ledger)) db.exec('DELETE FROM loyalty_ledger');
+      }
       const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
       for (const tableName of ordered) {
         const rows = importData[tableName];
@@ -124,6 +139,11 @@ router.post('/import', async (req: Request, res: Response) => {
           const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];
           const remove = db.prepare('DELETE FROM settings WHERE key = ?');
           for (const { key } of keys) if (!isInternalSettingKey(key)) remove.run(key);
+        }
+        // The activity log is only ever added to.
+        if (tableName === 'audit_log') {
+          insertAuditRows(rows);
+          continue;
         }
         const currentCols = getTableColumns(db, tableName);
         if (rows.length === 0) {
@@ -161,6 +181,7 @@ router.post('/import', async (req: Request, res: Response) => {
       
       if (legacy) convertOldImport(db, importData);
       else addMissingStaff();
+      if (beforeMoney) backfillMoney(db);
 
       const keepPin = db.prepare('UPDATE users SET recovery_pin_hash = ? WHERE id = ?');
       for (const { id, hash } of pins) keepPin.run(hash, id);

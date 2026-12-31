@@ -1,4 +1,11 @@
 {
+  "nav.cash": "రోజు ముగింపు",
+  "nav.pay": "చెల్లింపులు",
+  "nav.audit": "కార్యకలాపాల లాగ్",
+  "roles.assistant": "సహాయకులు",
+  "roles.accountant": "అకౌంటెంట్",
+  "settings.tabs.discounts": "డిస్కౌంట్‌లు",
+  "settings.tabs.commission": "కమీషన్",
   "schedule.defaults": "ఏమీ సెట్ చేయకపోతే, సెలూన్ ప్రతిరోజూ 09:00 నుండి 21:00 వరకు తెరిచి ఉంటుంది, ఆ సమయంలో సిబ్బందిని బుక్ చేయవచ్చు.",
   "schedule.retry": "మళ్లీ ప్రయత్నించండి",
   "schedule.opening": "తెరిచే సమయాలు",

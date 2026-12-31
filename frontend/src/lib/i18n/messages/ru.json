@@ -40,14 +40,25 @@
     "support": "Поддержка",
     "logout": "Выход",
     "toggleSidebar": "Переключить боковую панель",
-    "appointments": "Записи"
+    "appointments": "Записи",
+    "cash": "Закрытие дня",
+    "pay": "Выплаты",
+    "audit": "Журнал действий"
   },
   "roles": {
     "owner": "Владелец",
     "manager": "Менеджер",
     "cashier": "Администратор",
-    "stylist": "Персонал (своя работа)"
+    "stylist": "Персонал (своя работа)",
+    "assistant": "Ассистент",
+    "accountant": "Бухгалтер"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Страна",
     "currency": "Валюта",
@@ -444,7 +455,9 @@
       "phoneAccess": "Доступ с телефона",
       "backup": "Резервные копии",
       "support": "Поддержка",
-      "workingHours": "Рабочее время"
+      "workingHours": "Рабочее время",
+      "discounts": "Скидки",
+      "commission": "Комиссия"
     }
   },
   "business": {

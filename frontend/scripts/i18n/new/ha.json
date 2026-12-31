@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Rufe ranar",
+  "nav.pay": "Biyan ma’aikata",
+  "nav.audit": "Tarihin ayyuka",
+  "roles.assistant": "Mataimaki",
+  "roles.accountant": "Akawu",
+  "settings.tabs.discounts": "Rangwame",
+  "settings.tabs.commission": "Kwamisho",
   "schedule.defaults": "Idan ba ku saita komai ba, salon yana buɗe daga 09:00 zuwa 21:00 kowace rana kuma ana iya yin booking ɗin ma’aikata a lokacin.",
   "schedule.retry": "Sake gwadawa",
   "schedule.opening": "Lokutan buɗewa",

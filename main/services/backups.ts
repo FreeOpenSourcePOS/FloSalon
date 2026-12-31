@@ -81,7 +81,7 @@ export async function backupProblem(source: string): Promise<string | null> {
 export type RestoreOutcome = { safetyCopy: string } | { error: string };
 
 /** Replaces everything with the backup, after saving a copy of the current database. Ends every session. */
-export function restoreFrom(source: string): Promise<RestoreOutcome> {
+export function restoreFrom(source: string, userId?: string): Promise<RestoreOutcome> {
   return exclusive(() => checkedCopy<RestoreOutcome>(source, async (copy) => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const safetyCopy = path.join(getBackupDir(), `flosalon-before-restore-${stamp}.db`);
@@ -94,7 +94,7 @@ export function restoreFrom(source: string): Promise<RestoreOutcome> {
     // These describe this computer, not the salon in the backup.
     const kept = { backup_auto: String(isAutoBackupEnabled()), backup_last_at: getSettingValue('backup_last_at') ?? '' };
 
-    const result = restoreBackup(copy);
+    const result = restoreBackup(copy, userId);
     if (!result.success) return { error: BACKUP_ERRORS.restoreFailed };
 
     upsertSettings(kept);

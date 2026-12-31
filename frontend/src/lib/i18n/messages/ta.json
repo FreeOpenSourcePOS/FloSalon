@@ -40,14 +40,25 @@
     "support": "ஆதரவு",
     "logout": "வெளியேறு",
     "toggleSidebar": "பக்கப்பட்டியை மாற்று",
-    "appointments": "முன்பதிவுகள்"
+    "appointments": "முன்பதிவுகள்",
+    "cash": "நாள் முடிப்பு",
+    "pay": "ஊதியம்",
+    "audit": "செயல்பாட்டுப் பதிவு"
   },
   "roles": {
     "owner": "உரிமையாளர்",
     "manager": "மேலாளர்",
     "cashier": "வரவேற்பு",
-    "stylist": "பணியாளர் (சொந்த வேலை)"
+    "stylist": "பணியாளர் (சொந்த வேலை)",
+    "assistant": "உதவியாளர்",
+    "accountant": "கணக்காளர்"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "நாடு",
     "currency": "நாணயம்",
@@ -444,7 +455,9 @@
       "phoneAccess": "தொலைபேசி அணுகல்",
       "backup": "காப்புப் பிரதி",
       "support": "ஆதரவு",
-      "workingHours": "வேலை நேரம்"
+      "workingHours": "வேலை நேரம்",
+      "discounts": "தள்ளுபடிகள்",
+      "commission": "கமிஷன்"
     }
   },
   "business": {

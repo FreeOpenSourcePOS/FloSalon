@@ -40,14 +40,25 @@
     "support": "الدعم",
     "logout": "تسجيل الخروج",
     "toggleSidebar": "تبديل الشريط الجانبي",
-    "appointments": "المواعيد"
+    "appointments": "المواعيد",
+    "cash": "إقفال اليوم",
+    "pay": "المستحقات",
+    "audit": "سجل النشاط"
   },
   "roles": {
     "owner": "المالك",
     "manager": "مدير",
     "cashier": "الاستقبال",
-    "stylist": "موظف (عمله فقط)"
+    "stylist": "موظف (عمله فقط)",
+    "assistant": "مساعد",
+    "accountant": "محاسب"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "البلد",
     "currency": "العملة",
@@ -444,7 +455,9 @@
       "phoneAccess": "الوصول عبر الهاتف",
       "backup": "النسخ الاحتياطي",
       "support": "الدعم",
-      "workingHours": "ساعات العمل"
+      "workingHours": "ساعات العمل",
+      "discounts": "الخصومات",
+      "commission": "العمولة"
     }
   },
   "business": {

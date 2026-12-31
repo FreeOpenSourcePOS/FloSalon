@@ -1,4 +1,11 @@
 {
+  "nav.cash": "दिन बन्द",
+  "nav.pay": "पारिश्रमिक",
+  "nav.audit": "गतिविधि लग",
+  "roles.assistant": "सहायक",
+  "roles.accountant": "लेखापाल",
+  "settings.tabs.discounts": "छुट",
+  "settings.tabs.commission": "कमिसन",
   "schedule.defaults": "केही सेट नगरेमा सलुन हरेक दिन 09:00 देखि 21:00 सम्म खुला हुन्छ र खुला समयमा कर्मचारी बुक गर्न सकिन्छ।",
   "schedule.retry": "फेरि प्रयास गर्नुहोस्",
   "schedule.opening": "खुल्ने समय",

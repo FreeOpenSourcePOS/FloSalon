@@ -1,4 +1,11 @@
 {
+  "nav.cash": "दिवस बंद करणे",
+  "nav.pay": "मोबदला",
+  "nav.audit": "क्रियाकलाप नोंद",
+  "roles.assistant": "सहाय्यक",
+  "roles.accountant": "लेखापाल",
+  "settings.tabs.discounts": "सवलती",
+  "settings.tabs.commission": "कमिशन",
   "schedule.defaults": "काहीही सेट न केल्यास सलून दररोज 09:00 ते 21:00 उघडे असते आणि त्या वेळेत कर्मचारी बुक करता येतात.",
   "schedule.retry": "पुन्हा प्रयत्न करा",
   "schedule.opening": "उघडण्याची वेळ",

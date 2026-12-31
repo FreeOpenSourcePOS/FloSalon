@@ -2,6 +2,7 @@ import type { AppointmentStatus } from '@shared/appointments';
 import type { PermissionId, Role } from '@shared/permissions';
 
 export type { Role };
+export type * from '@shared/money-types';
 
 export interface User {
   id: string;

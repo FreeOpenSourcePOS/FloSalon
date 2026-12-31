@@ -40,14 +40,25 @@
     "support": "پشتیبانی",
     "logout": "خروج",
     "toggleSidebar": "باز/بسته کردن نوار کناری",
-    "appointments": "نوبت‌ها"
+    "appointments": "نوبت‌ها",
+    "cash": "بستن روز",
+    "pay": "دستمزد",
+    "audit": "گزارش فعالیت"
   },
   "roles": {
     "owner": "مالک",
     "manager": "مدیر",
     "cashier": "پذیرش",
-    "stylist": "کارمند (کار خود)"
+    "stylist": "کارمند (کار خود)",
+    "assistant": "دستیار",
+    "accountant": "حسابدار"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "کشور",
     "currency": "واحد پول",
@@ -444,7 +455,9 @@
       "phoneAccess": "دسترسی با تلفن",
       "backup": "پشتیبان‌گیری",
       "support": "پشتیبانی",
-      "workingHours": "ساعت کار"
+      "workingHours": "ساعت کار",
+      "discounts": "تخفیف‌ها",
+      "commission": "پورسانت"
     }
   },
   "business": {

@@ -40,14 +40,25 @@
     "support": "Assistance",
     "logout": "Déconnexion",
     "toggleSidebar": "Afficher ou masquer la barre latérale",
-    "appointments": "Rendez-vous"
+    "appointments": "Rendez-vous",
+    "cash": "Clôture du jour",
+    "pay": "Rémunération",
+    "audit": "Journal d’activité"
   },
   "roles": {
     "owner": "Propriétaire",
     "manager": "Responsable",
     "cashier": "Accueil",
-    "stylist": "Personnel (son travail)"
+    "stylist": "Personnel (son travail)",
+    "assistant": "Assistant",
+    "accountant": "Comptable"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Pays",
     "currency": "Devise",
@@ -444,7 +455,9 @@
       "phoneAccess": "Accès par téléphone",
       "backup": "Sauvegarde",
       "support": "Assistance",
-      "workingHours": "Horaires de travail"
+      "workingHours": "Horaires de travail",
+      "discounts": "Remises",
+      "commission": "Commission"
     }
   },
   "business": {

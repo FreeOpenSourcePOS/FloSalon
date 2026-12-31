@@ -2,7 +2,9 @@ import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
 import { completeOrder, fromMinorUnits, orderTaxBreakdown, recalculateOrder, sendOrderError, toMinorUnits } from '../services/order-totals';
 import { generateBillNumber, todayBounds } from '../services/store-context';
-import type { AuthedRequest } from '../services/authorization';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { redeemPoints } from '../services/loyalty';
+import { notBuilt } from './not-built';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
 
 const router = Router();
@@ -101,15 +103,6 @@ router.post('/:id/payment', (req: Request, res: Response) => {
     const applied = Math.min(tendered, outstanding);
     const paidAmount = fromMinorUnits(applied);
 
-    if (method === 'wallet') {
-      const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(bill.customer_id) as any;
-      if (!customer) return res.status(400).json({ error: 'Customer not found for wallet payment' });
-      const credits = db.prepare(`SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger WHERE customer_id = ? AND type = 'credit' AND (expires_at IS NULL OR expires_at > datetime('now'))`).get(bill.customer_id) as { total: number };
-      const debits = db.prepare(`SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger WHERE customer_id = ? AND type = 'debit'`).get(bill.customer_id) as { total: number };
-      const walletBalance = Math.max(0, credits.total - debits.total);
-      if (walletBalance < paidAmount) return res.status(400).json({ error: 'Insufficient wallet balance', balance: walletBalance });
-    }
-
     const newPaidAmount = fromMinorUnits(toMinorUnits(bill.paid_amount || 0) + applied);
     const newBalance = fromMinorUnits(outstanding - applied);
     const paymentStatus = applied === outstanding ? 'paid' : 'partial';
@@ -121,10 +114,7 @@ router.post('/:id/payment', (req: Request, res: Response) => {
     existingPayments.push({ method, amount: paidAmount, transaction_id, notes, timestamp: now() });
 
     const result = withTxn(() => {
-      if (method === 'wallet') {
-        db.prepare(`INSERT INTO loyalty_ledger (customer_id, bill_id, type, amount, description, created_at, updated_at) VALUES (?, ?, 'debit', ?, ?, ?, ?)`)
-          .run(bill.customer_id, bill.id, paidAmount, `Payment for bill ${bill.bill_number}`, now(), now());
-      }
+      if (method === 'wallet') redeemPoints(bill.customer_id, bill.id, paidAmount);
 
       db.prepare(`UPDATE bills SET paid_amount = ?, balance = ?, payment_status = ?, payment_details = ?, paid_at = CASE WHEN ? = 'paid' THEN ? ELSE paid_at END, updated_at = ? WHERE id = ?`)
         .run(newPaidAmount, newBalance, paymentStatus, JSON.stringify(existingPayments), paymentStatus, paymentStatus === 'paid' ? now() : null, now(), req.params.id);
@@ -139,9 +129,12 @@ router.post('/:id/payment', (req: Request, res: Response) => {
 
     res.json(result);
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    sendOrderError(res, error);
   }
 });
+
+router.post('/:id/tip', notBuilt);
+router.post('/:id/payments/:paymentId/correct', requirePermission('payments.correct'), notBuilt);
 
 router.post('/:id/applyDiscount', (req: Request, res: Response) => {
   try {

@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock, DatabaseBackup, Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Clock, DatabaseBackup, Gift, HandCoins, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -10,6 +10,9 @@ import { useAuthStore } from '@/store/auth';
 import AppearanceTab from '@/components/settings/AppearanceTab';
 import BackupTab from '@/components/settings/BackupTab';
 import BusinessTab from '@/components/settings/BusinessTab';
+import CommissionTab from '@/components/settings/CommissionTab';
+import DiscountsTab from '@/components/settings/DiscountsTab';
+import { SHOWN } from '@/lib/features';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
 import PrintersTab from '@/components/settings/PrintersTab';
@@ -24,6 +27,8 @@ const TABS = [
   { key: 'workingHours', icon: Clock, permission: 'schedule.manage', Panel: ScheduleTab },
   { key: 'tax', icon: Percent,permission: 'tax.manage', Panel: TaxTab },
   { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
+  { key: 'discounts', icon: BadgePercent, permission: 'settings.manage', Panel: DiscountsTab },
+  { key: 'commission', icon: HandCoins, permission: 'pay.manage', Panel: CommissionTab },
   { key: 'printers', icon: Printer, permission: 'printers.manage', Panel: PrintersTab },
   { key: 'phoneAccess', icon: Smartphone, permission: 'mobile-access.manage', Panel: ConnectTab },
   { key: 'backup', icon: DatabaseBackup, permission: 'database.manage', Panel: BackupTab },
@@ -37,7 +42,8 @@ export default function SettingsPage() {
 function Settings() {
   const t = useTranslations('settings');
   const permissions = useAuthStore((state) => state.user?.permissions) ?? [];
-  const tabs = TABS.filter((entry) => permissions.includes(entry.permission));
+  const tabs = TABS.filter((entry) => permissions.includes(entry.permission)
+    && (entry.key !== 'discounts' && entry.key !== 'commission' || SHOWN[entry.key]));
   // Other places open a tab with ?tab=<key>.
   const linked = useSearchParams().get('tab');
   const [selected, setSelected] = useState<string | null>(linked);

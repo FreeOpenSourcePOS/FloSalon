@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Clôture du jour",
+  "nav.pay": "Rémunération",
+  "nav.audit": "Journal d’activité",
+  "roles.assistant": "Assistant",
+  "roles.accountant": "Comptable",
+  "settings.tabs.discounts": "Remises",
+  "settings.tabs.commission": "Commission",
   "schedule.defaults": "Sans réglage, le salon est ouvert de 09:00 à 21:00 tous les jours et le personnel peut être réservé pendant l’ouverture.",
   "schedule.retry": "Réessayer",
   "schedule.opening": "Horaires d’ouverture",

@@ -40,14 +40,25 @@
     "support": "সমর্থন",
     "logout": "লগআউট",
     "toggleSidebar": "সাইডবার টগল করুন",
-    "appointments": "অ্যাপয়েন্টমেন্ট"
+    "appointments": "অ্যাপয়েন্টমেন্ট",
+    "cash": "দিন বন্ধ",
+    "pay": "পারিশ্রমিক",
+    "audit": "কার্যকলাপের লগ"
   },
   "roles": {
     "owner": "মালিক",
     "manager": "ম্যানেজার",
     "cashier": "ফ্রন্ট ডেস্ক",
-    "stylist": "কর্মী (নিজের কাজ)"
+    "stylist": "কর্মী (নিজের কাজ)",
+    "assistant": "সহকারী",
+    "accountant": "হিসাবরক্ষক"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "দেশ",
     "currency": "মুদ্রা",
@@ -444,7 +455,9 @@
       "phoneAccess": "ফোন অ্যাক্সেস",
       "backup": "ব্যাকআপ",
       "support": "সমর্থন",
-      "workingHours": "কাজের সময়"
+      "workingHours": "কাজের সময়",
+      "discounts": "ছাড়",
+      "commission": "কমিশন"
     }
   },
   "business": {

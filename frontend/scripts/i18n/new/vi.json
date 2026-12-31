@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Chốt ngày",
+  "nav.pay": "Thù lao",
+  "nav.audit": "Nhật ký hoạt động",
+  "roles.assistant": "Phụ việc",
+  "roles.accountant": "Kế toán",
+  "settings.tabs.discounts": "Giảm giá",
+  "settings.tabs.commission": "Hoa hồng",
   "schedule.defaults": "Nếu không thiết lập gì, salon mở cửa từ 09:00 đến 21:00 mỗi ngày và có thể đặt lịch nhân viên trong giờ mở cửa.",
   "schedule.retry": "Thử lại",
   "schedule.opening": "Giờ mở cửa",

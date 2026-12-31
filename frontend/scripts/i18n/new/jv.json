@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Tutup dina",
+  "nav.pay": "Bayaran staf",
+  "nav.audit": "Cathetan kagiyatan",
+  "roles.assistant": "Asisten",
+  "roles.accountant": "Akuntan",
+  "settings.tabs.discounts": "Diskon",
+  "settings.tabs.commission": "Komisi",
   "schedule.defaults": "Yen ora disetel apa-apa, salon buka jam 09:00 nganti 21:00 saben dina lan staf bisa dipesen nalika buka.",
   "schedule.retry": "Coba manèh",
   "schedule.opening": "Jam buka",

@@ -3,6 +3,7 @@ import { getDatabase, getSettingValue, now } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor, seesAll } from '../services/visibility';
+import { notBuilt } from './not-built';
 
 const router = Router();
 /** The customer list, its search, wallets and edits. */
@@ -126,7 +127,7 @@ router.get('/:id/wallet', everyone, (req: Request, res: Response) => {
   }
 });
 
-router.post('/', (req: Request, res: Response) => {
+router.post('/', requirePermission('customers.use'), (req: Request, res: Response) => {
   try {
     const { name, email, address, notes, gstin, customer_state_code } = req.body;
     const parsedPhone = normalizeOptionalPhone(req.body.phone, getSettingValue('country') || '');
@@ -171,6 +172,9 @@ router.post('/', (req: Request, res: Response) => {
     res.status(500).json({ message: 'Failed to create customer: ' + error.message });
   }
 });
+
+router.post('/:id/points', requirePermission('payments.correct'), notBuilt);
+router.post('/:id/points/check', requirePermission('payments.correct'), notBuilt);
 
 router.put('/:id', everyone, (req: Request, res: Response) => {
   try {

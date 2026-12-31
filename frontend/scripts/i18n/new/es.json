@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Cierre del día",
+  "nav.pay": "Pagos al personal",
+  "nav.audit": "Registro de actividad",
+  "roles.assistant": "Asistente",
+  "roles.accountant": "Contable",
+  "settings.tabs.discounts": "Descuentos",
+  "settings.tabs.commission": "Comisión",
   "schedule.defaults": "Si no configura nada, el salón abre de 09:00 a 21:00 todos los días y se puede reservar al personal mientras está abierto.",
   "schedule.retry": "Reintentar",
   "schedule.opening": "Horario de apertura",

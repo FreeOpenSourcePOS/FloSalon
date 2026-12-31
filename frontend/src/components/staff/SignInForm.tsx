@@ -8,6 +8,7 @@ import { PASSWORD_MIN_LENGTH } from '@shared/password-policy';
 import { ROLE_KEYS } from '@shared/permissions';
 import { useApiError } from '@/hooks/useApiError';
 import api from '@/lib/api';
+import { SHOWN } from '@/lib/features';
 import { isPhoneOk } from '@/lib/phone';
 import type { Role, StaffMember } from '@/lib/types';
 import { useAuthStore, useCan } from '@/store/auth';
@@ -72,7 +73,8 @@ export function SignInForm({ member, onSaved }: { member: StaffMember; onSaved: 
       <div className="grid grid-cols-2 gap-3">
         <Field label={t('role')} htmlFor="signin_role">
           <Select id="signin_role" value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            {ROLE_KEYS.filter((key) => key !== 'owner' || canManageOwners).map((key) => <option key={key} value={key}>{tr(key)}</option>)}
+            {ROLE_KEYS.filter((key) => (key !== 'owner' || canManageOwners)
+              && (SHOWN.newRoles || key === member.role || (key !== 'assistant' && key !== 'accountant'))).map((key) => <option key={key} value={key}>{tr(key)}</option>)}
           </Select>
         </Field>
         <Field label={member.sign_in ? t('newPassword') : t('password')} htmlFor="signin_password" hint={member.sign_in ? t('keepBlank') : undefined}>

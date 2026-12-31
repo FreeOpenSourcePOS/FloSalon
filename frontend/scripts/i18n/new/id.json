@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Tutup hari",
+  "nav.pay": "Upah staf",
+  "nav.audit": "Log aktivitas",
+  "roles.assistant": "Asisten",
+  "roles.accountant": "Akuntan",
+  "settings.tabs.discounts": "Diskon",
+  "settings.tabs.commission": "Komisi",
   "schedule.defaults": "Jika tidak diatur, salon buka pukul 09:00 sampai 21:00 setiap hari dan staf dapat dipesan selama salon buka.",
   "schedule.retry": "Coba lagi",
   "schedule.opening": "Jam buka",

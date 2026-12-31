@@ -40,14 +40,25 @@
     "support": "మద్దతు",
     "logout": "లాగ్ అవుట్",
     "toggleSidebar": "సైడ్బార్ టోగుల్ చేయి",
-    "appointments": "అపాయింట్‌మెంట్లు"
+    "appointments": "అపాయింట్‌మెంట్లు",
+    "cash": "రోజు ముగింపు",
+    "pay": "చెల్లింపులు",
+    "audit": "కార్యకలాపాల లాగ్"
   },
   "roles": {
     "owner": "యజమాని",
     "manager": "మేనేజర్",
     "cashier": "ఫ్రంట్ డెస్క్",
-    "stylist": "సిబ్బంది (సొంత పని)"
+    "stylist": "సిబ్బంది (సొంత పని)",
+    "assistant": "సహాయకులు",
+    "accountant": "అకౌంటెంట్"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "దేశం",
     "currency": "కరెన్సీ",
@@ -444,7 +455,9 @@
       "phoneAccess": "ఫోన్ యాక్సెస్",
       "backup": "బ్యాకప్",
       "support": "మద్దతు",
-      "workingHours": "పని సమయాలు"
+      "workingHours": "పని సమయాలు",
+      "discounts": "డిస్కౌంట్‌లు",
+      "commission": "కమీషన్"
     }
   },
   "business": {

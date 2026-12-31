@@ -40,14 +40,25 @@
     "support": "Tallafi",
     "logout": "Fita",
     "toggleSidebar": "Buɗe/rufe gefen menu",
-    "appointments": "Alƙawura"
+    "appointments": "Alƙawura",
+    "cash": "Rufe ranar",
+    "pay": "Biyan ma’aikata",
+    "audit": "Tarihin ayyuka"
   },
   "roles": {
     "owner": "Mai shago",
     "manager": "Manaja",
     "cashier": "Teburin gaba",
-    "stylist": "Ma'aikaci (aikinsa)"
+    "stylist": "Ma'aikaci (aikinsa)",
+    "assistant": "Mataimaki",
+    "accountant": "Akawu"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Ƙasa",
     "currency": "Kuɗin ƙasa",
@@ -444,7 +455,9 @@
       "phoneAccess": "Shiga ta waya",
       "backup": "Ajiyar bayanai",
       "support": "Tallafi",
-      "workingHours": "Lokutan aiki"
+      "workingHours": "Lokutan aiki",
+      "discounts": "Rangwame",
+      "commission": "Kwamisho"
     }
   },
   "business": {

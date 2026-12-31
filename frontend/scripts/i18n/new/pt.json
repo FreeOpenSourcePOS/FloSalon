@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Fechamento do dia",
+  "nav.pay": "Pagamentos à equipe",
+  "nav.audit": "Registro de atividades",
+  "roles.assistant": "Assistente",
+  "roles.accountant": "Contador",
+  "settings.tabs.discounts": "Descontos",
+  "settings.tabs.commission": "Comissão",
   "schedule.defaults": "Se não configurar nada, o salão fica aberto das 09:00 às 21:00 todos os dias e a equipe pode ser agendada enquanto estiver aberto.",
   "schedule.retry": "Tentar de novo",
   "schedule.opening": "Horário de funcionamento",

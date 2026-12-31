@@ -1,4 +1,11 @@
 {
+  "nav.cash": "ਦਿਨ ਬੰਦ ਕਰਨਾ",
+  "nav.pay": "ਭੁਗਤਾਨ",
+  "nav.audit": "ਸਰਗਰਮੀ ਲਾਗ",
+  "roles.assistant": "ਸਹਾਇਕ",
+  "roles.accountant": "ਲੇਖਾਕਾਰ",
+  "settings.tabs.discounts": "ਛੋਟਾਂ",
+  "settings.tabs.commission": "ਕਮਿਸ਼ਨ",
   "schedule.defaults": "ਕੁਝ ਸੈੱਟ ਨਾ ਕਰਨ 'ਤੇ ਸੈਲੂਨ ਹਰ ਰੋਜ਼ 09:00 ਤੋਂ 21:00 ਤੱਕ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਖੁੱਲ੍ਹੇ ਸਮੇਂ ਸਟਾਫ਼ ਬੁੱਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।",
   "schedule.retry": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "schedule.opening": "ਖੁੱਲ੍ਹਣ ਦਾ ਸਮਾਂ",

@@ -1,4 +1,11 @@
 {
+  "nav.cash": "بستن روز",
+  "nav.pay": "دستمزد",
+  "nav.audit": "گزارش فعالیت",
+  "roles.assistant": "دستیار",
+  "roles.accountant": "حسابدار",
+  "settings.tabs.discounts": "تخفیف‌ها",
+  "settings.tabs.commission": "پورسانت",
   "schedule.defaults": "اگر چیزی تنظیم نکنید، سالن هر روز از 09:00 تا 21:00 باز است و در این ساعت‌ها می‌توان برای کارکنان نوبت گرفت.",
   "schedule.retry": "تلاش دوباره",
   "schedule.opening": "ساعت کاری سالن",

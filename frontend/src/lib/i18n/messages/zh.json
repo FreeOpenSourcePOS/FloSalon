@@ -40,14 +40,25 @@
     "support": "支持",
     "logout": "退出登录",
     "toggleSidebar": "切换侧边栏",
-    "appointments": "预约"
+    "appointments": "预约",
+    "cash": "日结",
+    "pay": "薪酬",
+    "audit": "操作记录"
   },
   "roles": {
     "owner": "店主",
     "manager": "经理",
     "cashier": "前台",
-    "stylist": "员工（本人工作）"
+    "stylist": "员工（本人工作）",
+    "assistant": "助理",
+    "accountant": "会计"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "国家/地区",
     "currency": "货币",
@@ -444,7 +455,9 @@
       "phoneAccess": "手机访问",
       "backup": "备份",
       "support": "支持",
-      "workingHours": "工作时间"
+      "workingHours": "工作时间",
+      "discounts": "折扣",
+      "commission": "提成"
     }
   },
   "business": {

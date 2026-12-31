@@ -73,7 +73,7 @@ export interface OrderTotals {
 }
 
 export class OrderInputError extends Error {
-  constructor(message: string, readonly status = 400) {
+  constructor(message: string, readonly status = 400, readonly details: object = {}) {
     super(message);
     this.name = 'OrderInputError';
   }
@@ -178,7 +178,7 @@ const grossOf = (line: Line, digits: number) =>
   Decimal.max(0, line.unit.mul(line.quantity).minus(line.discount)).toDecimalPlaces(digits, Decimal.ROUND_HALF_UP);
 
 /** Spreads a bill discount over the lines in proportion to their value, to the last minor unit. */
-function shareDiscount(grosses: Decimal[], discount: Decimal, digits: number): Decimal[] {
+export function shareDiscount(grosses: Decimal[], discount: Decimal, digits: number): Decimal[] {
   const sum = grosses.reduce((total, gross) => total.plus(gross), new Decimal(0));
   let left = discount;
   let base = sum;
@@ -526,5 +526,5 @@ export function markItem(orderId: number | string, itemId: number | string, canc
 export function sendOrderError(res: any, error: any): void {
   const status = error instanceof OrderInputError ? error.status : 500;
   if (status === 500) console.error('[Orders] Request failed:', error);
-  res.status(status).json({ error: error.message });
+  res.status(status).json({ error: error.message, ...error.details });
 }

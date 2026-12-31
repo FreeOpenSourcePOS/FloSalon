@@ -9,6 +9,7 @@ import { getDatabase, parseDbTimestamp } from '../db';
 import { buildSalesDataset, windowOf } from '../services/sales-dataset';
 import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
+import { notBuilt } from './not-built';
 
 const router = Router();
 const MAX_DAYS = 1096;
@@ -163,5 +164,7 @@ router.get('/top-services', handle((req) => {
     end_date: to,
   };
 }));
+
+router.get('/register', notBuilt);
 
 export const reportRoutes = router;

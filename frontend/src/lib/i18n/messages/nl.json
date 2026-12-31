@@ -40,14 +40,25 @@
     "support": "Ondersteuning",
     "logout": "Uitloggen",
     "toggleSidebar": "Zijbalk in-/uitschakelen",
-    "appointments": "Afspraken"
+    "appointments": "Afspraken",
+    "cash": "Dagafsluiting",
+    "pay": "Uitbetaling",
+    "audit": "Activiteitenlogboek"
   },
   "roles": {
     "owner": "Eigenaar",
     "manager": "Manager",
     "cashier": "Receptie",
-    "stylist": "Personeel (eigen werk)"
+    "stylist": "Personeel (eigen werk)",
+    "assistant": "Assistent",
+    "accountant": "Boekhouder"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Land",
     "currency": "Valuta",
@@ -444,7 +455,9 @@
       "phoneAccess": "Telefoontoegang",
       "backup": "Back-up",
       "support": "Ondersteuning",
-      "workingHours": "Werktijden"
+      "workingHours": "Werktijden",
+      "discounts": "Kortingen",
+      "commission": "Commissie"
     }
   },
   "business": {

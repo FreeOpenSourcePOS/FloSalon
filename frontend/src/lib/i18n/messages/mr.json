@@ -40,14 +40,25 @@
     "support": "मदत",
     "logout": "लॉग आउट",
     "toggleSidebar": "साईडबार दाखवा/लपवा",
-    "appointments": "अपॉइंटमेंट"
+    "appointments": "अपॉइंटमेंट",
+    "cash": "दिवस बंद करणे",
+    "pay": "मोबदला",
+    "audit": "क्रियाकलाप नोंद"
   },
   "roles": {
     "owner": "मालक",
     "manager": "व्यवस्थापक",
     "cashier": "फ्रंट डेस्क",
-    "stylist": "कर्मचारी (स्वतःचे काम)"
+    "stylist": "कर्मचारी (स्वतःचे काम)",
+    "assistant": "सहाय्यक",
+    "accountant": "लेखापाल"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "देश",
     "currency": "चलन",
@@ -444,7 +455,9 @@
       "phoneAccess": "फोन अ‍ॅक्सेस",
       "backup": "बॅकअप",
       "support": "मदत",
-      "workingHours": "कामाची वेळ"
+      "workingHours": "कामाची वेळ",
+      "discounts": "सवलती",
+      "commission": "कमिशन"
     }
   },
   "business": {

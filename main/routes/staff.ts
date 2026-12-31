@@ -265,7 +265,7 @@ router.post('/', manage, handle((req, res) => {
   const id = uuidv4();
   withTxn(() => {
     getDatabase().prepare('INSERT INTO staff (id, name, does_services, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
-      .run(id, String(body.name).trim(), body.role === undefined || body.role === 'stylist' ? 1 : 0, now(), now());
+      .run(id, String(body.name).trim(), body.role === undefined || ['stylist', 'assistant'].includes(body.role) ? 1 : 0, now(), now());
     writePerson(id, body);
     // A sign-in can come with the new person; `signin_phone` when it differs from their number.
     if (body.password || body.email || body.pin || body.signin_phone) {

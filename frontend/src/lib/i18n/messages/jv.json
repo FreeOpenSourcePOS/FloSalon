@@ -40,14 +40,25 @@
     "support": "Pitulungan",
     "logout": "Metu",
     "toggleSidebar": "alihake wilah sisih",
-    "appointments": "Janji temu"
+    "appointments": "Janji temu",
+    "cash": "Tutup dina",
+    "pay": "Bayaran staf",
+    "audit": "Cathetan kagiyatan"
   },
   "roles": {
     "owner": "Panduwe",
     "manager": "Manajer",
     "cashier": "Meja ngarep",
-    "stylist": "Staf (gaweane dhewe)"
+    "stylist": "Staf (gaweane dhewe)",
+    "assistant": "Asisten",
+    "accountant": "Akuntan"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Negara",
     "currency": "mata dhuwit",
@@ -444,7 +455,9 @@
       "phoneAccess": "Akses telpon",
       "backup": "Cadhangan",
       "support": "Pitulungan",
-      "workingHours": "Jam kerja"
+      "workingHours": "Jam kerja",
+      "discounts": "Diskon",
+      "commission": "Komisi"
     }
   },
   "business": {

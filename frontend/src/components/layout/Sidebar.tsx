@@ -16,10 +16,14 @@ import {
   LogOut,
   PanelLeft,
   ChevronsUpDown,
+  Banknote,
+  HandCoins,
+  History,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
-import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
+import { SHOWN } from '@/lib/features';
+import { canOpen, cleanPath } from '@/lib/navigation';
 import { getLanguageDirection } from '@/lib/i18n/languages';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
@@ -37,6 +41,9 @@ const NAV_ITEMS = [
   { href: '/products', label: 'services', icon: Package },
   { href: '/customers', label: 'customers', icon: Users },
   { href: '/staff', label: 'staff', icon: UserCog },
+  ...(SHOWN.cash ? [{ href: '/cash', label: 'cash', icon: Banknote }] as const : []),
+  ...(SHOWN.pay ? [{ href: '/pay', label: 'pay', icon: HandCoins }] as const : []),
+  ...(SHOWN.audit ? [{ href: '/audit', label: 'audit', icon: History }] as const : []),
   { href: '/settings', label: 'settings', icon: Settings },
 ] as const;
 
@@ -61,7 +68,7 @@ export default function Sidebar() {
 
   const can = (permission: PermissionId) => user?.permissions.includes(permission) ?? false;
   // Staff who cannot change settings only get the Support tab there, so the link says so.
-  const items = NAV_ITEMS.filter((item) => can(PAGE_PERMISSIONS[item.href])).map((item) =>
+  const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? [])).map((item) =>
     item.href === '/settings' && !can('settings.manage')
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
       : { ...item, label: t(item.label) });

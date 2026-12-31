@@ -40,14 +40,25 @@
     "support": "ਸਹਾਇਤਾ",
     "logout": "ਲੌਗਆਊਟ",
     "toggleSidebar": "ਸਾਈਡਬਾਰ ਦਿਖਾਓ/ਲੁਕਾਓ",
-    "appointments": "ਅਪਾਇੰਟਮੈਂਟਾਂ"
+    "appointments": "ਅਪਾਇੰਟਮੈਂਟਾਂ",
+    "cash": "ਦਿਨ ਬੰਦ ਕਰਨਾ",
+    "pay": "ਭੁਗਤਾਨ",
+    "audit": "ਸਰਗਰਮੀ ਲਾਗ"
   },
   "roles": {
     "owner": "ਮਾਲਕ",
     "manager": "ਮੈਨੇਜਰ",
     "cashier": "ਫਰੰਟ ਡੈਸਕ",
-    "stylist": "ਸਟਾਫ਼ (ਆਪਣਾ ਕੰਮ)"
+    "stylist": "ਸਟਾਫ਼ (ਆਪਣਾ ਕੰਮ)",
+    "assistant": "ਸਹਾਇਕ",
+    "accountant": "ਲੇਖਾਕਾਰ"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "ਦੇਸ਼",
     "currency": "ਮੁਦਰਾ",
@@ -444,7 +455,9 @@
       "phoneAccess": "ਫ਼ੋਨ ਪਹੁੰਚ",
       "backup": "ਬੈਕਅੱਪ",
       "support": "ਸਹਾਇਤਾ",
-      "workingHours": "ਕੰਮ ਦਾ ਸਮਾਂ"
+      "workingHours": "ਕੰਮ ਦਾ ਸਮਾਂ",
+      "discounts": "ਛੋਟਾਂ",
+      "commission": "ਕਮਿਸ਼ਨ"
     }
   },
   "business": {

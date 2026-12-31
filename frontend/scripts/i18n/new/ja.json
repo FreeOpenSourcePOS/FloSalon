@@ -1,4 +1,11 @@
 {
+  "nav.cash": "日次締め",
+  "nav.pay": "報酬",
+  "nav.audit": "操作履歴",
+  "roles.assistant": "アシスタント",
+  "roles.accountant": "会計担当",
+  "settings.tabs.discounts": "割引",
+  "settings.tabs.commission": "歩合",
   "schedule.defaults": "何も設定しない場合、サロンは毎日09:00〜21:00の営業で、営業中はスタッフを予約できます。",
   "schedule.retry": "再試行",
   "schedule.opening": "営業時間",

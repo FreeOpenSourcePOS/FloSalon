@@ -40,14 +40,25 @@
     "support": "支援",
     "logout": "退出登入",
     "toggleSidebar": "切換側邊欄",
-    "appointments": "預約"
+    "appointments": "預約",
+    "cash": "日結",
+    "pay": "薪酬",
+    "audit": "操作紀錄"
   },
   "roles": {
     "owner": "店主",
     "manager": "經理",
     "cashier": "櫃台",
-    "stylist": "員工（本人工作）"
+    "stylist": "員工（本人工作）",
+    "assistant": "助理",
+    "accountant": "會計"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "國家/地區",
     "currency": "貨幣",
@@ -444,7 +455,9 @@
       "phoneAccess": "手機存取",
       "backup": "備份",
       "support": "支援",
-      "workingHours": "工作時間"
+      "workingHours": "工作時間",
+      "discounts": "折扣",
+      "commission": "抽成"
     }
   },
   "business": {

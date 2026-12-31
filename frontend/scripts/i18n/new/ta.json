@@ -1,4 +1,11 @@
 {
+  "nav.cash": "நாள் முடிப்பு",
+  "nav.pay": "ஊதியம்",
+  "nav.audit": "செயல்பாட்டுப் பதிவு",
+  "roles.assistant": "உதவியாளர்",
+  "roles.accountant": "கணக்காளர்",
+  "settings.tabs.discounts": "தள்ளுபடிகள்",
+  "settings.tabs.commission": "கமிஷன்",
   "schedule.defaults": "எதையும் அமைக்காவிட்டால், சலூன் தினமும் 09:00 முதல் 21:00 வரை திறந்திருக்கும்; அப்போது ஊழியர்களை முன்பதிவு செய்யலாம்.",
   "schedule.retry": "மீண்டும் முயற்சிக்கவும்",
   "schedule.opening": "திறப்பு நேரம்",

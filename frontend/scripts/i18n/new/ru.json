@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Закрытие дня",
+  "nav.pay": "Выплаты",
+  "nav.audit": "Журнал действий",
+  "roles.assistant": "Ассистент",
+  "roles.accountant": "Бухгалтер",
+  "settings.tabs.discounts": "Скидки",
+  "settings.tabs.commission": "Комиссия",
   "schedule.defaults": "Если ничего не настраивать, салон открыт ежедневно с 09:00 до 21:00, и в это время можно записывать к сотрудникам.",
   "schedule.retry": "Повторить",
   "schedule.opening": "Часы работы салона",

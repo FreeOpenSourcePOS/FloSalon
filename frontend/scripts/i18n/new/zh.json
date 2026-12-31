@@ -1,4 +1,11 @@
 {
+  "nav.cash": "日结",
+  "nav.pay": "薪酬",
+  "nav.audit": "操作记录",
+  "roles.assistant": "助理",
+  "roles.accountant": "会计",
+  "settings.tabs.discounts": "折扣",
+  "settings.tabs.commission": "提成",
   "schedule.defaults": "如果不做任何设置，沙龙每天 09:00 至 21:00 营业，营业时间内都可预约员工。",
   "schedule.retry": "重试",
   "schedule.opening": "营业时间",

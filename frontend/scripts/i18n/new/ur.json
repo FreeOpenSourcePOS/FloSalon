@@ -1,4 +1,11 @@
 {
+  "nav.cash": "دن کی بندش",
+  "nav.pay": "ادائیگی",
+  "nav.audit": "سرگرمی کا لاگ",
+  "roles.assistant": "معاون",
+  "roles.accountant": "اکاؤنٹنٹ",
+  "settings.tabs.discounts": "رعایتیں",
+  "settings.tabs.commission": "کمیشن",
   "schedule.defaults": "اگر آپ کچھ سیٹ نہ کریں تو سیلون ہر روز 09:00 سے 21:00 تک کھلا رہتا ہے اور اس دوران عملہ بک کیا جا سکتا ہے۔",
   "schedule.retry": "دوبارہ کوشش کریں",
   "schedule.opening": "کھلنے کے اوقات",

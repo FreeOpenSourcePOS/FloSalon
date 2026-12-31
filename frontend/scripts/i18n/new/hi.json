@@ -1,4 +1,11 @@
 {
+  "nav.cash": "दिन बंद करना",
+  "nav.pay": "भुगतान",
+  "nav.audit": "गतिविधि लॉग",
+  "roles.assistant": "सहायक",
+  "roles.accountant": "लेखाकार",
+  "settings.tabs.discounts": "छूट",
+  "settings.tabs.commission": "कमीशन",
   "schedule.defaults": "कुछ सेट न करने पर सैलून हर दिन 09:00 से 21:00 तक खुला रहता है और खुले रहने तक स्टाफ़ को बुक किया जा सकता है।",
   "schedule.retry": "फिर कोशिश करें",
   "schedule.opening": "खुलने का समय",

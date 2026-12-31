@@ -7,8 +7,11 @@ import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 import { BLOCK_KINDS, LINE_STATUSES, RESOURCE_KINDS, VISIT_SOURCES, VISIT_STATUSES } from '../shared/scheduling-types';
 import { insertOldAppointments } from './services/appointment-lines';
+import { auditRow, insertAuditRows } from './services/audit';
+import { repairPaymentDetails } from './services/money-backfill';
+import { migrateToV9 } from './services/schema-v9';
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 let db: Database.Database;
 
@@ -93,22 +96,7 @@ function autoRepairPaymentDetails(): void {
     for (const row of rows) {
       try { JSON.parse(row.payment_details); continue; } catch {}
 
-      const wrapped = '[' + String(row.payment_details).replace(/\}\s*,\s*\{/g, '},{') + ']';
-      let parsed: any[];
-      try { parsed = JSON.parse(wrapped); } catch { continue; }
-      if (!Array.isArray(parsed)) continue;
-
-      const deduped: any[] = [];
-      for (const p of parsed) {
-        const prev = deduped[deduped.length - 1];
-        if (prev && prev.method === p.method && prev.amount === p.amount && prev.timestamp === p.timestamp) continue;
-        deduped.push(p);
-      }
-
-      const dedupedSum = deduped.reduce((s, p) => s + (Number(p.amount) || 0), 0);
-      const rawSum = parsed.reduce((s, p) => s + (Number(p.amount) || 0), 0);
-      const chosen = Math.abs(dedupedSum - row.paid_amount) <= 0.02 ? deduped
-                    : Math.abs(rawSum - row.paid_amount) <= 0.02 ? parsed : null;
+      const chosen = repairPaymentDetails(row.payment_details, row.paid_amount);
       if (!chosen) continue;
 
       toFix.push({ id: row.id, value: JSON.stringify(chosen) });
@@ -181,7 +169,7 @@ export interface RestoreResult {
 }
 
 /** Replaces the whole database with the backup. An older one is migrated forward; a newer one is refused. */
-export function restoreBackup(backupPath: string): RestoreResult {
+export function restoreBackup(backupPath: string, userId?: string): RestoreResult {
   const backupDb = new Database(backupPath, { readonly: true });
   const metaRow = backupDb.prepare(`SELECT value FROM _flo_meta WHERE key = 'schema_version'`).get() as { value: string } | undefined;
   const backupSchemaVersion = metaRow ? parseInt(metaRow.value, 10) : 0;
@@ -194,10 +182,13 @@ export function restoreBackup(backupPath: string): RestoreResult {
   }
   // Whether other devices may connect is this computer's choice, so a backup cannot switch it on.
   const networkAccess = getSettingValue('network_access') || '0';
+  // The activity log is kept: its rows are added to the restored file. Who restored is read while they are still here.
+  const log = [...db.prepare('SELECT * FROM audit_log').all() as any[], auditRow({ userId, action: 'database.restore', entity: 'database' })];
   // The file is copied whole and migrated forward by initDatabase().
   const error = replaceDatabaseFile(backupPath);
   if (error) return { success: false, ...versions, error };
   upsertSettings({ network_access: networkAccess });
+  insertAuditRows(log);
   notifyDatabaseReplaced();
   return { success: true, ...versions };
 }
@@ -281,6 +272,9 @@ function runMigrations(): void {
   }
   if (currentVersion < 8) {
     db.transaction(migrateToV8)();
+  }
+  if (currentVersion < 9) {
+    db.transaction(() => migrateToV9(db))();
   }
 
   console.log('[DB] Migrations complete');
@@ -649,7 +643,7 @@ export function addMissingStaff(): void {
   db.prepare(`
     INSERT INTO staff (id, name, phone, does_services, category_ids, left_on, created_at, updated_at)
     SELECT u.id, u.name, u.phone,
-      u.role = 'stylist'
+      u.role IN ('stylist', 'assistant')
         OR (u.role = 'owner' AND NOT EXISTS (SELECT 1 FROM users WHERE role = 'stylist' AND is_active = 1))
         OR EXISTS (SELECT 1 FROM appointment_services l WHERE l.staff_id = u.id)
         OR EXISTS (SELECT 1 FROM order_items i WHERE i.performed_by_user_id = u.id),

@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Dagafsluiting",
+  "nav.pay": "Uitbetaling",
+  "nav.audit": "Activiteitenlogboek",
+  "roles.assistant": "Assistent",
+  "roles.accountant": "Boekhouder",
+  "settings.tabs.discounts": "Kortingen",
+  "settings.tabs.commission": "Commissie",
   "schedule.defaults": "Stelt u niets in, dan is de salon elke dag van 09:00 tot 21:00 open en kunnen medewerkers in die tijd geboekt worden.",
   "schedule.retry": "Opnieuw proberen",
   "schedule.opening": "Openingstijden",

@@ -40,14 +40,25 @@
     "support": "Assistenza",
     "logout": "Esci",
     "toggleSidebar": "Attiva/disattiva barra laterale",
-    "appointments": "Appuntamenti"
+    "appointments": "Appuntamenti",
+    "cash": "Chiusura giornata",
+    "pay": "Compensi",
+    "audit": "Registro attività"
   },
   "roles": {
     "owner": "Proprietario",
     "manager": "Gestore",
     "cashier": "Reception",
-    "stylist": "Staff (proprio lavoro)"
+    "stylist": "Staff (proprio lavoro)",
+    "assistant": "Assistente",
+    "accountant": "Contabile"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Paese",
     "currency": "Valuta",
@@ -444,7 +455,9 @@
       "phoneAccess": "Accesso da telefono",
       "backup": "Backup",
       "support": "Assistenza",
-      "workingHours": "Orari di lavoro"
+      "workingHours": "Orari di lavoro",
+      "discounts": "Sconti",
+      "commission": "Provvigioni"
     }
   },
   "business": {

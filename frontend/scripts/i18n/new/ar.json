@@ -1,4 +1,11 @@
 {
+  "nav.cash": "إقفال اليوم",
+  "nav.pay": "المستحقات",
+  "nav.audit": "سجل النشاط",
+  "roles.assistant": "مساعد",
+  "roles.accountant": "محاسب",
+  "settings.tabs.discounts": "الخصومات",
+  "settings.tabs.commission": "العمولة",
   "schedule.defaults": "إذا لم تضبط أي شيء، فالصالون مفتوح من 09:00 إلى 21:00 كل يوم ويمكن حجز الموظفين طوال وقت الفتح.",
   "schedule.retry": "إعادة المحاولة",
   "schedule.opening": "ساعات العمل",

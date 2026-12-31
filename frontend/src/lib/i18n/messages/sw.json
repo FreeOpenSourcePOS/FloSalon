@@ -40,14 +40,25 @@
     "support": "Usaidizi",
     "logout": "Toka",
     "toggleSidebar": "Geuza upau wa pembeni",
-    "appointments": "Miadi"
+    "appointments": "Miadi",
+    "cash": "Kufunga siku",
+    "pay": "Malipo ya wafanyakazi",
+    "audit": "Kumbukumbu ya shughuli"
   },
   "roles": {
     "owner": "Mmiliki",
     "manager": "Meneja",
     "cashier": "Mapokezi",
-    "stylist": "Mfanyakazi (kazi yake)"
+    "stylist": "Mfanyakazi (kazi yake)",
+    "assistant": "Msaidizi",
+    "accountant": "Mhasibu"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Nchi",
     "currency": "Sarafu",
@@ -444,7 +455,9 @@
       "phoneAccess": "Ufikiaji wa simu",
       "backup": "Nakala rudufu",
       "support": "Usaidizi",
-      "workingHours": "Saa za kazi"
+      "workingHours": "Saa za kazi",
+      "discounts": "Punguzo",
+      "commission": "Kamisheni"
     }
   },
   "business": {

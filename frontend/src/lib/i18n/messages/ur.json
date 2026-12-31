@@ -40,14 +40,25 @@
     "support": "معاونت",
     "logout": "سائن آؤٹ",
     "toggleSidebar": "سائیڈ بار تبدیل کریں",
-    "appointments": "اپائنٹمنٹس"
+    "appointments": "اپائنٹمنٹس",
+    "cash": "دن کی بندش",
+    "pay": "ادائیگی",
+    "audit": "سرگرمی کا لاگ"
   },
   "roles": {
     "owner": "مالک",
     "manager": "منیجر",
     "cashier": "فرنٹ ڈیسک",
-    "stylist": "عملہ (اپنا کام)"
+    "stylist": "عملہ (اپنا کام)",
+    "assistant": "معاون",
+    "accountant": "اکاؤنٹنٹ"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "ملک",
     "currency": "کرنسی",
@@ -444,7 +455,9 @@
       "phoneAccess": "فون سے رسائی",
       "backup": "بیک اپ",
       "support": "معاونت",
-      "workingHours": "کام کے اوقات"
+      "workingHours": "کام کے اوقات",
+      "discounts": "رعایتیں",
+      "commission": "کمیشن"
     }
   },
   "business": {

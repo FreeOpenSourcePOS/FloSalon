@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
-import { hasPermission, type AuthedRequest } from '../services/authorization';
+import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
+import { notBuilt } from './not-built';
 import { recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
 import { cancelTicket, createOrder, hasPayments, isPaid } from '../services/orders';
 import { followAdded, releaseTicket } from '../services/visit-ticket';
@@ -109,6 +110,8 @@ router.post('/:id/items', (req: Request, res: Response) => {
     sendOrderError(res, error);
   }
 });
+
+router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), notBuilt);
 
 router.patch('/:id/status', (req: Request, res: Response) => {
   try {

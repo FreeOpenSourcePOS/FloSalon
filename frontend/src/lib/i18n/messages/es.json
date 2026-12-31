@@ -40,14 +40,25 @@
     "support": "Soporte",
     "logout": "Cerrar sesión",
     "toggleSidebar": "Expandir/contraer menú",
-    "appointments": "Citas"
+    "appointments": "Citas",
+    "cash": "Cierre del día",
+    "pay": "Pagos al personal",
+    "audit": "Registro de actividad"
   },
   "roles": {
     "owner": "Propietario",
     "manager": "Encargado",
     "cashier": "Recepción",
-    "stylist": "Personal (su trabajo)"
+    "stylist": "Personal (su trabajo)",
+    "assistant": "Asistente",
+    "accountant": "Contable"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "País",
     "currency": "Moneda",
@@ -444,7 +455,9 @@
       "phoneAccess": "Acceso desde el teléfono",
       "backup": "Copia de seguridad",
       "support": "Soporte",
-      "workingHours": "Horarios de trabajo"
+      "workingHours": "Horarios de trabajo",
+      "discounts": "Descuentos",
+      "commission": "Comisión"
     }
   },
   "business": {

@@ -40,14 +40,25 @@
     "support": "Dukungan",
     "logout": "Keluar",
     "toggleSidebar": "alihkan bilah samping",
-    "appointments": "Janji temu"
+    "appointments": "Janji temu",
+    "cash": "Tutup hari",
+    "pay": "Upah staf",
+    "audit": "Log aktivitas"
   },
   "roles": {
     "owner": "Pemilik",
     "manager": "Manajer",
     "cashier": "Resepsionis",
-    "stylist": "Staf (pekerjaan sendiri)"
+    "stylist": "Staf (pekerjaan sendiri)",
+    "assistant": "Asisten",
+    "accountant": "Akuntan"
   },
+  "payments": {},
+  "discounts": {},
+  "cash": {},
+  "refunds": {},
+  "pay": {},
+  "audit": {},
   "region": {
     "country": "Negara",
     "currency": "Mata Uang",
@@ -444,7 +455,9 @@
       "phoneAccess": "Akses ponsel",
       "backup": "Cadangan",
       "support": "Dukungan",
-      "workingHours": "Jam kerja"
+      "workingHours": "Jam kerja",
+      "discounts": "Diskon",
+      "commission": "Komisi"
     }
   },
   "business": {

@@ -1,4 +1,11 @@
 {
+  "nav.cash": "Kufunga siku",
+  "nav.pay": "Malipo ya wafanyakazi",
+  "nav.audit": "Kumbukumbu ya shughuli",
+  "roles.assistant": "Msaidizi",
+  "roles.accountant": "Mhasibu",
+  "settings.tabs.discounts": "Punguzo",
+  "settings.tabs.commission": "Kamisheni",
   "schedule.defaults": "Usipoweka chochote, saluni hufunguliwa 09:00 hadi 21:00 kila siku na wafanyakazi wanaweza kuwekewa miadi ikiwa wazi.",
   "schedule.retry": "Jaribu tena",
   "schedule.opening": "Saa za kufungua",
