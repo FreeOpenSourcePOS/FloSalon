@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import type { Product, Category, TaxPack } from '@/lib/types';
-import { useCan } from '@/store/auth';
+import { useAuthStore, useCan } from '@/store/auth';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
@@ -23,7 +23,7 @@ import toast from 'react-hot-toast';
 const EMPTY_FORM = {
   name: '', category_id: '', price: '', kind: 'service', service_duration_minutes: '30',
   sku: '', stock_quantity: '', low_stock_threshold: '5', track_inventory: false,
-  tax_type: 'none', tax_rate: '0', tax_category_id: '',
+  tax_type: 'none', tax_rate: '0', tax_category_id: '', hsn_sac: '',
 };
 
 export default function ServicesPage() {
@@ -32,6 +32,7 @@ export default function ServicesPage() {
   const apiError = useApiError();
   const { money, number, moneyStep } = useFormat();
   const canSeeTax = useCan('tax.manage');
+  const india = useAuthStore((state) => state.tenant?.country) === 'IN';
   const [pack, setPack] = useState<TaxPack | null>(null);
   const [products, setProducts] = useState<Product[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -71,7 +72,7 @@ export default function ServicesPage() {
       service_duration_minutes: String(p.service_duration_minutes || 30),
       sku: p.sku || '', stock_quantity: String(p.stock_quantity), low_stock_threshold: String(p.low_stock_threshold),
       track_inventory: p.track_inventory === 1, tax_type: p.tax_type, tax_rate: String(p.tax_rate),
-      tax_category_id: p.tax_category_id || '',
+      tax_category_id: p.tax_category_id || '', hsn_sac: p.hsn_sac || '',
     });
     setOpen(true);
   }
@@ -92,6 +93,7 @@ export default function ServicesPage() {
       tax_type: form.tax_type,
       tax_rate: Number(form.tax_rate) || 0,
       tax_category_id: form.tax_category_id || null,
+      hsn_sac: form.hsn_sac.trim() || null,
     };
     try {
       if (editing) {
@@ -199,8 +201,14 @@ export default function ServicesPage() {
             </>
           )}
 
+          {india && (
+            <Field label={t('hsnSac')} htmlFor="product_hsn" hint={t('hsnHint')}>
+              <Input id="product_hsn" dir="ltr" inputMode="numeric" pattern="[0-9]{4,8}" maxLength={8} value={form.hsn_sac} onChange={(e) => setForm({ ...form, hsn_sac: e.target.value })} />
+            </Field>
+          )}
+
           <div className="grid grid-cols-2 gap-3">
-            <Field label={t('taxType')} htmlFor="tax_type">
+            <Field label={t('taxType')} htmlFor="tax_type" hint={india && form.kind === 'retail' ? t('mrpHint') : undefined}>
               <Select id="tax_type" value={form.tax_type} onChange={(e) => setForm({ ...form, tax_type: e.target.value })}>
                 {/* With a tax pack, 'none' means the pack decides. */}
                 <option value="none">{pack ? t('taxPackDefault') : t('taxNone')}</option>

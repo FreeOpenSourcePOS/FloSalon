@@ -283,7 +283,13 @@
     "change": "Tiền thừa",
     "balanceDue": "Còn phải trả",
     "thanks": "Cảm ơn quý khách!",
-    "plainWarning": "Trang được in dưới dạng văn bản thuần vì không thể vẽ thành hình ảnh."
+    "plainWarning": "Trang được in dưới dạng văn bản thuần vì không thể vẽ thành hình ảnh.",
+    "taxInvoice": "Hóa đơn thuế",
+    "billOfSupply": "Phiếu cung ứng",
+    "invoiceBillOfSupply": "Hóa đơn kiêm phiếu cung ứng",
+    "taxableValue": "Giá trị chịu thuế {rate}",
+    "untaxedValue": "Giá trị không thuế",
+    "customer": "Khách hàng"
   },
   "payment": {
     "title": "Thanh toán",
@@ -370,7 +376,10 @@
     "taxCategory": "Nhóm thuế",
     "taxAutomatic": "Tự động",
     "taxCategoryHint": "Để không tính thuế, hãy chọn nhóm không chịu thuế.",
-    "taxRate": "Mức thuế (%)"
+    "taxRate": "Mức thuế (%)",
+    "hsnSac": "Mã HSN/SAC",
+    "hsnHint": "Không bắt buộc. In trên hóa đơn.",
+    "mrpHint": "Với hàng có in giá bán lẻ tối đa (MRP), hãy chọn giá đã gồm thuế để khách không trả cao hơn MRP."
   },
   "settings": {
     "title": "Cài đặt",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "Chưa bật quy tắc thuế nào nên chỉ tính thuế suất đã nhập cho từng sản phẩm. Hãy bật quy tắc thuế Ấn Độ trước hóa đơn đầu tiên.",
+    "openTax": "Mở cài đặt thuế",
+    "compositionHint": "Chế độ Composition: hóa đơn không cộng thuế và được in dưới dạng phiếu cung ứng.",
+    "servicesFixed": "Ở Ấn Độ, dịch vụ salon chịu thuế 5%. Salon không thể chọn thuế suất khác.",
     "registration": "Đăng ký thuế",
     "registered": "Salon đã đăng ký thuế",
     "taxId": "MÃ SỐ THUẾ",

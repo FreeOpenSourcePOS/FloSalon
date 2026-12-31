@@ -1,7 +1,7 @@
 /** What a new salon starts with. Only first-time signup calls this: a restored or existing database is never seeded. */
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'crypto';
-import { getDatabase, now } from '../db';
+import { getDatabase, getSettingValue, now } from '../db';
 import type { StartingData } from '../../shared/signup';
 import { saveAppointment } from './appointments';
 import { storeContext } from './store-context';
@@ -48,6 +48,11 @@ function seedCatalog(): void {
   const product = db.prepare(`INSERT INTO products (id, category_id, name, price, service_duration_minutes, kind, sort_order, is_active)
     VALUES (?, ?, ?, ?, ?, ?, ?, 1)`);
   for (const row of PRODUCTS) product.run(...row);
+  if ((getSettingValue('country') || 'IN') !== 'IN') return;
+  // India pack categories: shampoo is 5%, conditioner is one of the other hair preparations at 18%.
+  const setCategory = db.prepare('UPDATE products SET tax_category_id = ? WHERE id = ?');
+  setCategory.run('shampoo_oil', 'prod-11');
+  setCategory.run('cosmetics', 'prod-12');
 }
 
 /** Made-up people and bookings. The staff have no email or phone, so nobody can sign in as them. */

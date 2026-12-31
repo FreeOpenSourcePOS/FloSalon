@@ -283,7 +283,13 @@
     "change": "Cambio",
     "balanceDue": "Saldo pendiente",
     "thanks": "¡Gracias!",
-    "plainWarning": "La página se imprimió como texto simple porque no se pudo generar como imagen."
+    "plainWarning": "La página se imprimió como texto simple porque no se pudo generar como imagen.",
+    "taxInvoice": "Factura con impuestos",
+    "billOfSupply": "Comprobante de suministro",
+    "invoiceBillOfSupply": "Factura y comprobante de suministro",
+    "taxableValue": "Base imponible {rate}",
+    "untaxedValue": "Valor sin impuesto",
+    "customer": "Cliente"
   },
   "payment": {
     "title": "Pago",
@@ -370,7 +376,10 @@
     "taxCategory": "Categoría fiscal",
     "taxAutomatic": "Automática",
     "taxCategoryHint": "Para no aplicar impuesto, elige una categoría sin impuesto.",
-    "taxRate": "Tasa de impuestos (%)"
+    "taxRate": "Tasa de impuestos (%)",
+    "hsnSac": "Código HSN/SAC",
+    "hsnHint": "Opcional. Se imprime en la factura.",
+    "mrpHint": "Para productos con precio máximo impreso (MRP), elija impuesto incluido para que el cliente no pague más que el MRP."
   },
   "settings": {
     "title": "Configuración",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "No hay reglas fiscales activadas, así que solo se cobran las tasas indicadas en cada producto. Active las reglas fiscales de India antes de su primera factura.",
+    "openTax": "Abrir ajustes de impuestos",
+    "compositionHint": "Régimen de composición: no se añade impuesto a las facturas y cada una se imprime como comprobante de suministro.",
+    "servicesFixed": "En India los servicios de salón tributan al 5 %. Un salón no puede elegir otra tasa para ellos.",
     "registration": "Registro fiscal",
     "registered": "El salón está registrado a efectos fiscales",
     "taxId": "ID FISCAL",

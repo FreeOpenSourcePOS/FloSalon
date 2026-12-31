@@ -283,7 +283,13 @@
     "change": "お釣り",
     "balanceDue": "未払い残高",
     "thanks": "ありがとうございます！",
-    "plainWarning": "ページを画像として描画できなかったため、プレーンテキストで印刷しました。"
+    "plainWarning": "ページを画像として描画できなかったため、プレーンテキストで印刷しました。",
+    "taxInvoice": "税額請求書",
+    "billOfSupply": "供給明細書",
+    "invoiceBillOfSupply": "請求書兼供給明細書",
+    "taxableValue": "課税対象額 {rate}",
+    "untaxedValue": "非課税額",
+    "customer": "お客様"
   },
   "payment": {
     "title": "支払い",
@@ -370,7 +376,10 @@
     "taxCategory": "税区分",
     "taxAutomatic": "自動",
     "taxCategoryHint": "課税しない場合は、非課税の区分を選択してください。",
-    "taxRate": "税率（%）"
+    "taxRate": "税率（%）",
+    "hsnSac": "HSN/SACコード",
+    "hsnHint": "任意。レシートに印刷されます。",
+    "mrpHint": "MRP（最高小売価格）が印字された商品は、お客様の支払いがMRPを超えないよう税込を選んでください。"
   },
   "settings": {
     "title": "設定",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "税ルールが有効になっていないため、各商品に入力した税率だけが適用されます。最初の会計の前にインドの税ルールを有効にしてください。",
+    "openTax": "税の設定を開く",
+    "compositionHint": "簡易課税（Composition）：会計に税は加算されず、供給明細書として印刷されます。",
+    "servicesFixed": "インドではサロンのサービスの税率は5%です。サロンが別の税率を選ぶことはできません。",
     "registration": "税務登録",
     "registered": "サロンは税務登録済み",
     "taxId": "税ID",

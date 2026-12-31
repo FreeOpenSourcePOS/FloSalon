@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 let db: Database.Database;
 
@@ -267,6 +267,9 @@ function runMigrations(): void {
   if (currentVersion < 5) {
     db.transaction(migrateToV5)();
   }
+  if (currentVersion < 6) {
+    db.transaction(migrateToV6)();
+  }
 
   console.log('[DB] Migrations complete');
 }
@@ -410,6 +413,12 @@ function migrateToV5(): void {
       DELETE FROM categories WHERE id IN ('cat-1', 'cat-2', 'cat-3', 'cat-4', 'cat-5');`);
   }
   db.prepare("UPDATE settings SET value = '5' WHERE key = 'schema_version'").run();
+}
+
+/** v6: HSN/SAC codes. An order item keeps the code it was sold under. */
+function migrateToV6(): void {
+  for (const table of ['products', 'order_items']) addColumn(table, 'hsn_sac', 'TEXT');
+  db.prepare("UPDATE settings SET value = '6' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {

@@ -283,7 +283,13 @@
     "change": "Change",
     "balanceDue": "Balance due",
     "thanks": "Thank you!",
-    "plainWarning": "The page was printed as plain text because it could not be drawn as an image."
+    "plainWarning": "The page was printed as plain text because it could not be drawn as an image.",
+    "taxInvoice": "Tax Invoice",
+    "billOfSupply": "Bill of Supply",
+    "invoiceBillOfSupply": "Invoice-cum-Bill of Supply",
+    "taxableValue": "Taxable value {rate}",
+    "untaxedValue": "Value without tax",
+    "customer": "Customer"
   },
   "payment": {
     "title": "Payment",
@@ -370,7 +376,10 @@
     "taxCategory": "Tax category",
     "taxAutomatic": "Automatic",
     "taxCategoryHint": "To leave something untaxed, choose an untaxed category.",
-    "taxRate": "Tax Rate (%)"
+    "taxRate": "Tax Rate (%)",
+    "hsnSac": "HSN/SAC code",
+    "hsnHint": "Optional. Printed on the bill.",
+    "mrpHint": "For goods with a printed MRP, choose Tax inclusive so that the customer pays no more than the MRP."
   },
   "settings": {
     "title": "Settings",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "No tax rules are turned on, so only the rates entered on each product are charged. Turn on the India tax rules before your first bill.",
+    "openTax": "Open tax settings",
+    "compositionHint": "Composition scheme: no tax is added to bills, and each is printed as a bill of supply.",
+    "servicesFixed": "In India, salon services are taxed at 5%. A salon cannot choose another rate for them.",
     "registration": "Tax registration",
     "registered": "The salon is registered for tax",
     "taxId": "Tax ID",

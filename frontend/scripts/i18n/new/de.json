@@ -269,5 +269,18 @@
   "backup.signInFirst": "Melden Sie sich zuerst als Inhaber an.",
   "backup.nothingYet": "Es gibt noch nichts zu sichern.",
   "backup.safetyCopy": "Ihre Daten von vor der Wiederherstellung sind hier gespeichert:",
-  "settings.tabs.backup": "Sicherung"
+  "settings.tabs.backup": "Sicherung",
+  "receipt.taxInvoice": "Steuerrechnung",
+  "receipt.billOfSupply": "Lieferschein ohne Steuerausweis",
+  "receipt.invoiceBillOfSupply": "Rechnung mit steuerfreien Posten",
+  "receipt.taxableValue": "Steuerpflichtiger Wert {rate}",
+  "receipt.untaxedValue": "Wert ohne Steuer",
+  "receipt.customer": "Kunde",
+  "tax.needsPack": "Es sind keine Steuerregeln eingeschaltet, daher werden nur die bei jedem Produkt eingetragenen Sätze berechnet. Schalten Sie vor der ersten Rechnung die indischen Steuerregeln ein.",
+  "tax.openTax": "Steuereinstellungen öffnen",
+  "tax.compositionHint": "Pauschalregelung (Composition): Rechnungen erhalten keine Steuer und werden als Bill of Supply gedruckt.",
+  "tax.servicesFixed": "In Indien gilt für Salonleistungen ein Satz von 5 %. Ein Salon kann dafür keinen anderen Satz wählen.",
+  "products.hsnSac": "HSN/SAC-Code",
+  "products.hsnHint": "Optional. Wird auf die Rechnung gedruckt.",
+  "products.mrpHint": "Wählen Sie bei Waren mit aufgedrucktem Höchstpreis (MRP) einen Preis inklusive Steuer, damit niemand mehr als den MRP zahlt."
 }

@@ -283,7 +283,13 @@
     "change": "Kembalian",
     "balanceDue": "Sisa tagihan",
     "thanks": "Terima kasih!",
-    "plainWarning": "Halaman dicetak sebagai teks biasa karena tidak dapat digambar sebagai gambar."
+    "plainWarning": "Halaman dicetak sebagai teks biasa karena tidak dapat digambar sebagai gambar.",
+    "taxInvoice": "Faktur Pajak",
+    "billOfSupply": "Nota Penyerahan",
+    "invoiceBillOfSupply": "Faktur sekaligus Nota Penyerahan",
+    "taxableValue": "Nilai kena pajak {rate}",
+    "untaxedValue": "Nilai tanpa pajak",
+    "customer": "Pelanggan"
   },
   "payment": {
     "title": "Pembayaran",
@@ -370,7 +376,10 @@
     "taxCategory": "Kategori pajak",
     "taxAutomatic": "Otomatis",
     "taxCategoryHint": "Agar tidak dikenai pajak, pilih kategori tanpa pajak.",
-    "taxRate": "Tarif Pajak (%)"
+    "taxRate": "Tarif Pajak (%)",
+    "hsnSac": "Kode HSN/SAC",
+    "hsnHint": "Opsional. Dicetak pada tagihan.",
+    "mrpHint": "Untuk barang dengan MRP tercetak, pilih harga termasuk pajak agar pelanggan tidak membayar lebih dari MRP."
   },
   "settings": {
     "title": "Pengaturan",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "Belum ada aturan pajak yang aktif, jadi hanya tarif pada tiap produk yang dikenakan. Aktifkan aturan pajak India sebelum tagihan pertama.",
+    "openTax": "Buka pengaturan pajak",
+    "compositionHint": "Skema Composition: tagihan tidak ditambah pajak dan masing-masing dicetak sebagai nota penyerahan.",
+    "servicesFixed": "Di India, layanan salon dikenai pajak 5%. Salon tidak dapat memilih tarif lain.",
     "registration": "Pendaftaran pajak",
     "registered": "Salon terdaftar untuk pajak",
     "taxId": "ID PAJAK",

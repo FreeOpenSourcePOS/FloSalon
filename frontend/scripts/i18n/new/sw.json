@@ -269,5 +269,18 @@
   "backup.signInFirst": "Ingia kwanza kama mmiliki.",
   "backup.nothingYet": "Bado hakuna cha kuhifadhi.",
   "backup.safetyCopy": "Data yako ya kabla ya kurejesha imehifadhiwa hapa:",
-  "settings.tabs.backup": "Nakala rudufu"
+  "settings.tabs.backup": "Nakala rudufu",
+  "receipt.taxInvoice": "Ankara ya Kodi",
+  "receipt.billOfSupply": "Hati ya Ugavi",
+  "receipt.invoiceBillOfSupply": "Ankara na Hati ya Ugavi",
+  "receipt.taxableValue": "Thamani inayotozwa kodi {rate}",
+  "receipt.untaxedValue": "Thamani bila kodi",
+  "receipt.customer": "Mteja",
+  "tax.needsPack": "Hakuna kanuni za kodi zilizowashwa, kwa hivyo viwango vilivyowekwa kwa kila bidhaa pekee ndivyo vinavyotozwa. Washa kanuni za kodi za India kabla ya bili ya kwanza.",
+  "tax.openTax": "Fungua mipangilio ya kodi",
+  "tax.compositionHint": "Mpango wa Composition: hakuna kodi inayoongezwa kwenye bili, na kila moja huchapishwa kama hati ya ugavi.",
+  "tax.servicesFixed": "Nchini India huduma za saluni hutozwa kodi ya 5%. Saluni haiwezi kuchagua kiwango kingine.",
+  "products.hsnSac": "Msimbo wa HSN/SAC",
+  "products.hsnHint": "Si lazima. Huchapishwa kwenye bili.",
+  "products.mrpHint": "Kwa bidhaa zenye MRP iliyochapishwa, chagua bei inayojumuisha kodi ili mteja asilipe zaidi ya MRP."
 }

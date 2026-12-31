@@ -269,5 +269,18 @@
   "backup.signInFirst": "Connectez-vous d'abord en tant que propriétaire.",
   "backup.nothingYet": "Il n'y a encore rien à sauvegarder.",
   "backup.safetyCopy": "Vos données d'avant la restauration sont enregistrées ici :",
-  "settings.tabs.backup": "Sauvegarde"
+  "settings.tabs.backup": "Sauvegarde",
+  "receipt.taxInvoice": "Facture avec taxe",
+  "receipt.billOfSupply": "Note de fourniture",
+  "receipt.invoiceBillOfSupply": "Facture et note de fourniture",
+  "receipt.taxableValue": "Base taxable {rate}",
+  "receipt.untaxedValue": "Montant sans taxe",
+  "receipt.customer": "Client",
+  "tax.needsPack": "Aucune règle fiscale n’est activée : seuls les taux saisis sur chaque produit sont appliqués. Activez les règles fiscales de l’Inde avant votre première facture.",
+  "tax.openTax": "Ouvrir les réglages des taxes",
+  "tax.compositionHint": "Régime forfaitaire (composition) : aucune taxe n’est ajoutée et chaque facture est imprimée comme note de fourniture.",
+  "tax.servicesFixed": "En Inde, les services de salon sont taxés à 5 %. Un salon ne peut pas choisir un autre taux.",
+  "products.hsnSac": "Code HSN/SAC",
+  "products.hsnHint": "Facultatif. Imprimé sur la facture.",
+  "products.mrpHint": "Pour les articles avec un prix maximal imprimé (MRP), choisissez un prix taxe comprise afin que le client ne paie pas plus que le MRP."
 }

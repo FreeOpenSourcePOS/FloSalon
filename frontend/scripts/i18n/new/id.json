@@ -269,5 +269,18 @@
   "backup.signInFirst": "Masuk sebagai pemilik terlebih dahulu.",
   "backup.nothingYet": "Belum ada yang perlu dicadangkan.",
   "backup.safetyCopy": "Data Anda sebelum pemulihan disimpan di sini:",
-  "settings.tabs.backup": "Cadangan"
+  "settings.tabs.backup": "Cadangan",
+  "receipt.taxInvoice": "Faktur Pajak",
+  "receipt.billOfSupply": "Nota Penyerahan",
+  "receipt.invoiceBillOfSupply": "Faktur sekaligus Nota Penyerahan",
+  "receipt.taxableValue": "Nilai kena pajak {rate}",
+  "receipt.untaxedValue": "Nilai tanpa pajak",
+  "receipt.customer": "Pelanggan",
+  "tax.needsPack": "Belum ada aturan pajak yang aktif, jadi hanya tarif pada tiap produk yang dikenakan. Aktifkan aturan pajak India sebelum tagihan pertama.",
+  "tax.openTax": "Buka pengaturan pajak",
+  "tax.compositionHint": "Skema Composition: tagihan tidak ditambah pajak dan masing-masing dicetak sebagai nota penyerahan.",
+  "tax.servicesFixed": "Di India, layanan salon dikenai pajak 5%. Salon tidak dapat memilih tarif lain.",
+  "products.hsnSac": "Kode HSN/SAC",
+  "products.hsnHint": "Opsional. Dicetak pada tagihan.",
+  "products.mrpHint": "Untuk barang dengan MRP tercetak, pilih harga termasuk pajak agar pelanggan tidak membayar lebih dari MRP."
 }

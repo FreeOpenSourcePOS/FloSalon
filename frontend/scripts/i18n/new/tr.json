@@ -269,5 +269,18 @@
   "backup.signInFirst": "Önce işletme sahibi olarak oturum açın.",
   "backup.nothingYet": "Henüz yedeklenecek bir şey yok.",
   "backup.safetyCopy": "Geri yüklemeden önceki verileriniz burada kayıtlı:",
-  "settings.tabs.backup": "Yedekleme"
+  "settings.tabs.backup": "Yedekleme",
+  "receipt.taxInvoice": "Vergi Faturası",
+  "receipt.billOfSupply": "Teslim Belgesi",
+  "receipt.invoiceBillOfSupply": "Fatura ve Teslim Belgesi",
+  "receipt.taxableValue": "Vergiye tabi tutar {rate}",
+  "receipt.untaxedValue": "Vergisiz tutar",
+  "receipt.customer": "Müşteri",
+  "tax.needsPack": "Açık bir vergi kuralı yok; yalnızca her ürüne girilen oranlar uygulanır. İlk faturadan önce Hindistan vergi kurallarını açın.",
+  "tax.openTax": "Vergi ayarlarını aç",
+  "tax.compositionHint": "Composition düzeni: faturalara vergi eklenmez ve her biri teslim belgesi olarak yazdırılır.",
+  "tax.servicesFixed": "Hindistan’da salon hizmetlerinin vergisi %5’tir. Salon başka bir oran seçemez.",
+  "products.hsnSac": "HSN/SAC kodu",
+  "products.hsnHint": "İsteğe bağlı. Fişe yazdırılır.",
+  "products.mrpHint": "Üzerinde azami satış fiyatı (MRP) basılı ürünlerde vergi dahil fiyatı seçin; müşteri MRP’den fazla ödemesin."
 }

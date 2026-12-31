@@ -283,7 +283,13 @@
     "change": "Sukli",
     "balanceDue": "Balanseng babayaran",
     "thanks": "Salamat!",
-    "plainWarning": "Inilimbag ang pahina bilang simpleng teksto dahil hindi ito maiguhit bilang larawan."
+    "plainWarning": "Inilimbag ang pahina bilang simpleng teksto dahil hindi ito maiguhit bilang larawan.",
+    "taxInvoice": "Invoice ng Buwis",
+    "billOfSupply": "Bill ng Supply",
+    "invoiceBillOfSupply": "Invoice at Bill ng Supply",
+    "taxableValue": "Halagang may buwis {rate}",
+    "untaxedValue": "Halagang walang buwis",
+    "customer": "Customer"
   },
   "payment": {
     "title": "Bayad",
@@ -370,7 +376,10 @@
     "taxCategory": "Kategorya ng buwis",
     "taxAutomatic": "Awtomatiko",
     "taxCategoryHint": "Para hindi mabuwisan, pumili ng kategoryang walang buwis.",
-    "taxRate": "Rate ng Buwis (%)"
+    "taxRate": "Rate ng Buwis (%)",
+    "hsnSac": "HSN/SAC code",
+    "hsnHint": "Opsyonal. Ini-print sa bill.",
+    "mrpHint": "Para sa produktong may nakalimbag na MRP, piliin ang presyong kasama na ang buwis para hindi lumampas sa MRP ang bayad ng customer."
   },
   "settings": {
     "title": "Mga Setting",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "Walang naka-on na patakaran sa buwis, kaya ang mga rate lang sa bawat produkto ang sinisingil. I-on ang patakaran sa buwis ng India bago ang unang bill.",
+    "openTax": "Buksan ang mga setting ng buwis",
+    "compositionHint": "Composition scheme: walang buwis na idinaragdag sa bill, at bawat isa ay ini-print bilang bill ng supply.",
+    "servicesFixed": "Sa India, 5% ang buwis sa serbisyo ng salon. Hindi makakapili ang salon ng ibang rate para rito.",
     "registration": "Rehistro sa buwis",
     "registered": "Nakarehistro ang salon para sa buwis",
     "taxId": "TAX ID",

@@ -269,5 +269,18 @@
   "backup.signInFirst": "เข้าสู่ระบบในฐานะเจ้าของร้านก่อน",
   "backup.nothingYet": "ยังไม่มีข้อมูลให้สำรอง",
   "backup.safetyCopy": "ข้อมูลก่อนการกู้คืนถูกบันทึกไว้ที่นี่:",
-  "settings.tabs.backup": "สำรองข้อมูล"
+  "settings.tabs.backup": "สำรองข้อมูล",
+  "receipt.taxInvoice": "ใบกำกับภาษี",
+  "receipt.billOfSupply": "ใบส่งมอบสินค้าและบริการ",
+  "receipt.invoiceBillOfSupply": "ใบกำกับภาษีและใบส่งมอบ",
+  "receipt.taxableValue": "มูลค่าที่ต้องเสียภาษี {rate}",
+  "receipt.untaxedValue": "มูลค่าที่ไม่มีภาษี",
+  "receipt.customer": "ลูกค้า",
+  "tax.needsPack": "ยังไม่ได้เปิดกฎภาษี จึงคิดเฉพาะอัตราที่ใส่ไว้ในสินค้าแต่ละรายการ กรุณาเปิดกฎภาษีอินเดียก่อนออกบิลแรก",
+  "tax.openTax": "เปิดการตั้งค่าภาษี",
+  "tax.compositionHint": "โครงการ Composition: ไม่บวกภาษีในบิล และพิมพ์ทุกบิลเป็นใบส่งมอบ",
+  "tax.servicesFixed": "ในอินเดียบริการซาลอนเสียภาษี 5% ร้านเลือกอัตราอื่นไม่ได้",
+  "products.hsnSac": "รหัส HSN/SAC",
+  "products.hsnHint": "ไม่บังคับ พิมพ์บนบิล",
+  "products.mrpHint": "สินค้าที่พิมพ์ราคาสูงสุด (MRP) ให้เลือกราคารวมภาษี เพื่อไม่ให้ลูกค้าจ่ายเกิน MRP"
 }

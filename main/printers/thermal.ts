@@ -89,9 +89,11 @@ export async function buildBillJob(
   const items = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status IS NOT 'cancelled' ORDER BY id").all(order.id) as any[];
   const staff = Object.fromEntries((db.prepare('SELECT id, name FROM users').all() as any[]).map((user) => [user.id, user.name]));
 
+  const customer = bill.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(bill.customer_id) : null;
+
   const options = optionsFor(printer);
   const settings = getAllSettings();
-  const compose = (image: boolean) => renderReceipt({ bill, order, items, staff, settings, latin: options.latin, image });
+  const compose = (image: boolean) => renderReceipt({ bill, order, items, customer, staff, settings, latin: options.latin, image });
   const { image, failed } = await drawIfNeeded(printer, settings, compose);
   const { lines, warnings } = compose(false);
   return {

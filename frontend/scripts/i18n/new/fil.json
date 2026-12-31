@@ -269,5 +269,18 @@
   "backup.signInFirst": "Mag-sign in muna bilang may-ari.",
   "backup.nothingYet": "Wala pang iba-backup.",
   "backup.safetyCopy": "Naka-save dito ang data mo bago ang pag-restore:",
-  "settings.tabs.backup": "Backup"
+  "settings.tabs.backup": "Backup",
+  "receipt.taxInvoice": "Invoice ng Buwis",
+  "receipt.billOfSupply": "Bill ng Supply",
+  "receipt.invoiceBillOfSupply": "Invoice at Bill ng Supply",
+  "receipt.taxableValue": "Halagang may buwis {rate}",
+  "receipt.untaxedValue": "Halagang walang buwis",
+  "receipt.customer": "Customer",
+  "tax.needsPack": "Walang naka-on na patakaran sa buwis, kaya ang mga rate lang sa bawat produkto ang sinisingil. I-on ang patakaran sa buwis ng India bago ang unang bill.",
+  "tax.openTax": "Buksan ang mga setting ng buwis",
+  "tax.compositionHint": "Composition scheme: walang buwis na idinaragdag sa bill, at bawat isa ay ini-print bilang bill ng supply.",
+  "tax.servicesFixed": "Sa India, 5% ang buwis sa serbisyo ng salon. Hindi makakapili ang salon ng ibang rate para rito.",
+  "products.hsnSac": "HSN/SAC code",
+  "products.hsnHint": "Opsyonal. Ini-print sa bill.",
+  "products.mrpHint": "Para sa produktong may nakalimbag na MRP, piliin ang presyong kasama na ang buwis para hindi lumampas sa MRP ang bayad ng customer."
 }

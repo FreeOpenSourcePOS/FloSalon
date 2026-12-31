@@ -1,6 +1,7 @@
 'use client';
 
 import axios from 'axios';
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CircleCheck, ReceiptText, Search, SearchX, UserRoundCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -25,6 +26,7 @@ import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
+import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface TaxSummary {
@@ -48,6 +50,14 @@ export default function PosPage() {
   const country = useAuthStore((state) => state.tenant?.country) || '';
   const user = useAuthStore((state) => state.user);
   const canBill = useCan('bills.manage');
+  const canSetTax = useCan('tax.manage');
+  const tt = useTranslations('tax');
+  const [needsPack, setNeedsPack] = useState(false);
+
+  // Said here too, so that an owner hears of it before the first bill.
+  useEffect(() => {
+    if (canSetTax && country === 'IN') api.get('/tax-packs').then(({ data }) => setNeedsPack(!!data.needs_pack)).catch(() => {});
+  }, [canSetTax, country]);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -275,6 +285,12 @@ export default function PosPage() {
     <div className="flex h-full min-h-[30rem] gap-5">
       {/* Service / product browser */}
       <div className="flex min-w-0 flex-1 flex-col gap-4">
+        {needsPack && (
+          <Notice role="status">
+            <p className="min-w-0 flex-1">{tt('needsPack')}</p>
+            <Link href="/settings?tab=tax"className="font-semibold underline">{tt('openTax')}</Link>
+          </Notice>
+        )}
         <div className="relative shrink-0">
           <Search aria-hidden="true" className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input

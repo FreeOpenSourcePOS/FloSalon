@@ -283,7 +283,13 @@
     "change": "Rückgeld",
     "balanceDue": "Restbetrag",
     "thanks": "Vielen Dank!",
-    "plainWarning": "Die Seite wurde als einfacher Text gedruckt, weil sie nicht als Bild erstellt werden konnte."
+    "plainWarning": "Die Seite wurde als einfacher Text gedruckt, weil sie nicht als Bild erstellt werden konnte.",
+    "taxInvoice": "Steuerrechnung",
+    "billOfSupply": "Lieferschein ohne Steuerausweis",
+    "invoiceBillOfSupply": "Rechnung mit steuerfreien Posten",
+    "taxableValue": "Steuerpflichtiger Wert {rate}",
+    "untaxedValue": "Wert ohne Steuer",
+    "customer": "Kunde"
   },
   "payment": {
     "title": "Zahlung",
@@ -370,7 +376,10 @@
     "taxCategory": "Steuerkategorie",
     "taxAutomatic": "Automatisch",
     "taxCategoryHint": "Für steuerfreie Artikel wählen Sie eine steuerfreie Kategorie.",
-    "taxRate": "Steuersatz (%)"
+    "taxRate": "Steuersatz (%)",
+    "hsnSac": "HSN/SAC-Code",
+    "hsnHint": "Optional. Wird auf die Rechnung gedruckt.",
+    "mrpHint": "Wählen Sie bei Waren mit aufgedrucktem Höchstpreis (MRP) einen Preis inklusive Steuer, damit niemand mehr als den MRP zahlt."
   },
   "settings": {
     "title": "Einstellungen",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "Es sind keine Steuerregeln eingeschaltet, daher werden nur die bei jedem Produkt eingetragenen Sätze berechnet. Schalten Sie vor der ersten Rechnung die indischen Steuerregeln ein.",
+    "openTax": "Steuereinstellungen öffnen",
+    "compositionHint": "Pauschalregelung (Composition): Rechnungen erhalten keine Steuer und werden als Bill of Supply gedruckt.",
+    "servicesFixed": "In Indien gilt für Salonleistungen ein Satz von 5 %. Ein Salon kann dafür keinen anderen Satz wählen.",
     "registration": "Steuerliche Registrierung",
     "registered": "Der Salon ist steuerlich registriert",
     "taxId": "Steuernummer / USt-IdNr.",

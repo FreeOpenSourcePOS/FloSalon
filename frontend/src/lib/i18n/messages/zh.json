@@ -283,7 +283,13 @@
     "change": "找零",
     "balanceDue": "待付金额",
     "thanks": "谢谢惠顾！",
-    "plainWarning": "无法将页面绘制为图像，因此已按纯文本打印。"
+    "plainWarning": "无法将页面绘制为图像，因此已按纯文本打印。",
+    "taxInvoice": "税务发票",
+    "billOfSupply": "供应单",
+    "invoiceBillOfSupply": "发票兼供应单",
+    "taxableValue": "应税金额 {rate}",
+    "untaxedValue": "免税金额",
+    "customer": "顾客"
   },
   "payment": {
     "title": "支付",
@@ -370,7 +376,10 @@
     "taxCategory": "税种分类",
     "taxAutomatic": "自动",
     "taxCategoryHint": "如需免税，请选择不征税的分类。",
-    "taxRate": "税率（%）"
+    "taxRate": "税率（%）",
+    "hsnSac": "HSN/SAC 编码",
+    "hsnHint": "选填。打印在账单上。",
+    "mrpHint": "印有最高零售价（MRP）的商品请选择含税价，避免顾客支付超过 MRP。"
   },
   "settings": {
     "title": "设置",
@@ -474,6 +483,10 @@
     }
   },
   "tax": {
+    "needsPack": "尚未启用任何税务规则，因此只按各商品填写的税率收取。请在开具第一张账单前启用印度税务规则。",
+    "openTax": "打开税务设置",
+    "compositionHint": "简易征税（Composition）：账单不加收税款，并按供应单打印。",
+    "servicesFixed": "在印度，沙龙服务的税率为 5%，沙龙不能选择其他税率。",
     "registration": "税务登记",
     "registered": "沙龙已进行税务登记",
     "taxId": "税号",

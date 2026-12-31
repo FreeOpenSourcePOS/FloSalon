@@ -92,7 +92,7 @@ test('a v4 database gets the recovery and terms columns', () => {
   live.exec("INSERT INTO users (id, name, email, password, role) VALUES ('u4', 'Owner', 'v4@example.com', 'hash', 'owner')");
   toV4();
   restart();
-  assert.equal(db.getSettingValue('schema_version'), '5');
+  assert.equal(db.getSettingValue('schema_version'), String(db.SCHEMA_VERSION));
   assert.deepEqual([count('products'), count('categories')], [1, 1]);
   const owner = live.prepare("SELECT * FROM users WHERE id = 'u4'").get();
   assert.deepEqual([owner.recovery_pin_hash, owner.terms_accepted_at, owner.terms_version], [null, null, null]);

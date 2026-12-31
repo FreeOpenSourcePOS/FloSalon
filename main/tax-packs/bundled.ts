@@ -16,6 +16,7 @@ import ghPack from './packs/gh.json';
 import hkPack from './packs/hk.json';
 import idPack from './packs/id.json';
 import inPack from './packs/in.json';
+import in11Pack from './packs/in-1.1.0.json';
 import itPack from './packs/it.json';
 import jpPack from './packs/jp.json';
 import kePack from './packs/ke.json';
@@ -55,6 +56,7 @@ export const BUNDLED_COUNTRY_PACKS = [
   hkPack,
   idPack,
   inPack,
+  in11Pack,
   itPack,
   jpPack,
   kePack,

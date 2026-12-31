@@ -269,5 +269,18 @@
   "backup.signInFirst": "ابتدا با حساب مالک وارد شوید.",
   "backup.nothingYet": "هنوز چیزی برای پشتیبان‌گیری وجود ندارد.",
   "backup.safetyCopy": "داده‌های پیش از بازیابی اینجا ذخیره شده است:",
-  "settings.tabs.backup": "پشتیبان‌گیری"
+  "settings.tabs.backup": "پشتیبان‌گیری",
+  "receipt.taxInvoice": "صورتحساب مالیاتی",
+  "receipt.billOfSupply": "صورتحساب عرضه",
+  "receipt.invoiceBillOfSupply": "صورتحساب مالیاتی و عرضه",
+  "receipt.taxableValue": "مبلغ مشمول مالیات {rate}",
+  "receipt.untaxedValue": "مبلغ بدون مالیات",
+  "receipt.customer": "مشتری",
+  "tax.needsPack": "هیچ قانون مالیاتی روشن نیست، بنابراین فقط نرخ‌های واردشده روی هر محصول محاسبه می‌شود. پیش از اولین صورتحساب قوانین مالیاتی هند را روشن کنید.",
+  "tax.openTax": "باز کردن تنظیمات مالیات",
+  "tax.compositionHint": "طرح مقطوع (Composition): مالیاتی به صورتحساب‌ها اضافه نمی‌شود و هر کدام به صورت صورتحساب عرضه چاپ می‌شود.",
+  "tax.servicesFixed": "در هند مالیات خدمات سالن ۵٪ است و سالن نمی‌تواند نرخ دیگری برای آن انتخاب کند.",
+  "products.hsnSac": "کد HSN/SAC",
+  "products.hsnHint": "اختیاری. روی صورتحساب چاپ می‌شود.",
+  "products.mrpHint": "برای کالاهایی با حداکثر قیمت چاپ‌شده (MRP)، قیمت شامل مالیات را انتخاب کنید تا مشتری بیش از آن نپردازد."
 }
