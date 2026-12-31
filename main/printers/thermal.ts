@@ -33,7 +33,7 @@ export async function initPrinter(): Promise<void> {
   console.log(printer ? `[Printer] Default printer: ${printer.name} (${printer.connection_type})` : '[Printer] No default printer configured');
 }
 
-function optionsFor(printer: PrinterRow): PrintOptions {
+export function optionsFor(printer: PrinterRow): PrintOptions {
   return {
     columns: resolveColumns(printer),
     latin: resolvePrinterProfile(printer).latin,
@@ -60,7 +60,7 @@ const RIGHT_TO_LEFT_LANGUAGES = ['ar', 'fa', 'ur'];
  * English pages stay text while their letters are Latin; pages in other languages must print exactly.
  * Never rejects: when drawing fails the text page prints, and `failed` holds the warning for it.
  */
-async function drawIfNeeded(
+export async function drawIfNeeded(
   printer: PrinterRow, settings: Record<string, string>, compose: (image: boolean) => Rendered,
 ): Promise<{ image?: Buffer; failed?: string }> {
   const text = compose(false);

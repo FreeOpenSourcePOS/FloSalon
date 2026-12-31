@@ -48,12 +48,12 @@ export function writeLines(visitId: string, lines: StoredLine[], saved: StoredLi
   const db = getDatabase();
   const remove = db.prepare("UPDATE appointment_services SET status = 'removed' WHERE id = ?");
   for (const line of saved) if (!lines.some((kept) => kept.id === line.id)) remove.run(line.id);
-  // Service, price and progress of a saved line never change here.
+  // Service and progress of a saved line never change here; its price only as planLines() allows.
   const write = db.prepare(`INSERT INTO appointment_services (id, appointment_id, sort_order, product_id, name, price, service_minutes,
       staff_id, requested, resource_id, starts_at, duration, processing, finishing, cleanup, status, started_at, done_at, order_item_id)
     VALUES (@id, @visitId, @sort_order, @service_id, @name, @price, @service_minutes,
       @staff_id, @requested, @resource_id, @starts_at, @duration, @processing, @finishing, @cleanup, @status, @started_at, @done_at, @order_item_id)
-    ON CONFLICT (id) DO UPDATE SET sort_order = @sort_order, staff_id = @staff_id, requested = @requested, resource_id = @resource_id,
+    ON CONFLICT (id) DO UPDATE SET sort_order = @sort_order, price = @price, service_minutes = @service_minutes, staff_id = @staff_id, requested = @requested, resource_id = @resource_id,
       starts_at = @starts_at, duration = @duration, processing = @processing, finishing = @finishing, cleanup = @cleanup`);
   lines.forEach((line, sort_order) => write.run({ ...line, requested: line.requested ? 1 : 0, visitId, sort_order }));
 }

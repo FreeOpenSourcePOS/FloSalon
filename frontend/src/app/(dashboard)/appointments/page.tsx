@@ -76,6 +76,13 @@ export default function AppointmentsPage() {
     if (saved === 'staff' || saved === 'category') setColourBy(saved);
   }, []);
 
+  // The board's walk-in button opens the form here.
+  useEffect(() => {
+    if (!canManage || !new URLSearchParams(window.location.search).has('walkin')) return;
+    setPanel({ kind: 'walkIn' });
+    window.history.replaceState(null, '', window.location.pathname);
+  }, [canManage]);
+
   const act = useAct(reload);
   const move = useMoves(act, data?.schedule.timezone ?? 'UTC');
 

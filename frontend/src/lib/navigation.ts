@@ -4,6 +4,7 @@ import type { PermissionId } from '@shared/permissions';
 export const PAGE_PERMISSIONS: Record<string, PermissionId> = {
   '/pos': 'orders.use',
   '/appointments': 'appointments.use',
+  '/board': 'appointments.manage',
   '/dashboard': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',

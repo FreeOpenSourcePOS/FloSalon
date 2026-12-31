@@ -57,7 +57,8 @@ function Settings() {
                 type="button"
                 role="tab"
                 aria-selected={entry === active}
-                onClick={() => setSelected(entry.key)}
+                // The address follows, so that the menu can bring back a tab left since.
+                onClick={() => { setSelected(entry.key); window.history.replaceState(null, '', `?tab=${entry.key}`); }}
                 className={cn(
                   'flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-start text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50',
                   entry === active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',

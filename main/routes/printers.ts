@@ -106,7 +106,7 @@ function ensureDefault(exceptId = ''): void {
   if (next) makeDefault(next.id);
 }
 
-function respond(res: Response, printer: PrinterRow, outcome: PrintOutcome): void {
+export function respond(res: Response, printer: PrinterRow, outcome: PrintOutcome): void {
   if (!outcome.ok) {
     res.status(502).json({ error: outcome.error });
     return;

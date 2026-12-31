@@ -51,7 +51,7 @@ const cleanText = (value: unknown): string => String(value ?? '').normalize('NFC
   .trim();
 
 /** Writes labels and values, and collects what could not be printed, so the caller can tell the user. */
-function createWriter({ settings, latin, image = false }: Pick<ReceiptInput, 'settings' | 'latin' | 'image'>) {
+export function createWriter({ settings, latin, image = false }: Pick<ReceiptInput, 'settings' | 'latin' | 'image'>) {
   const missing = new Map<string, Set<string>>();
   const wanted = receiptLabels(settings.language);
   const labels = image ? wanted : textLabels(settings.language, latin);
@@ -101,7 +101,7 @@ export function createMoneyFormatter(settings: Record<string, string>, latin: bo
   return { currency, digits, number, money: (amount: unknown) => `${label} ${number(amount)}`.trim() };
 }
 
-function storeTime(value: string | null | undefined, timezone: string): string {
+export function storeTime(value: string | null | undefined, timezone: string): string {
   const instant = parseDbTimestamp(value);
   if (Number.isNaN(instant.getTime())) return '';
   try {

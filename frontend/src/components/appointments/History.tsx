@@ -32,6 +32,7 @@ interface VisitEvent {
 
 export function History({ visitId, version }: { visitId: string; version: number }) {
   const t = useTranslations('calendar');
+  const tb = useTranslations('board');
   const tc = useTranslations('common');
   const ts = useTranslations('staff');
   const apiError = useApiError();
@@ -55,6 +56,7 @@ export function History({ visitId, version }: { visitId: string; version: number
     if (data.from_name !== undefined) {
       return t('history.handedOver', { name, from: data.from_name ?? '—', to: data.to_name ?? ts('needsPerson') });
     }
+    if (type === 'slip') return `${name} · ${tb('slipPrinted')}`;
     if (type === 'created') return t('history.created', { name });
     if (type === 'moved' && data.after) return t('history.moved', { name, time: dateTime(data.after.starts_at) });
     if (type === 'staff_changed' && data.after) {

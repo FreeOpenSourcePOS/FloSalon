@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import { BackupHost } from "@/components/BackupHost";
 import AuthGuard from "@/components/layout/AuthGuard";
+import { MenuHost } from "@/components/MenuHost";
 import Providers from "@/components/Providers";
 import { BOOT_SCRIPT } from "@/lib/boot-script";
 
@@ -32,6 +33,7 @@ export default function RootLayout({
         <Providers>
           <AuthGuard>{children}</AuthGuard>
           <BackupHost />
+          <MenuHost />
         </Providers>
         <Toaster
           position="top-center"
