@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { FREES_THE_SLOT } from '@shared/appointments';
 import { useFormat } from '@/hooks/useFormat';
+import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import type { Appointment, Order } from '@/lib/types';
 import { STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
@@ -20,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/card';
 import { DateInput } from '@/components/ui/date-input';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LiveNote } from '@/components/ui/live-note';
 import { Segmented } from '@/components/ui/segmented';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -44,7 +46,7 @@ interface Report {
   lastWeek: Summary | null;
 }
 /** What is happening now, whatever period is chosen. */
-interface Live { inService: number; tickets: Order[]; appointments: Appointment[] }
+interface Current { inService: number; tickets: Order[]; appointments: Appointment[] }
 
 type Mode = 'day' | 'month' | 'range';
 
@@ -71,9 +73,12 @@ export default function DashboardPage() {
   const [month, setMonth] = useState('');
   const [range, setRange] = useState({ from: '', to: '' });
   const [report, setReport] = useState<Report | null>(null);
-  const [live, setLive] = useState<Live | null>(null);
+  const [current, setCurrent] = useState<Current | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  // Counts live updates, each of which fetches the figures again.
+  const [updates, setUpdates] = useState(0);
+  const live = useLive(['visits', 'tickets', 'staff'], () => setUpdates((count) => count + 1));
 
   let [from, to] = [day, day];
   if (mode === 'month') [from, to] = [`${month}-01`, lastOfMonth(month)];
@@ -110,25 +115,25 @@ export default function DashboardPage() {
     load().catch(() => {
       if (!current) return;
       setFailed(true);
-      toast.error(t('loadFailed'));
+      toast.error(t('loadFailed'), { id: 'dashboard' });
     });
     return () => { current = false; };
-  }, [mode, from, to, attempt, t]);
+  }, [mode, from, to, attempt, updates, t]);
 
   useEffect(() => {
     Promise.all([
       api.get('/reports/daily-stats'),
       api.get('/orders', { params: { per_page: LIST, today: 1 } }),
       api.get('/appointments'),
-    ]).then(([stats, orders, appointments]) => setLive({
+    ]).then(([stats, orders, appointments]) => setCurrent({
       inService: stats.data.runningOrders,
       tickets: orders.data.orders,
       appointments: appointments.data.appointments,
     })).catch(() => {
       setFailed(true);
-      toast.error(t('loadFailed'));
+      toast.error(t('loadFailed'), { id: 'dashboard' });
     });
-  }, [attempt, t]);
+  }, [attempt, updates, t]);
 
   const shown = report?.key === key ? report : null;
   const isToday = mode === 'day' && day === today;
@@ -159,6 +164,7 @@ export default function DashboardPage() {
               : <><bdi>{shortDate(summary.start_date)}</bdi> – <bdi>{shortDate(summary.end_date)}</bdi></>)}
           </p>
         </div>
+        <LiveNote live={live} />
         {failed && (
           <Button variant="outline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}><RefreshCw className="size-4" /> {ts('retry')}</Button>
         )}
@@ -187,7 +193,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile icon={Banknote} color="emerald" label={isToday ? t('salesToday') : t('sales')} value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)} />
-        <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && live ? `${t('inService')}: ${number(live.inService)}` : undefined} />
+        <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && current ? `${t('inService')}: ${number(current.inService)}` : undefined} />
         <StatTile icon={ReceiptText} color="amber" label={t('averageTicket')} value={summary ? money(average(summary)) : null} change={compare(average)} />
         <StatTile icon={UserPlus} color="violet" label={t('newCustomers')} value={summary ? number(summary.customers.new) : null} change={compare((s) => s.customers.new)} />
       </div>
@@ -201,8 +207,8 @@ export default function DashboardPage() {
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {isToday && <Appointments list={live?.appointments ?? null} />}
-        {isToday && <Tickets list={live?.tickets ?? null} />}
+        {isToday && <Appointments list={current?.appointments ?? null} />}
+        {isToday && <Tickets list={current?.tickets ?? null} />}
         <Section icon={Scissors} color="accent" title={isToday ? t('topServices') : tp('title')}>
           <Rows ready={!!shown} empty={!shown?.services.length} icon={Scissors} text={isToday ? t('noSales') : t('noData')}>
             <RankedList rows={(shown?.services ?? []).slice(0, LIST).map((s) => ({ key: s.product_name, name: s.product_name, note: `× ${number(s.quantity)}`, amount: s.revenue, value: money(s.revenue) }))} />

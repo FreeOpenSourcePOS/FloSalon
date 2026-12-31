@@ -10,6 +10,7 @@ import { getSettingValue } from './db';
 import { contentSecurityPolicy } from './security/csp';
 import { isAllowedHost, isLoopbackAddress, lanAddresses } from './security/local-network';
 import { isNetworkAccessOn, onNetworkAccessChange } from './services/network-access';
+import { attachLive, closeLive } from './services/live';
 
 const PORT_ATTEMPTS = 10;
 // `localhost` can resolve to either loopback address, so both are served.
@@ -61,7 +62,7 @@ export function createApp(frontendDir: string | null = getFrontendDir()): Expres
       res.status(403).json({ error: 'Other devices are not allowed' });
       return;
     }
-    res.setHeader('Content-Security-Policy', policy);
+    res.setHeader('Content-Security-Policy', policy(req.headers.host!));
     next();
   });
   app.use(cors(corsOptions));
@@ -126,6 +127,7 @@ export function createApp(frontendDir: string | null = getFrontendDir()): Expres
 function listen(app: Express, host: string, port: number): Promise<http.Server> {
   return new Promise((resolve, reject) => {
     const server = http.createServer(app);
+    attachLive(server);
     server.once('error', reject);
     server.listen(port, host, () => {
       server.off('error', reject);
@@ -206,6 +208,7 @@ export async function startServer(): Promise<void> {
 export function stopServer(): void {
   unsubscribe?.();
   unsubscribe = null;
+  closeLive();
   listeners?.v4.close();
   listeners?.v6?.close();
   listeners = null;

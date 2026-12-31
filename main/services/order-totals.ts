@@ -134,7 +134,7 @@ function pricedFor(product: any, staffId: unknown): any {
   return { ...product, price: ownTerms(staffId, product.id).price ?? product.price };
 }
 
-function requestedLine(item: any,product: any, index: number, store: Store): Line {
+function requestedLine(item: any, product: any, index: number, store: Store): Line {
   const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100_000) {
     throw new OrderInputError(`Quantity for ${product.name} must be a whole number of at least 1`);

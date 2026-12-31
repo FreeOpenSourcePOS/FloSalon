@@ -644,12 +644,13 @@ function migrateToV8(): void {
   db.prepare("UPDATE settings SET value = '8' WHERE key = 'schema_version'").run();
 }
 
-/** Every user is a person of the salon. Runs at every start, and after anything that writes `users` in bulk. */
+/** Every user is a person of the salon; an owner without stylists does the services. Runs at every start, and after anything that writes `users` in bulk. */
 export function addMissingStaff(): void {
   db.prepare(`
     INSERT INTO staff (id, name, phone, does_services, category_ids, left_on, created_at, updated_at)
     SELECT u.id, u.name, u.phone,
       u.role = 'stylist'
+        OR (u.role = 'owner' AND NOT EXISTS (SELECT 1 FROM users WHERE role = 'stylist' AND is_active = 1))
         OR EXISTS (SELECT 1 FROM appointment_services l WHERE l.staff_id = u.id)
         OR EXISTS (SELECT 1 FROM order_items i WHERE i.performed_by_user_id = u.id),
       u.category_ids,

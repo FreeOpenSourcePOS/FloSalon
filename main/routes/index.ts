@@ -23,9 +23,11 @@ import { printSlipRoutes } from './print-slip';
 import { requirePermission, requirePermissionForWrites, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor } from '../services/visibility';
 import { previewOrder, sendOrderError, setItemCancelled } from '../services/order-totals';
+import { publishWrites } from '../services/live';
 import { getDatabase } from '../db';
 
 export function registerRoutes(app: Express): void {
+  app.use(publishWrites);
   app.use('/api/auth', authRoutes);
   app.use('/api/categories', requirePermissionForWrites('catalog.manage'), categoryRoutes);
   app.use('/api/products', requirePermissionForWrites('catalog.manage'), productRoutes);

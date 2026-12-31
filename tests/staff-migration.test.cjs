@@ -40,6 +40,9 @@ before(async () => {
   sql().prepare("INSERT INTO staff (id, name, does_services, created_at, updated_at) VALUES ('demo-staff-1', 'Demo Stylist Anu', 1, ?, ?)")
     .run('2027-01-01T00:00:00.000Z', '2027-01-01T00:00:00.000Z');
 
+  // As the migration finds it: with stylists, the owner is not one of them.
+  sql().prepare("UPDATE staff SET does_services = 0 WHERE id = (SELECT id FROM users WHERE role = 'owner')").run();
+
   const book = async (time, body = {}) => ok(await app.call('POST', '/appointments', {
     customer_name: 'Tara', staff_id: mina, starts_at: `${DAY}T${time}`, service_ids: ['prod-1'], ...body,
   })).appointment;
@@ -194,4 +197,11 @@ test('staff rows missing for a user are added at the next start', () => {
   sql().prepare("INSERT INTO users (id, name, password, role) VALUES ('late', 'Late', '', 'cashier')").run();
   reopen();
   assert.equal(sql().prepare("SELECT does_services FROM staff WHERE id = 'late'").get().does_services, 0);
+});
+
+test('an owner without stylists does the services', () => {
+  sql().prepare("UPDATE users SET is_active = 0 WHERE role = 'stylist'").run();
+  sql().exec('DELETE FROM appointment_services; PRAGMA foreign_keys = OFF; DELETE FROM staff; PRAGMA foreign_keys = ON;');
+  reopen();
+  assert.equal(sql().prepare("SELECT does_services FROM staff WHERE id = (SELECT id FROM users WHERE role = 'owner')").get().does_services, 1);
 });

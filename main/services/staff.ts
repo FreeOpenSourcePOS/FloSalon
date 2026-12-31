@@ -1,9 +1,10 @@
 /** People of the salon. `staff` is the person; a `users` row with the same id is their sign-in. */
 import { randomUUID } from 'node:crypto';
 import { checkVisit } from '../../shared/scheduling';
-import type { ClashType, ScheduleData, Visit } from '../../shared/scheduling-types';
+import type { ClashType, Visit } from '../../shared/scheduling-types';
 import { formatStoreLocalDateTime } from '../../shared/business-date';
 import { getDatabase, now } from '../db';
+import { scheduleData } from './schedule';
 import { storeContext } from './store-context';
 
 /**
@@ -56,40 +57,6 @@ export function upcomingLines(staffId: string): UpcomingLine[] {
   }));
 }
 
-const parseList = (value: string | null) => (value ? JSON.parse(value) : []);
-
-/** What the clash rules read, from yesterday on. Rooms are left out: a change of person does not touch them. */
-function scheduleData(): ScheduleData {
-  const db = getDatabase();
-  const { timezone, businessDayStart, today } = storeContext();
-  const all = (sql: string, ...params: unknown[]) => db.prepare(sql).all(...params) as any[];
-  const from = new Date(Date.parse(today) - 86_400_000).toISOString().slice(0, 10);
-  const offered = all('SELECT staff_id, product_id AS service_id, offered FROM staff_services');
-  const lines = all(`SELECT l.*, l.product_id AS service_id FROM appointment_services l JOIN appointments a ON a.id = l.appointment_id
-    WHERE a.business_date >= ? AND l.status != 'removed' ORDER BY l.sort_order`, from);
-  return {
-    timezone,
-    business_day_start: businessDayStart,
-    staff: all('SELECT id, name, does_services, category_ids, left_on FROM staff').map((person) => ({
-      ...person,
-      does_services: person.does_services === 1,
-      category_ids: parseList(person.category_ids),
-      services: offered.filter((row) => row.staff_id === person.id).map((row) => ({ service_id: row.service_id, offered: row.offered === 1 })),
-    })),
-    services: all('SELECT id, category_id FROM products'),
-    resources: [],
-    opening_hours: all('SELECT * FROM opening_hours').map((row) => ({ ...row, closed: row.closed === 1 })),
-    shift_patterns: all('SELECT * FROM shift_patterns').map((row) => ({ ...row, breaks: parseList(row.breaks) })),
-    shift_changes: all('SELECT * FROM shift_changes WHERE date >= ?', from).map((row) => ({ ...row, off: row.off === 1, breaks: parseList(row.breaks) })),
-    blocks: all('SELECT * FROM time_blocks WHERE ends_at >= ?', `${from}T00:00:00`),
-    visits: all("SELECT * FROM appointments WHERE business_date >= ? AND status NOT IN ('cancelled', 'no_show')", from)
-      .map((visit): Visit => ({
-        ...visit,
-        lines: lines.filter((line) => line.appointment_id === visit.id).map((line) => ({ ...line, resource_id: null })),
-      })),
-  };
-}
-
 export interface Move {
   line: UpcomingLine;
   to: string | null;
@@ -99,8 +66,8 @@ export interface Move {
 
 /** Where each line would go. A line that would clash for `target` goes to nobody. */
 export function planMoves(lines: UpcomingLine[], target: string | null): Move[] {
-  if (!target) return lines.map((line) => ({ line, to: null, clashes: [] }));
-  const data = scheduleData();
+  if (!target || !lines.length) return lines.map((line) => ({ line, to: null, clashes: [] }));
+  const data = scheduleData(storeContext().today, lines[lines.length - 1].business_date);
   const at = new Date();
   return lines.map((line) => {
     const visit = data.visits.find((row) => row.id === line.visit_id)!;

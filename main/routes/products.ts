@@ -5,6 +5,18 @@ import { getActivePack } from '../services/tax-packs';
 
 const router = Router();
 
+/** The parts of a service besides the active time, in minutes (docs/design/scheduler.md 3.2). */
+const TIMING = ['processing_minutes', 'finishing_minutes', 'cleanup_minutes'] as const;
+
+/** A group must have a room or some equipment in it. A product may keep the one it has. */
+function timingProblem(body: any, current?: unknown): string | null {
+  const bad = TIMING.some((key) => body[key] != null && !(Number.isInteger(body[key]) && body[key] >= 0 && body[key] <= 1440));
+  if (bad) return 'Processing, finishing and clean-up are whole minutes from 0 to 1440';
+  const group = body.resource_group;
+  if (group === undefined || group === null || group === '' || group === current) return null;
+  return getDatabase().prepare('SELECT 1 FROM resources WHERE group_name = ?').get(String(group)) ? null : 'Unknown room or equipment group';
+}
+
 /** Empty means "use the pack's default for this kind of product". */
 /** Optional. HSN codes have 4, 6 or 8 digits and SAC codes 6. */
 const validHsnSac = (code: unknown): boolean =>
@@ -79,19 +91,23 @@ router.post('/', (req: Request, res: Response) => {
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
       kind, service_duration_minutes, tax_category_id, hsn_sac,
+      processing_minutes, finishing_minutes, cleanup_minutes, resource_group,
     } = req.body;
 
     if (!name || price === undefined) return res.status(400).json({ error: 'Name and price are required' });
     if (!validTaxCategory(tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
     if (!validHsnSac(hsn_sac)) return res.status(400).json({ error: BAD_HSN_SAC });
+    const timing = timingProblem(req.body);
+    if (timing) return res.status(400).json({ error: timing });
 
     const db = getDatabase();
     const id = uuidv4();
     db.prepare(`
       INSERT INTO products (id, category_id, name, sku, description, price, cost,
         tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
-        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, hsn_sac, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, hsn_sac,
+        processing_minutes, finishing_minutes, cleanup_minutes, resource_group, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       id, category_id || null, name, sku || null, description || null, price, cost_price || 0,
       tax_type || 'none', tax_rate || 0,
@@ -99,6 +115,7 @@ router.post('/', (req: Request, res: Response) => {
       is_active !== false ? 1 : 0,
       sort_order || 0, cb_percent || 0, JSON.stringify(tags || []),
       kind || 'service', service_duration_minutes || 0, tax_category_id || null, hsn_sac || null,
+      processing_minutes || 0, finishing_minutes || 0, cleanup_minutes || 0, resource_group || null,
       now(), now()
     );
 
@@ -124,9 +141,12 @@ router.put('/:id', (req: Request, res: Response) => {
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
       kind, service_duration_minutes, tax_category_id, hsn_sac,
+      processing_minutes, finishing_minutes, cleanup_minutes, resource_group,
     } = req.body;
     if (!validTaxCategory(tax_category_id, (product as any).tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
     if (!validHsnSac(hsn_sac)) return res.status(400).json({ error: BAD_HSN_SAC });
+    const timing = timingProblem(req.body, (product as any).resource_group);
+    if (timing) return res.status(400).json({ error: timing });
 
     db.prepare(`
       UPDATE products SET
@@ -140,6 +160,9 @@ router.put('/:id', (req: Request, res: Response) => {
         kind = COALESCE(?, kind), service_duration_minutes = COALESCE(?, service_duration_minutes),
         tax_category_id = CASE WHEN ? THEN ? ELSE tax_category_id END,
         hsn_sac = CASE WHEN ? THEN ? ELSE hsn_sac END,
+        processing_minutes = COALESCE(?, processing_minutes), finishing_minutes = COALESCE(?, finishing_minutes),
+        cleanup_minutes = COALESCE(?, cleanup_minutes),
+        resource_group = CASE WHEN ? THEN ? ELSE resource_group END,
         updated_at = ?
       WHERE id = ?
     `).run(
@@ -153,6 +176,8 @@ router.put('/:id', (req: Request, res: Response) => {
       kind, service_duration_minutes,
       tax_category_id !== undefined ? 1 : 0, tax_category_id || null,
       hsn_sac !== undefined ? 1 : 0, hsn_sac || null,
+      processing_minutes, finishing_minutes, cleanup_minutes,
+      resource_group !== undefined ? 1 : 0, resource_group || null,
       now(), req.params.id
     );
 

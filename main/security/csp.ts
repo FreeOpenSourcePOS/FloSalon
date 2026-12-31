@@ -21,15 +21,18 @@ export function inlineScriptHashes(directory: string): string[] {
   return [...hashes];
 }
 
-export function contentSecurityPolicy(frontendDir: string | null): string {
-  return [
+/** The policy for a request to `host`, which must be a Host header that `isAllowedHost` accepted. */
+export function contentSecurityPolicy(frontendDir: string | null): (host: string) => string {
+  const scripts = ['script-src', "'self'", ...(frontendDir ? inlineScriptHashes(frontendDir) : [])].join(' ');
+  return (host) => [
     "default-src 'self'",
-    ['script-src', "'self'", ...(frontendDir ? inlineScriptHashes(frontendDir) : [])].join(' '),
+    scripts,
     // Toasts and menus set styles from script.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    "connect-src 'self'",
+    // Older browsers do not count a WebSocket as 'self', so the live updates one is named.
+    `connect-src 'self' ws://${host}/api/live`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
