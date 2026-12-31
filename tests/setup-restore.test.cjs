@@ -84,6 +84,8 @@ test('bad files change nothing and a good one is restored', async (t) => {
   // A restored database is not seeded.
   assert.equal(app.db.getDatabase().prepare('SELECT COUNT(*) AS n FROM products').get().n, 0);
   assert.equal((await app.call('POST', '/auth/login', { identifier: 'owner@example.com', password: 'owner-pass' })).status, 200);
+  // The folders go right after the answer; Windows may need a few tries.
+  for (let i = 0; i < 40 && leftovers().length > before.length; i++) await new Promise((resolve) => setTimeout(resolve, 50));
   assert.deepEqual(leftovers(), before);
 
   // Once a user exists, nothing more is accepted.

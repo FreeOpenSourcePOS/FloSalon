@@ -1,9 +1,9 @@
 import Database from 'better-sqlite3';
 import * as fs from 'fs';
-import * as os from 'os';
 import * as path from 'path';
 import { createBackup, getBackupDir, getDatabase, getDbPath, getSettingValue, restoreBackup, upsertSettings } from '../db';
 import { clearJWTSecretCache } from '../security/jwt-secret';
+import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { checkBackupFile } from './backup-file';
 
 /** Messages the interface translates (frontend/src/hooks/useApiError.ts). */
@@ -34,8 +34,8 @@ export const isAutoBackupEnabled = (): boolean => getSettingValue('backup_auto')
 export const markBackupSaved = (): void => upsertSettings({ backup_last_at: new Date().toISOString() });
 
 function withTempFolder<T>(task: (folder: string) => Promise<T>): Promise<T> {
-  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'flosalon-backup-'));
-  return task(folder).finally(() => fs.rmSync(folder, { recursive: true, force: true }));
+  const folder = createTempFolder('backup');
+  return task(folder).finally(() => removeTempFolder(folder));
 }
 
 /** Writes a backup as one file that opens anywhere, with no -wal file beside it. */
