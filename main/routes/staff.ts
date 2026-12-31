@@ -4,11 +4,14 @@
  */
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
 import { v4 as uuidv4 } from 'uuid';
-import { getDatabase, getSettingValue, now } from '../db';
+import { addMissingStaff, getDatabase, getSettingValue, now, withTxn } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
+import { PEOPLE, syncStaffFromUser } from '../services/staff';
 import { todayBounds } from '../services/store-context';
+import { notBuilt } from './not-built';
 import { ROLE_KEYS, isRole } from '../../shared/permissions';
 import { PASSWORD_POLICY_MESSAGE, validatePassword } from '../../shared/password-policy';
 
@@ -25,7 +28,8 @@ class StaffError extends Error {
 }
 
 const actorId = (req: Request) => (req as AuthedRequest).user!.userId;
-const read = (id: string) => getDatabase().prepare(`SELECT ${FIELDS} FROM users WHERE id = ?`).get(id) as StaffRow | undefined;
+const read = (id: string) => getDatabase().prepare(`SELECT ${FIELDS} FROM ${PEOPLE} people WHERE id = ?`).get(id) as StaffRow | undefined;
+const hasSignIn = (id: string) => !!getDatabase().prepare('SELECT 1 FROM users WHERE id = ?').get(id);
 
 function present(row: StaffRow) {
   return { ...row, has_pin: row.has_pin === 1, category_ids: row.category_ids ? JSON.parse(row.category_ids) : [] };
@@ -91,7 +95,7 @@ function keepAnOwner(member: StaffRow): void {
 }
 
 router.get('/', handle((req, res) => {
-  let query = `SELECT ${FIELDS} FROM users WHERE 1=1`;
+  let query = `SELECT ${FIELDS} FROM ${PEOPLE} people WHERE 1=1`;
   const params: any[] = [];
   if (req.query.role) { query += ' AND role = ?'; params.push(req.query.role); }
   if (req.query.active === 'true') query += ' AND is_active = 1';
@@ -128,19 +132,56 @@ router.post('/', manage, handle((req, res) => {
   const phone = uniquePhone(req.body.phone);
   if (!email && !phone.e164) throw new StaffError(400, 'Enter an email address or a phone number to sign in with');
   const id = uuidv4();
-  getDatabase()
-    .prepare(`INSERT INTO users (id, name, email, phone, phone_country_code, password, role, pin, category_ids, is_active, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
-    .run(id, String(name).trim(), email, phone.e164, phone.countryCode, hashPassword(req.body.password), role, hashPin(req.body.pin),
-      Array.isArray(req.body.category_ids) ? JSON.stringify(req.body.category_ids.map(String)) : null, now(), now());
+  withTxn(() => {
+    getDatabase()
+      .prepare(`INSERT INTO users (id, name, email, phone, phone_country_code, password, role, pin, category_ids, is_active, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`)
+      .run(id, String(name).trim(), email, phone.e164, phone.countryCode, hashPassword(req.body.password), role, hashPin(req.body.pin),
+        Array.isArray(req.body.category_ids) ? JSON.stringify(req.body.category_ids.map(String)) : null, now(), now());
+    addMissingStaff();
+  });
   res.status(201).json({ staff: present(read(id)!) });
 }));
 
-router.put('/:id', manage, handle((req, res) => {
+/** A person without a sign-in: only what concerns the person can change, until a contact gives them one. */
+function changePerson(member: StaffRow, body: any): void {
+  if (body.password || body.pin || (body.role !== undefined && body.role !== member.role)) {
+    throw new StaffError(400, 'Enter an email address or a phone number to sign in with');
+  }
+  const set: Record<string, unknown> = {};
+  if (body.name !== undefined) {
+    if (!String(body.name).trim()) throw new StaffError(400, 'Name is required');
+    set.name = String(body.name).trim();
+  }
+  if (body.phone !== undefined) set.phone = null;
+  if (body.is_active !== undefined) set.left_on = body.is_active ? null : now().slice(0, 10);
+  if (Array.isArray(body.category_ids)) set.category_ids = JSON.stringify(body.category_ids.map(String));
+  set.updated_at = now();
+  const columns = Object.keys(set);
+  getDatabase()
+    .prepare(`UPDATE staff SET ${columns.map((column) => `${column} = ?`).join(', ')}, version = version + 1 WHERE id = ?`)
+    .run(...columns.map((column) => set[column]), member.id);
+}
+
+/** As the sign-in such a person had before v8: a password nobody knows, until one is set. */
+function addSignIn(id: string): void {
+  getDatabase().prepare(`INSERT INTO users (id, name, password, role, category_ids, is_active, created_at, updated_at)
+    SELECT id, name, ?, 'stylist', category_ids, left_on IS NULL, created_at, ? FROM staff WHERE id = ?`)
+    .run(bcrypt.hashSync(randomBytes(32).toString('hex'), 10), now(), id);
+}
+
+function change(req: Request): { staff: ReturnType<typeof present> } {
   const body = req.body ?? {};
   const member = read(req.params.id);
   if (!member) throw new StaffError(404, 'Staff member not found');
   checkRole(req, member.role, body.role ?? member.role);
+  if (!hasSignIn(member.id)) {
+    if (!String(body.email ?? '').trim() && !String(body.phone ?? '').trim()) {
+      changePerson(member, body);
+      return { staff: present(read(member.id)!) };
+    }
+    addSignIn(member.id);
+  }
 
   const set: Record<string, unknown> = {};
   if (body.name !== undefined) {
@@ -172,16 +213,34 @@ router.put('/:id', manage, handle((req, res) => {
   getDatabase()
     .prepare(`UPDATE users SET ${columns.map((column) => `${column} = ?`).join(', ')} WHERE id = ?`)
     .run(...columns.map((column) => set[column]), member.id);
-  res.json({ staff: present(read(member.id)!) });
-}));
+  syncStaffFromUser(member.id);
+  return { staff: present(read(member.id)!) };
+}
+
+router.put('/:id', manage, handle((req, res) => res.json(withTxn(() => change(req)))));
 
 router.delete('/:id', manage, handle((req, res) => {
   const member = read(req.params.id);
   if (!member) throw new StaffError(404, 'Staff member not found');
   checkRole(req, member.role);
   keepAnOwner(member);
-  getDatabase().prepare('UPDATE users SET is_active = 0, updated_at = ? WHERE id = ?').run(now(), member.id);
+  withTxn(() => {
+    if (!hasSignIn(member.id)) {
+      changePerson(member, { is_active: false });
+      return;
+    }
+    getDatabase().prepare('UPDATE users SET is_active = 0, updated_at = ? WHERE id = ?').run(now(), member.id);
+    syncStaffFromUser(member.id);
+  });
   res.json({ message: 'Staff member deactivated' });
 }));
+
+// Sign-in apart from the person, leaving, and what each person offers (docs/design/scheduler.md 6.2).
+router.put('/:id/signin', manage, notBuilt);
+router.delete('/:id/signin', manage, notBuilt);
+router.post('/:id/leave-salon', manage, notBuilt);
+router.post('/:id/return', manage, notBuilt);
+router.get('/:id/services', manage, notBuilt);
+router.put('/:id/services', manage, notBuilt);
 
 export const staffRoutes = router;

@@ -22,8 +22,16 @@ export function canSeeOrder(userId: string, orderId: unknown): boolean {
 export function canSeeCustomer(userId: string, customerId: unknown): boolean {
   return seesAll(userId) || !!getDatabase().prepare(`
     SELECT 1 WHERE EXISTS (SELECT 1 FROM orders WHERE customer_id = ? AND ${ownOrder()})
-      OR EXISTS (SELECT 1 FROM appointments WHERE customer_id = ? AND staff_id = ?)
+      OR EXISTS (SELECT 1 FROM appointments a JOIN appointment_services l ON l.appointment_id = a.id
+        WHERE a.customer_id = ? AND l.staff_id = ? AND l.status != 'removed')
   `).get(customerId, userId, userId, userId, customerId, userId);
+}
+
+/** Their own work on a visit: a line of it, or the named line, is theirs. */
+export function onVisit(staffId: string, visitId: unknown, lineId?: unknown): boolean {
+  return !!getDatabase().prepare(`SELECT 1 FROM appointment_services
+    WHERE appointment_id = ? AND staff_id = ? AND status != 'removed' ${lineId === undefined ? '' : 'AND id = ?'}`)
+    .get(visitId, staffId, ...(lineId === undefined ? [] : [lineId]));
 }
 
 export function customerFor(userId: string, customer: any): any {

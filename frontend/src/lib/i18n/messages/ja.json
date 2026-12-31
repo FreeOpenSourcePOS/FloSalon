@@ -653,5 +653,8 @@
       "cancelled": "キャンセル済み",
       "no_show": "無断キャンセル"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

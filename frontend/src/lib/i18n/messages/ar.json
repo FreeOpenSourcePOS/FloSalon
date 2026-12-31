@@ -653,5 +653,8 @@
       "cancelled": "ملغى",
       "no_show": "لم يحضر"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

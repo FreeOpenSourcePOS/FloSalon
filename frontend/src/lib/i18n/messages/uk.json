@@ -653,5 +653,8 @@
       "cancelled": "Скасовано",
       "no_show": "Не прийшов"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

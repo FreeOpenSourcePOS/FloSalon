@@ -1,6 +1,4 @@
 /** What a new salon starts with. Only first-time signup calls this: a restored or existing database is never seeded. */
-import bcrypt from 'bcryptjs';
-import { randomBytes } from 'crypto';
 import { getDatabase, getSettingValue, now } from '../db';
 import type { StartingData } from '../../shared/signup';
 import { saveAppointment } from './appointments';
@@ -55,13 +53,12 @@ function seedCatalog(): void {
   setCategory.run('cosmetics', 'prod-12');
 }
 
-/** Made-up people and bookings. The staff have no email or phone, so nobody can sign in as them. */
+/** Made-up people and bookings. The staff have no sign-in. */
 function seedDemoPeople(ownerId: string): void {
   const db = getDatabase();
-  const password = bcrypt.hashSync(randomBytes(32).toString('hex'), 10);
   DEMO_STAFF.forEach((name, index) => db
-    .prepare("INSERT INTO users (id, name, password, role, is_active, created_at, updated_at) VALUES (?, ?, ?, 'stylist', 1, ?, ?)")
-    .run(`demo-staff-${index + 1}`, name, password, now(), now()));
+    .prepare('INSERT INTO staff (id, name, does_services, created_at, updated_at) VALUES (?, ?, 1, ?, ?)')
+    .run(`demo-staff-${index + 1}`, name, now(), now()));
   DEMO_CUSTOMERS.forEach((name, index) => db
     .prepare('INSERT INTO customers (id, name, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
     .run(`demo-customer-${index + 1}`, name, 'Sample data, not a real person', now(), now()));

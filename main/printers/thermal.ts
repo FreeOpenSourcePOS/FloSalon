@@ -1,4 +1,5 @@
 import { getAllSettings, getDatabase } from '../db';
+import { PEOPLE } from '../services/staff';
 import { detectConnectedPrinters } from './detect';
 import { buildEscPos, DRAWER_KICK, type PrintOptions } from './escpos';
 import { probeNetworkPrinterStatus } from './escpos-status';
@@ -87,7 +88,7 @@ export async function buildBillJob(
   const order = bill && (db.prepare('SELECT * FROM orders WHERE id = ?').get(bill.order_id) as any);
   if (!order) return null;
   const items = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status IS NOT 'cancelled' ORDER BY id").all(order.id) as any[];
-  const staff = Object.fromEntries((db.prepare('SELECT id, name FROM users').all() as any[]).map((user) => [user.id, user.name]));
+  const staff = Object.fromEntries((db.prepare(`SELECT id, name FROM ${PEOPLE} people`).all() as any[]).map((user) => [user.id, user.name]));
 
   const customer = bill.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(bill.customer_id) : null;
 

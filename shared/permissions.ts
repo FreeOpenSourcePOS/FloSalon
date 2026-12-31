@@ -14,6 +14,10 @@ export const PERMISSIONS = {
   'appointments.use': ALL_STAFF,
   /** Everyone's appointments: booking, changing, cancelling and checking out. */
   'appointments.manage': COUNTER,
+  /** Booking over leave, a closed salon, a full resource or a service the person does not do. */
+  'appointments.override': OWNER_MANAGER,
+  /** Opening hours, shifts, leave, blocked time and resources. */
+  'schedule.manage': OWNER_MANAGER,
   'bills.manage': COUNTER,
   'customers.use': ALL_STAFF,
   'customers.delete': OWNER_MANAGER,

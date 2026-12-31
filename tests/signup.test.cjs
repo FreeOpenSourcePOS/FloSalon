@@ -13,7 +13,7 @@ const counts = (app) => Object.fromEntries(['categories', 'products', 'customers
 /** Signup on an emptied database, so one server serves every choice. */
 async function freshSignup(app, extra) {
   app.db.getDatabase().exec(`DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM customers;
-    DELETE FROM products; DELETE FROM categories; DELETE FROM users;`);
+    DELETE FROM products; DELETE FROM categories; DELETE FROM users; DELETE FROM staff;`);
   const res = await app.call('POST', '/auth/setup/initialize', { ...owner, ...extra }, '');
   assert.equal(res.status, 200, JSON.stringify(res.body));
   return res.body.access_token;
@@ -51,10 +51,14 @@ test('each choice of starting data', async (t) => {
   assert.deepEqual(counts(app), { categories: 5, products: 12, customers: 0, appointments: 0, users: 1 });
 
   const token = await freshSignup(app, { starting_data: 'demo' });
-  assert.deepEqual(counts(app), { categories: 5, products: 12, customers: 4, appointments: 4, users: 3 });
-  const staff = app.db.getDatabase().prepare("SELECT * FROM users WHERE role != 'owner'").all();
-  assert.ok(staff.every((user) => !user.email && !user.phone && !user.pin && user.name.startsWith('Demo')));
-  assert.equal((await app.call('GET', '/appointments', undefined, token)).body.appointments.length, 3);
+  assert.deepEqual(counts(app), { categories: 5, products: 12, customers: 4, appointments: 4, users: 1 });
+  // The demo staff are people without a sign-in, and are still offered for booking.
+  const staff = (await app.call('GET', '/staff', undefined, token)).body.staff.filter((person) => person.role !== 'owner');
+  assert.deepEqual(staff.map((person) => [person.name, person.role, person.is_active, person.email]),
+    [['Demo Stylist Anu', 'stylist', 1, null], ['Demo Stylist Ben', 'stylist', 1, null]]);
+  const booked = (await app.call('GET', '/appointments', undefined, token)).body.appointments;
+  assert.equal(booked.length, 3);
+  assert.ok(booked.every((appointment) => appointment.staff_name.startsWith('Demo Stylist')));
 
   // A restart adds nothing.
   app.db.getDatabase().exec('DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM products; DELETE FROM categories;');

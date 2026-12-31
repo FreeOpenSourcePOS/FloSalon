@@ -653,5 +653,8 @@
       "cancelled": "रद्द",
       "no_show": "नहीं आए"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

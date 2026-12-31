@@ -1,6 +1,10 @@
 import { Router, Request, Response } from 'express';
 import Database from 'better-sqlite3';
-import { getDatabase, createBackup, isInternalSettingKey, SCHEMA_VERSION } from '../db';
+import {
+  addMissingStaff, createBackup, getDatabase, getSettingValue, isInternalSettingKey, removeDemoSignIns, SCHEMA_VERSION,
+  tenantBusinessDayStartTime,
+} from '../db';
+import { insertOldAppointments } from '../services/appointment-lines';
 import { markBackupSaved } from '../services/backups';
 import * as fs from 'fs';
 import * as os from 'os';
@@ -8,18 +12,47 @@ import * as path from 'path';
 
 const router = Router();
 
+/** Neither sessions that were ended nor screen pairings travel in a file. */
+const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
+/** Parents before the rows that point at them. Tables not named come first, in the order of the file. */
+const IMPORT_ORDER = [
+  'staff', 'staff_services', 'resources', 'opening_hours', 'shift_patterns', 'shift_changes', 'time_blocks',
+  'appointment_groups', 'appointments', 'appointment_services', 'visit_events',
+];
+
+/**
+ * An export from before v8 knows nothing of staff or visit lines. Its appointments are converted as the
+ * migration converts them, and its users become the staff. Call inside the import transaction.
+ */
+function convertOldImport(db: Database.Database, data: Record<string, any[]>): void {
+  if (Array.isArray(data.appointments)) {
+    db.exec('DELETE FROM visit_events; DELETE FROM appointment_services; DELETE FROM appointments; DELETE FROM appointment_groups;');
+    insertOldAppointments(db, data.appointments, data.appointment_services ?? [],
+      getSettingValue('timezone')?.trim() || 'UTC', tenantBusinessDayStartTime());
+  }
+  // People of the file are made anew; others stay only while an appointment kept from before needs them.
+  db.exec(`DELETE FROM staff WHERE id IN (SELECT id FROM users)
+    OR id NOT IN (SELECT staff_id FROM appointment_services WHERE staff_id IS NOT NULL)`);
+  addMissingStaff();
+  removeDemoSignIns();
+  for (const table of ['staff_services', 'shift_patterns', 'shift_changes', 'time_blocks']) {
+    db.exec(`DELETE FROM ${table} WHERE staff_id IS NOT NULL AND staff_id NOT IN (SELECT id FROM staff)`);
+  }
+  db.exec('DELETE FROM staff_services WHERE product_id NOT IN (SELECT id FROM products)');
+}
+
 router.get('/export', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     
     const tables = db.prepare(`
       SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
-        AND name != 'revoked_sessions'
     `).all() as { name: string }[];
 
     const exportData: Record<string, any[]> = {};
 
     for (const { name: tableName } of tables) {
+      if (NOT_EXPORTED.includes(tableName)) continue;
       exportData[tableName] = db.prepare(`SELECT * FROM ${tableName}`).all();
       // The recovery PIN's hash is not exported: six digits are quick to guess from it.
       if (tableName === 'users') for (const row of exportData.users) delete row.recovery_pin_hash;
@@ -80,10 +113,13 @@ router.post('/import', async (req: Request, res: Response) => {
     try {
       // Exports do not carry recovery PINs, so the ones here are kept.
       const pins = db.prepare('SELECT id, recovery_pin_hash AS hash FROM users WHERE recovery_pin_hash IS NOT NULL').all() as { id: string; hash: string }[];
-      for (const tableName of importedTables) {
+      const legacy = !(importSchemaVersion >= 8);
+      const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
+      for (const tableName of ordered) {
         const rows = importData[tableName];
         // A file must not bring logged-out sessions back.
-        if (!rows || !Array.isArray(rows) || tableName === 'revoked_sessions') continue;
+        if (!rows || !Array.isArray(rows) || NOT_EXPORTED.includes(tableName)) continue;
+        if (legacy && (tableName === 'appointments' || tableName === 'appointment_services')) continue;
 
         if (overwrite && tableName === 'settings') {
           const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];
@@ -124,6 +160,9 @@ router.post('/import', async (req: Request, res: Response) => {
         console.log(`[DB Import] ${tableName}: ${rows.length} rows (${commonCols.length} columns)`);
       }
       
+      if (legacy) convertOldImport(db, importData);
+      else addMissingStaff();
+
       const keepPin = db.prepare('UPDATE users SET recovery_pin_hash = ? WHERE id = ?');
       for (const { id, hash } of pins) keepPin.run(hash, id);
 

@@ -653,5 +653,8 @@
       "cancelled": "रद्द गरियो",
       "no_show": "आएनन्"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

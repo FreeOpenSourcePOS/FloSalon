@@ -7,6 +7,7 @@ import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
 import { getDatabase, parseDbTimestamp } from '../db';
 import { buildSalesDataset, windowOf } from '../services/sales-dataset';
+import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
 
 const router = Router();
@@ -135,7 +136,7 @@ router.get('/staff-performance', handle((req) => {
     SELECT u.id, u.name, u.role,
       COALESCE(SUM(w.quantity), 0) AS services_performed,
       COALESCE(SUM(w.subtotal), 0) AS total_sales
-    FROM users u LEFT JOIN work w ON w.user_id = u.id
+    FROM ${PEOPLE} u LEFT JOIN work w ON w.user_id = u.id
     WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
     GROUP BY u.id, u.name, u.role
     ORDER BY total_sales DESC, u.name

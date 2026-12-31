@@ -653,5 +653,8 @@
       "cancelled": "Dibatalake",
       "no_show": "Ora teka"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

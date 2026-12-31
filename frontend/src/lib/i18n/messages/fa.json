@@ -653,5 +653,8 @@
       "cancelled": "لغوشده",
       "no_show": "نیامد"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

@@ -653,5 +653,8 @@
       "cancelled": "Geannuleerd",
       "no_show": "Niet verschenen"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

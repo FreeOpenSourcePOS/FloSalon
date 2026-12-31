@@ -653,5 +653,8 @@
       "cancelled": "বাতিল",
       "no_show": "আসেননি"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

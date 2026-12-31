@@ -653,5 +653,8 @@
       "cancelled": "ยกเลิกแล้ว",
       "no_show": "ไม่มาตามนัด"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

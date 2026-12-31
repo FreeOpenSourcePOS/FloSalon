@@ -653,5 +653,8 @@
       "cancelled": "An soke",
       "no_show": "Bai zo ba"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

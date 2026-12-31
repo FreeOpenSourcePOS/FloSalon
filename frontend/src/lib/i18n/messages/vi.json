@@ -653,5 +653,8 @@
       "cancelled": "Đã hủy",
       "no_show": "Không đến"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

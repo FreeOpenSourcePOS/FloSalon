@@ -653,5 +653,8 @@
       "cancelled": "İptal Edildi",
       "no_show": "Gelmedi"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

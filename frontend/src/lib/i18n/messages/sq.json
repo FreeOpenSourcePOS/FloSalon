@@ -653,5 +653,8 @@
       "cancelled": "Anuluar",
       "no_show": "Nuk erdhi"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

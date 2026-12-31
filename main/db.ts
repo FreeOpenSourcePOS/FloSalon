@@ -5,8 +5,10 @@ import * as fs from 'fs';
 import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
+import { BLOCK_KINDS, LINE_STATUSES, RESOURCE_KINDS, VISIT_SOURCES, VISIT_STATUSES } from '../shared/scheduling-types';
+import { insertOldAppointments } from './services/appointment-lines';
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 let db: Database.Database;
 
@@ -35,6 +37,7 @@ export function initDatabase(): void {
   db.pragma('foreign_keys = OFF');
 
   runMigrations();
+  addMissingStaff();
 
   db.pragma('foreign_keys = ON');
 
@@ -276,6 +279,9 @@ function runMigrations(): void {
   if (currentVersion < 7) {
     db.transaction(migrateToV7)();
   }
+  if (currentVersion < 8) {
+    db.transaction(migrateToV8)();
+  }
 
   console.log('[DB] Migrations complete');
 }
@@ -431,6 +437,232 @@ function migrateToV6(): void {
 function migrateToV7(): void {
   db.exec('CREATE TABLE IF NOT EXISTS revoked_sessions (session_key TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)');
   db.prepare("UPDATE settings SET value = '7' WHERE key = 'schema_version'").run();
+}
+
+const oneOf = (column: string, values: readonly string[]) => `CHECK (${column} IN (${values.map((value) => `'${value}'`).join()}))`;
+
+/**
+ * v8: staff apart from sign-ins, working time and resources, and appointments as visits with one line per
+ * service. See docs/design/scheduler.md. Money is REAL, as elsewhere.
+ */
+function migrateToV8(): void {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS staff (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      phone TEXT,
+      job_title TEXT,
+      does_services INTEGER NOT NULL DEFAULT 1,
+      category_ids TEXT,
+      colour TEXT,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      left_on TEXT,
+      version INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS staff_services (
+      staff_id TEXT NOT NULL,
+      product_id TEXT NOT NULL,
+      offered INTEGER NOT NULL DEFAULT 1,
+      price REAL,
+      duration_minutes INTEGER,
+      PRIMARY KEY (staff_id, product_id),
+      FOREIGN KEY (staff_id) REFERENCES staff(id),
+      FOREIGN KEY (product_id) REFERENCES products(id)
+    );
+    CREATE TABLE IF NOT EXISTS resources (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      kind TEXT NOT NULL ${oneOf('kind', RESOURCE_KINDS)},
+      group_name TEXT NOT NULL DEFAULT '',
+      capacity INTEGER NOT NULL DEFAULT 1 CHECK (capacity > 0),
+      is_active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      version INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+    -- A weekday without a row is open 09:00 to 21:00.
+    CREATE TABLE IF NOT EXISTS opening_hours (
+      weekday INTEGER PRIMARY KEY CHECK (weekday BETWEEN 0 AND 6),
+      opens TEXT NOT NULL DEFAULT '09:00',
+      closes TEXT NOT NULL DEFAULT '21:00',
+      closed INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS shift_patterns (
+      staff_id TEXT NOT NULL,
+      weekday INTEGER NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+      starts TEXT NOT NULL,
+      ends TEXT NOT NULL,
+      breaks TEXT NOT NULL DEFAULT '[]',
+      PRIMARY KEY (staff_id, weekday),
+      FOREIGN KEY (staff_id) REFERENCES staff(id)
+    );
+    CREATE TABLE IF NOT EXISTS shift_changes (
+      staff_id TEXT NOT NULL,
+      date TEXT NOT NULL,
+      off INTEGER NOT NULL DEFAULT 0,
+      starts TEXT,
+      ends TEXT,
+      breaks TEXT NOT NULL DEFAULT '[]',
+      PRIMARY KEY (staff_id, date),
+      FOREIGN KEY (staff_id) REFERENCES staff(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_shift_changes_date ON shift_changes(date);
+    CREATE TABLE IF NOT EXISTS time_blocks (
+      id TEXT PRIMARY KEY,
+      kind TEXT NOT NULL ${oneOf('kind', BLOCK_KINDS)},
+      staff_id TEXT,
+      resource_id TEXT,
+      starts_at TEXT NOT NULL,
+      ends_at TEXT NOT NULL,
+      reason TEXT,
+      created_by TEXT,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (staff_id) REFERENCES staff(id),
+      FOREIGN KEY (resource_id) REFERENCES resources(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_time_blocks_start ON time_blocks(starts_at);
+    CREATE INDEX IF NOT EXISTS idx_time_blocks_staff ON time_blocks(staff_id, starts_at);
+    CREATE INDEX IF NOT EXISTS idx_time_blocks_resource ON time_blocks(resource_id, starts_at);
+    CREATE TABLE IF NOT EXISTS appointment_groups (
+      id TEXT PRIMARY KEY,
+      payer_customer_id TEXT,
+      one_ticket INTEGER NOT NULL DEFAULT 0
+    );
+  `);
+  for (const column of ['processing_minutes', 'finishing_minutes', 'cleanup_minutes']) {
+    addColumn('products', column, 'INTEGER NOT NULL DEFAULT 0');
+  }
+  addColumn('products', 'resource_group', 'TEXT');
+
+  // A database that already has the new shape (only its version number was lower) keeps its appointments.
+  const old = getColumns(db, 'appointments').includes('business_date') ? null : {
+    appointments: db.prepare('SELECT * FROM appointments ORDER BY rowid').all(),
+    services: db.prepare('SELECT * FROM appointment_services').all(),
+  };
+  if (old) db.exec('DROP TABLE appointment_services; DROP TABLE appointments;');
+  db.exec(`
+    -- One client on one business day. starts_at and duration_minutes sum up its lines.
+    CREATE TABLE IF NOT EXISTS appointments (
+      id TEXT PRIMARY KEY,
+      customer_id TEXT,
+      customer_name TEXT NOT NULL,
+      customer_phone TEXT,
+      staff_id TEXT, -- from before v8, no longer written: the lines say who does the work
+      starts_at TEXT NOT NULL,
+      duration_minutes INTEGER NOT NULL CHECK (duration_minutes > 0),
+      status TEXT NOT NULL DEFAULT 'booked' ${oneOf('status', VISIT_STATUSES)},
+      notes TEXT,
+      order_id INTEGER,
+      created_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      business_date TEXT NOT NULL,
+      source TEXT NOT NULL DEFAULT 'booked' ${oneOf('source', VISIT_SOURCES)},
+      token INTEGER,
+      queue_at TEXT,
+      group_id TEXT,
+      arrived_at TEXT,
+      cancel_reason TEXT,
+      version INTEGER NOT NULL DEFAULT 1,
+      client_request_id TEXT,
+      FOREIGN KEY (order_id) REFERENCES orders(id),
+      FOREIGN KEY (group_id) REFERENCES appointment_groups(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_appointments_start ON appointments(starts_at);
+    CREATE INDEX IF NOT EXISTS idx_appointments_date ON appointments(business_date, status);
+    CREATE INDEX IF NOT EXISTS idx_appointments_status ON appointments(status);
+    CREATE INDEX IF NOT EXISTS idx_appointments_group ON appointments(group_id);
+    CREATE INDEX IF NOT EXISTS idx_appointments_customer ON appointments(customer_id);
+    -- Not unique: the visits of a group can share one ticket.
+    CREATE INDEX IF NOT EXISTS idx_appointments_order ON appointments(order_id) WHERE order_id IS NOT NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_appointments_token ON appointments(business_date, token) WHERE token IS NOT NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_appointments_request ON appointments(client_request_id) WHERE client_request_id IS NOT NULL;
+
+    CREATE TABLE IF NOT EXISTS appointment_services (
+      id TEXT PRIMARY KEY,
+      appointment_id TEXT NOT NULL,
+      sort_order INTEGER NOT NULL,
+      product_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      price REAL NOT NULL DEFAULT 0,
+      staff_id TEXT,
+      requested INTEGER NOT NULL DEFAULT 0,
+      resource_id TEXT,
+      starts_at TEXT,
+      duration INTEGER NOT NULL DEFAULT 0,
+      service_minutes INTEGER NOT NULL DEFAULT 0,
+      processing INTEGER NOT NULL DEFAULT 0,
+      finishing INTEGER NOT NULL DEFAULT 0,
+      cleanup INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending' ${oneOf('status', LINE_STATUSES)},
+      started_at TEXT,
+      done_at TEXT,
+      order_item_id INTEGER,
+      FOREIGN KEY (appointment_id) REFERENCES appointments(id),
+      FOREIGN KEY (staff_id) REFERENCES staff(id),
+      FOREIGN KEY (resource_id) REFERENCES resources(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_visit ON appointment_services(appointment_id, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_staff ON appointment_services(staff_id, starts_at);
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_resource ON appointment_services(resource_id, starts_at);
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_start ON appointment_services(starts_at);
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_status ON appointment_services(status);
+    CREATE INDEX IF NOT EXISTS idx_appointment_services_item ON appointment_services(order_item_id);
+  `);
+  if (old) {
+    let timezone = getSettingValue('timezone')?.trim() || 'UTC';
+    // A zone this computer does not know must not stop the app from opening.
+    try { new Intl.DateTimeFormat('en', { timeZone: timezone }); } catch { timezone = 'UTC'; }
+    insertOldAppointments(db, old.appointments, old.services, timezone, tenantBusinessDayStartTime());
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS visit_events (
+      id TEXT PRIMARY KEY,
+      appointment_id TEXT NOT NULL,
+      at TEXT NOT NULL,
+      user_id TEXT,
+      type TEXT NOT NULL,
+      reason TEXT,
+      data TEXT,
+      FOREIGN KEY (appointment_id) REFERENCES appointments(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_visit_events_visit ON visit_events(appointment_id, at);
+    CREATE TABLE IF NOT EXISTS display_tokens (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      hash TEXT NOT NULL UNIQUE,
+      created_at TEXT NOT NULL,
+      last_seen_at TEXT,
+      revoked_at TEXT
+    );
+  `);
+  addMissingStaff();
+  removeDemoSignIns();
+  db.prepare("UPDATE settings SET value = '8' WHERE key = 'schema_version'").run();
+}
+
+/** Every user is a person of the salon. Runs at every start, and after anything that writes `users` in bulk. */
+export function addMissingStaff(): void {
+  db.prepare(`
+    INSERT INTO staff (id, name, phone, does_services, category_ids, left_on, created_at, updated_at)
+    SELECT u.id, u.name, u.phone,
+      u.role = 'stylist'
+        OR EXISTS (SELECT 1 FROM appointment_services l WHERE l.staff_id = u.id)
+        OR EXISTS (SELECT 1 FROM order_items i WHERE i.performed_by_user_id = u.id),
+      u.category_ids,
+      CASE WHEN u.is_active = 1 THEN NULL ELSE COALESCE(date(u.updated_at), date('now')) END,
+      COALESCE(u.created_at, @now), COALESCE(u.updated_at, @now)
+    FROM users u WHERE u.id NOT IN (SELECT id FROM staff)
+  `).run({ now: now() });
+}
+
+/** The made-up staff of signup stay as people, without the sign-in nobody could use. One the owner gave a contact keeps it. */
+export function removeDemoSignIns(): void {
+  db.exec(`DELETE FROM users WHERE id LIKE 'demo-staff-%' AND email IS NULL AND phone IS NULL
+    AND id NOT IN (SELECT user_id FROM orders WHERE user_id IS NOT NULL)`);
 }
 
 function createSchema(): void {

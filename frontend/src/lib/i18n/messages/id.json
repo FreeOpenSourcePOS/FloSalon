@@ -653,5 +653,8 @@
       "cancelled": "Dibatalkan",
       "no_show": "Tidak datang"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }

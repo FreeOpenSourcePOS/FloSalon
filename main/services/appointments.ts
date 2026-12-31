@@ -7,9 +7,12 @@ import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { FREES_THE_SLOT, NEXT_STATUS, STYLIST_STATUSES, type AppointmentStatus } from '../../shared/appointments';
 import { businessDateForInstant, dayBoundsInTimezone, formatStoreLocalDateTime, instantForLocalTime } from '../../shared/business-date';
+import { businessDateOf, writeLines, type OldService } from './appointment-lines';
 import { OrderInputError } from './order-totals';
 import { createOrder } from './orders';
+import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
+import { onVisit } from './visibility';
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -17,12 +20,17 @@ const MAX_DURATION = 1440;
 const MAX_SERVICES = 20;
 const MAX_RANGE_DAYS = 92;
 
+// The database holds visit statuses, of which `done` is what this API calls `completed`.
+const toStored = (status: AppointmentStatus) => (status === 'completed' ? 'done' : status);
+const fromStored = <T extends { status: string }>(row: T): T => (row.status === 'done' ? { ...row, status: 'completed' } : row);
+
 interface AppointmentRow {
   id: string;
   customer_id: string | null;
   customer_name: string;
   customer_phone: string | null;
-  staff_id: string;
+  /** The person of the first line. Null when nobody is assigned. */
+  staff_id: string | null;
   starts_at: string;
   duration_minutes: number;
   status: AppointmentStatus;
@@ -33,30 +41,30 @@ interface AppointmentRow {
   updated_at: string;
 }
 
-interface BookedService {
-  product_id: string;
-  name: string;
-  duration_minutes: number;
-  price: number;
-}
+type BookedService = OldService;
 
 const fail = (message: string, status = 400): never => { throw new OrderInputError(message, status); };
 
+/** Who the old screen shows for a visit: the person of its first line. */
+const FIRST_STAFF = `(SELECT l.staff_id FROM appointment_services l WHERE l.appointment_id = a.id
+  AND l.status != 'removed' AND l.staff_id IS NOT NULL ORDER BY l.sort_order LIMIT 1)`;
+
 /** Customer details come from the customer while it exists, else from the copy made when booking. */
 const SELECT = `
-  SELECT a.*, c.id AS customer_id, COALESCE(c.name, a.customer_name) AS customer_name,
+  SELECT a.id, c.id AS customer_id, COALESCE(c.name, a.customer_name) AS customer_name,
     CASE WHEN c.id IS NULL THEN a.customer_phone ELSE c.phone END AS customer_phone,
-    u.name AS staff_name, o.order_number
+    ${FIRST_STAFF} AS staff_id, a.starts_at, a.duration_minutes, a.status, a.notes, a.order_id,
+    a.created_by, a.created_at, a.updated_at,
+    (SELECT name FROM ${PEOPLE} people WHERE people.id = ${FIRST_STAFF}) AS staff_name, o.order_number
   FROM appointments a
   LEFT JOIN customers c ON c.id = a.customer_id
-  LEFT JOIN users u ON u.id = a.staff_id
   LEFT JOIN orders o ON o.id = a.order_id`;
 
 function present(row: any) {
   const ctx = storeContext();
   const start = new Date(row.starts_at);
   return {
-    ...row,
+    ...fromStored(row),
     ends_at: new Date(start.getTime() + row.duration_minutes * MINUTE_MS).toISOString(),
     local_start: localStart(row.starts_at, ctx.timezone),
     business_date: businessDateForInstant({ instant: start, timezone: ctx.timezone, startTime: ctx.businessDayStart }),
@@ -68,14 +76,15 @@ const localStart = (startsAt: string, timezone: string) =>
   formatStoreLocalDateTime(new Date(startsAt), timezone).slice(0, 16).replace(' ', 'T');
 
 const servicesOf = (id: string) => getDatabase()
-  .prepare('SELECT product_id, name, duration_minutes, price FROM appointment_services WHERE appointment_id = ? ORDER BY sort_order')
+  .prepare(`SELECT product_id, name, service_minutes AS duration_minutes, price FROM appointment_services
+    WHERE appointment_id = ? AND status != 'removed' ORDER BY sort_order`)
   .all(id) as BookedService[];
 
 export const getAppointment = (id: string) => present(getDatabase().prepare(`${SELECT} WHERE a.id = ?`).get(id));
 
 function readRow(id: string): AppointmentRow {
-  const row = getDatabase().prepare('SELECT * FROM appointments WHERE id = ?').get(id) as AppointmentRow | undefined;
-  return row ?? fail('Appointment not found', 404);
+  const row = getDatabase().prepare(`SELECT a.*, ${FIRST_STAFF} AS staff_id FROM appointments a WHERE a.id = ?`).get(id) as AppointmentRow | undefined;
+  return row ? fromStored(row) : fail('Appointment not found', 404);
 }
 
 function dateParam(value: unknown, fallback: string): string {
@@ -96,7 +105,8 @@ export function listAppointments(query: Record<string, unknown>, staffId?: strin
   const end = dayBoundsInTimezone(to, ctx.timezone, ctx.businessDayStart)[1];
   const iso = (sql: string) => new Date(`${sql.replace(' ', 'T')}Z`).toISOString();
   const rows = getDatabase()
-    .prepare(`${SELECT} WHERE a.starts_at >= ? AND a.starts_at < ? ${staffId ? 'AND a.staff_id = ?' : ''} ORDER BY a.starts_at, a.created_at`)
+    .prepare(`${SELECT} WHERE a.starts_at >= ? AND a.starts_at < ? ${staffId ? `AND EXISTS (SELECT 1 FROM appointment_services mine
+      WHERE mine.appointment_id = a.id AND mine.status != 'removed' AND mine.staff_id = ?)` : ''} ORDER BY a.starts_at, a.created_at`)
     .all(iso(start), iso(end), ...(staffId ? [staffId] : []));
   return {
     today: ctx.today, start_date: from, end_date: to,
@@ -137,9 +147,9 @@ function readCustomer(body: any, old?: AppointmentRow) {
   return { customer_id: null, customer_name: name, customer_phone: e164(pick('customer_phone')) };
 }
 
-function readStaff(value: unknown, old?: AppointmentRow): string {
+function readStaff(value: unknown, old?: AppointmentRow): string | null {
   if (old && (value === undefined || value === old.staff_id)) return old.staff_id;
-  const found = typeof value === 'string' && getDatabase().prepare('SELECT id FROM users WHERE id = ? AND is_active = 1').get(value);
+  const found = typeof value === 'string' && getDatabase().prepare(`SELECT id FROM ${PEOPLE} people WHERE id = ? AND is_active = 1`).get(value);
   return found ? (value as string) : fail('Choose an active staff member');
 }
 
@@ -182,25 +192,21 @@ function checkDuration(value: unknown): number {
 }
 
 /** Call inside the transaction that writes the slot. Back-to-back appointments do not overlap. */
-function requireFreeSlot(slot: { staff_id: string; starts_at: string; duration_minutes: number }, exceptId: string): void {
+function requireFreeSlot(slot: { staff_id: string | null; starts_at: string; duration_minutes: number }, exceptId: string): void {
+  if (!slot.staff_id) return;
   const start = Date.parse(slot.starts_at);
   const nearby = getDatabase().prepare(`
-    SELECT starts_at, duration_minutes FROM appointments
-    WHERE staff_id = ? AND id != ? AND status NOT IN ('cancelled', 'no_show') AND starts_at > ? AND starts_at < ?
+    SELECT l.starts_at, l.duration + l.processing + l.finishing AS minutes
+    FROM appointment_services l JOIN appointments a ON a.id = l.appointment_id
+    WHERE l.staff_id = ? AND a.id != ? AND a.status NOT IN ('cancelled', 'no_show') AND l.status != 'removed'
+      AND l.starts_at > ? AND l.starts_at < ?
   `).all(
     slot.staff_id, exceptId,
     new Date(start - MAX_DURATION * MINUTE_MS).toISOString(), new Date(start + slot.duration_minutes * MINUTE_MS).toISOString(),
-  ) as { starts_at: string; duration_minutes: number }[];
-  if (nearby.some((other) => Date.parse(other.starts_at) + other.duration_minutes * MINUTE_MS > start)) {
+  ) as { starts_at: string; minutes: number }[];
+  if (nearby.some((other) => other.minutes > 0 && Date.parse(other.starts_at) + other.minutes * MINUTE_MS > start)) {
     fail('This staff member already has an appointment at this time', 409);
   }
-}
-
-function saveServices(id: string, services: BookedService[]): void {
-  const db = getDatabase();
-  db.prepare('DELETE FROM appointment_services WHERE appointment_id = ?').run(id);
-  const insert = db.prepare('INSERT INTO appointment_services (appointment_id, sort_order, product_id, name, duration_minutes, price) VALUES (?, ?, ?, ?, ?, ?)');
-  services.forEach((service, index) => insert.run(id, index, service.product_id, service.name, service.duration_minutes, service.price));
 }
 
 /** Creates an appointment, or changes the fields that were sent of an existing one. */
@@ -227,15 +233,24 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
       now: now(),
     };
     requireFreeSlot(values, values.id);
+    const ctx = storeContext();
+    const business_date = businessDateOf(values.starts_at, ctx.timezone, ctx.businessDayStart);
     const db = getDatabase();
+    const status = old ? toStored(old.status) : 'booked';
+    const doneAt = old && status === 'done'
+      ? (db.prepare('SELECT MAX(done_at) AS at FROM appointment_services WHERE appointment_id = ?').get(old.id) as { at: string | null }).at
+      : null;
     if (old) {
       db.prepare(`UPDATE appointments SET customer_id = @customer_id, customer_name = @customer_name, customer_phone = @customer_phone,
-        staff_id = @staff_id, starts_at = @starts_at, duration_minutes = @duration_minutes, notes = @notes, updated_at = @now WHERE id = @id`).run(values);
+        starts_at = @starts_at, duration_minutes = @duration_minutes, business_date = @business_date, notes = @notes,
+        version = version + 1, updated_at = @now WHERE id = @id`).run({ ...values, business_date });
     } else {
-      db.prepare(`INSERT INTO appointments (id, customer_id, customer_name, customer_phone, staff_id, starts_at, duration_minutes, status, notes, created_by, created_at, updated_at)
-        VALUES (@id, @customer_id, @customer_name, @customer_phone, @staff_id, @starts_at, @duration_minutes, 'booked', @notes, @userId, @now, @now)`).run({ ...values, userId });
+      db.prepare(`INSERT INTO appointments (id, customer_id, customer_name, customer_phone, starts_at, duration_minutes, business_date, status, notes, created_by, created_at, updated_at)
+        VALUES (@id, @customer_id, @customer_name, @customer_phone, @starts_at, @duration_minutes, @business_date, 'booked', @notes, @userId, @now, @now)`)
+        .run({ ...values, business_date, userId });
     }
-    saveServices(values.id, services);
+    writeLines(db, { ...values, status, done_at: doneAt }, services);
+    if (values.staff_id) db.prepare('UPDATE staff SET does_services = 1 WHERE id = ? AND does_services = 0').run(values.staff_id);
     return values.id;
   });
   return getAppointment(savedId);
@@ -248,14 +263,21 @@ export function setAppointmentStatus(id: string, value: unknown, ownStaffId?: st
   withTxn(() => {
     const row = readRow(id);
     if (ownStaffId !== undefined) {
-      if (row.staff_id !== ownStaffId) fail('Appointment not found', 404);
+      if (!onVisit(ownStaffId, id)) fail('Appointment not found', 404);
       if (!STYLIST_STATUSES.includes(status)) fail('Insufficient permissions', 403);
     }
     if (row.status === status) return;
     if (row.order_id) fail('This appointment is already checked out', 409);
     if (!NEXT_STATUS[row.status].includes(status)) fail(`An appointment cannot change from ${row.status} to ${status}`, 409);
     if (FREES_THE_SLOT.includes(row.status)) requireFreeSlot(row, row.id);
-    getDatabase().prepare('UPDATE appointments SET status = ?, updated_at = ? WHERE id = ?').run(status, now(), id);
+    const at = now();
+    const db = getDatabase();
+    db.prepare(`UPDATE appointments SET status = @stored,
+        arrived_at = CASE @stored WHEN 'arrived' THEN COALESCE(arrived_at, @at) WHEN 'booked' THEN NULL ELSE arrived_at END,
+        cancel_reason = CASE @stored WHEN 'booked' THEN NULL ELSE cancel_reason END,
+        version = version + 1, updated_at = @at WHERE id = @id`).run({ stored: toStored(status), at, id });
+    db.prepare("UPDATE appointment_services SET status = ?, done_at = ? WHERE appointment_id = ? AND status != 'removed'")
+      .run(status === 'completed' ? 'done' : 'pending', status === 'completed' ? at : null, id);
   });
   return getAppointment(id);
 }
@@ -274,6 +296,15 @@ function customerForTicket(row: AppointmentRow): string | null {
   return id;
 }
 
+/** A cancelled ticket frees its appointments: they can be changed or checked out again. */
+export function releaseTicket(orderId: unknown, at: string): void {
+  const db = getDatabase();
+  db.prepare(`UPDATE appointment_services SET status = 'pending', done_at = NULL, order_item_id = NULL
+    WHERE status != 'removed' AND appointment_id IN (SELECT id FROM appointments WHERE order_id = ?)`).run(orderId);
+  db.prepare(`UPDATE appointments SET order_id = NULL, status = 'arrived', arrived_at = COALESCE(arrived_at, @at),
+    version = version + 1, updated_at = @at WHERE order_id = @orderId`).run({ orderId, at });
+}
+
 /** Turns the appointment into a ticket at the booked prices, once. */
 export function checkOutAppointment(id: string, userId: string) {
   const order = withTxn(() => {
@@ -281,10 +312,12 @@ export function checkOutAppointment(id: string, userId: string) {
     if (row.order_id) fail('This appointment is already checked out', 409);
     if (FREES_THE_SLOT.includes(row.status)) fail('Book this appointment again before checking it out', 409);
     const db = getDatabase();
-    const services = servicesOf(id);
-    for (const service of services) {
-      if (!db.prepare("SELECT id FROM products WHERE id = ? AND kind = 'service' AND deleted_at IS NULL").get(service.product_id)) {
-        fail(`${service.name} is no longer a service. Choose another one first.`, 409);
+    const lines = db.prepare(`SELECT id, product_id, name, price, staff_id FROM appointment_services
+      WHERE appointment_id = ? AND status != 'removed' ORDER BY sort_order`)
+      .all(id) as { id: string; product_id: string; name: string; price: number; staff_id: string | null }[];
+    for (const line of lines) {
+      if (!db.prepare("SELECT id FROM products WHERE id = ? AND kind = 'service' AND deleted_at IS NULL").get(line.product_id)) {
+        fail(`${line.name} is no longer a service. Choose another one first.`, 409);
       }
     }
     const customerId = customerForTicket(row);
@@ -292,10 +325,13 @@ export function checkOutAppointment(id: string, userId: string) {
       userId,
       customerId,
       stylistId: row.staff_id,
-      items: services.map((service) => ({ product_id: service.product_id, quantity: 1, performed_by_user_id: row.staff_id })),
-      agreedPrices: services.map((service) => service.price),
+      items: lines.map((line) => ({ product_id: line.product_id, quantity: 1, performed_by_user_id: line.staff_id })),
+      agreedPrices: lines.map((line) => line.price),
     });
-    db.prepare("UPDATE appointments SET order_id = ?, customer_id = ?, status = 'completed', updated_at = ? WHERE id = ?")
+    const items = db.prepare('SELECT id FROM order_items WHERE order_id = ? ORDER BY id').all(created.id) as { id: number }[];
+    const link = db.prepare("UPDATE appointment_services SET status = 'done', done_at = COALESCE(done_at, ?), order_item_id = ? WHERE id = ?");
+    lines.forEach((line, index) => link.run(now(), items[index].id, line.id));
+    db.prepare("UPDATE appointments SET order_id = ?, customer_id = ?, status = 'done', version = version + 1, updated_at = ? WHERE id = ?")
       .run(created.id, customerId, now(), id);
     return created;
   });

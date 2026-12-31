@@ -2,7 +2,9 @@ import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, type AuthedRequest } from '../services/authorization';
 import { returnStock, recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
+import { releaseTicket } from '../services/appointments';
 import { createOrder } from '../services/orders';
+import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
 
@@ -45,7 +47,7 @@ router.get('/', (req: Request, res: Response) => {
     const ordersWithRelations = orders.map((order: any) => {
       const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id).map(parseItemJson);
       const customer = order.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(order.customer_id) : null;
-      const stylist = order.stylist_id ? db.prepare('SELECT id, name, role FROM users WHERE id = ?').get(order.stylist_id) : null;
+      const stylist = order.stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get(order.stylist_id) : null;
       const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(order.id) as any;
       return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill) };
     });
@@ -64,7 +66,7 @@ router.get('/:id', (req: Request, res: Response) => {
 
     const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(req.params.id).map(parseItemJson);
     const customer = (order as any).customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get((order as any).customer_id) : null;
-    const stylist = (order as any).stylist_id ? db.prepare('SELECT id, name, role FROM users WHERE id = ?').get((order as any).stylist_id) : null;
+    const stylist = (order as any).stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get((order as any).stylist_id) : null;
     const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(req.params.id);
 
     res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill) } });
@@ -144,8 +146,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(req.params.id) as any[];
           for (const item of items) returnStock(item.product_id, item.quantity);
           db.prepare('UPDATE orders SET status = ?, cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?').run(status, nowStr, reason ?? null, nowStr, req.params.id);
-          // Its appointment can be changed or checked out again.
-          db.prepare("UPDATE appointments SET order_id = NULL, status = 'arrived', updated_at = ? WHERE order_id = ?").run(nowStr, req.params.id);
+          releaseTicket(req.params.id, nowStr);
           break;
         }
       }

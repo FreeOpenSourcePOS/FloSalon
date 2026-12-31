@@ -5,7 +5,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { finished } from 'stream';
 import { v4 as uuidv4 } from 'uuid';
-import { getAllSettings, getDatabase, getSettingValue, now, restoreBackup, upsertSettings, withTxn } from '../db';
+import { addMissingStaff, getAllSettings, getDatabase, getSettingValue, now, restoreBackup, upsertSettings, withTxn } from '../db';
 import { authRateLimit, revokeSession, signSession, type SessionUser } from '../middleware/auth';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeOptionalPhone } from '../lib/phone';
@@ -302,6 +302,7 @@ router.post('/setup/initialize', authRateLimit(), (req: Request, res: Response) 
         timezone,
         language: language ? String(language) : 'en',
       });
+      addMissingStaff();
       seedStartingData(startingData, id);
     });
     res.json(session(readUser(id)!));

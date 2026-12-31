@@ -653,5 +653,8 @@
       "cancelled": "Annulé",
       "no_show": "Absent"
     }
-  }
+  },
+  "schedule": {},
+  "calendar": {},
+  "board": {}
 }
