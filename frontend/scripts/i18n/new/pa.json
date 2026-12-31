@@ -207,5 +207,18 @@
   "checks.passwordSpace": "ਇਸ ਪਾਸਵਰਡ ਦੇ ਸ਼ੁਰੂ ਜਾਂ ਅੰਤ ਵਿੱਚ ਖਾਲੀ ਥਾਂ ਹੈ।",
   "checks.phoneShort": "ਅੰਕ ਘੱਟ ਹਨ। ਉਦਾਹਰਨ: {example}",
   "checks.phoneLong": "ਅੰਕ ਵੱਧ ਹਨ। ਉਦਾਹਰਨ: {example}",
-  "checks.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਸਹੀ ਨਹੀਂ ਹੈ। ਉਦਾਹਰਨ: {example}"
+  "checks.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਸਹੀ ਨਹੀਂ ਹੈ। ਉਦਾਹਰਨ: {example}",
+  "receipt.taxInvoice": "ਟੈਕਸ ਇਨਵੌਇਸ",
+  "receipt.billOfSupply": "ਸਪਲਾਈ ਬਿੱਲ",
+  "receipt.invoiceBillOfSupply": "ਇਨਵੌਇਸ-ਸਹਿ-ਸਪਲਾਈ ਬਿੱਲ",
+  "receipt.taxableValue": "ਟੈਕਸਯੋਗ ਮੁੱਲ {rate}",
+  "receipt.untaxedValue": "ਬਿਨਾਂ ਟੈਕਸ ਮੁੱਲ",
+  "receipt.customer": "ਗਾਹਕ",
+  "tax.needsPack": "ਕੋਈ ਟੈਕਸ ਨਿਯਮ ਚਾਲੂ ਨਹੀਂ, ਇਸ ਲਈ ਸਿਰਫ਼ ਹਰ ਉਤਪਾਦ 'ਤੇ ਭਰੀਆਂ ਦਰਾਂ ਲੱਗਦੀਆਂ ਹਨ। ਪਹਿਲੇ ਬਿੱਲ ਤੋਂ ਪਹਿਲਾਂ ਭਾਰਤ ਦੇ ਟੈਕਸ ਨਿਯਮ ਚਾਲੂ ਕਰੋ।",
+  "tax.openTax": "ਟੈਕਸ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ",
+  "tax.compositionHint": "ਕੰਪੋਜ਼ੀਸ਼ਨ ਸਕੀਮ: ਬਿੱਲਾਂ ਵਿੱਚ ਟੈਕਸ ਨਹੀਂ ਜੁੜਦਾ ਅਤੇ ਹਰ ਬਿੱਲ ਸਪਲਾਈ ਬਿੱਲ ਵਜੋਂ ਛਪਦਾ ਹੈ।",
+  "tax.servicesFixed": "ਭਾਰਤ ਵਿੱਚ ਸੈਲੂਨ ਸੇਵਾਵਾਂ 'ਤੇ 5% ਟੈਕਸ ਹੈ। ਸੈਲੂਨ ਹੋਰ ਦਰ ਨਹੀਂ ਚੁਣ ਸਕਦਾ।",
+  "products.hsnSac": "HSN/SAC ਕੋਡ",
+  "products.hsnHint": "ਵਿਕਲਪਿਕ। ਬਿੱਲ 'ਤੇ ਛਪਦਾ ਹੈ।",
+  "products.mrpHint": "ਛਪੇ MRP ਵਾਲੇ ਸਮਾਨ ਲਈ ਟੈਕਸ ਸਮੇਤ ਕੀਮਤ ਚੁਣੋ, ਤਾਂ ਜੋ ਗਾਹਕ MRP ਤੋਂ ਵੱਧ ਨਾ ਦੇਵੇ।"
 }

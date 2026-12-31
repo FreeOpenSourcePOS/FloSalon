@@ -163,6 +163,10 @@ router.post('/setup/initialize', authRateLimit(), (req: Request, res: Response) 
         timezone,
         language: language ? String(language) : 'en',
       });
+      // The sample goods carry India's tax categories.
+      if (country.code !== 'IN') {
+        getDatabase().prepare("UPDATE products SET tax_category_id = NULL WHERE id IN ('prod-11', 'prod-12')").run();
+      }
     });
     res.json(session(readUser(id)!));
   } catch (error: any) {

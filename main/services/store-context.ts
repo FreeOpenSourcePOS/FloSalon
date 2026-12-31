@@ -25,14 +25,28 @@ export function todayBounds(): [string, string] {
   return dayBoundsInTimezone(ctx.today, ctx.timezone, ctx.businessDayStart);
 }
 
-/** The next number in the business day's series, such as INV-20261230-0001. Call it where the row is inserted. */
-function nextNumber(prefix: string, table: 'orders' | 'bills', column: string): string {
-  const series = `${prefix}-${storeContext().today.replace(/-/g, '')}-`;
-  const last = getDatabase()
+/**
+ * The next number in the business day's series. Call it where the row is inserted. `earlier` is a series the same day
+ * may already have numbers in, so that counting carries on from them.
+ */
+function nextNumber(prefix: string, table: 'orders' | 'bills', column: string, day: string, earlier?: string): string {
+  const series = `${prefix}-${day}-`;
+  const last = [series, ...(earlier ? [`${prefix}-${earlier}-`] : [])].map((start) => (getDatabase()
     .prepare(`SELECT MAX(CAST(substr(${column}, ?) AS INTEGER)) AS n FROM ${table} WHERE ${column} LIKE ?`)
-    .get(series.length + 1, `${series}%`) as { n: number | null };
-  return series + String((last.n ?? 0) + 1).padStart(4, '0');
+    .get(start.length + 1, `${start}%`) as { n: number | null }).n ?? 0);
+  return series + String(Math.max(...last) + 1).padStart(4, '0');
 }
 
-export const generateOrderNumber = () => nextNumber('TKT', 'orders', 'order_number');
-export const generateBillNumber = () => nextNumber('INV', 'bills', 'bill_number');
+const businessDay = () => storeContext().today.replace(/-/g, '');
+
+/** Such as TKT-20261230-0001. */
+export const generateOrderNumber = () => nextNumber('TKT', 'orders', 'order_number', businessDay());
+
+/**
+ * Such as INV-261230-0001. An invoice number may have 16 characters at most (CGST rule 46(b)), so the year has two
+ * digits: 15 characters, and 16 past 9999. Bills numbered with four year digits keep their numbers.
+ */
+export const generateBillNumber = () => {
+  const day = businessDay();
+  return nextNumber('INV', 'bills', 'bill_number', day.slice(2), day);
+};

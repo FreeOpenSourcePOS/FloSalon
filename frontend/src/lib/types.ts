@@ -57,6 +57,7 @@ export interface Product {
   tax_type: 'none' | 'inclusive' | 'exclusive';
   tax_rate: number;
   tax_category_id?: string | null;
+  hsn_sac?: string | null;
   cb_percent: number;
   category?: Category;
 }
@@ -190,6 +191,10 @@ export interface TaxPackList {
   country: string;
   active: TaxPack | null;
   available: TaxPack[];
+  /** An Indian composition dealer, who charges no tax. */
+  composition: boolean;
+  /** A registered Indian store without tax rules turned on. */
+  needs_pack: boolean;
   supported_countries: string[];
 }
 

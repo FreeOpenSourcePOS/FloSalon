@@ -210,7 +210,13 @@
     "change": "Canji",
     "balanceDue": "Saura biya",
     "thanks": "Mun gode!",
-    "plainWarning": "An buga shafin a matsayin rubutu kawai saboda ba a iya zana shi a matsayin hoto ba."
+    "plainWarning": "An buga shafin a matsayin rubutu kawai saboda ba a iya zana shi a matsayin hoto ba.",
+    "taxInvoice": "Takardar Haraji",
+    "billOfSupply": "Takardar Kaya",
+    "invoiceBillOfSupply": "Takardar Haraji da Kaya",
+    "taxableValue": "Darajar da ake haraji {rate}",
+    "untaxedValue": "Darajar da ba haraji",
+    "customer": "Abokin ciniki"
   },
   "payment": {
     "title": "Biyan Kuɗi",
@@ -297,7 +303,10 @@
     "taxCategory": "Rukunin haraji",
     "taxAutomatic": "Na atomatik",
     "taxCategoryHint": "Don kada a sa haraji, zaɓi rukuni marar haraji.",
-    "taxRate": "Kason Haraji (%)"
+    "taxRate": "Kason Haraji (%)",
+    "hsnSac": "Lambar HSN/SAC",
+    "hsnHint": "Na zaɓi. Ana buga ta a takardar.",
+    "mrpHint": "Ga kaya masu MRP da aka buga, zaɓi farashin da ya haɗa haraji don abokin ciniki kada ya biya fiye da MRP."
   },
   "settings": {
     "title": "Saituna",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Ba a kunna dokokin haraji ba, don haka kuɗin harajin da aka saka a kowane kaya kaɗai ake caji. Kunna dokokin harajin Indiya kafin takardar farko.",
+    "openTax": "Buɗe saitunan haraji",
+    "compositionHint": "Tsarin Composition: ba a ƙara haraji a takardu, kuma ana buga kowace a matsayin takardar kaya.",
+    "servicesFixed": "A Indiya ana harajin ayyukan salon da 5%. Salon ba zai iya zaɓar wani kaso ba.",
     "registration": "Rajistar haraji",
     "registered": "Salon yana da rajistar haraji",
     "taxId": "LAMBAR HARAJI",

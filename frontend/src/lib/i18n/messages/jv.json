@@ -210,7 +210,13 @@
     "change": "Susuk",
     "balanceDue": "Sisa tagihan",
     "thanks": "Matur nuwun!",
-    "plainWarning": "Kaca dicithak minangka teks biasa amarga ora bisa digambar minangka gambar."
+    "plainWarning": "Kaca dicithak minangka teks biasa amarga ora bisa digambar minangka gambar.",
+    "taxInvoice": "Faktur Pajeg",
+    "billOfSupply": "Nota Pasokan",
+    "invoiceBillOfSupply": "Faktur lan Nota Pasokan",
+    "taxableValue": "Nilai kena pajeg {rate}",
+    "untaxedValue": "Nilai tanpa pajeg",
+    "customer": "Pelanggan"
   },
   "payment": {
     "title": "Pambayaran",
@@ -297,7 +303,10 @@
     "taxCategory": "Kategori pajeg",
     "taxAutomatic": "Otomatis",
     "taxCategoryHint": "Supaya ora kena pajeg, pilih kategori tanpa pajeg.",
-    "taxRate": "Rega Pajeg (%)"
+    "taxRate": "Rega Pajeg (%)",
+    "hsnSac": "Kode HSN/SAC",
+    "hsnHint": "Ora wajib. Dicithak ing tagihan.",
+    "mrpHint": "Kanggo barang sing ana MRP kacithak, pilih rega wis kalebu pajeg supaya pelanggan ora mbayar luwih saka MRP."
   },
   "settings": {
     "title": "Pangaturan",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Durung ana aturan pajeg sing urip, dadi mung tarif ing saben produk sing ditagih. Uripna aturan pajeg India sadurunge tagihan sepisanan.",
+    "openTax": "Bukak setelan pajeg",
+    "compositionHint": "Skema Composition: tagihan ora ditambahi pajeg lan dicithak dadi nota pasokan.",
+    "servicesFixed": "Ing India, layanan salon kena pajeg 5%. Salon ora bisa milih tarif liya.",
     "registration": "Registrasi pajeg",
     "registered": "Salon kadhaptar kanggo pajeg",
     "taxId": "ID PAJEG",

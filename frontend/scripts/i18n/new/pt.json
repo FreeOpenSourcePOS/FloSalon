@@ -208,5 +208,18 @@
   "checks.passwordSpace": "Esta senha começa ou termina com um espaço.",
   "checks.phoneShort": "Faltam dígitos. Exemplo: {example}",
   "checks.phoneLong": "Há dígitos demais. Exemplo: {example}",
-  "checks.phoneInvalid": "Número de telefone inválido. Exemplo: {example}"
+  "checks.phoneInvalid": "Número de telefone inválido. Exemplo: {example}",
+  "receipt.taxInvoice": "Fatura com imposto",
+  "receipt.billOfSupply": "Nota de fornecimento",
+  "receipt.invoiceBillOfSupply": "Fatura e nota de fornecimento",
+  "receipt.taxableValue": "Valor tributável {rate}",
+  "receipt.untaxedValue": "Valor sem imposto",
+  "receipt.customer": "Cliente",
+  "tax.needsPack": "Nenhuma regra fiscal está ativada, então só são cobradas as alíquotas informadas em cada produto. Ative as regras fiscais da Índia antes da primeira fatura.",
+  "tax.openTax": "Abrir configurações de impostos",
+  "tax.compositionHint": "Regime de composição: nenhum imposto é somado às faturas e cada uma é impressa como nota de fornecimento.",
+  "tax.servicesFixed": "Na Índia, os serviços de salão são tributados em 5%. Um salão não pode escolher outra alíquota.",
+  "products.hsnSac": "Código HSN/SAC",
+  "products.hsnHint": "Opcional. Impresso na conta.",
+  "products.mrpHint": "Para mercadorias com preço máximo impresso (MRP), escolha imposto incluído para que o cliente não pague mais que o MRP."
 }

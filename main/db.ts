@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 let db: Database.Database;
 
@@ -299,6 +299,11 @@ function runMigrations(): void {
   if (currentVersion < 4) {
     db.transaction(migrateToV4)();
   }
+  if (currentVersion < 5) {
+    db.transaction(migrateToV5)();
+  }
+  // The tax categories of the sample goods need the v2 column, so they cannot be part of the seed.
+  if (currentVersion === 0) categorizeSampleGoods();
 
   console.log('[DB] Migrations complete');
 }
@@ -428,6 +433,19 @@ function migrateToV3(): void {
 function migrateToV4(): void {
   db.prepare("UPDATE settings SET value = 'forest' WHERE key = 'theme_accent' AND value = 'rose'").run();
   db.prepare("UPDATE settings SET value = '4' WHERE key = 'schema_version'").run();
+}
+
+/** v5: HSN/SAC codes. An order item keeps the code it was sold under. */
+function migrateToV5(): void {
+  for (const table of ['products', 'order_items']) addColumn(table, 'hsn_sac', 'TEXT');
+  db.prepare("UPDATE settings SET value = '5' WHERE key = 'schema_version'").run();
+}
+
+/** India pack categories: shampoo is 5%, conditioner is one of the other hair preparations at 18%. */
+function categorizeSampleGoods(): void {
+  const set = db.prepare('UPDATE products SET tax_category_id = ? WHERE id = ?');
+  set.run('shampoo_oil', 'prod-11');
+  set.run('cosmetics', 'prod-12');
 }
 
 function createSchema(): void {

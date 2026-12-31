@@ -207,5 +207,18 @@
   "checks.passwordSpace": "इस पासवर्ड के शुरू या अंत में स्पेस है।",
   "checks.phoneShort": "अंक कम हैं। उदाहरण: {example}",
   "checks.phoneLong": "अंक ज़्यादा हैं। उदाहरण: {example}",
-  "checks.phoneInvalid": "यह फ़ोन नंबर सही नहीं है। उदाहरण: {example}"
+  "checks.phoneInvalid": "यह फ़ोन नंबर सही नहीं है। उदाहरण: {example}",
+  "receipt.taxInvoice": "कर बीजक",
+  "receipt.billOfSupply": "आपूर्ति बिल",
+  "receipt.invoiceBillOfSupply": "बीजक-सह-आपूर्ति बिल",
+  "receipt.taxableValue": "कर योग्य मूल्य {rate}",
+  "receipt.untaxedValue": "बिना कर का मूल्य",
+  "receipt.customer": "ग्राहक",
+  "tax.needsPack": "कोई कर नियम चालू नहीं है, इसलिए केवल हर उत्पाद पर भरी गई दरें ही लगती हैं। पहले बिल से पहले भारत के कर नियम चालू करें।",
+  "tax.openTax": "कर सेटिंग खोलें",
+  "tax.compositionHint": "कंपोज़िशन योजना: बिल में कोई कर नहीं जुड़ता और हर बिल आपूर्ति बिल के रूप में छपता है।",
+  "tax.servicesFixed": "भारत में सैलून सेवाओं पर 5% कर है। सैलून इनके लिए दूसरी दर नहीं चुन सकता।",
+  "products.hsnSac": "HSN/SAC कोड",
+  "products.hsnHint": "वैकल्पिक। बिल पर छपता है।",
+  "products.mrpHint": "छपे MRP वाले सामान के लिए कर सहित मूल्य चुनें, ताकि ग्राहक MRP से अधिक न दे।"
 }

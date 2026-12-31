@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Tembung sandi iki diwiwiti utawa dipungkasi nganggo spasi.",
   "checks.phoneShort": "Digite kurang. Tuladha: {example}",
   "checks.phoneLong": "Digite kakehan. Tuladha: {example}",
-  "checks.phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}"
+  "checks.phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}",
+  "receipt.taxInvoice": "Faktur Pajeg",
+  "receipt.billOfSupply": "Nota Pasokan",
+  "receipt.invoiceBillOfSupply": "Faktur lan Nota Pasokan",
+  "receipt.taxableValue": "Nilai kena pajeg {rate}",
+  "receipt.untaxedValue": "Nilai tanpa pajeg",
+  "receipt.customer": "Pelanggan",
+  "tax.needsPack": "Durung ana aturan pajeg sing urip, dadi mung tarif ing saben produk sing ditagih. Uripna aturan pajeg India sadurunge tagihan sepisanan.",
+  "tax.openTax": "Bukak setelan pajeg",
+  "tax.compositionHint": "Skema Composition: tagihan ora ditambahi pajeg lan dicithak dadi nota pasokan.",
+  "tax.servicesFixed": "Ing India, layanan salon kena pajeg 5%. Salon ora bisa milih tarif liya.",
+  "products.hsnSac": "Kode HSN/SAC",
+  "products.hsnHint": "Ora wajib. Dicithak ing tagihan.",
+  "products.mrpHint": "Kanggo barang sing ana MRP kacithak, pilih rega wis kalebu pajeg supaya pelanggan ora mbayar luwih saka MRP."
 }

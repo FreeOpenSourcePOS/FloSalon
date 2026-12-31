@@ -207,5 +207,18 @@
   "checks.passwordSpace": "此密码的开头或结尾有空格。",
   "checks.phoneShort": "位数不足。例如：{example}",
   "checks.phoneLong": "位数过多。例如：{example}",
-  "checks.phoneInvalid": "不是有效的电话号码。例如：{example}"
+  "checks.phoneInvalid": "不是有效的电话号码。例如：{example}",
+  "receipt.taxInvoice": "税务发票",
+  "receipt.billOfSupply": "供应单",
+  "receipt.invoiceBillOfSupply": "发票兼供应单",
+  "receipt.taxableValue": "应税金额 {rate}",
+  "receipt.untaxedValue": "免税金额",
+  "receipt.customer": "顾客",
+  "tax.needsPack": "尚未启用任何税务规则，因此只按各商品填写的税率收取。请在开具第一张账单前启用印度税务规则。",
+  "tax.openTax": "打开税务设置",
+  "tax.compositionHint": "简易征税（Composition）：账单不加收税款，并按供应单打印。",
+  "tax.servicesFixed": "在印度，沙龙服务的税率为 5%，沙龙不能选择其他税率。",
+  "products.hsnSac": "HSN/SAC 编码",
+  "products.hsnHint": "选填。打印在账单上。",
+  "products.mrpHint": "印有最高零售价（MRP）的商品请选择含税价，避免顾客支付超过 MRP。"
 }

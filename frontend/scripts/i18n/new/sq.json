@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Ky fjalëkalim fillon ose mbaron me hapësirë.",
   "checks.phoneShort": "Mungojnë shifra. Shembull: {example}",
   "checks.phoneLong": "Ka shumë shifra. Shembull: {example}",
-  "checks.phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}"
+  "checks.phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}",
+  "receipt.taxInvoice": "Faturë tatimore",
+  "receipt.billOfSupply": "Faturë furnizimi",
+  "receipt.invoiceBillOfSupply": "Faturë dhe faturë furnizimi",
+  "receipt.taxableValue": "Vlera e tatueshme {rate}",
+  "receipt.untaxedValue": "Vlera pa tatim",
+  "receipt.customer": "Klienti",
+  "tax.needsPack": "Asnjë rregull tatimor nuk është aktiv, ndaj merren vetëm normat e vendosura te çdo produkt. Aktivizoni rregullat tatimore të Indisë para faturës së parë.",
+  "tax.openTax": "Hap cilësimet e tatimit",
+  "tax.compositionHint": "Skema Composition: faturave nuk u shtohet tatim dhe secila shtypet si faturë furnizimi.",
+  "tax.servicesFixed": "Në Indi shërbimet e sallonit tatohen me 5%. Salloni nuk mund të zgjedhë normë tjetër.",
+  "products.hsnSac": "Kodi HSN/SAC",
+  "products.hsnHint": "Opsional. Shtypet në faturë.",
+  "products.mrpHint": "Për mallrat me çmim maksimal të shtypur (MRP), zgjidhni çmimin me tatim të përfshirë që klienti të mos paguajë më shumë se MRP."
 }

@@ -207,5 +207,18 @@
   "checks.passwordSpace": "このパスワードは先頭または末尾にスペースがあります。",
   "checks.phoneShort": "桁数が足りません。例：{example}",
   "checks.phoneLong": "桁数が多すぎます。例：{example}",
-  "checks.phoneInvalid": "有効な電話番号ではありません。例：{example}"
+  "checks.phoneInvalid": "有効な電話番号ではありません。例：{example}",
+  "receipt.taxInvoice": "税額請求書",
+  "receipt.billOfSupply": "供給明細書",
+  "receipt.invoiceBillOfSupply": "請求書兼供給明細書",
+  "receipt.taxableValue": "課税対象額 {rate}",
+  "receipt.untaxedValue": "非課税額",
+  "receipt.customer": "お客様",
+  "tax.needsPack": "税ルールが有効になっていないため、各商品に入力した税率だけが適用されます。最初の会計の前にインドの税ルールを有効にしてください。",
+  "tax.openTax": "税の設定を開く",
+  "tax.compositionHint": "簡易課税（Composition）：会計に税は加算されず、供給明細書として印刷されます。",
+  "tax.servicesFixed": "インドではサロンのサービスの税率は5%です。サロンが別の税率を選ぶことはできません。",
+  "products.hsnSac": "HSN/SACコード",
+  "products.hsnHint": "任意。レシートに印刷されます。",
+  "products.mrpHint": "MRP（最高小売価格）が印字された商品は、お客様の支払いがMRPを超えないよう税込を選んでください。"
 }

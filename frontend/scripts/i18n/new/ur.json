@@ -207,5 +207,18 @@
   "checks.passwordSpace": "اس پاس ورڈ کے شروع یا آخر میں خالی جگہ ہے۔",
   "checks.phoneShort": "ہندسے کم ہیں۔ مثال: {example}",
   "checks.phoneLong": "ہندسے زیادہ ہیں۔ مثال: {example}",
-  "checks.phoneInvalid": "یہ فون نمبر درست نہیں ہے۔ مثال: {example}"
+  "checks.phoneInvalid": "یہ فون نمبر درست نہیں ہے۔ مثال: {example}",
+  "receipt.taxInvoice": "ٹیکس انوائس",
+  "receipt.billOfSupply": "بل آف سپلائی",
+  "receipt.invoiceBillOfSupply": "انوائس مع بل آف سپلائی",
+  "receipt.taxableValue": "قابلِ ٹیکس رقم {rate}",
+  "receipt.untaxedValue": "بغیر ٹیکس رقم",
+  "receipt.customer": "گاہک",
+  "tax.needsPack": "کوئی ٹیکس قاعدہ آن نہیں، اس لیے صرف ہر پروڈکٹ پر درج شرحیں لگتی ہیں۔ پہلے بل سے قبل بھارت کے ٹیکس قواعد آن کریں۔",
+  "tax.openTax": "ٹیکس کی ترتیبات کھولیں",
+  "tax.compositionHint": "کمپوزیشن اسکیم: بلوں میں ٹیکس شامل نہیں ہوتا اور ہر بل، بل آف سپلائی کے طور پر چھپتا ہے۔",
+  "tax.servicesFixed": "بھارت میں سیلون خدمات پر 5% ٹیکس ہے۔ سیلون کوئی اور شرح نہیں چن سکتا۔",
+  "products.hsnSac": "HSN/SAC کوڈ",
+  "products.hsnHint": "اختیاری۔ بل پر چھپتا ہے۔",
+  "products.mrpHint": "چھپی ہوئی MRP والی اشیا کے لیے ٹیکس سمیت قیمت چنیں تاکہ گاہک MRP سے زیادہ ادا نہ کرے۔"
 }

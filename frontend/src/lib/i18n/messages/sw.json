@@ -210,7 +210,13 @@
     "change": "Chenji",
     "balanceDue": "Salio linalodaiwa",
     "thanks": "Asante!",
-    "plainWarning": "Ukurasa ulichapishwa kama maandishi ya kawaida kwa sababu haukuweza kuchorwa kama picha."
+    "plainWarning": "Ukurasa ulichapishwa kama maandishi ya kawaida kwa sababu haukuweza kuchorwa kama picha.",
+    "taxInvoice": "Ankara ya Kodi",
+    "billOfSupply": "Hati ya Ugavi",
+    "invoiceBillOfSupply": "Ankara na Hati ya Ugavi",
+    "taxableValue": "Thamani inayotozwa kodi {rate}",
+    "untaxedValue": "Thamani bila kodi",
+    "customer": "Mteja"
   },
   "payment": {
     "title": "Malipo",
@@ -297,7 +303,10 @@
     "taxCategory": "Kategoria ya kodi",
     "taxAutomatic": "Kiotomatiki",
     "taxCategoryHint": "Ili kutotoza kodi, chagua kategoria isiyo na kodi.",
-    "taxRate": "Kiwango cha Kodi (%)"
+    "taxRate": "Kiwango cha Kodi (%)",
+    "hsnSac": "Msimbo wa HSN/SAC",
+    "hsnHint": "Si lazima. Huchapishwa kwenye bili.",
+    "mrpHint": "Kwa bidhaa zenye MRP iliyochapishwa, chagua bei inayojumuisha kodi ili mteja asilipe zaidi ya MRP."
   },
   "settings": {
     "title": "Mipangilio",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Hakuna kanuni za kodi zilizowashwa, kwa hivyo viwango vilivyowekwa kwa kila bidhaa pekee ndivyo vinavyotozwa. Washa kanuni za kodi za India kabla ya bili ya kwanza.",
+    "openTax": "Fungua mipangilio ya kodi",
+    "compositionHint": "Mpango wa Composition: hakuna kodi inayoongezwa kwenye bili, na kila moja huchapishwa kama hati ya ugavi.",
+    "servicesFixed": "Nchini India huduma za saluni hutozwa kodi ya 5%. Saluni haiwezi kuchagua kiwango kingine.",
     "registration": "Usajili wa kodi",
     "registered": "Saluni imesajiliwa kwa kodi",
     "taxId": "NAMBARI YA KODI",

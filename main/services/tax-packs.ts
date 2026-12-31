@@ -377,9 +377,14 @@ export function describeTaxPacks() {
   }
   const available = [...newest.values()];
   if (active && !available.includes(active)) available.unshift(active);
+  const registered = isTaxRegistered();
+  const composition = country === 'IN' && registered && getSettingValue('tax_scheme') === 'composition';
   return {
     country,
-    tax_registered: isTaxRegistered(),
+    tax_registered: registered,
+    composition,
+    /** A registered Indian store without a pack is taxed only by the rates on its products. */
+    needs_pack: country === 'IN' && registered && !composition && !active,
     active: active ? summarize(active) : null,
     available: available.map(summarize),
     supported_countries: [...new Set(BUNDLED_COUNTRY_PACKS.map((pack) => pack.country))].sort(),

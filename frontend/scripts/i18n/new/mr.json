@@ -207,5 +207,18 @@
   "checks.passwordSpace": "या पासवर्डच्या सुरुवातीला किंवा शेवटी मोकळी जागा आहे.",
   "checks.phoneShort": "अंक कमी आहेत. उदाहरण: {example}",
   "checks.phoneLong": "अंक जास्त आहेत. उदाहरण: {example}",
-  "checks.phoneInvalid": "हा फोन नंबर बरोबर नाही. उदाहरण: {example}"
+  "checks.phoneInvalid": "हा फोन नंबर बरोबर नाही. उदाहरण: {example}",
+  "receipt.taxInvoice": "कर बीजक",
+  "receipt.billOfSupply": "पुरवठा बिल",
+  "receipt.invoiceBillOfSupply": "बीजक-सह-पुरवठा बिल",
+  "receipt.taxableValue": "करपात्र मूल्य {rate}",
+  "receipt.untaxedValue": "कर नसलेले मूल्य",
+  "receipt.customer": "ग्राहक",
+  "tax.needsPack": "कोणतेही कर नियम सुरू नाहीत, त्यामुळे फक्त प्रत्येक उत्पादनावर भरलेले दर लावले जातात. पहिल्या बिलापूर्वी भारताचे कर नियम सुरू करा.",
+  "tax.openTax": "कर सेटिंग्ज उघडा",
+  "tax.compositionHint": "कंपोझिशन योजना: बिलात कर जोडला जात नाही आणि प्रत्येक पुरवठा बिल म्हणून छापले जाते.",
+  "tax.servicesFixed": "भारतात सलून सेवांवर 5% कर आहे. सलूनला त्यासाठी दुसरा दर निवडता येत नाही.",
+  "products.hsnSac": "HSN/SAC कोड",
+  "products.hsnHint": "ऐच्छिक. बिलावर छापला जातो.",
+  "products.mrpHint": "छापील MRP असलेल्या वस्तूंसाठी करासह किंमत निवडा, म्हणजे ग्राहक MRP पेक्षा जास्त देणार नाही."
 }

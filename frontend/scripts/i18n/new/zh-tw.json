@@ -207,5 +207,18 @@
   "checks.passwordSpace": "此密碼的開頭或結尾有空格。",
   "checks.phoneShort": "位數不足。例如：{example}",
   "checks.phoneLong": "位數過多。例如：{example}",
-  "checks.phoneInvalid": "不是有效的電話號碼。例如：{example}"
+  "checks.phoneInvalid": "不是有效的電話號碼。例如：{example}",
+  "receipt.taxInvoice": "稅務發票",
+  "receipt.billOfSupply": "供應單",
+  "receipt.invoiceBillOfSupply": "發票兼供應單",
+  "receipt.taxableValue": "應稅金額 {rate}",
+  "receipt.untaxedValue": "免稅金額",
+  "receipt.customer": "顧客",
+  "tax.needsPack": "尚未啟用任何稅務規則，因此僅按各商品填寫的稅率收取。請在開立第一張帳單前啟用印度稅務規則。",
+  "tax.openTax": "開啟稅務設定",
+  "tax.compositionHint": "簡易課稅（Composition）：帳單不加收稅款，並以供應單列印。",
+  "tax.servicesFixed": "在印度，沙龍服務的稅率為 5%，沙龍不能選擇其他稅率。",
+  "products.hsnSac": "HSN/SAC 代碼",
+  "products.hsnHint": "選填。列印在帳單上。",
+  "products.mrpHint": "印有最高零售價（MRP）的商品請選擇含稅價，避免顧客支付超過 MRP。"
 }

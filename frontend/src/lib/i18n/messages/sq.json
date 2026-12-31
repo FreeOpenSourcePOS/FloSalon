@@ -210,7 +210,13 @@
     "change": "Kusuri",
     "balanceDue": "Për t’u paguar",
     "thanks": "Faleminderit!",
-    "plainWarning": "Faqja u printua si tekst i thjeshtë, sepse nuk mund të vizatohej si figurë."
+    "plainWarning": "Faqja u printua si tekst i thjeshtë, sepse nuk mund të vizatohej si figurë.",
+    "taxInvoice": "Faturë tatimore",
+    "billOfSupply": "Faturë furnizimi",
+    "invoiceBillOfSupply": "Faturë dhe faturë furnizimi",
+    "taxableValue": "Vlera e tatueshme {rate}",
+    "untaxedValue": "Vlera pa tatim",
+    "customer": "Klienti"
   },
   "payment": {
     "title": "Pagesë",
@@ -297,7 +303,10 @@
     "taxCategory": "Kategoria tatimore",
     "taxAutomatic": "Automatik",
     "taxCategoryHint": "Për të mos vënë taksë, zgjidhni një kategori pa taksë.",
-    "taxRate": "Norma tatimore (%)"
+    "taxRate": "Norma tatimore (%)",
+    "hsnSac": "Kodi HSN/SAC",
+    "hsnHint": "Opsional. Shtypet në faturë.",
+    "mrpHint": "Për mallrat me çmim maksimal të shtypur (MRP), zgjidhni çmimin me tatim të përfshirë që klienti të mos paguajë më shumë se MRP."
   },
   "settings": {
     "title": "Cilësimet",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Asnjë rregull tatimor nuk është aktiv, ndaj merren vetëm normat e vendosura te çdo produkt. Aktivizoni rregullat tatimore të Indisë para faturës së parë.",
+    "openTax": "Hap cilësimet e tatimit",
+    "compositionHint": "Skema Composition: faturave nuk u shtohet tatim dhe secila shtypet si faturë furnizimi.",
+    "servicesFixed": "Në Indi shërbimet e sallonit tatohen me 5%. Salloni nuk mund të zgjedhë normë tjetër.",
     "registration": "Regjistrimi tatimor",
     "registered": "Salloni është i regjistruar për taksa",
     "taxId": "NID",

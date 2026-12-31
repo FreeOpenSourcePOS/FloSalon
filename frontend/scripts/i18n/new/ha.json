@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Wannan kalmar sirri tana farawa ko ƙarewa da sarari.",
   "checks.phoneShort": "Lambobin sun yi kaɗan. Misali: {example}",
   "checks.phoneLong": "Lambobin sun yi yawa. Misali: {example}",
-  "checks.phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}"
+  "checks.phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}",
+  "receipt.taxInvoice": "Takardar Haraji",
+  "receipt.billOfSupply": "Takardar Kaya",
+  "receipt.invoiceBillOfSupply": "Takardar Haraji da Kaya",
+  "receipt.taxableValue": "Darajar da ake haraji {rate}",
+  "receipt.untaxedValue": "Darajar da ba haraji",
+  "receipt.customer": "Abokin ciniki",
+  "tax.needsPack": "Ba a kunna dokokin haraji ba, don haka kuɗin harajin da aka saka a kowane kaya kaɗai ake caji. Kunna dokokin harajin Indiya kafin takardar farko.",
+  "tax.openTax": "Buɗe saitunan haraji",
+  "tax.compositionHint": "Tsarin Composition: ba a ƙara haraji a takardu, kuma ana buga kowace a matsayin takardar kaya.",
+  "tax.servicesFixed": "A Indiya ana harajin ayyukan salon da 5%. Salon ba zai iya zaɓar wani kaso ba.",
+  "products.hsnSac": "Lambar HSN/SAC",
+  "products.hsnHint": "Na zaɓi. Ana buga ta a takardar.",
+  "products.mrpHint": "Ga kaya masu MRP da aka buga, zaɓi farashin da ya haɗa haraji don abokin ciniki kada ya biya fiye da MRP."
 }

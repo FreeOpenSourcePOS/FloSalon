@@ -210,7 +210,13 @@
     "change": "Troco",
     "balanceDue": "Saldo devedor",
     "thanks": "Obrigado!",
-    "plainWarning": "A página foi impressa como texto simples porque não foi possível gerá-la como imagem."
+    "plainWarning": "A página foi impressa como texto simples porque não foi possível gerá-la como imagem.",
+    "taxInvoice": "Fatura com imposto",
+    "billOfSupply": "Nota de fornecimento",
+    "invoiceBillOfSupply": "Fatura e nota de fornecimento",
+    "taxableValue": "Valor tributável {rate}",
+    "untaxedValue": "Valor sem imposto",
+    "customer": "Cliente"
   },
   "payment": {
     "title": "Pagamento",
@@ -297,7 +303,10 @@
     "taxCategory": "Categoria de imposto",
     "taxAutomatic": "Automático",
     "taxCategoryHint": "Para não cobrar imposto, escolha uma categoria sem imposto.",
-    "taxRate": "Alíquota do Imposto (%)"
+    "taxRate": "Alíquota do Imposto (%)",
+    "hsnSac": "Código HSN/SAC",
+    "hsnHint": "Opcional. Impresso na conta.",
+    "mrpHint": "Para mercadorias com preço máximo impresso (MRP), escolha imposto incluído para que o cliente não pague mais que o MRP."
   },
   "settings": {
     "title": "Configurações",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Nenhuma regra fiscal está ativada, então só são cobradas as alíquotas informadas em cada produto. Ative as regras fiscais da Índia antes da primeira fatura.",
+    "openTax": "Abrir configurações de impostos",
+    "compositionHint": "Regime de composição: nenhum imposto é somado às faturas e cada uma é impressa como nota de fornecimento.",
+    "servicesFixed": "Na Índia, os serviços de salão são tributados em 5%. Um salão não pode escolher outra alíquota.",
     "registration": "Registro fiscal",
     "registered": "O salão tem registro fiscal",
     "taxId": "TAX ID",

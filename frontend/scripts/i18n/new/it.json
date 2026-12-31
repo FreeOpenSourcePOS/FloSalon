@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Questa password inizia o finisce con uno spazio.",
   "checks.phoneShort": "Mancano delle cifre. Esempio: {example}",
   "checks.phoneLong": "Ci sono troppe cifre. Esempio: {example}",
-  "checks.phoneInvalid": "Numero di telefono non valido. Esempio: {example}"
+  "checks.phoneInvalid": "Numero di telefono non valido. Esempio: {example}",
+  "receipt.taxInvoice": "Fattura fiscale",
+  "receipt.billOfSupply": "Distinta di fornitura",
+  "receipt.invoiceBillOfSupply": "Fattura e distinta di fornitura",
+  "receipt.taxableValue": "Imponibile {rate}",
+  "receipt.untaxedValue": "Valore senza imposta",
+  "receipt.customer": "Cliente",
+  "tax.needsPack": "Nessuna regola fiscale è attiva, quindi si applicano solo le aliquote inserite su ogni prodotto. Attivi le regole fiscali dell’India prima della prima fattura.",
+  "tax.openTax": "Apri le impostazioni fiscali",
+  "tax.compositionHint": "Regime forfettario (composition): alle fatture non si aggiunge imposta e ognuna è stampata come distinta di fornitura.",
+  "tax.servicesFixed": "In India i servizi di salone sono tassati al 5%. Un salone non può scegliere un’altra aliquota.",
+  "products.hsnSac": "Codice HSN/SAC",
+  "products.hsnHint": "Facoltativo. Stampato sul conto.",
+  "products.mrpHint": "Per le merci con prezzo massimo stampato (MRP), scelga il prezzo imposta inclusa, così il cliente non paga più del MRP."
 }

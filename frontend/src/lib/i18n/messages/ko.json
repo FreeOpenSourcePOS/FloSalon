@@ -210,7 +210,13 @@
     "change": "거스름돈",
     "balanceDue": "미결제 금액",
     "thanks": "감사합니다!",
-    "plainWarning": "페이지를 이미지로 그릴 수 없어 일반 텍스트로 인쇄했습니다."
+    "plainWarning": "페이지를 이미지로 그릴 수 없어 일반 텍스트로 인쇄했습니다.",
+    "taxInvoice": "세금 계산서",
+    "billOfSupply": "공급 명세서",
+    "invoiceBillOfSupply": "계산서 겸 공급 명세서",
+    "taxableValue": "과세 금액 {rate}",
+    "untaxedValue": "비과세 금액",
+    "customer": "고객"
   },
   "payment": {
     "title": "결제",
@@ -297,7 +303,10 @@
     "taxCategory": "세금 분류",
     "taxAutomatic": "자동",
     "taxCategoryHint": "과세하지 않으려면 비과세 분류를 선택하세요.",
-    "taxRate": "세율 (%)"
+    "taxRate": "세율 (%)",
+    "hsnSac": "HSN/SAC 코드",
+    "hsnHint": "선택 사항. 계산서에 인쇄됩니다.",
+    "mrpHint": "MRP(최고 소매가)가 인쇄된 상품은 고객이 MRP보다 많이 내지 않도록 세금 포함을 선택하세요."
   },
   "settings": {
     "title": "설정",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "켜진 세금 규칙이 없어 각 상품에 입력한 세율만 부과됩니다. 첫 계산서를 발행하기 전에 인도 세금 규칙을 켜세요.",
+    "openTax": "세금 설정 열기",
+    "compositionHint": "간이과세(Composition): 계산서에 세금을 더하지 않으며 공급 명세서로 인쇄합니다.",
+    "servicesFixed": "인도에서 살롱 서비스의 세율은 5%입니다. 살롱이 다른 세율을 선택할 수 없습니다.",
     "registration": "세금 등록",
     "registered": "살롱이 세금 등록되어 있음",
     "taxId": "세금 ID",

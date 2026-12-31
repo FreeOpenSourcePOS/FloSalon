@@ -52,7 +52,14 @@ export default function TaxTab() {
   return (
     <div className="space-y-5">
       {!settings && !packs && <Skeleton className="h-96 rounded-2xl" />}
-      {settings && <Registration settings={settings} label={packs?.active?.registration_label} onSaved={setSettings} />}
+      {settings && (
+        <Registration
+          settings={settings}
+          label={packs?.active?.registration_label}
+          // Registration and scheme decide what the pack list has to warn about.
+          onSaved={(next) => { setSettings(next); loadPacks().catch(() => {}); }}
+        />
+      )}
       {packs && <PackPicker packs={packs} registered={settings?.tax_registered ?? true} onChange={setPacks} reload={loadPacks} />}
       {packs && <ManualSetup packs={packs} onSaved={setPacks} />}
     </div>
@@ -91,12 +98,14 @@ function Registration({ settings, label, onSaved }: { settings: TaxSettings; lab
             <Field label={tc('stateCode')} htmlFor="tax_state">
               <Input id="tax_state" dir="ltr" inputMode="numeric" maxLength={2} value={form.state_code} onChange={(e) => setForm({ ...form, state_code: e.target.value })} />
             </Field>
-            <Field label={t('scheme')} htmlFor="tax_scheme">
-              <Select id="tax_scheme" value={form.tax_scheme} onChange={(e) => setForm({ ...form, tax_scheme: e.target.value })}>
-                <option value="regular">{t('schemeRegular')}</option>
-                <option value="composition">{t('schemeComposition')}</option>
-              </Select>
-            </Field>
+            {form.tax_registered && (
+              <Field label={t('scheme')} htmlFor="tax_scheme">
+                <Select id="tax_scheme" value={form.tax_scheme} onChange={(e) => setForm({ ...form, tax_scheme: e.target.value })}>
+                  <option value="regular">{t('schemeRegular')}</option>
+                  <option value="composition">{t('schemeComposition')}</option>
+                </Select>
+              </Field>
+            )}
           </div>
         )}
         <Button type="submit">{tc('save')}</Button>
@@ -166,7 +175,9 @@ function PackPicker({ packs, registered, onChange, reload }: {
     >
       <div className="space-y-4 p-5">
         <p className="text-sm text-muted-foreground">{t('accountantHint')}</p>
-        {!packs.active && <p className="text-sm text-muted-foreground">{t('noneActive')}</p>}
+        {packs.needs_pack && <Notice role="status"><p className="min-w-0 flex-1">{t('needsPack')}</p></Notice>}
+        {packs.composition && <Notice role="status"><p className="min-w-0 flex-1">{t('compositionHint')}</p></Notice>}
+        {!packs.active && !packs.needs_pack && <p className="text-sm text-muted-foreground">{t('noneActive')}</p>}
         {packs.active && !registered && <Notice role="status"><p className="min-w-0 flex-1">{t('notRegisteredHint')}</p></Notice>}
         {packs.available.length === 0 && <p className="text-sm text-muted-foreground">{t('noneAvailable', { country })}</p>}
         {packs.available.map((pack) => (
@@ -308,6 +319,7 @@ function ManualSetup({ packs, onSaved }: { packs: TaxPackList; onSaved: (next: T
         </summary>
         <form onSubmit={save} className="space-y-4 border-t border-border p-5">
           <p className="text-sm text-muted-foreground">{t('manualHint')}</p>
+          {packs.country === 'IN' && <p className="text-sm text-muted-foreground">{t('servicesFixed')}</p>}
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t('prices')} htmlFor="manual_inclusive">
               <Select id="manual_inclusive" value={String(inclusive)} onChange={(e) => setInclusive(e.target.value === 'true')}>

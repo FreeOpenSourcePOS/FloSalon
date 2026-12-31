@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Dit wachtwoord begint of eindigt met een spatie.",
   "checks.phoneShort": "Te weinig cijfers. Voorbeeld: {example}",
   "checks.phoneLong": "Te veel cijfers. Voorbeeld: {example}",
-  "checks.phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}"
+  "checks.phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}",
+  "receipt.taxInvoice": "Btw-factuur",
+  "receipt.billOfSupply": "Leveringsnota",
+  "receipt.invoiceBillOfSupply": "Factuur en leveringsnota",
+  "receipt.taxableValue": "Belastbare waarde {rate}",
+  "receipt.untaxedValue": "Waarde zonder belasting",
+  "receipt.customer": "Klant",
+  "tax.needsPack": "Er staan geen belastingregels aan, dus alleen de tarieven bij elk product worden berekend. Zet de Indiase belastingregels aan vóór uw eerste factuur.",
+  "tax.openTax": "Belastinginstellingen openen",
+  "tax.compositionHint": "Composition-regeling: op facturen komt geen belasting en elke factuur wordt als leveringsnota afgedrukt.",
+  "tax.servicesFixed": "In India geldt 5% op salondiensten. Een salon kan daarvoor geen ander tarief kiezen.",
+  "products.hsnSac": "HSN/SAC-code",
+  "products.hsnHint": "Optioneel. Staat op de bon.",
+  "products.mrpHint": "Kies bij artikelen met een gedrukte maximumprijs (MRP) voor inclusief belasting, zodat de klant niet meer dan de MRP betaalt."
 }

@@ -210,7 +210,13 @@
     "change": "Resto",
     "balanceDue": "Saldo dovuto",
     "thanks": "Grazie!",
-    "plainWarning": "La pagina è stata stampata come testo semplice perché non è stato possibile crearla come immagine."
+    "plainWarning": "La pagina è stata stampata come testo semplice perché non è stato possibile crearla come immagine.",
+    "taxInvoice": "Fattura fiscale",
+    "billOfSupply": "Distinta di fornitura",
+    "invoiceBillOfSupply": "Fattura e distinta di fornitura",
+    "taxableValue": "Imponibile {rate}",
+    "untaxedValue": "Valore senza imposta",
+    "customer": "Cliente"
   },
   "payment": {
     "title": "Pagamento",
@@ -297,7 +303,10 @@
     "taxCategory": "Categoria fiscale",
     "taxAutomatic": "Automatico",
     "taxCategoryHint": "Per non applicare l’imposta, scegli una categoria non tassata.",
-    "taxRate": "Aliquota imposta (%)"
+    "taxRate": "Aliquota imposta (%)",
+    "hsnSac": "Codice HSN/SAC",
+    "hsnHint": "Facoltativo. Stampato sul conto.",
+    "mrpHint": "Per le merci con prezzo massimo stampato (MRP), scelga il prezzo imposta inclusa, così il cliente non paga più del MRP."
   },
   "settings": {
     "title": "Impostazioni",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Nessuna regola fiscale è attiva, quindi si applicano solo le aliquote inserite su ogni prodotto. Attivi le regole fiscali dell’India prima della prima fattura.",
+    "openTax": "Apri le impostazioni fiscali",
+    "compositionHint": "Regime forfettario (composition): alle fatture non si aggiunge imposta e ognuna è stampata come distinta di fornitura.",
+    "servicesFixed": "In India i servizi di salone sono tassati al 5%. Un salone non può scegliere un’altra aliquota.",
     "registration": "Registrazione fiscale",
     "registered": "Il salone è registrato ai fini fiscali",
     "taxId": "PARTITA IVA",

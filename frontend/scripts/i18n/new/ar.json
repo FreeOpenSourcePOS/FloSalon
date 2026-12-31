@@ -208,5 +208,18 @@
   "checks.passwordSpace": "تبدأ كلمة المرور هذه أو تنتهي بمسافة.",
   "checks.phoneShort": "عدد الأرقام أقل من المطلوب. مثال: {example}",
   "checks.phoneLong": "عدد الأرقام أكثر من المطلوب. مثال: {example}",
-  "checks.phoneInvalid": "رقم الهاتف غير صالح. مثال: {example}"
+  "checks.phoneInvalid": "رقم الهاتف غير صالح. مثال: {example}",
+  "receipt.taxInvoice": "فاتورة ضريبية",
+  "receipt.billOfSupply": "إيصال توريد",
+  "receipt.invoiceBillOfSupply": "فاتورة وإيصال توريد",
+  "receipt.taxableValue": "القيمة الخاضعة للضريبة {rate}",
+  "receipt.untaxedValue": "قيمة بلا ضريبة",
+  "receipt.customer": "العميل",
+  "tax.needsPack": "لم تُفعَّل أي قواعد ضريبية، لذا لا تُحتسب إلا النسب المدخلة على كل منتج. فعّل قواعد الضريبة الهندية قبل أول فاتورة.",
+  "tax.openTax": "فتح إعدادات الضريبة",
+  "tax.compositionHint": "نظام التسوية (Composition): لا تُضاف ضريبة إلى الفواتير، وتُطبع كل فاتورة بوصفها إيصال توريد.",
+  "tax.servicesFixed": "في الهند تخضع خدمات الصالون لضريبة 5%، ولا يمكن للصالون اختيار نسبة أخرى لها.",
+  "products.hsnSac": "رمز HSN/SAC",
+  "products.hsnHint": "اختياري. يُطبع على الفاتورة.",
+  "products.mrpHint": "للسلع ذات السعر الأقصى المطبوع (MRP)، اختر السعر شامل الضريبة حتى لا يدفع العميل أكثر من هذا السعر."
 }

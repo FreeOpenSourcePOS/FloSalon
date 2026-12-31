@@ -207,5 +207,18 @@
   "checks.passwordSpace": "এই পাসওয়ার্ডের শুরুতে বা শেষে একটি স্পেস আছে।",
   "checks.phoneShort": "অঙ্ক কম হয়েছে। উদাহরণ: {example}",
   "checks.phoneLong": "অঙ্ক বেশি হয়েছে। উদাহরণ: {example}",
-  "checks.phoneInvalid": "ফোন নম্বরটি সঠিক নয়। উদাহরণ: {example}"
+  "checks.phoneInvalid": "ফোন নম্বরটি সঠিক নয়। উদাহরণ: {example}",
+  "receipt.taxInvoice": "ট্যাক্স ইনভয়েস",
+  "receipt.billOfSupply": "বিল অব সাপ্লাই",
+  "receipt.invoiceBillOfSupply": "ইনভয়েস-সহ-বিল অব সাপ্লাই",
+  "receipt.taxableValue": "করযোগ্য মূল্য {rate}",
+  "receipt.untaxedValue": "করবিহীন মূল্য",
+  "receipt.customer": "গ্রাহক",
+  "tax.needsPack": "কোনো কর-নিয়ম চালু নেই, তাই শুধু প্রতিটি পণ্যে দেওয়া হারই ধার্য হয়। প্রথম বিলের আগে ভারতের কর-নিয়ম চালু করুন।",
+  "tax.openTax": "কর সেটিংস খুলুন",
+  "tax.compositionHint": "কম্পোজিশন স্কিম: বিলে কোনো কর যোগ হয় না, এবং প্রতিটি বিল অব সাপ্লাই হিসেবে ছাপা হয়।",
+  "tax.servicesFixed": "ভারতে সেলুন পরিষেবায় 5% কর। সেলুন নিজে অন্য হার বেছে নিতে পারে না।",
+  "products.hsnSac": "HSN/SAC কোড",
+  "products.hsnHint": "ঐচ্ছিক। বিলে ছাপা হয়।",
+  "products.mrpHint": "ছাপা MRP থাকা পণ্যের জন্য কর-সহ মূল্য বেছে নিন, যাতে গ্রাহক MRP-র বেশি না দেন।"
 }

@@ -207,5 +207,18 @@
   "checks.passwordSpace": "이 비밀번호는 앞이나 뒤에 공백이 있습니다.",
   "checks.phoneShort": "자릿수가 부족합니다. 예: {example}",
   "checks.phoneLong": "자릿수가 너무 많습니다. 예: {example}",
-  "checks.phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}"
+  "checks.phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}",
+  "receipt.taxInvoice": "세금 계산서",
+  "receipt.billOfSupply": "공급 명세서",
+  "receipt.invoiceBillOfSupply": "계산서 겸 공급 명세서",
+  "receipt.taxableValue": "과세 금액 {rate}",
+  "receipt.untaxedValue": "비과세 금액",
+  "receipt.customer": "고객",
+  "tax.needsPack": "켜진 세금 규칙이 없어 각 상품에 입력한 세율만 부과됩니다. 첫 계산서를 발행하기 전에 인도 세금 규칙을 켜세요.",
+  "tax.openTax": "세금 설정 열기",
+  "tax.compositionHint": "간이과세(Composition): 계산서에 세금을 더하지 않으며 공급 명세서로 인쇄합니다.",
+  "tax.servicesFixed": "인도에서 살롱 서비스의 세율은 5%입니다. 살롱이 다른 세율을 선택할 수 없습니다.",
+  "products.hsnSac": "HSN/SAC 코드",
+  "products.hsnHint": "선택 사항. 계산서에 인쇄됩니다.",
+  "products.mrpHint": "MRP(최고 소매가)가 인쇄된 상품은 고객이 MRP보다 많이 내지 않도록 세금 포함을 선택하세요."
 }

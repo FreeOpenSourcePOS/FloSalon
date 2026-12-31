@@ -207,5 +207,18 @@
   "checks.passwordSpace": "Mật khẩu này bắt đầu hoặc kết thúc bằng khoảng trắng.",
   "checks.phoneShort": "Thiếu chữ số. Ví dụ: {example}",
   "checks.phoneLong": "Thừa chữ số. Ví dụ: {example}",
-  "checks.phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}"
+  "checks.phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}",
+  "receipt.taxInvoice": "Hóa đơn thuế",
+  "receipt.billOfSupply": "Phiếu cung ứng",
+  "receipt.invoiceBillOfSupply": "Hóa đơn kiêm phiếu cung ứng",
+  "receipt.taxableValue": "Giá trị chịu thuế {rate}",
+  "receipt.untaxedValue": "Giá trị không thuế",
+  "receipt.customer": "Khách hàng",
+  "tax.needsPack": "Chưa bật quy tắc thuế nào nên chỉ tính thuế suất đã nhập cho từng sản phẩm. Hãy bật quy tắc thuế Ấn Độ trước hóa đơn đầu tiên.",
+  "tax.openTax": "Mở cài đặt thuế",
+  "tax.compositionHint": "Chế độ Composition: hóa đơn không cộng thuế và được in dưới dạng phiếu cung ứng.",
+  "tax.servicesFixed": "Ở Ấn Độ, dịch vụ salon chịu thuế 5%. Salon không thể chọn thuế suất khác.",
+  "products.hsnSac": "Mã HSN/SAC",
+  "products.hsnHint": "Không bắt buộc. In trên hóa đơn.",
+  "products.mrpHint": "Với hàng có in giá bán lẻ tối đa (MRP), hãy chọn giá đã gồm thuế để khách không trả cao hơn MRP."
 }

@@ -210,7 +210,13 @@
     "change": "Para üstü",
     "balanceDue": "Kalan tutar",
     "thanks": "Teşekkür ederiz!",
-    "plainWarning": "Sayfa görüntü olarak çizilemediği için düz metin olarak yazdırıldı."
+    "plainWarning": "Sayfa görüntü olarak çizilemediği için düz metin olarak yazdırıldı.",
+    "taxInvoice": "Vergi Faturası",
+    "billOfSupply": "Teslim Belgesi",
+    "invoiceBillOfSupply": "Fatura ve Teslim Belgesi",
+    "taxableValue": "Vergiye tabi tutar {rate}",
+    "untaxedValue": "Vergisiz tutar",
+    "customer": "Müşteri"
   },
   "payment": {
     "title": "Ödeme",
@@ -297,7 +303,10 @@
     "taxCategory": "Vergi kategorisi",
     "taxAutomatic": "Otomatik",
     "taxCategoryHint": "Vergi uygulanmaması için vergisiz bir kategori seçin.",
-    "taxRate": "Vergi Oranı (%)"
+    "taxRate": "Vergi Oranı (%)",
+    "hsnSac": "HSN/SAC kodu",
+    "hsnHint": "İsteğe bağlı. Fişe yazdırılır.",
+    "mrpHint": "Üzerinde azami satış fiyatı (MRP) basılı ürünlerde vergi dahil fiyatı seçin; müşteri MRP’den fazla ödemesin."
   },
   "settings": {
     "title": "Ayarlar",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Açık bir vergi kuralı yok; yalnızca her ürüne girilen oranlar uygulanır. İlk faturadan önce Hindistan vergi kurallarını açın.",
+    "openTax": "Vergi ayarlarını aç",
+    "compositionHint": "Composition düzeni: faturalara vergi eklenmez ve her biri teslim belgesi olarak yazdırılır.",
+    "servicesFixed": "Hindistan’da salon hizmetlerinin vergisi %5’tir. Salon başka bir oran seçemez.",
     "registration": "Vergi kaydı",
     "registered": "Salon vergi mükellefi",
     "taxId": "Vergi Kimlik No / VKN",

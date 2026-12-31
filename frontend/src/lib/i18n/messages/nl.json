@@ -210,7 +210,13 @@
     "change": "Wisselgeld",
     "balanceDue": "Openstaand bedrag",
     "thanks": "Bedankt!",
-    "plainWarning": "De pagina is als platte tekst afgedrukt omdat er geen afbeelding van gemaakt kon worden."
+    "plainWarning": "De pagina is als platte tekst afgedrukt omdat er geen afbeelding van gemaakt kon worden.",
+    "taxInvoice": "Btw-factuur",
+    "billOfSupply": "Leveringsnota",
+    "invoiceBillOfSupply": "Factuur en leveringsnota",
+    "taxableValue": "Belastbare waarde {rate}",
+    "untaxedValue": "Waarde zonder belasting",
+    "customer": "Klant"
   },
   "payment": {
     "title": "Betaling",
@@ -297,7 +303,10 @@
     "taxCategory": "Belastingcategorie",
     "taxAutomatic": "Automatisch",
     "taxCategoryHint": "Kies een onbelaste categorie om iets onbelast te laten.",
-    "taxRate": "Belastingtarief (%)"
+    "taxRate": "Belastingtarief (%)",
+    "hsnSac": "HSN/SAC-code",
+    "hsnHint": "Optioneel. Staat op de bon.",
+    "mrpHint": "Kies bij artikelen met een gedrukte maximumprijs (MRP) voor inclusief belasting, zodat de klant niet meer dan de MRP betaalt."
   },
   "settings": {
     "title": "Instellingen",
@@ -400,6 +409,10 @@
     }
   },
   "tax": {
+    "needsPack": "Er staan geen belastingregels aan, dus alleen de tarieven bij elk product worden berekend. Zet de Indiase belastingregels aan vóór uw eerste factuur.",
+    "openTax": "Belastinginstellingen openen",
+    "compositionHint": "Composition-regeling: op facturen komt geen belasting en elke factuur wordt als leveringsnota afgedrukt.",
+    "servicesFixed": "In India geldt 5% op salondiensten. Een salon kan daarvoor geen ander tarief kiezen.",
     "registration": "Belastingregistratie",
     "registered": "De salon is geregistreerd voor belasting",
     "taxId": "BELASTINGNUMMER",
