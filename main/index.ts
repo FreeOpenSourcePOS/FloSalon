@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, session, shell } from 'electron';
 import * as path from 'path';
 import { Bonjour } from 'bonjour-service';
 import { initDatabase, closeDatabase } from './db';
@@ -7,12 +7,15 @@ import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
 import { connectConnector } from './services/connect/connector';
 import { supportTickets } from './services/support-tickets';
+import { registerUsbDevicePermissions } from './usb-device-permissions';
 import log from 'electron-log/main';
 import { autoUpdater } from 'electron-updater';
 
 const isMasBuild =
   process.env.MAS_BUILD === '1' ||
   (process as NodeJS.Process & { mas?: boolean }).mas === true;
+// The Mac App Store and the Microsoft Store install updates themselves.
+const isStoreBuild = isMasBuild || process.windowsStore === true;
 
 log.initialize();
 log.transports.file.level = 'info';
@@ -81,7 +84,7 @@ function setupAutoUpdater(): void {
 }
 
 function checkForUpdates(): void {
-  if (isMasBuild) { mainWindow?.webContents.send('update-status', { status: 'mas' }); return; }
+  if (isStoreBuild) { mainWindow?.webContents.send('update-status', { status: 'store' }); return; }
   if (!isDev) {
     autoUpdater.checkForUpdates().catch((err) => console.error('[Update] Check failed:', err));
   } else {
@@ -208,6 +211,8 @@ function stopMdns(): void {
 
 function createMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
+    // macOS shows the first menu under the app's name.
+    ...(process.platform === 'darwin' ? [{ role: 'appMenu' as const }] : []),
     {
       label: 'File',
       submenu: [
@@ -220,6 +225,7 @@ function createMenu(): void {
         { label: 'Exit', accelerator: 'CmdOrCtrl+Q', click: () => { isQuitting = true; app.quit(); } },
       ],
     },
+    { role: 'editMenu' },
     {
       label: 'Tickets',
       submenu: [
@@ -247,7 +253,7 @@ function createMenu(): void {
       label: 'Help',
       submenu: [
         { label: 'About FloSalon', click: () => showAbout() },
-        ...(isMasBuild ? [] : [{ label: 'Check for Updates', click: () => checkForUpdates() }]),
+        ...(isStoreBuild ? [] : [{ label: 'Check for Updates', click: () => checkForUpdates() }]),
       ],
     },
   ];
@@ -320,11 +326,18 @@ async function initialize(): Promise<void> {
     supportTickets.start();
     powerMonitor.on('resume', () => connectConnector.resume());
 
+    // The window loads from this origin. Registered once, as the window can be recreated.
+    registerUsbDevicePermissions(session.defaultSession, {
+      origin: `http://localhost:${getServerPort()}`,
+      window: () => mainWindow,
+      approvalsFile: path.join(app.getPath('userData'), 'usb-printer-approvals.json'),
+    });
+
     console.log('[FloSalon] Creating window...');
     createWindow();
     createTray();
     createMenu();
-    if (!isMasBuild) {
+    if (!isStoreBuild) {
       setupAutoUpdater();
       setTimeout(() => checkForUpdates(), 5000);
     }

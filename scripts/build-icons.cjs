@@ -1,5 +1,5 @@
 /**
- * Regenerates every app icon from assets/logo.svg: `npm run icons`.
+ * Regenerates every app icon and Microsoft Store tile from assets/logo.svg: `npm run icons`.
  * Needs macOS (iconutil) and an installed frontend, whose Next.js brings sharp.
  */
 const fs = require('node:fs');
@@ -24,6 +24,41 @@ const render = (source, size) => sharp(Buffer.from(source), { density: 288 }).re
 const icon = (size, tileScale = 1) => render(svg(scaled(tileScale, tile + scaled(size <= 32 ? 1.14 : 1, mark))), size);
 // macOS icons keep a transparent margin around the tile (824 of 1024; whole pixels at small sizes).
 const macIcon = (size) => icon(size, size <= 32 ? 0.875 : 824 / 1024);
+
+/** A Start menu tile: the mark on the tile colour, which appx.backgroundColor in package.json repeats. */
+function startTile(width, height) {
+  const colour = tile.match(/fill="(#[0-9A-Fa-f]+)"/)[1];
+  const boxWidth = (512 * width) / height;
+  const left = (512 - boxWidth) / 2;
+  const source = `<svg xmlns="http://www.w3.org/2000/svg" width="${boxWidth}" height="512" viewBox="${left} 0 ${boxWidth} 512">`
+    + `<rect x="${left}" width="${boxWidth}" height="512" fill="${colour}"/>${scaled(0.8, mark)}</svg>`;
+  return sharp(Buffer.from(source), { density: 288 }).resize(width, height);
+}
+
+/** Microsoft Store images, at the display scales Windows asks for. */
+async function appxAssets(folder) {
+  fs.mkdirSync(folder, { recursive: true });
+  const images = [
+    ['StoreLogo', 50, 50, icon],
+    ['Square44x44Logo', 44, 44, icon],
+    ['SmallTile', 71, 71, startTile],
+    ['Square150x150Logo', 150, 150, startTile],
+    ['Wide310x150Logo', 310, 150, startTile],
+    ['LargeTile', 310, 310, startTile],
+  ];
+  for (const [name, width, height, draw] of images) {
+    for (const scale of [100, 125, 150, 200, 400]) {
+      const w = Math.round((width * scale) / 100);
+      const h = Math.round((height * scale) / 100);
+      const image = draw === icon ? icon(w) : startTile(w, h);
+      await image.png().toFile(path.join(folder, `${name}${scale === 100 ? '' : `.scale-${scale}`}.png`));
+    }
+  }
+  // The taskbar and Start list show these without a plate behind them.
+  for (const size of [16, 24, 32, 48, 256]) {
+    await icon(size).png().toFile(path.join(folder, `Square44x44Logo.targetsize-${size}_altform-unplated.png`));
+  }
+}
 
 /** One 32-bit BMP icon entry; older Windows tools only accept PNG entries at 256px. */
 async function bmpEntry(size) {
@@ -90,6 +125,8 @@ async function main() {
   const template = svg(scaled(1.3, black));
   await render(template, 18).png().toFile(path.join(assets, 'trayTemplate.png'));
   await render(template, 36).png().toFile(path.join(assets, 'trayTemplate@2x.png'));
+
+  await appxAssets(path.join(root, 'build/appx'));
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'flosalon-icons-'));
   try {
