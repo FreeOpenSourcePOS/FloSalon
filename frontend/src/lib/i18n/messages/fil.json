@@ -26,7 +26,8 @@
     "minutes": "{count} minuto",
     "service": "Serbisyo",
     "retail": "Produktong pangbenta",
-    "clear": "I-clear"
+    "clear": "I-clear",
+    "notLive": "Hindi live"
   },
   "nav": {
     "pos": "POS",

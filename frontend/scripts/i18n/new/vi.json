@@ -97,6 +97,7 @@
   "receipt.thanks": "Cảm ơn quý khách!",
   "receipt.plainWarning": "Trang được in dưới dạng văn bản thuần vì không thể vẽ thành hình ảnh.",
   "common.loadFailed": "Không thể tải dữ liệu. Hãy thử lại.",
+  "common.notLive": "Không trực tiếp",
   "common.countryCode": "Mã quốc gia",
   "common.stateCode": "Mã bang",
   "common.service": "Dịch vụ",

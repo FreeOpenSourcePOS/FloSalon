@@ -26,7 +26,8 @@
     "minutes": "{count} นาที",
     "service": "บริการ",
     "retail": "สินค้าขายปลีก",
-    "clear": "ล้าง"
+    "clear": "ล้าง",
+    "notLive": "ไม่ได้อัปเดตสด"
   },
   "nav": {
     "pos": "POS",

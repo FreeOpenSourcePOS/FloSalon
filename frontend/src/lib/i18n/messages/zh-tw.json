@@ -26,7 +26,8 @@
     "minutes": "{count} 分鐘",
     "service": "服務",
     "retail": "零售商品",
-    "clear": "清除"
+    "clear": "清除",
+    "notLive": "非即時"
   },
   "nav": {
     "pos": "POS",

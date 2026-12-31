@@ -26,7 +26,8 @@
     "minutes": "{count}분",
     "service": "시술",
     "retail": "판매 상품",
-    "clear": "지우기"
+    "clear": "지우기",
+    "notLive": "실시간 아님"
   },
   "nav": {
     "pos": "POS",

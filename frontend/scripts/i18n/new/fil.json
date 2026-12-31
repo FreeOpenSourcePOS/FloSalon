@@ -97,6 +97,7 @@
   "receipt.thanks": "Salamat!",
   "receipt.plainWarning": "Inilimbag ang pahina bilang simpleng teksto dahil hindi ito maiguhit bilang larawan.",
   "common.loadFailed": "Hindi ma-load ang data. Subukan muli.",
+  "common.notLive": "Hindi live",
   "common.countryCode": "Code ng bansa",
   "common.stateCode": "Code ng estado",
   "common.service": "Serbisyo",

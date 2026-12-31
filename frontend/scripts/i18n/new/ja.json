@@ -97,6 +97,7 @@
   "receipt.thanks": "ありがとうございます！",
   "receipt.plainWarning": "ページを画像として描画できなかったため、プレーンテキストで印刷しました。",
   "common.loadFailed": "データを読み込めませんでした。もう一度お試しください。",
+  "common.notLive": "ライブ更新停止中",
   "common.countryCode": "国番号",
   "common.stateCode": "州コード",
   "common.service": "施術",

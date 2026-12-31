@@ -97,6 +97,7 @@
   "receipt.thanks": "شكرًا لك!",
   "receipt.plainWarning": "طُبعت الصفحة كنص عادي لتعذّر رسمها كصورة.",
   "common.loadFailed": "تعذّر تحميل البيانات. حاول مرة أخرى.",
+  "common.notLive": "التحديث المباشر متوقف",
   "common.countryCode": "رمز الدولة",
   "common.stateCode": "رمز الولاية",
   "common.service": "خدمة",

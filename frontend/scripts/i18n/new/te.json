@@ -97,6 +97,7 @@
   "receipt.thanks": "ధన్యవాదాలు!",
   "receipt.plainWarning": "పేజీని చిత్రంగా గీయలేకపోయినందున సాదా వచనంగా ముద్రించబడింది.",
   "common.loadFailed": "డేటాను లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+  "common.notLive": "లైవ్‌లో లేదు",
   "common.countryCode": "దేశ కోడ్",
   "common.stateCode": "రాష్ట్ర కోడ్",
   "common.service": "సేవ",

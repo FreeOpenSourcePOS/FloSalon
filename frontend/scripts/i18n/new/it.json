@@ -97,6 +97,7 @@
   "receipt.thanks": "Grazie!",
   "receipt.plainWarning": "La pagina è stata stampata come testo semplice perché non è stato possibile crearla come immagine.",
   "common.loadFailed": "Impossibile caricare i dati. Riprova.",
+  "common.notLive": "Non in tempo reale",
   "common.countryCode": "Prefisso internazionale",
   "common.stateCode": "Codice dello stato",
   "common.service": "Servizio",

@@ -26,7 +26,8 @@
     "minutes": "{count} menit",
     "service": "Layanan",
     "retail": "Produk eceran",
-    "clear": "Hapus"
+    "clear": "Hapus",
+    "notLive": "Tidak langsung"
   },
   "nav": {
     "pos": "POS",

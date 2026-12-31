@@ -26,7 +26,8 @@
     "minutes": "{count} хв",
     "service": "Послуга",
     "retail": "Товар",
-    "clear": "Очистити"
+    "clear": "Очистити",
+    "notLive": "Немає оновлення наживо"
   },
   "nav": {
     "pos": "POS",

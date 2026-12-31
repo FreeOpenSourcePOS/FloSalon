@@ -26,7 +26,8 @@
     "minutes": "{count} মিনিট",
     "service": "সেবা",
     "retail": "বিক্রয় পণ্য",
-    "clear": "মুছুন"
+    "clear": "মুছুন",
+    "notLive": "লাইভ নয়"
   },
   "nav": {
     "pos": "POS",

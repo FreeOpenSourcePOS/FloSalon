@@ -26,7 +26,8 @@
     "minutes": "{count} dk.",
     "service": "Hizmet",
     "retail": "Perakende ürün",
-    "clear": "Temizle"
+    "clear": "Temizle",
+    "notLive": "Canlı değil"
   },
   "nav": {
     "pos": "Satış Noktası",

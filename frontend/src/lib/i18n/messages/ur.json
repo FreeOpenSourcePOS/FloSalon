@@ -26,7 +26,8 @@
     "minutes": "{count} منٹ",
     "service": "خدمت",
     "retail": "فروخت کی چیز",
-    "clear": "صاف کریں"
+    "clear": "صاف کریں",
+    "notLive": "لائیو نہیں"
   },
   "nav": {
     "pos": "POS",

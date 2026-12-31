@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
+import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import type { Order } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { LiveNote } from '@/components/ui/live-note';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
 
@@ -47,7 +49,7 @@ function Orders() {
   const [busy, setBusy] = useState(false);
   const selected = orders?.find((order) => order.id === selectedId) ?? null;
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (quiet = false) => {
     try {
       const { data } = await api.get('/orders', { params: { per_page: 100 } });
       const list: Order[] = data.orders;
@@ -58,13 +60,15 @@ function Orders() {
       setOrders(list);
     } catch (err) {
       setOrders((current) => current ?? []);
-      toast.error(apiError(err, tc('loadFailed')));
+      if (!quiet) toast.error(apiError(err, tc('loadFailed')));
     }
   }, [apiError, tc, linkedId]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  const live = useLive(['tickets'], () => void load(true));
 
   function open(order: Order | null) {
     setSelectedId(order?.id ?? null);
@@ -117,7 +121,9 @@ function Orders() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
-      <PageHeader title={t('title')} />
+      <PageHeader title={t('title')}>
+        <LiveNote live={live} />
+      </PageHeader>
 
       <DataTable
         loading={!orders}

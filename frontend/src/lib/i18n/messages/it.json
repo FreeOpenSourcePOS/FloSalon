@@ -26,7 +26,8 @@
     "minutes": "{count} min.",
     "service": "Servizio",
     "retail": "Prodotto in vendita",
-    "clear": "Cancella"
+    "clear": "Cancella",
+    "notLive": "Non in tempo reale"
   },
   "nav": {
     "pos": "POS",

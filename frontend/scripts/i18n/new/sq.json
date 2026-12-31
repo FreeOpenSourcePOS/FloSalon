@@ -97,6 +97,7 @@
   "receipt.thanks": "Faleminderit!",
   "receipt.plainWarning": "Faqja u printua si tekst i thjeshtë, sepse nuk mund të vizatohej si figurë.",
   "common.loadFailed": "Të dhënat nuk u ngarkuan. Provoni përsëri.",
+  "common.notLive": "Jo drejtpërdrejt",
   "common.countryCode": "Kodi i shtetit",
   "common.stateCode": "Kodi i njësisë federale",
   "common.service": "Shërbim",

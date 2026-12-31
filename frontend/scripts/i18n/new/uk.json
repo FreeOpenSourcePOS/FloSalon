@@ -97,6 +97,7 @@
   "receipt.thanks": "Дякуємо!",
   "receipt.plainWarning": "Сторінку надруковано простим текстом, бо її не вдалося намалювати як зображення.",
   "common.loadFailed": "Не вдалося завантажити дані. Спробуйте ще раз.",
+  "common.notLive": "Немає оновлення наживо",
   "common.countryCode": "Код країни",
   "common.stateCode": "Код штату",
   "common.service": "Послуга",

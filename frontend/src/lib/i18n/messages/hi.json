@@ -26,7 +26,8 @@
     "minutes": "{count} मिनट",
     "service": "सेवा",
     "retail": "बिक्री उत्पाद",
-    "clear": "साफ़ करें"
+    "clear": "साफ़ करें",
+    "notLive": "लाइव नहीं"
   },
   "nav": {
     "pos": "POS",

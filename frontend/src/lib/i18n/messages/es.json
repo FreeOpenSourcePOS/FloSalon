@@ -26,7 +26,8 @@
     "minutes": "{count} min.",
     "service": "Servicio",
     "retail": "Producto de venta",
-    "clear": "Borrar"
+    "clear": "Borrar",
+    "notLive": "Sin actualización en directo"
   },
   "nav": {
     "pos": "Punto de Venta",

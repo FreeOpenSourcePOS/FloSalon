@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
+import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import type { Appointment, Product, StaffMember } from '@/lib/types';
 import { useAuthStore, useCan } from '@/store/auth';
@@ -19,6 +20,7 @@ import { Card } from '@/components/ui/card';
 import { DateInput } from '@/components/ui/date-input';
 import { EmptyState } from '@/components/ui/empty-state';
 import { IconButton } from '@/components/ui/icon-button';
+import { LiveNote } from '@/components/ui/live-note';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -49,15 +51,18 @@ export default function AppointmentsPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [form, setForm] = useState<{ editing: Appointment | null; slot: Slot } | null>(null);
   const latest = useRef(0);
+  /** The date last asked for, which a live update fetches again. */
+  const asked = useRef<string | undefined>(undefined);
 
   /** Without a date the API answers with the store's current business day. */
-  const load = useCallback(async (date?: string) => {
+  const load = useCallback(async (date?: string, quiet = false) => {
     const id = ++latest.current;
+    asked.current = date;
     try {
       const { data } = await api.get('/appointments', { params: { start_date: date } });
       if (id === latest.current) setDay(data);
     } catch (err) {
-      if (id === latest.current) toast.error(apiError(err, tc('loadFailed')));
+      if (id === latest.current && !quiet) toast.error(apiError(err, tc('loadFailed')));
     }
   }, [apiError, tc]);
 
@@ -65,16 +70,26 @@ export default function AppointmentsPage() {
     void load();
   }, [load]);
 
-  useEffect(() => {
+  const loadChoices = useCallback(async (quiet = false) => {
     if (!canManage) return;
-    Promise.all([
-      api.get('/staff', { params: { active: 'true' } }),
-      api.get('/products', { params: { active: 'true', kind: 'service' } }),
-    ]).then(([staffRes, productsRes]) => {
+    try {
+      const [staffRes, productsRes] = await Promise.all([
+        api.get('/staff', { params: { active: 'true' } }),
+        api.get('/products', { params: { active: 'true', kind: 'service' } }),
+      ]);
       setStaff(staffRes.data.staff);
       setProducts(productsRes.data.products);
-    }).catch((err) => toast.error(apiError(err, tc('loadFailed'))));
+    } catch (err) {
+      if (!quiet) toast.error(apiError(err, tc('loadFailed')));
+    }
   }, [canManage, apiError, tc]);
+
+  useEffect(() => {
+    void loadChoices();
+  }, [loadChoices]);
+
+  const live = useLive(['visits', 'schedule'], () => void load(asked.current, true));
+  useLive(['staff'], () => void loadChoices(true));
 
   const appointments = day?.appointments ?? [];
   const opened = appointments.find((appointment) => appointment.id === openId) ?? null;
@@ -101,6 +116,7 @@ export default function AppointmentsPage() {
   return (
     <div className="mx-auto max-w-[100rem] space-y-5 lg:flex lg:h-full lg:flex-col lg:gap-5 lg:space-y-0">
       <PageHeader title={t('title')} note={day ? <bdi>{fullDate(day.start_date)}</bdi> : ''}>
+        <LiveNote live={live} />
         {day && (
           <div className="flex flex-wrap items-center gap-2">
             <IconButton icon={ChevronLeft} label={t('previousDay')} variant="outline" size="icon" className="[&_svg]:rtl:-scale-x-100" onClick={() => load(shiftDate(day.start_date, -1))} />

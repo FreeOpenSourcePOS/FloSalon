@@ -26,7 +26,8 @@
     "minutes": "{count} Min.",
     "service": "Dienstleistung",
     "retail": "Verkaufsprodukt",
-    "clear": "Leeren"
+    "clear": "Leeren",
+    "notLive": "Nicht live"
   },
   "nav": {
     "pos": "Kasse",

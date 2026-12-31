@@ -97,6 +97,7 @@
   "receipt.thanks": "Matur nuwun!",
   "receipt.plainWarning": "Kaca dicithak minangka teks biasa amarga ora bisa digambar minangka gambar.",
   "common.loadFailed": "Data ora bisa dimuat. Coba maneh.",
+  "common.notLive": "Ora langsung",
   "common.countryCode": "Kode negara",
   "common.stateCode": "Kode negara bagian",
   "common.service": "Layanan",

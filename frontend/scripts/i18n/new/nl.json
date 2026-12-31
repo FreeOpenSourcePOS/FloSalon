@@ -97,6 +97,7 @@
   "receipt.thanks": "Bedankt!",
   "receipt.plainWarning": "De pagina is als platte tekst afgedrukt omdat er geen afbeelding van gemaakt kon worden.",
   "common.loadFailed": "De gegevens konden niet worden geladen. Probeer het opnieuw.",
+  "common.notLive": "Niet live",
   "common.countryCode": "Landcode",
   "common.stateCode": "Staatscode",
   "common.service": "Behandeling",

@@ -26,7 +26,8 @@
     "minutes": "{count} phút",
     "service": "Dịch vụ",
     "retail": "Sản phẩm bán lẻ",
-    "clear": "Xóa"
+    "clear": "Xóa",
+    "notLive": "Không trực tiếp"
   },
   "nav": {
     "pos": "POS",

@@ -97,6 +97,7 @@
   "receipt.thanks": "شکریہ!",
   "receipt.plainWarning": "صفحہ تصویر کے طور پر نہیں بن سکا، اس لیے سادہ متن میں پرنٹ کیا گیا۔",
   "common.loadFailed": "ڈیٹا لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "common.notLive": "لائیو نہیں",
   "common.countryCode": "ملک کا کوڈ",
   "common.stateCode": "ریاست کا کوڈ",
   "common.service": "خدمت",

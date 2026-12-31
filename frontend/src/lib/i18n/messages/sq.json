@@ -26,7 +26,8 @@
     "minutes": "{count} min.",
     "service": "Shërbim",
     "retail": "Produkt për shitje",
-    "clear": "Pastro"
+    "clear": "Pastro",
+    "notLive": "Jo drejtpërdrejt"
   },
   "nav": {
     "pos": "POS",

@@ -97,6 +97,7 @@
   "receipt.thanks": "Teşekkür ederiz!",
   "receipt.plainWarning": "Sayfa görüntü olarak çizilemediği için düz metin olarak yazdırıldı.",
   "common.loadFailed": "Veriler yüklenemedi. Tekrar deneyin.",
+  "common.notLive": "Canlı değil",
   "common.countryCode": "Ülke kodu",
   "common.stateCode": "Eyalet kodu",
   "common.service": "Hizmet",
