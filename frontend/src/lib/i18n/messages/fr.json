@@ -73,6 +73,19 @@
     "timeSkipped": "Cette heure n’existe pas ce jour-là à cause du changement d’heure.",
     "alreadyCheckedOut": "Ce rendez-vous a déjà un ticket."
   },
+  "checks": {
+    "required": "Remplissez ce champ.",
+    "email": "Saisissez une adresse e-mail complète, comme name@example.com.",
+    "tooShort": "Utilisez au moins {min} caractères.",
+    "min": "Doit être supérieur ou égal à {min}.",
+    "max": "Doit être inférieur ou égal à {max}.",
+    "number": "Vérifiez ce nombre.",
+    "spacesRemoved": "Espaces superflus supprimés.",
+    "passwordSpace": "Ce mot de passe commence ou se termine par une espace.",
+    "phoneShort": "Il manque des chiffres. Exemple : {example}",
+    "phoneLong": "Il y a trop de chiffres. Exemple : {example}",
+    "phoneInvalid": "Numéro de téléphone non valide. Exemple : {example}"
+  },
   "auth": {
     "signInTitle": "Connectez-vous pour gérer votre établissement",
     "emailOrPhone": "E-mail ou numéro de téléphone",

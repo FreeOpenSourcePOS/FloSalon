@@ -197,5 +197,16 @@
   "appointments.status.no_show": "لم يحضر",
   "errors.slotTaken": "لدى هذا الشخص موعد آخر في هذا الوقت.",
   "errors.timeSkipped": "هذا الوقت غير موجود في هذا اليوم بسبب تغيير الساعة.",
-  "errors.alreadyCheckedOut": "تم إنشاء تذكرة لهذا الموعد بالفعل."
+  "errors.alreadyCheckedOut": "تم إنشاء تذكرة لهذا الموعد بالفعل.",
+  "checks.required": "يرجى ملء هذا الحقل.",
+  "checks.email": "أدخل بريدًا إلكترونيًا كاملًا، مثل name@example.com.",
+  "checks.tooShort": "استخدم {min} أحرف على الأقل.",
+  "checks.min": "يجب أن تكون القيمة {min} أو أكثر.",
+  "checks.max": "يجب أن تكون القيمة {max} أو أقل.",
+  "checks.number": "تحقق من هذا الرقم.",
+  "checks.spacesRemoved": "تمت إزالة المسافات الزائدة.",
+  "checks.passwordSpace": "تبدأ كلمة المرور هذه أو تنتهي بمسافة.",
+  "checks.phoneShort": "عدد الأرقام أقل من المطلوب. مثال: {example}",
+  "checks.phoneLong": "عدد الأرقام أكثر من المطلوب. مثال: {example}",
+  "checks.phoneInvalid": "رقم الهاتف غير صالح. مثال: {example}"
 }

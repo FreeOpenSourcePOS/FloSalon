@@ -73,6 +73,19 @@
     "timeSkipped": "時計の切り替えのため、この日にその時刻はありません。",
     "alreadyCheckedOut": "この予約はすでに伝票になっています。"
   },
+  "checks": {
+    "required": "入力してください。",
+    "email": "name@example.com のように、メールアドレスをすべて入力してください。",
+    "tooShort": "{min}文字以上にしてください。",
+    "min": "{min}以上にしてください。",
+    "max": "{max}以下にしてください。",
+    "number": "この数値を確認してください。",
+    "spacesRemoved": "余分なスペースを削除しました。",
+    "passwordSpace": "このパスワードは先頭または末尾にスペースがあります。",
+    "phoneShort": "桁数が足りません。例：{example}",
+    "phoneLong": "桁数が多すぎます。例：{example}",
+    "phoneInvalid": "有効な電話番号ではありません。例：{example}"
+  },
   "auth": {
     "signInTitle": "ログインして店舗を管理",
     "emailOrPhone": "メールアドレスまたは電話番号",

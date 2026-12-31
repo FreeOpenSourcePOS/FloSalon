@@ -196,5 +196,16 @@
   "appointments.status.no_show": "আসেননি",
   "errors.slotTaken": "ওই সময়ে এই ব্যক্তির আরেকটি অ্যাপয়েন্টমেন্ট আছে।",
   "errors.timeSkipped": "ঘড়ির সময় বদলের কারণে এই দিনে ওই সময়টি নেই।",
-  "errors.alreadyCheckedOut": "এই অ্যাপয়েন্টমেন্টের টিকিট আগেই তৈরি হয়েছে।"
+  "errors.alreadyCheckedOut": "এই অ্যাপয়েন্টমেন্টের টিকিট আগেই তৈরি হয়েছে।",
+  "checks.required": "এটি পূরণ করুন।",
+  "checks.email": "সম্পূর্ণ ইমেল ঠিকানা লিখুন, যেমন name@example.com।",
+  "checks.tooShort": "কমপক্ষে {min}টি অক্ষর ব্যবহার করুন।",
+  "checks.min": "{min} বা তার বেশি হতে হবে।",
+  "checks.max": "{max} বা তার কম হতে হবে।",
+  "checks.number": "এই সংখ্যাটি যাচাই করুন।",
+  "checks.spacesRemoved": "অতিরিক্ত স্পেস সরানো হয়েছে।",
+  "checks.passwordSpace": "এই পাসওয়ার্ডের শুরুতে বা শেষে একটি স্পেস আছে।",
+  "checks.phoneShort": "অঙ্ক কম হয়েছে। উদাহরণ: {example}",
+  "checks.phoneLong": "অঙ্ক বেশি হয়েছে। উদাহরণ: {example}",
+  "checks.phoneInvalid": "ফোন নম্বরটি সঠিক নয়। উদাহরণ: {example}"
 }

@@ -196,5 +196,16 @@
   "appointments.status.no_show": "노쇼",
   "errors.slotTaken": "이 직원은 그 시간에 이미 예약이 있습니다.",
   "errors.timeSkipped": "시계가 변경되어 이 날에는 그 시간이 없습니다.",
-  "errors.alreadyCheckedOut": "이 예약은 이미 티켓으로 만들어졌습니다."
+  "errors.alreadyCheckedOut": "이 예약은 이미 티켓으로 만들어졌습니다.",
+  "checks.required": "입력해 주세요.",
+  "checks.email": "name@example.com처럼 전체 이메일 주소를 입력해 주세요.",
+  "checks.tooShort": "{min}자 이상 입력해 주세요.",
+  "checks.min": "{min} 이상이어야 합니다.",
+  "checks.max": "{max} 이하여야 합니다.",
+  "checks.number": "이 숫자를 확인해 주세요.",
+  "checks.spacesRemoved": "불필요한 공백을 지웠습니다.",
+  "checks.passwordSpace": "이 비밀번호는 앞이나 뒤에 공백이 있습니다.",
+  "checks.phoneShort": "자릿수가 부족합니다. 예: {example}",
+  "checks.phoneLong": "자릿수가 너무 많습니다. 예: {example}",
+  "checks.phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}"
 }

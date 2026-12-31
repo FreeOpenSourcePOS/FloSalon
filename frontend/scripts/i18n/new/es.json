@@ -196,5 +196,16 @@
   "appointments.status.no_show": "No asistió",
   "errors.slotTaken": "Esta persona ya tiene una cita a esa hora.",
   "errors.timeSkipped": "Esa hora no existe este día por el cambio de hora.",
-  "errors.alreadyCheckedOut": "Esta cita ya tiene un ticket."
+  "errors.alreadyCheckedOut": "Esta cita ya tiene un ticket.",
+  "checks.required": "Completa este campo.",
+  "checks.email": "Introduce un correo completo, como name@example.com.",
+  "checks.tooShort": "Usa al menos {min} caracteres.",
+  "checks.min": "Debe ser {min} o más.",
+  "checks.max": "Debe ser {max} o menos.",
+  "checks.number": "Revisa este número.",
+  "checks.spacesRemoved": "Se quitaron los espacios de más.",
+  "checks.passwordSpace": "Esta contraseña empieza o termina con un espacio.",
+  "checks.phoneShort": "Faltan dígitos. Ejemplo: {example}",
+  "checks.phoneLong": "Sobran dígitos. Ejemplo: {example}",
+  "checks.phoneInvalid": "No es un número de teléfono válido. Ejemplo: {example}"
 }

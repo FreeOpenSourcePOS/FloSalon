@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Tidak datang",
   "errors.slotTaken": "Orang ini sudah punya janji temu pada waktu itu.",
   "errors.timeSkipped": "Waktu itu tidak ada pada hari ini karena perubahan jam.",
-  "errors.alreadyCheckedOut": "Janji temu ini sudah dibuatkan tiket."
+  "errors.alreadyCheckedOut": "Janji temu ini sudah dibuatkan tiket.",
+  "checks.required": "Isi bagian ini.",
+  "checks.email": "Masukkan alamat email lengkap, seperti name@example.com.",
+  "checks.tooShort": "Gunakan minimal {min} karakter.",
+  "checks.min": "Harus {min} atau lebih.",
+  "checks.max": "Harus {max} atau kurang.",
+  "checks.number": "Periksa angka ini.",
+  "checks.spacesRemoved": "Spasi berlebih dihapus.",
+  "checks.passwordSpace": "Kata sandi ini diawali atau diakhiri spasi.",
+  "checks.phoneShort": "Digit kurang. Contoh: {example}",
+  "checks.phoneLong": "Digit terlalu banyak. Contoh: {example}",
+  "checks.phoneInvalid": "Nomor telepon tidak valid. Contoh: {example}"
 }

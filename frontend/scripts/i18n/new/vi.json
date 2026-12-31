@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Không đến",
   "errors.slotTaken": "Người này đã có lịch hẹn vào giờ đó.",
   "errors.timeSkipped": "Giờ đó không tồn tại trong ngày này do đổi giờ.",
-  "errors.alreadyCheckedOut": "Lịch hẹn này đã được lập phiếu."
+  "errors.alreadyCheckedOut": "Lịch hẹn này đã được lập phiếu.",
+  "checks.required": "Hãy điền vào ô này.",
+  "checks.email": "Nhập địa chỉ email đầy đủ, ví dụ name@example.com.",
+  "checks.tooShort": "Dùng ít nhất {min} ký tự.",
+  "checks.min": "Phải từ {min} trở lên.",
+  "checks.max": "Phải từ {max} trở xuống.",
+  "checks.number": "Hãy kiểm tra số này.",
+  "checks.spacesRemoved": "Đã xóa khoảng trắng thừa.",
+  "checks.passwordSpace": "Mật khẩu này bắt đầu hoặc kết thúc bằng khoảng trắng.",
+  "checks.phoneShort": "Thiếu chữ số. Ví dụ: {example}",
+  "checks.phoneLong": "Thừa chữ số. Ví dụ: {example}",
+  "checks.phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}"
 }

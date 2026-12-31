@@ -73,6 +73,19 @@
     "timeSkipped": "Giờ đó không tồn tại trong ngày này do đổi giờ.",
     "alreadyCheckedOut": "Lịch hẹn này đã được lập phiếu."
   },
+  "checks": {
+    "required": "Hãy điền vào ô này.",
+    "email": "Nhập địa chỉ email đầy đủ, ví dụ name@example.com.",
+    "tooShort": "Dùng ít nhất {min} ký tự.",
+    "min": "Phải từ {min} trở lên.",
+    "max": "Phải từ {max} trở xuống.",
+    "number": "Hãy kiểm tra số này.",
+    "spacesRemoved": "Đã xóa khoảng trắng thừa.",
+    "passwordSpace": "Mật khẩu này bắt đầu hoặc kết thúc bằng khoảng trắng.",
+    "phoneShort": "Thiếu chữ số. Ví dụ: {example}",
+    "phoneLong": "Thừa chữ số. Ví dụ: {example}",
+    "phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}"
+  },
   "auth": {
     "signInTitle": "Đăng nhập để quản lý cửa hàng",
     "emailOrPhone": "Email hoặc số điện thoại",

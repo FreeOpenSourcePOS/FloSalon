@@ -201,5 +201,16 @@
   "appointments.status.no_show": "Не прийшов",
   "errors.slotTaken": "Цей працівник уже має запис на цей час.",
   "errors.timeSkipped": "Цього часу цього дня немає через переведення годинника.",
-  "errors.alreadyCheckedOut": "За цим записом уже створено талон."
+  "errors.alreadyCheckedOut": "За цим записом уже створено талон.",
+  "checks.required": "Заповніть це поле.",
+  "checks.email": "Введіть повну адресу ел. пошти, наприклад name@example.com.",
+  "checks.tooShort": "Мінімальна кількість символів: {min}.",
+  "checks.min": "Має бути не менше {min}.",
+  "checks.max": "Має бути не більше {max}.",
+  "checks.number": "Перевірте це число.",
+  "checks.spacesRemoved": "Зайві пробіли видалено.",
+  "checks.passwordSpace": "Цей пароль починається або закінчується пробілом.",
+  "checks.phoneShort": "Бракує цифр. Приклад: {example}",
+  "checks.phoneLong": "Забагато цифр. Приклад: {example}",
+  "checks.phoneInvalid": "Недійсний номер телефону. Приклад: {example}"
 }

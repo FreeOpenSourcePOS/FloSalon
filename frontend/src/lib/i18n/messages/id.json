@@ -73,6 +73,19 @@
     "timeSkipped": "Waktu itu tidak ada pada hari ini karena perubahan jam.",
     "alreadyCheckedOut": "Janji temu ini sudah dibuatkan tiket."
   },
+  "checks": {
+    "required": "Isi bagian ini.",
+    "email": "Masukkan alamat email lengkap, seperti name@example.com.",
+    "tooShort": "Gunakan minimal {min} karakter.",
+    "min": "Harus {min} atau lebih.",
+    "max": "Harus {max} atau kurang.",
+    "number": "Periksa angka ini.",
+    "spacesRemoved": "Spasi berlebih dihapus.",
+    "passwordSpace": "Kata sandi ini diawali atau diakhiri spasi.",
+    "phoneShort": "Digit kurang. Contoh: {example}",
+    "phoneLong": "Digit terlalu banyak. Contoh: {example}",
+    "phoneInvalid": "Nomor telepon tidak valid. Contoh: {example}"
+  },
   "auth": {
     "signInTitle": "Masuk untuk mengelola bisnis Anda",
     "emailOrPhone": "Email atau nomor telepon",

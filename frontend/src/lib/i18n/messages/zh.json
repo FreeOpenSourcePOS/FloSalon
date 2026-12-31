@@ -73,6 +73,19 @@
     "timeSkipped": "因时钟调整，这一天没有这个时间。",
     "alreadyCheckedOut": "此预约已开小票。"
   },
+  "checks": {
+    "required": "请填写此项。",
+    "email": "请输入完整的邮箱地址，例如 name@example.com。",
+    "tooShort": "请至少使用 {min} 个字符。",
+    "min": "必须大于或等于 {min}。",
+    "max": "必须小于或等于 {max}。",
+    "number": "请检查这个数字。",
+    "spacesRemoved": "已删除多余的空格。",
+    "passwordSpace": "此密码的开头或结尾有空格。",
+    "phoneShort": "位数不足。例如：{example}",
+    "phoneLong": "位数过多。例如：{example}",
+    "phoneInvalid": "不是有效的电话号码。例如：{example}"
+  },
   "auth": {
     "signInTitle": "登录以管理您的商家",
     "emailOrPhone": "邮箱或电话号码",

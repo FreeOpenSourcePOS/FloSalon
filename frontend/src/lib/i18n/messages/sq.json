@@ -73,6 +73,19 @@
     "timeSkipped": "Ajo orë nuk ekziston në këtë ditë për shkak të ndryshimit të orës.",
     "alreadyCheckedOut": "Për këtë takim është krijuar tashmë një biletë."
   },
+  "checks": {
+    "required": "Plotësojeni këtë.",
+    "email": "Shkruani një adresë të plotë emaili, si name@example.com.",
+    "tooShort": "Përdorni të paktën {min} karaktere.",
+    "min": "Duhet të jetë {min} ose më shumë.",
+    "max": "Duhet të jetë {max} ose më pak.",
+    "number": "Kontrolloni këtë numër.",
+    "spacesRemoved": "Hapësirat e tepërta u hoqën.",
+    "passwordSpace": "Ky fjalëkalim fillon ose mbaron me hapësirë.",
+    "phoneShort": "Mungojnë shifra. Shembull: {example}",
+    "phoneLong": "Ka shumë shifra. Shembull: {example}",
+    "phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}"
+  },
   "auth": {
     "signInTitle": "Hyni për të menaxhuar biznesin tuaj",
     "emailOrPhone": "Email ose numër telefoni",

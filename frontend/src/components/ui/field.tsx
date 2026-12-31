@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { WithNote } from '@/components/ui/field-check';
 import { Label } from '@/components/ui/label';
 
-/** Label, control and hint. `htmlFor` must match the control's id. */
+/** Label, control and hint. What is wrong with the control shows in place of the hint. `htmlFor` must match the control's id. */
 export function Field({ label, htmlFor, hint, className, children }: {
   label: string; htmlFor?: string; hint?: ReactNode; className?: string; children: ReactNode;
 }) {
   return (
     <div className={cn('min-w-0', className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
-      {children}
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      <WithNote id={htmlFor} hint={hint}>{children}</WithNote>
     </div>
   );
 }

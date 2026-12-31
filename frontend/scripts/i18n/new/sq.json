@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Nuk erdhi",
   "errors.slotTaken": "Ky person ka tashmë një takim në atë orë.",
   "errors.timeSkipped": "Ajo orë nuk ekziston në këtë ditë për shkak të ndryshimit të orës.",
-  "errors.alreadyCheckedOut": "Për këtë takim është krijuar tashmë një biletë."
+  "errors.alreadyCheckedOut": "Për këtë takim është krijuar tashmë një biletë.",
+  "checks.required": "Plotësojeni këtë.",
+  "checks.email": "Shkruani një adresë të plotë emaili, si name@example.com.",
+  "checks.tooShort": "Përdorni të paktën {min} karaktere.",
+  "checks.min": "Duhet të jetë {min} ose më shumë.",
+  "checks.max": "Duhet të jetë {max} ose më pak.",
+  "checks.number": "Kontrolloni këtë numër.",
+  "checks.spacesRemoved": "Hapësirat e tepërta u hoqën.",
+  "checks.passwordSpace": "Ky fjalëkalim fillon ose mbaron me hapësirë.",
+  "checks.phoneShort": "Mungojnë shifra. Shembull: {example}",
+  "checks.phoneLong": "Ka shumë shifra. Shembull: {example}",
+  "checks.phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}"
 }

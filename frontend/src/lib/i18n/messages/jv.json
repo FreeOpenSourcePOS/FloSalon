@@ -73,6 +73,19 @@
     "timeSkipped": "Wektu kuwi ora ana ing dina iki amarga owah-owahan jam.",
     "alreadyCheckedOut": "Janji temu iki wis digawekake tiket."
   },
+  "checks": {
+    "required": "Isinen iki.",
+    "email": "Lebokna alamat email sing jangkep, kaya name@example.com.",
+    "tooShort": "Gunakake paling sithik {min} karakter.",
+    "min": "Kudu {min} utawa luwih.",
+    "max": "Kudu {max} utawa kurang.",
+    "number": "Priksanen angka iki.",
+    "spacesRemoved": "Spasi sing keluwihan wis dibusak.",
+    "passwordSpace": "Tembung sandi iki diwiwiti utawa dipungkasi nganggo spasi.",
+    "phoneShort": "Digite kurang. Tuladha: {example}",
+    "phoneLong": "Digite kakehan. Tuladha: {example}",
+    "phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}"
+  },
   "auth": {
     "signInTitle": "Mlebu kanggo ngatur usaha Panjenengan",
     "emailOrPhone": "Email utawa nomer telpon",

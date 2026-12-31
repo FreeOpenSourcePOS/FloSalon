@@ -73,6 +73,19 @@
     "timeSkipped": "시계가 변경되어 이 날에는 그 시간이 없습니다.",
     "alreadyCheckedOut": "이 예약은 이미 티켓으로 만들어졌습니다."
   },
+  "checks": {
+    "required": "입력해 주세요.",
+    "email": "name@example.com처럼 전체 이메일 주소를 입력해 주세요.",
+    "tooShort": "{min}자 이상 입력해 주세요.",
+    "min": "{min} 이상이어야 합니다.",
+    "max": "{max} 이하여야 합니다.",
+    "number": "이 숫자를 확인해 주세요.",
+    "spacesRemoved": "불필요한 공백을 지웠습니다.",
+    "passwordSpace": "이 비밀번호는 앞이나 뒤에 공백이 있습니다.",
+    "phoneShort": "자릿수가 부족합니다. 예: {example}",
+    "phoneLong": "자릿수가 너무 많습니다. 예: {example}",
+    "phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}"
+  },
   "auth": {
     "signInTitle": "로그인하여 사업장을 관리하세요",
     "emailOrPhone": "이메일 또는 전화번호",

@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Ora teka",
   "errors.slotTaken": "Wong iki wis duwe janji temu ing wektu kuwi.",
   "errors.timeSkipped": "Wektu kuwi ora ana ing dina iki amarga owah-owahan jam.",
-  "errors.alreadyCheckedOut": "Janji temu iki wis digawekake tiket."
+  "errors.alreadyCheckedOut": "Janji temu iki wis digawekake tiket.",
+  "checks.required": "Isinen iki.",
+  "checks.email": "Lebokna alamat email sing jangkep, kaya name@example.com.",
+  "checks.tooShort": "Gunakake paling sithik {min} karakter.",
+  "checks.min": "Kudu {min} utawa luwih.",
+  "checks.max": "Kudu {max} utawa kurang.",
+  "checks.number": "Priksanen angka iki.",
+  "checks.spacesRemoved": "Spasi sing keluwihan wis dibusak.",
+  "checks.passwordSpace": "Tembung sandi iki diwiwiti utawa dipungkasi nganggo spasi.",
+  "checks.phoneShort": "Digite kurang. Tuladha: {example}",
+  "checks.phoneLong": "Digite kakehan. Tuladha: {example}",
+  "checks.phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}"
 }

@@ -199,5 +199,16 @@
   "appointments.status.no_show": "Не пришёл",
   "errors.slotTaken": "У этого сотрудника уже есть запись на это время.",
   "errors.timeSkipped": "Этого времени в этот день нет из-за перевода часов.",
-  "errors.alreadyCheckedOut": "По этой записи уже создан талон."
+  "errors.alreadyCheckedOut": "По этой записи уже создан талон.",
+  "checks.required": "Заполните это поле.",
+  "checks.email": "Введите полный адрес эл. почты, например name@example.com.",
+  "checks.tooShort": "Минимальное число символов: {min}.",
+  "checks.min": "Должно быть не меньше {min}.",
+  "checks.max": "Должно быть не больше {max}.",
+  "checks.number": "Проверьте это число.",
+  "checks.spacesRemoved": "Лишние пробелы удалены.",
+  "checks.passwordSpace": "Этот пароль начинается или заканчивается пробелом.",
+  "checks.phoneShort": "Не хватает цифр. Пример: {example}",
+  "checks.phoneLong": "Слишком много цифр. Пример: {example}",
+  "checks.phoneInvalid": "Недействительный номер телефона. Пример: {example}"
 }

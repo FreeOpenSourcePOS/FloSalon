@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Niet verschenen",
   "errors.slotTaken": "Deze persoon heeft op dat tijdstip al een afspraak.",
   "errors.timeSkipped": "Dat tijdstip bestaat op deze dag niet, omdat de klok wordt verzet.",
-  "errors.alreadyCheckedOut": "Voor deze afspraak is al een bon gemaakt."
+  "errors.alreadyCheckedOut": "Voor deze afspraak is al een bon gemaakt.",
+  "checks.required": "Vul dit in.",
+  "checks.email": "Voer een volledig e-mailadres in, zoals name@example.com.",
+  "checks.tooShort": "Gebruik minstens {min} tekens.",
+  "checks.min": "Moet {min} of meer zijn.",
+  "checks.max": "Moet {max} of minder zijn.",
+  "checks.number": "Controleer dit getal.",
+  "checks.spacesRemoved": "Overbodige spaties verwijderd.",
+  "checks.passwordSpace": "Dit wachtwoord begint of eindigt met een spatie.",
+  "checks.phoneShort": "Te weinig cijfers. Voorbeeld: {example}",
+  "checks.phoneLong": "Te veel cijfers. Voorbeeld: {example}",
+  "checks.phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}"
 }

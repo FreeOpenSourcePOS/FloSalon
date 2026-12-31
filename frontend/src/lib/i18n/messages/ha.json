@@ -73,6 +73,19 @@
     "timeSkipped": "Babu wannan lokacin a wannan rana saboda sauyin agogo.",
     "alreadyCheckedOut": "An riga an yi wa wannan alƙawari tikiti."
   },
+  "checks": {
+    "required": "Cika wannan.",
+    "email": "Shigar da cikakken adireshin imel, kamar name@example.com.",
+    "tooShort": "Yi amfani da aƙalla haruffa {min}.",
+    "min": "Dole ya kai {min} ko fiye.",
+    "max": "Dole ya zama {max} ko ƙasa da haka.",
+    "number": "Duba wannan lambar.",
+    "spacesRemoved": "An cire ƙarin sarari.",
+    "passwordSpace": "Wannan kalmar sirri tana farawa ko ƙarewa da sarari.",
+    "phoneShort": "Lambobin sun yi kaɗan. Misali: {example}",
+    "phoneLong": "Lambobin sun yi yawa. Misali: {example}",
+    "phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}"
+  },
   "auth": {
     "signInTitle": "Shiga don sarrafa kasuwancinka",
     "emailOrPhone": "Imel ko lambar waya",

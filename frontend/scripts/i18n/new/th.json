@@ -196,5 +196,16 @@
   "appointments.status.no_show": "ไม่มาตามนัด",
   "errors.slotTaken": "พนักงานคนนี้มีนัดหมายในเวลานั้นแล้ว",
   "errors.timeSkipped": "ไม่มีเวลานี้ในวันดังกล่าวเนื่องจากมีการปรับนาฬิกา",
-  "errors.alreadyCheckedOut": "นัดหมายนี้ออกตั๋วไปแล้ว"
+  "errors.alreadyCheckedOut": "นัดหมายนี้ออกตั๋วไปแล้ว",
+  "checks.required": "กรุณากรอกช่องนี้",
+  "checks.email": "กรอกอีเมลให้ครบ เช่น name@example.com",
+  "checks.tooShort": "ใช้อย่างน้อย {min} ตัวอักษร",
+  "checks.min": "ต้องเป็น {min} ขึ้นไป",
+  "checks.max": "ต้องไม่เกิน {max}",
+  "checks.number": "โปรดตรวจสอบตัวเลขนี้",
+  "checks.spacesRemoved": "ลบช่องว่างส่วนเกินแล้ว",
+  "checks.passwordSpace": "รหัสผ่านนี้ขึ้นต้นหรือลงท้ายด้วยช่องว่าง",
+  "checks.phoneShort": "ตัวเลขไม่ครบ ตัวอย่าง: {example}",
+  "checks.phoneLong": "ตัวเลขเกิน ตัวอย่าง: {example}",
+  "checks.phoneInvalid": "หมายเลขโทรศัพท์ไม่ถูกต้อง ตัวอย่าง: {example}"
 }

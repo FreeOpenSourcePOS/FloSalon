@@ -196,5 +196,16 @@
   "appointments.status.no_show": "ਨਹੀਂ ਆਏ",
   "errors.slotTaken": "ਇਸ ਵਿਅਕਤੀ ਦੀ ਉਸ ਸਮੇਂ ਪਹਿਲਾਂ ਹੀ ਅਪਾਇੰਟਮੈਂਟ ਹੈ।",
   "errors.timeSkipped": "ਘੜੀ ਦਾ ਸਮਾਂ ਬਦਲਣ ਕਰਕੇ ਇਸ ਦਿਨ ਉਹ ਸਮਾਂ ਨਹੀਂ ਹੁੰਦਾ।",
-  "errors.alreadyCheckedOut": "ਇਸ ਅਪਾਇੰਟਮੈਂਟ ਦੀ ਟਿਕਟ ਪਹਿਲਾਂ ਹੀ ਬਣ ਚੁੱਕੀ ਹੈ।"
+  "errors.alreadyCheckedOut": "ਇਸ ਅਪਾਇੰਟਮੈਂਟ ਦੀ ਟਿਕਟ ਪਹਿਲਾਂ ਹੀ ਬਣ ਚੁੱਕੀ ਹੈ।",
+  "checks.required": "ਇਹ ਭਰੋ।",
+  "checks.email": "ਪੂਰਾ ਈਮੇਲ ਪਤਾ ਲਿਖੋ, ਜਿਵੇਂ name@example.com।",
+  "checks.tooShort": "ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ ਵਰਤੋ।",
+  "checks.min": "{min} ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+  "checks.max": "{max} ਜਾਂ ਇਸ ਤੋਂ ਘੱਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+  "checks.number": "ਇਹ ਗਿਣਤੀ ਜਾਂਚੋ।",
+  "checks.spacesRemoved": "ਵਾਧੂ ਖਾਲੀ ਥਾਂ ਹਟਾਈ ਗਈ।",
+  "checks.passwordSpace": "ਇਸ ਪਾਸਵਰਡ ਦੇ ਸ਼ੁਰੂ ਜਾਂ ਅੰਤ ਵਿੱਚ ਖਾਲੀ ਥਾਂ ਹੈ।",
+  "checks.phoneShort": "ਅੰਕ ਘੱਟ ਹਨ। ਉਦਾਹਰਨ: {example}",
+  "checks.phoneLong": "ਅੰਕ ਵੱਧ ਹਨ। ਉਦਾਹਰਨ: {example}",
+  "checks.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਸਹੀ ਨਹੀਂ ਹੈ। ਉਦਾਹਰਨ: {example}"
 }

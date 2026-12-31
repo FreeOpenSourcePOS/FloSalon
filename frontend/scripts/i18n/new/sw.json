@@ -196,5 +196,16 @@
   "appointments.status.no_show": "Hakufika",
   "errors.slotTaken": "Mtu huyu tayari ana miadi wakati huo.",
   "errors.timeSkipped": "Wakati huo haupo siku hii kwa sababu saa zinabadilishwa.",
-  "errors.alreadyCheckedOut": "Miadi hii tayari ina tiketi."
+  "errors.alreadyCheckedOut": "Miadi hii tayari ina tiketi.",
+  "checks.required": "Jaza hapa.",
+  "checks.email": "Weka barua pepe kamili, kama name@example.com.",
+  "checks.tooShort": "Tumia angalau herufi {min}.",
+  "checks.min": "Lazima iwe {min} au zaidi.",
+  "checks.max": "Lazima iwe {max} au chini.",
+  "checks.number": "Angalia nambari hii.",
+  "checks.spacesRemoved": "Nafasi za ziada zimeondolewa.",
+  "checks.passwordSpace": "Nenosiri hili linaanza au kuishia na nafasi.",
+  "checks.phoneShort": "Tarakimu hazitoshi. Mfano: {example}",
+  "checks.phoneLong": "Tarakimu ni nyingi mno. Mfano: {example}",
+  "checks.phoneInvalid": "Nambari ya simu si sahihi. Mfano: {example}"
 }
