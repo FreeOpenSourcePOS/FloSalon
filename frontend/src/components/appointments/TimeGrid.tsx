@@ -4,7 +4,7 @@
  * The day, week or room grid: a sticky time axis and column heads, click a free slot to book, drag, and the
  * same by keyboard. Blocks are reached with the arrows; the grid keeps the focus and says where it is.
  */
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { useTranslations } from 'use-intl';
 import { cursorStep, gridKey, moveStep, SNAP, type Cursor, type Ghost } from '@shared/calendar';
 import { GridColumn, HEAD_PX, PX } from './GridColumn';
@@ -39,6 +39,11 @@ export function TimeGrid({ grid, today, scrollKey, selected, staffNames, onOpen,
   const scrolled = useRef('');
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const [moving, setMoving] = useState<Moving | null>(null);
+
+  // Once a visit is open, the marked free time has done its work.
+  useEffect(() => {
+    if (selected) setCursor((old) => (old?.id ? old : null));
+  }, [selected]);
 
   const at = (column: number, min: number) => time(columns[column].scale.toLocal(min));
   const { begin, dragged } = useDrag({
@@ -136,14 +141,14 @@ export function TimeGrid({ grid, today, scrollKey, selected, staffNames, onOpen,
       onClick={click}
       onPointerDown={begin}
       onKeyDown={keyDown}
-      className="min-h-0 flex-1 overflow-auto rounded-2xl border border-border bg-card shadow-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="relative min-h-0 flex-1 overflow-auto rounded-2xl border border-border bg-card shadow-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <div className="flex w-full min-w-max">
-        <div className="sticky start-0 z-30 w-16 shrink-0 border-e border-border bg-card">
+        <div className="sticky start-0 z-30 w-20 shrink-0 border-e border-border bg-card">
           <div className="sticky top-0 z-10 border-b border-border bg-card" style={{ height: HEAD_PX }} />
           <div className="relative" style={{ height: (range.end - range.start) * PX }}>
             {columns.length > 0 && hours.map((min) => (
-              <div key={min} className="absolute inset-x-0 px-2 pt-1 text-xs text-muted-foreground" style={{ top: (min - range.start) * PX }}>
+              <div key={min} className="absolute inset-x-0 whitespace-nowrap px-2 pt-1 text-xs text-muted-foreground" style={{ top: (min - range.start) * PX }}>
                 <bdi>{at(0, min)}</bdi>
               </div>
             ))}

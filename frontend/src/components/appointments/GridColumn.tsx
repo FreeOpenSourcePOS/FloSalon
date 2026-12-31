@@ -74,7 +74,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
           />
         )}
         {/* A line that does not fit wraps out of sight instead of being cut in half. */}
-        <div className="relative flex h-full flex-col flex-wrap content-start px-1.5 py-0.5">
+        <div className="relative mx-1.5 flex h-full flex-col flex-wrap content-start overflow-hidden py-0.5">
           <span className="flex w-full items-center gap-1">
             <Icon aria-hidden="true" className="size-3 shrink-0" />
             <span className="truncate font-semibold">{visit.customer_name}</span>
