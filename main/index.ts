@@ -5,6 +5,7 @@ import { initDatabase, closeDatabase } from './db';
 import { startServer, stopServer, getLocalIP, getServerPort, isServerRunning } from './server';
 import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
+import { startAutoBackups } from './services/backups';
 import { connectConnector } from './services/connect/connector';
 import { supportTickets } from './services/support-tickets';
 import { registerUsbDevicePermissions } from './usb-device-permissions';
@@ -96,6 +97,7 @@ let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let bonjour: Bonjour | null = null;
 let isQuitting = false;
+let stopAutoBackups: (() => void) | null = null;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
@@ -209,6 +211,12 @@ function stopMdns(): void {
   }
 }
 
+/** For actions that answer on screen: the window may be hidden in the tray. */
+function sendToShownWindow(channel: string): void {
+  mainWindow?.show();
+  mainWindow?.webContents.send(channel);
+}
+
 function createMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     // macOS shows the first menu under the app's name.
@@ -219,8 +227,8 @@ function createMenu(): void {
         { label: 'New Ticket', accelerator: 'CmdOrCtrl+N', click: () => mainWindow?.webContents.send('new-order') },
         { label: 'Quick Search', accelerator: 'CmdOrCtrl+K', click: () => mainWindow?.webContents.send('quick-search') },
         { type: 'separator' },
-        { label: 'Backup Database', click: () => mainWindow?.webContents.send('backup-database') },
-        { label: 'Restore Backup', click: () => mainWindow?.webContents.send('restore-backup') },
+        { label: 'Backup Database', click: () => sendToShownWindow('backup-database') },
+        { label: 'Restore Backup', click: () => sendToShownWindow('restore-backup') },
         { type: 'separator' },
         { label: 'Exit', accelerator: 'CmdOrCtrl+Q', click: () => { isQuitting = true; app.quit(); } },
       ],
@@ -324,6 +332,7 @@ async function initialize(): Promise<void> {
     // Both stay silent until the owner turns FloConnect on or somebody submits a ticket.
     connectConnector.start();
     supportTickets.start();
+    stopAutoBackups = startAutoBackups();
     powerMonitor.on('resume', () => connectConnector.resume());
 
     // The window loads from this origin. Registered once, as the window can be recreated.
@@ -368,6 +377,7 @@ app.on('quit', () => {
   stopMdns();
   connectConnector.stop();
   supportTickets.stop();
+  stopAutoBackups?.();
   stopServer();
   closeDatabase();
   console.log('[FloSalon] Goodbye!');

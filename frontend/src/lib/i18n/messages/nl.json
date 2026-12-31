@@ -79,7 +79,35 @@
     "newerBackup": "Deze back-up is gemaakt met een nieuwere versie van FloSalon. Werk eerst de app bij.",
     "backupNoOwner": "Deze back-up heeft geen actieve eigenaar.",
     "backupTooLarge": "Het back-upbestand is te groot.",
-    "restoreFailed": "De back-up kon niet worden teruggezet."
+    "restoreFailed": "De back-up kon niet worden teruggezet.",
+    "backupNotAllowed": "Alleen de eigenaar kan een back-up maken of terugzetten.",
+    "backupSaveFailed": "De back-up kon niet worden opgeslagen.",
+    "backupSameFile": "Kies een andere plek. Dat is de database die FloSalon gebruikt.",
+    "backupCopyFailed": "De huidige gegevens konden niet worden gekopieerd, dus er is niets teruggezet.",
+    "backupOpenFailed": "De map kon niet worden geopend."
+  },
+  "backup": {
+    "lastSaved": "Uw laatst opgeslagen back-up: {date}",
+    "never": "U hebt nog geen back-up opgeslagen.",
+    "offDisk": "Bewaar een kopie op een andere schijf, zoals een USB-stick. Als deze computer kapotgaat, zijn de kopieën erop ook weg.",
+    "now": "Nu back-up maken",
+    "saved": "Back-up opgeslagen in {path}",
+    "restore": "Back-up terugzetten",
+    "confirmTitle": "Alles vervangen door deze back-up?",
+    "confirmText": "Alles hier (tickets, klanten, diensten, medewerkers en instellingen) wordt vervangen door wat in {file} staat. Eerst wordt een kopie van de huidige gegevens opgeslagen. Iedereen wordt uitgelogd.",
+    "confirm": "Alles vervangen",
+    "cancel": "Annuleren",
+    "auto": "Elke dag een back-up maken",
+    "autoHint": "Slaat elke dag een kopie op deze computer op en bewaart de laatste 7.",
+    "lastAuto": "Laatste automatische back-up: {date}",
+    "noAuto": "Nog geen automatische back-up.",
+    "autoFailed": "De automatische back-up is mislukt: {reason}",
+    "openFolder": "Back-upmap openen",
+    "download": "Back-up downloaden",
+    "downloadNote": "Een gedownloade back-up bevat geen herstelpincodes. Zet hem terug op de computer waarop FloSalon draait.",
+    "signInFirst": "Log eerst in als eigenaar.",
+    "nothingYet": "Er valt nog niets te back-uppen.",
+    "safetyCopy": "Uw gegevens van vóór het terugzetten staan hier:"
   },
   "checks": {
     "required": "Vul dit in.",
@@ -353,6 +381,7 @@
       "loyalty": "Loyaliteit",
       "printers": "Printers",
       "phoneAccess": "Telefoontoegang",
+      "backup": "Back-up",
       "support": "Ondersteuning"
     }
   },

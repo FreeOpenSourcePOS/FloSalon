@@ -79,7 +79,35 @@
     "newerBackup": "Questo backup è di una versione più recente di FloSalon. Aggiorna prima l’app.",
     "backupNoOwner": "Questo backup non ha un titolare attivo.",
     "backupTooLarge": "Il file di backup è troppo grande.",
-    "restoreFailed": "Impossibile ripristinare il backup."
+    "restoreFailed": "Impossibile ripristinare il backup.",
+    "backupNotAllowed": "Solo il titolare può eseguire il backup o il ripristino.",
+    "backupSaveFailed": "Impossibile salvare il backup.",
+    "backupSameFile": "Scegli un'altra posizione. Quello è il database che FloSalon sta usando.",
+    "backupCopyFailed": "Impossibile copiare i dati attuali, quindi non è stato ripristinato nulla.",
+    "backupOpenFailed": "Impossibile aprire la cartella."
+  },
+  "backup": {
+    "lastSaved": "Ultimo backup salvato: {date}",
+    "never": "Non hai ancora salvato un backup.",
+    "offDisk": "Tieni una copia su un altro disco, per esempio una chiavetta USB. Se questo computer si guasta, si perdono anche le copie che contiene.",
+    "now": "Esegui backup ora",
+    "saved": "Backup salvato in {path}",
+    "restore": "Ripristina un backup",
+    "confirmTitle": "Sostituire tutto con questo backup?",
+    "confirmText": "Tutto ciò che è qui (ticket, clienti, servizi, personale e impostazioni) sarà sostituito con il contenuto di {file}. Prima viene salvata una copia dei dati attuali. Tutti verranno disconnessi.",
+    "confirm": "Sostituisci tutto",
+    "cancel": "Annulla",
+    "auto": "Backup ogni giorno",
+    "autoHint": "Salva ogni giorno una copia su questo computer e conserva le ultime 7.",
+    "lastAuto": "Ultimo backup automatico: {date}",
+    "noAuto": "Nessun backup automatico per ora.",
+    "autoFailed": "Il backup automatico non è riuscito: {reason}",
+    "openFolder": "Apri la cartella dei backup",
+    "download": "Scarica backup",
+    "downloadNote": "Un backup scaricato non include i PIN di recupero. Per ripristinarlo usa il computer su cui è in esecuzione FloSalon.",
+    "signInFirst": "Accedi prima come titolare.",
+    "nothingYet": "Non c'è ancora nulla di cui fare il backup.",
+    "safetyCopy": "I dati di prima del ripristino sono salvati qui:"
   },
   "checks": {
     "required": "Compila questo campo.",
@@ -353,6 +381,7 @@
       "loyalty": "Fedeltà",
       "printers": "Stampanti",
       "phoneAccess": "Accesso da telefono",
+      "backup": "Backup",
       "support": "Assistenza"
     }
   },

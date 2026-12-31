@@ -79,7 +79,35 @@
     "newerBackup": "此备份由更新版本的 FloSalon 创建，请先更新应用。",
     "backupNoOwner": "此备份没有启用中的店主。",
     "backupTooLarge": "备份文件过大。",
-    "restoreFailed": "无法恢复备份。"
+    "restoreFailed": "无法恢复备份。",
+    "backupNotAllowed": "只有店主可以备份或恢复。",
+    "backupSaveFailed": "无法保存备份。",
+    "backupSameFile": "请选择其他位置。那是 FloSalon 正在使用的数据库。",
+    "backupCopyFailed": "无法复制当前数据，因此未恢复任何内容。",
+    "backupOpenFailed": "无法打开文件夹。"
+  },
+  "backup": {
+    "lastSaved": "您上次保存的备份：{date}",
+    "never": "您还没有保存过备份。",
+    "offDisk": "请在另一个磁盘（如 U 盘）上保留一份副本。如果这台电脑损坏，其中的副本也会一起丢失。",
+    "now": "立即备份",
+    "saved": "备份已保存到 {path}",
+    "restore": "恢复备份",
+    "confirmTitle": "要用此备份替换全部内容吗？",
+    "confirmText": "这里的所有内容（单据、顾客、服务、员工和设置）将被 {file} 中的内容替换。系统会先保存当前数据的副本。所有人都将退出登录。",
+    "confirm": "全部替换",
+    "cancel": "取消",
+    "auto": "每天备份",
+    "autoHint": "每天在这台电脑上保存一份副本，并保留最近 7 份。",
+    "lastAuto": "上次自动备份：{date}",
+    "noAuto": "还没有自动备份。",
+    "autoFailed": "自动备份失败：{reason}",
+    "openFolder": "打开备份文件夹",
+    "download": "下载备份",
+    "downloadNote": "下载的备份不包含恢复 PIN 码。请在运行 FloSalon 的电脑上恢复。",
+    "signInFirst": "请先以店主身份登录。",
+    "nothingYet": "目前没有可备份的内容。",
+    "safetyCopy": "恢复前的数据保存在这里："
   },
   "checks": {
     "required": "请填写此项。",
@@ -353,6 +381,7 @@
       "loyalty": "积分",
       "printers": "打印机",
       "phoneAccess": "手机访问",
+      "backup": "备份",
       "support": "支持"
     }
   },

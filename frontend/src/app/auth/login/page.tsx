@@ -12,6 +12,7 @@ import { AuthScreen } from '@/components/AuthScreen';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Notice } from '@/components/ui/notice';
 
 const LINK = 'mx-auto block rounded-sm text-sm font-medium text-accent-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
@@ -21,13 +22,29 @@ export default function LoginPage() {
   const [identifier, setIdentifier] = useState('');
   const [recovering, setRecovering] = useState(false);
 
-  // Signup sends people here after restoring a backup.
+  // Signup and the desktop app's restore send people here afterwards.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).has('restored')) toast.success(tp('restored'), { id: 'restored', duration: 8000 });
   }, [tp]);
 
+  const tb = useTranslations('backup');
+  const [safetyCopy, setSafetyCopy] = useState<string | null>(null);
+  useEffect(() => {
+    void window.electronAPI?.backup?.restoreNotice().then(setSafetyCopy);
+  }, []);
+
   return (
     <AuthScreen title={recovering ? tp('title') : t('signInTitle')} subtitle={recovering ? tp('hint') : undefined} className="max-w-sm">
+      {safetyCopy && (
+        <div className="mb-4">
+          <Notice role="status">
+            <span className="min-w-0 flex-1">
+              {tb('safetyCopy')}
+              <span dir="ltr" className="mt-1 block select-all break-all text-xs">{safetyCopy}</span>
+            </span>
+          </Notice>
+        </div>
+      )}
       {recovering
         ? <RecoveryForm identifier={identifier} onIdentifier={setIdentifier} onBack={() => setRecovering(false)} />
         : <SignInForm identifier={identifier} onIdentifier={setIdentifier} onForgot={() => setRecovering(true)} />}

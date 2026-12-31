@@ -79,7 +79,35 @@
     "newerBackup": "Kjo kopje u krijua nga një version më i ri i FloSalon. Përditësoni së pari aplikacionin.",
     "backupNoOwner": "Kjo kopje nuk ka pronar aktiv.",
     "backupTooLarge": "Skedari rezervë është shumë i madh.",
-    "restoreFailed": "Kopja rezervë nuk u rikthye dot."
+    "restoreFailed": "Kopja rezervë nuk u rikthye dot.",
+    "backupNotAllowed": "Vetëm pronari mund të bëjë ose të rikthejë kopje rezervë.",
+    "backupSaveFailed": "Kopja rezervë nuk u ruajt dot.",
+    "backupSameFile": "Zgjidhni një vend tjetër. Ajo është baza e të dhënave që po përdor FloSalon.",
+    "backupCopyFailed": "Të dhënat aktuale nuk u kopjuan dot, prandaj nuk u rikthye asgjë.",
+    "backupOpenFailed": "Dosja nuk u hap dot."
+  },
+  "backup": {
+    "lastSaved": "Kopja e fundit që ruajtët: {date}",
+    "never": "Nuk keni ruajtur ende asnjë kopje rezervë.",
+    "offDisk": "Mbani një kopje në një disk tjetër, p.sh. në USB. Nëse ky kompjuter prishet, humbin edhe kopjet në të.",
+    "now": "Bëj kopje tani",
+    "saved": "Kopja rezervë u ruajt te {path}",
+    "restore": "Rikthe një kopje",
+    "confirmTitle": "Të zëvendësohet gjithçka me këtë kopje?",
+    "confirmText": "Gjithçka këtu (biletat, klientët, shërbimet, stafi dhe cilësimet) do të zëvendësohet me përmbajtjen e {file}. Së pari ruhet një kopje e të dhënave aktuale. Të gjithë do të dalin nga llogaria.",
+    "confirm": "Zëvendëso gjithçka",
+    "cancel": "Anulo",
+    "auto": "Bëj kopje çdo ditë",
+    "autoHint": "Ruan çdo ditë një kopje në këtë kompjuter dhe mban 7 të fundit.",
+    "lastAuto": "Kopja e fundit automatike: {date}",
+    "noAuto": "Ende nuk ka kopje automatike.",
+    "autoFailed": "Kopja automatike dështoi: {reason}",
+    "openFolder": "Hap dosjen e kopjeve",
+    "download": "Shkarko kopjen",
+    "downloadNote": "Kopja e shkarkuar nuk përfshin PIN-et e rikuperimit. Për ta rikthyer, përdorni kompjuterin ku punon FloSalon.",
+    "signInFirst": "Së pari hyni si pronar.",
+    "nothingYet": "Ende nuk ka asgjë për të kopjuar.",
+    "safetyCopy": "Të dhënat tuaja para rikthimit janë ruajtur këtu:"
   },
   "checks": {
     "required": "Plotësojeni këtë.",
@@ -353,6 +381,7 @@
       "loyalty": "Loyaliteti",
       "printers": "Printerët",
       "phoneAccess": "Qasja nga telefoni",
+      "backup": "Kopje rezervë",
       "support": "Mbështetja"
     }
   },

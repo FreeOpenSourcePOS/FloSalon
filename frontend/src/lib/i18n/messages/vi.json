@@ -79,7 +79,35 @@
     "newerBackup": "Bản sao lưu này được tạo bởi FloSalon phiên bản mới hơn. Hãy cập nhật ứng dụng trước.",
     "backupNoOwner": "Bản sao lưu này không có chủ salon đang hoạt động.",
     "backupTooLarge": "Tệp sao lưu quá lớn.",
-    "restoreFailed": "Không thể khôi phục bản sao lưu."
+    "restoreFailed": "Không thể khôi phục bản sao lưu.",
+    "backupNotAllowed": "Chỉ chủ tiệm mới có thể sao lưu hoặc khôi phục.",
+    "backupSaveFailed": "Không thể lưu bản sao lưu.",
+    "backupSameFile": "Hãy chọn nơi khác. Đó là cơ sở dữ liệu FloSalon đang dùng.",
+    "backupCopyFailed": "Không thể sao chép dữ liệu hiện tại nên chưa khôi phục gì.",
+    "backupOpenFailed": "Không thể mở thư mục."
+  },
+  "backup": {
+    "lastSaved": "Bản sao lưu gần nhất bạn đã lưu: {date}",
+    "never": "Bạn chưa lưu bản sao lưu nào.",
+    "offDisk": "Hãy giữ một bản trên ổ đĩa khác, chẳng hạn USB. Nếu máy tính này hỏng, các bản trên máy cũng sẽ mất.",
+    "now": "Sao lưu ngay",
+    "saved": "Đã lưu bản sao lưu vào {path}",
+    "restore": "Khôi phục bản sao lưu",
+    "confirmTitle": "Thay toàn bộ bằng bản sao lưu này?",
+    "confirmText": "Mọi thứ ở đây (phiếu, khách hàng, dịch vụ, nhân viên và cài đặt) sẽ được thay bằng nội dung trong {file}. Một bản sao dữ liệu hiện tại được lưu trước. Mọi người sẽ bị đăng xuất.",
+    "confirm": "Thay toàn bộ",
+    "cancel": "Hủy",
+    "auto": "Sao lưu mỗi ngày",
+    "autoHint": "Mỗi ngày lưu một bản trên máy tính này và giữ 7 bản gần nhất.",
+    "lastAuto": "Lần sao lưu tự động gần nhất: {date}",
+    "noAuto": "Chưa có bản sao lưu tự động.",
+    "autoFailed": "Sao lưu tự động thất bại: {reason}",
+    "openFolder": "Mở thư mục sao lưu",
+    "download": "Tải bản sao lưu",
+    "downloadNote": "Bản sao lưu tải về không kèm mã PIN khôi phục. Để khôi phục, hãy dùng máy tính đang chạy FloSalon.",
+    "signInFirst": "Hãy đăng nhập bằng tài khoản chủ tiệm trước.",
+    "nothingYet": "Chưa có gì để sao lưu.",
+    "safetyCopy": "Dữ liệu trước khi khôi phục được lưu tại đây:"
   },
   "checks": {
     "required": "Hãy điền vào ô này.",
@@ -353,6 +381,7 @@
       "loyalty": "Tích điểm",
       "printers": "Máy in",
       "phoneAccess": "Truy cập bằng điện thoại",
+      "backup": "Sao lưu",
       "support": "Hỗ trợ"
     }
   },

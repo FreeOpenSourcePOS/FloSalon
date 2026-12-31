@@ -79,7 +79,35 @@
     "newerBackup": "Cadangan ini dibuat oleh FloSalon versi lebih baru. Perbarui aplikasi dulu.",
     "backupNoOwner": "Cadangan ini tidak memiliki pemilik aktif.",
     "backupTooLarge": "File cadangan terlalu besar.",
-    "restoreFailed": "Cadangan tidak dapat dipulihkan."
+    "restoreFailed": "Cadangan tidak dapat dipulihkan.",
+    "backupNotAllowed": "Hanya pemilik yang dapat mencadangkan atau memulihkan.",
+    "backupSaveFailed": "Cadangan tidak dapat disimpan.",
+    "backupSameFile": "Pilih tempat lain. Itu adalah database yang sedang dipakai FloSalon.",
+    "backupCopyFailed": "Data saat ini tidak dapat disalin, jadi tidak ada yang dipulihkan.",
+    "backupOpenFailed": "Folder tidak dapat dibuka."
+  },
+  "backup": {
+    "lastSaved": "Cadangan terakhir yang Anda simpan: {date}",
+    "never": "Anda belum menyimpan cadangan.",
+    "offDisk": "Simpan salinan di disk lain, misalnya flash disk USB. Jika komputer ini rusak, salinan di dalamnya juga hilang.",
+    "now": "Cadangkan sekarang",
+    "saved": "Cadangan disimpan di {path}",
+    "restore": "Pulihkan cadangan",
+    "confirmTitle": "Ganti semuanya dengan cadangan ini?",
+    "confirmText": "Semua yang ada di sini (tiket, pelanggan, layanan, staf, dan pengaturan) akan diganti dengan isi {file}. Salinan data saat ini disimpan lebih dulu. Semua orang akan dikeluarkan.",
+    "confirm": "Ganti semuanya",
+    "cancel": "Batal",
+    "auto": "Cadangkan setiap hari",
+    "autoHint": "Menyimpan salinan di komputer ini setiap hari dan menyimpan 7 yang terakhir.",
+    "lastAuto": "Cadangan otomatis terakhir: {date}",
+    "noAuto": "Belum ada cadangan otomatis.",
+    "autoFailed": "Pencadangan otomatis gagal: {reason}",
+    "openFolder": "Buka folder cadangan",
+    "download": "Unduh cadangan",
+    "downloadNote": "Cadangan yang diunduh tidak berisi PIN pemulihan. Untuk memulihkannya, gunakan komputer yang menjalankan FloSalon.",
+    "signInFirst": "Masuk sebagai pemilik terlebih dahulu.",
+    "nothingYet": "Belum ada yang perlu dicadangkan.",
+    "safetyCopy": "Data Anda sebelum pemulihan disimpan di sini:"
   },
   "checks": {
     "required": "Isi bagian ini.",
@@ -353,6 +381,7 @@
       "loyalty": "Loyalitas",
       "printers": "Printer",
       "phoneAccess": "Akses ponsel",
+      "backup": "Cadangan",
       "support": "Dukungan"
     }
   },

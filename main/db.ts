@@ -15,7 +15,7 @@ export function getDbPath(): string {
   return path.join(userDataPath, 'flosaloon.db');
 }
 
-function getBackupDir(): string {
+export function getBackupDir(): string {
   return path.join(app.getPath('userData'), 'backups');
 }
 
@@ -170,46 +170,30 @@ function getColumns(dbInstance: Database.Database, tableName: string): string[] 
   }
 }
 
-function getTables(dbInstance: Database.Database): string[] {
-  try {
-    const tables = dbInstance.prepare(`
-      SELECT name FROM sqlite_master WHERE type='table'
-      AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
-    `).all() as { name: string }[];
-    return tables.map(t => t.name);
-  } catch {
-    return [];
-  }
-}
-
 export interface RestoreResult {
   success: boolean;
-  mode: 'direct' | 'data_only' | 'full';
   backupSchemaVersion: number;
   currentSchemaVersion: number;
-  tablesRestored: number;
   error?: string;
 }
 
-export function restoreBackup(backupPath: string, forceDirect: boolean = false): RestoreResult {
+/** Replaces the whole database with the backup. An older one is migrated forward; a newer one is refused. */
+export function restoreBackup(backupPath: string): RestoreResult {
   const backupDb = new Database(backupPath, { readonly: true });
   const metaRow = backupDb.prepare(`SELECT value FROM _flo_meta WHERE key = 'schema_version'`).get() as { value: string } | undefined;
   const backupSchemaVersion = metaRow ? parseInt(metaRow.value, 10) : 0;
   backupDb.close();
 
-  const currentDb = getDatabase();
-  const currentVersion = getCurrentSchemaVersion();
-
-  // An older backup is copied whole and migrated forward by initDatabase().
-  if (forceDirect || (backupSchemaVersion > 0 && backupSchemaVersion <= currentVersion)) {
-    const tablesRestored = getTables(currentDb).length;
-    const error = replaceDatabaseFile(backupPath);
-    if (error) return { success: false, mode: 'direct', backupSchemaVersion, currentSchemaVersion: currentVersion, tablesRestored: 0, error };
-    notifyDatabaseReplaced();
-    return { success: true, mode: 'direct', backupSchemaVersion, currentSchemaVersion: currentVersion, tablesRestored };
+  const currentSchemaVersion = getCurrentSchemaVersion();
+  const versions = { backupSchemaVersion, currentSchemaVersion };
+  if (!(backupSchemaVersion > 0 && backupSchemaVersion <= currentSchemaVersion)) {
+    return { success: false, ...versions, error: 'The backup is from another version of FloSalon' };
   }
-
-  return dataOnlyRestore(backupPath, backupSchemaVersion, currentVersion);
+  // The file is copied whole and migrated forward by initDatabase().
+  const error = replaceDatabaseFile(backupPath);
+  if (error) return { success: false, ...versions, error };
+  notifyDatabaseReplaced();
+  return { success: true, ...versions };
 }
 
 /** Puts `source` in place of the database. If it cannot be opened, the current one comes back and the reason is returned. */
@@ -243,56 +227,6 @@ function replaceDatabaseFile(source: string): string | null {
     fs.rmSync(incoming, { force: true });
     // If even the way back failed, this file is the only copy left.
     if (!keepPrevious) fs.rmSync(previous, { force: true });
-  }
-}
-
-function dataOnlyRestore(backupPath: string, backupVersion: number, currentVersion: number): RestoreResult {
-  const backupDb = new Database(backupPath, { readonly: true });
-  const currentDb = getDatabase();
-
-  const backupTables = getTables(backupDb);
-  const currentTables = getTables(currentDb);
-  const commonTables = backupTables.filter(t => currentTables.includes(t));
-  let tablesRestored = 0;
-
-  // SQLite refuses ATTACH inside a transaction, and foreign keys must be off while tables are swapped.
-  currentDb.pragma('foreign_keys = OFF');
-  currentDb.prepare('ATTACH DATABASE ? AS backup').run(backupPath);
-  currentDb.exec('BEGIN IMMEDIATE');
-  try {
-    for (const tableName of commonTables) {
-      const backupCols = getColumns(backupDb, tableName);
-      const currentCols = getColumns(currentDb, tableName);
-      const commonCols = backupCols.filter(c => currentCols.includes(c));
-      if (commonCols.length === 0) continue;
-
-      currentDb.exec(`DELETE FROM ${tableName}`);
-      const colList = commonCols.join(', ');
-      currentDb.exec(`INSERT INTO ${tableName} (${colList}) SELECT ${colList} FROM backup.${tableName}`);
-      tablesRestored++;
-    }
-    currentDb.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('schema_version', ?)").run(String(currentVersion));
-    currentDb.exec('COMMIT');
-    notifyDatabaseReplaced();
-    return { success: true, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored };
-  } catch (error: any) {
-    currentDb.exec('ROLLBACK');
-    return { success: false, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored: 0, error: error.message };
-  } finally {
-    currentDb.exec('DETACH DATABASE backup');
-    currentDb.pragma('foreign_keys = ON');
-    backupDb.close();
-  }
-}
-
-export function getSchemaVersionFromBackup(backupPath: string): number {
-  try {
-    const backupDb = new Database(backupPath, { readonly: true });
-    const metaRow = backupDb.prepare(`SELECT value FROM _flo_meta WHERE key = 'schema_version'`).get() as { value: string } | undefined;
-    backupDb.close();
-    return metaRow ? parseInt(metaRow.value, 10) : 0;
-  } catch {
-    return 0;
   }
 }
 
@@ -780,7 +714,7 @@ export function upsertSettings(entries: Record<string, string | undefined | null
 
 /** Settings owned by a service: never readable or writable through the generic settings API or an export. */
 export function isInternalSettingKey(key: string): boolean {
-  return key === 'jwt_secret' || key === 'schema_version' || key === 'recovery_attempts' || key.startsWith('cloud_') || key.startsWith('connect_');
+  return key === 'jwt_secret' || key === 'schema_version' || key === 'recovery_attempts' || key.startsWith('backup_') || key.startsWith('cloud_') || key.startsWith('connect_');
 }
 
 const databaseReplacedListeners = new Set<() => void>();

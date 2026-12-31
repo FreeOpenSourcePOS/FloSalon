@@ -37,15 +37,12 @@ test('a v1 backup is restored and migrated forward with its data', async () => {
   assert.equal(db.getSettingValue('business_address'), '12 High Street');
   assert.equal(live.prepare('SELECT COUNT(*) AS n FROM support_ticket_outbox').get().n, 0);
 
-  // A backup from a newer version imports the tables both versions share.
+  // A backup from a newer version is refused and changes nothing.
   const newer = new Database(file);
   newer.exec("UPDATE _flo_meta SET value = '99' WHERE key = 'schema_version'; UPDATE customers SET name = 'From Newer'");
   newer.close();
-  const partial = db.restoreBackup(file);
-  assert.equal(partial.mode, 'data_only');
-  assert.equal(partial.success, true, partial.error);
-  assert.equal(live.open, true);
-  assert.equal(live.prepare("SELECT name FROM customers WHERE id = 'c1'").get().name, 'From Newer');
+  assert.equal(db.restoreBackup(file).success, false);
+  assert.equal(live.prepare("SELECT name FROM customers WHERE id = 'c1'").get().name, 'Kept Customer');
   db.closeDatabase();
   fs.rmSync(file);
 });

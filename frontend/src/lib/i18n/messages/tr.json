@@ -79,7 +79,35 @@
     "newerBackup": "Bu yedek daha yeni bir FloSalon sürümüyle alınmış. Önce uygulamayı güncelleyin.",
     "backupNoOwner": "Bu yedekte etkin bir salon sahibi yok.",
     "backupTooLarge": "Yedek dosyası çok büyük.",
-    "restoreFailed": "Yedek geri yüklenemedi."
+    "restoreFailed": "Yedek geri yüklenemedi.",
+    "backupNotAllowed": "Yalnızca işletme sahibi yedekleyebilir veya geri yükleyebilir.",
+    "backupSaveFailed": "Yedek kaydedilemedi.",
+    "backupSameFile": "Başka bir yer seçin. Bu, FloSalon'un kullandığı veritabanı.",
+    "backupCopyFailed": "Mevcut veriler kopyalanamadığı için hiçbir şey geri yüklenmedi.",
+    "backupOpenFailed": "Klasör açılamadı."
+  },
+  "backup": {
+    "lastSaved": "Kaydettiğiniz son yedek: {date}",
+    "never": "Henüz bir yedek kaydetmediniz.",
+    "offDisk": "USB bellek gibi başka bir diskte de kopya saklayın. Bu bilgisayar bozulursa içindeki kopyalar da kaybolur.",
+    "now": "Şimdi yedekle",
+    "saved": "Yedek şuraya kaydedildi: {path}",
+    "restore": "Yedeği geri yükle",
+    "confirmTitle": "Her şey bu yedekle değiştirilsin mi?",
+    "confirmText": "Buradaki her şey (fişler, müşteriler, hizmetler, personel ve ayarlar) {file} içindekilerle değiştirilecek. Önce mevcut verilerin bir kopyası kaydedilir. Herkesin oturumu kapatılır.",
+    "confirm": "Her şeyi değiştir",
+    "cancel": "Vazgeç",
+    "auto": "Her gün yedekle",
+    "autoHint": "Her gün bu bilgisayara bir kopya kaydeder ve son 7 tanesini saklar.",
+    "lastAuto": "Son otomatik yedek: {date}",
+    "noAuto": "Henüz otomatik yedek yok.",
+    "autoFailed": "Otomatik yedekleme başarısız oldu: {reason}",
+    "openFolder": "Yedek klasörünü aç",
+    "download": "Yedeği indir",
+    "downloadNote": "İndirilen yedekte kurtarma PIN'leri bulunmaz. Geri yüklemek için FloSalon'un çalıştığı bilgisayarı kullanın.",
+    "signInFirst": "Önce işletme sahibi olarak oturum açın.",
+    "nothingYet": "Henüz yedeklenecek bir şey yok.",
+    "safetyCopy": "Geri yüklemeden önceki verileriniz burada kayıtlı:"
   },
   "checks": {
     "required": "Bu alanı doldurun.",
@@ -353,6 +381,7 @@
       "loyalty": "Müşteri Sadakat Programı",
       "printers": "Termal Yazıcılar",
       "phoneAccess": "Telefon erişimi",
+      "backup": "Yedekleme",
       "support": "Destek"
     }
   },

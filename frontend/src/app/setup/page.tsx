@@ -11,6 +11,7 @@ import api from '@/lib/api';
 import { COUNTRIES, getCountryByCode } from '@/lib/countries';
 import { isPhoneOk } from '@/lib/phone';
 import { useAuthStore } from '@/store/auth';
+import { useBackupStore } from '@/store/backup';
 import { usePrefsStore } from '@/store/prefs';
 import { AuthScreen } from '@/components/AuthScreen';
 import { CurrencySelect } from '@/components/CurrencySelect';
@@ -42,7 +43,9 @@ const DATA_LABELS = {
 
 export default function SetupPage() {
   const t = useTranslations('setup');
-  const [mode, setMode] = useState<'new' | 'restore'>('new');
+  // In a store, so that File > Restore Backup can switch to it.
+  const mode = useBackupStore((state) => state.setupMode);
+  const setMode = (setupMode: 'new' | 'restore') => useBackupStore.setState({ setupMode });
 
   return (
     <AuthScreen title={t('title')} subtitle={t('subtitle')} className="max-w-2xl">

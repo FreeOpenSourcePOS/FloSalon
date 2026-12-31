@@ -79,7 +79,35 @@
     "newerBackup": "This backup was made by a newer version of FloSalon. Update the app first.",
     "backupNoOwner": "This backup has no active owner.",
     "backupTooLarge": "The backup file is too large.",
-    "restoreFailed": "The backup could not be restored."
+    "restoreFailed": "The backup could not be restored.",
+    "backupNotAllowed": "Only the owner can back up or restore.",
+    "backupSaveFailed": "The backup could not be saved.",
+    "backupSameFile": "Choose another place. That is the database FloSalon is using.",
+    "backupCopyFailed": "The current data could not be copied, so nothing was restored.",
+    "backupOpenFailed": "The folder could not be opened."
+  },
+  "backup": {
+    "lastSaved": "Last backup you saved: {date}",
+    "never": "You have not saved a backup yet.",
+    "offDisk": "Keep a copy on another disk, such as a USB drive. If this computer breaks, the copies on it are lost too.",
+    "now": "Back up now",
+    "saved": "Backup saved to {path}",
+    "restore": "Restore a backup",
+    "confirmTitle": "Replace everything with this backup?",
+    "confirmText": "Everything here (tickets, customers, services, staff and settings) will be replaced with what is in {file}. A copy of the current data is saved first. Everyone is signed out.",
+    "confirm": "Replace everything",
+    "cancel": "Cancel",
+    "auto": "Back up every day",
+    "autoHint": "Saves a copy on this computer each day and keeps the last 7.",
+    "lastAuto": "Last automatic backup: {date}",
+    "noAuto": "No automatic backup yet.",
+    "autoFailed": "The automatic backup failed: {reason}",
+    "openFolder": "Open backup folder",
+    "download": "Download backup",
+    "downloadNote": "A downloaded backup does not include recovery PINs. To restore it, use the computer that runs FloSalon.",
+    "signInFirst": "Sign in as the owner first.",
+    "nothingYet": "There is nothing to back up yet.",
+    "safetyCopy": "Your data from before the restore is saved here:"
   },
   "checks": {
     "required": "Fill this in.",
@@ -353,6 +381,7 @@
       "loyalty": "Loyalty",
       "printers": "Printers",
       "phoneAccess": "Phone access",
+      "backup": "Backup",
       "support": "Support"
     }
   },

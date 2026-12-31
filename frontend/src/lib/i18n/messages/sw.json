@@ -79,7 +79,35 @@
     "newerBackup": "Nakala hii ilitengenezwa na toleo jipya zaidi la FloSalon. Sasisha programu kwanza.",
     "backupNoOwner": "Nakala hii haina mmiliki anayetumika.",
     "backupTooLarge": "Faili ya nakala ni kubwa mno.",
-    "restoreFailed": "Nakala haikuweza kurejeshwa."
+    "restoreFailed": "Nakala haikuweza kurejeshwa.",
+    "backupNotAllowed": "Mmiliki pekee ndiye anayeweza kuhifadhi nakala au kuzirejesha.",
+    "backupSaveFailed": "Nakala rudufu haikuweza kuhifadhiwa.",
+    "backupSameFile": "Chagua mahali pengine. Hiyo ni hifadhidata ambayo FloSalon inatumia.",
+    "backupCopyFailed": "Data ya sasa haikuweza kunakiliwa, kwa hiyo hakuna kilichorejeshwa.",
+    "backupOpenFailed": "Folda haikuweza kufunguliwa."
+  },
+  "backup": {
+    "lastSaved": "Nakala ya mwisho uliyohifadhi: {date}",
+    "never": "Bado hujahifadhi nakala rudufu.",
+    "offDisk": "Weka nakala kwenye diski nyingine, kama vile USB. Kompyuta hii ikiharibika, nakala zilizomo pia zitapotea.",
+    "now": "Hifadhi nakala sasa",
+    "saved": "Nakala imehifadhiwa kwenye {path}",
+    "restore": "Rejesha nakala",
+    "confirmTitle": "Ubadilishe kila kitu kwa nakala hii?",
+    "confirmText": "Kila kitu hapa (tiketi, wateja, huduma, wafanyakazi na mipangilio) kitabadilishwa na kilicho ndani ya {file}. Nakala ya data ya sasa inahifadhiwa kwanza. Kila mtu ataondolewa kwenye akaunti.",
+    "confirm": "Badilisha kila kitu",
+    "cancel": "Ghairi",
+    "auto": "Hifadhi nakala kila siku",
+    "autoHint": "Huhifadhi nakala kwenye kompyuta hii kila siku na kubakiza 7 za mwisho.",
+    "lastAuto": "Nakala ya mwisho ya kiotomatiki: {date}",
+    "noAuto": "Bado hakuna nakala ya kiotomatiki.",
+    "autoFailed": "Kuhifadhi nakala kiotomatiki kumeshindwa: {reason}",
+    "openFolder": "Fungua folda ya nakala",
+    "download": "Pakua nakala",
+    "downloadNote": "Nakala iliyopakuliwa haina PIN za urejeshaji. Ili kuirejesha, tumia kompyuta inayoendesha FloSalon.",
+    "signInFirst": "Ingia kwanza kama mmiliki.",
+    "nothingYet": "Bado hakuna cha kuhifadhi.",
+    "safetyCopy": "Data yako ya kabla ya kurejesha imehifadhiwa hapa:"
   },
   "checks": {
     "required": "Jaza hapa.",
@@ -353,6 +381,7 @@
       "loyalty": "Uaminifu",
       "printers": "Printa",
       "phoneAccess": "Ufikiaji wa simu",
+      "backup": "Nakala rudufu",
       "support": "Usaidizi"
     }
   },

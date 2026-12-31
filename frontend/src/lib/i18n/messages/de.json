@@ -79,7 +79,35 @@
     "newerBackup": "Diese Sicherung stammt von einer neueren FloSalon-Version. Aktualisieren Sie zuerst die App.",
     "backupNoOwner": "Diese Sicherung hat keinen aktiven Inhaber.",
     "backupTooLarge": "Die Sicherungsdatei ist zu groß.",
-    "restoreFailed": "Die Sicherung konnte nicht wiederhergestellt werden."
+    "restoreFailed": "Die Sicherung konnte nicht wiederhergestellt werden.",
+    "backupNotAllowed": "Nur der Inhaber kann sichern oder wiederherstellen.",
+    "backupSaveFailed": "Die Sicherung konnte nicht gespeichert werden.",
+    "backupSameFile": "Wählen Sie einen anderen Ort. Das ist die Datenbank, die FloSalon gerade verwendet.",
+    "backupCopyFailed": "Die aktuellen Daten konnten nicht kopiert werden, daher wurde nichts wiederhergestellt.",
+    "backupOpenFailed": "Der Ordner konnte nicht geöffnet werden."
+  },
+  "backup": {
+    "lastSaved": "Ihre letzte gespeicherte Sicherung: {date}",
+    "never": "Sie haben noch keine Sicherung gespeichert.",
+    "offDisk": "Bewahren Sie eine Kopie auf einem anderen Datenträger auf, etwa einem USB-Stick. Fällt dieser Computer aus, sind auch die Kopien darauf verloren.",
+    "now": "Jetzt sichern",
+    "saved": "Sicherung gespeichert unter {path}",
+    "restore": "Sicherung wiederherstellen",
+    "confirmTitle": "Alles durch diese Sicherung ersetzen?",
+    "confirmText": "Alles hier (Tickets, Kunden, Leistungen, Mitarbeiter und Einstellungen) wird durch den Inhalt von {file} ersetzt. Zuerst wird eine Kopie der aktuellen Daten gespeichert. Alle werden abgemeldet.",
+    "confirm": "Alles ersetzen",
+    "cancel": "Abbrechen",
+    "auto": "Jeden Tag sichern",
+    "autoHint": "Speichert täglich eine Kopie auf diesem Computer und behält die letzten 7.",
+    "lastAuto": "Letzte automatische Sicherung: {date}",
+    "noAuto": "Noch keine automatische Sicherung.",
+    "autoFailed": "Die automatische Sicherung ist fehlgeschlagen: {reason}",
+    "openFolder": "Sicherungsordner öffnen",
+    "download": "Sicherung herunterladen",
+    "downloadNote": "Eine heruntergeladene Sicherung enthält keine Wiederherstellungs-PINs. Zum Wiederherstellen nutzen Sie den Computer, auf dem FloSalon läuft.",
+    "signInFirst": "Melden Sie sich zuerst als Inhaber an.",
+    "nothingYet": "Es gibt noch nichts zu sichern.",
+    "safetyCopy": "Ihre Daten von vor der Wiederherstellung sind hier gespeichert:"
   },
   "checks": {
     "required": "Bitte ausfüllen.",
@@ -353,6 +381,7 @@
       "loyalty": "Treueprogramm",
       "printers": "Drucker",
       "phoneAccess": "Handyzugriff",
+      "backup": "Sicherung",
       "support": "Support"
     }
   },

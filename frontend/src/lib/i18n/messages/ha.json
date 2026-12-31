@@ -79,7 +79,35 @@
     "newerBackup": "An yi wannan ajiyar da sabon sigar FloSalon. Fara sabunta manhajar.",
     "backupNoOwner": "Wannan ajiyar ba ta da mai shago mai aiki.",
     "backupTooLarge": "Fayil ɗin ajiyar ya yi girma da yawa.",
-    "restoreFailed": "Ba a iya dawo da ajiyar ba."
+    "restoreFailed": "Ba a iya dawo da ajiyar ba.",
+    "backupNotAllowed": "Mai shi kaɗai zai iya yin ajiyar bayanai ko dawo da su.",
+    "backupSaveFailed": "Ba a iya adana ajiyar ba.",
+    "backupSameFile": "Zaɓi wani wuri. Wannan ita ce rumbun bayanan da FloSalon ke amfani da ita.",
+    "backupCopyFailed": "Ba a iya kwafin bayanan yanzu ba, don haka ba a dawo da komai ba.",
+    "backupOpenFailed": "Ba a iya buɗe jakar ba."
+  },
+  "backup": {
+    "lastSaved": "Ajiya ta ƙarshe da ka adana: {date}",
+    "never": "Har yanzu ba ka adana wata ajiya ba.",
+    "offDisk": "Ajiye kwafi a wani faifai, kamar USB. Idan wannan kwamfuta ta lalace, kwafin da ke cikinta ma za su ɓace.",
+    "now": "Yi ajiya yanzu",
+    "saved": "An adana ajiyar a {path}",
+    "restore": "Dawo da ajiya",
+    "confirmTitle": "A maye komai da wannan ajiyar?",
+    "confirmText": "Duk abin da ke nan (tikiti, abokan ciniki, ayyuka, ma'aikata da saituna) za a maye shi da abin da ke cikin {file}. Za a fara adana kwafin bayanan yanzu. Za a fitar da kowa daga asusunsa.",
+    "confirm": "Maye komai",
+    "cancel": "Soke",
+    "auto": "Yi ajiya kowace rana",
+    "autoHint": "Yana adana kwafi a wannan kwamfuta kowace rana kuma yana riƙe guda 7 na ƙarshe.",
+    "lastAuto": "Ajiyar atomatik ta ƙarshe: {date}",
+    "noAuto": "Babu ajiyar atomatik tukuna.",
+    "autoFailed": "Ajiyar atomatik ta gaza: {reason}",
+    "openFolder": "Buɗe jakar ajiya",
+    "download": "Sauke ajiya",
+    "downloadNote": "Ajiyar da aka sauke ba ta ɗauke da lambobin PIN na dawo da shiga. Don dawo da ita, yi amfani da kwamfutar da FloSalon ke aiki a kai.",
+    "signInFirst": "Fara shiga a matsayin mai shi.",
+    "nothingYet": "Babu abin da za a yi ajiyarsa tukuna.",
+    "safetyCopy": "An adana bayananka na kafin dawowa a nan:"
   },
   "checks": {
     "required": "Cika wannan.",
@@ -353,6 +381,7 @@
       "loyalty": "Aminci",
       "printers": "Firintoci",
       "phoneAccess": "Shiga ta waya",
+      "backup": "Ajiyar bayanai",
       "support": "Tallafi"
     }
   },

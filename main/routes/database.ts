@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import Database from 'better-sqlite3';
 import { getDatabase, createBackup, isInternalSettingKey, SCHEMA_VERSION } from '../db';
+import { markBackupSaved } from '../services/backups';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -188,7 +189,10 @@ router.get('/download', async (req: Request, res: Response) => {
     copy.exec('UPDATE users SET recovery_pin_hash = NULL; VACUUM');
     copy.close();
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    res.download(file, `flosaloon-database-${timestamp}.db`, clean);
+    res.download(file, `flosaloon-database-${timestamp}.db`, (error) => {
+      clean();
+      if (!error) markBackupSaved();
+    });
   } catch (error: any) {
     clean();
     console.error('[DB Download] Error:', error);

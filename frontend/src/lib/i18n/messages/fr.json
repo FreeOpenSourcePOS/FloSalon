@@ -79,7 +79,35 @@
     "newerBackup": "Cette sauvegarde vient d’une version plus récente de FloSalon. Mettez d’abord l’application à jour.",
     "backupNoOwner": "Cette sauvegarde n’a aucun propriétaire actif.",
     "backupTooLarge": "Le fichier de sauvegarde est trop volumineux.",
-    "restoreFailed": "Impossible de restaurer la sauvegarde."
+    "restoreFailed": "Impossible de restaurer la sauvegarde.",
+    "backupNotAllowed": "Seul le propriétaire peut sauvegarder ou restaurer.",
+    "backupSaveFailed": "La sauvegarde n'a pas pu être enregistrée.",
+    "backupSameFile": "Choisissez un autre emplacement. C'est la base de données que FloSalon utilise.",
+    "backupCopyFailed": "Les données actuelles n'ont pas pu être copiées, rien n'a donc été restauré.",
+    "backupOpenFailed": "Impossible d'ouvrir le dossier."
+  },
+  "backup": {
+    "lastSaved": "Dernière sauvegarde enregistrée : {date}",
+    "never": "Vous n'avez pas encore enregistré de sauvegarde.",
+    "offDisk": "Gardez une copie sur un autre disque, comme une clé USB. Si cet ordinateur tombe en panne, les copies qu'il contient sont perdues aussi.",
+    "now": "Sauvegarder maintenant",
+    "saved": "Sauvegarde enregistrée dans {path}",
+    "restore": "Restaurer une sauvegarde",
+    "confirmTitle": "Tout remplacer par cette sauvegarde ?",
+    "confirmText": "Tout ce qui est ici (tickets, clients, services, personnel et paramètres) sera remplacé par le contenu de {file}. Une copie des données actuelles est d'abord enregistrée. Tout le monde sera déconnecté.",
+    "confirm": "Tout remplacer",
+    "cancel": "Annuler",
+    "auto": "Sauvegarder chaque jour",
+    "autoHint": "Enregistre chaque jour une copie sur cet ordinateur et garde les 7 dernières.",
+    "lastAuto": "Dernière sauvegarde automatique : {date}",
+    "noAuto": "Pas encore de sauvegarde automatique.",
+    "autoFailed": "La sauvegarde automatique a échoué : {reason}",
+    "openFolder": "Ouvrir le dossier des sauvegardes",
+    "download": "Télécharger la sauvegarde",
+    "downloadNote": "Une sauvegarde téléchargée ne contient pas les codes PIN de récupération. Pour la restaurer, utilisez l'ordinateur qui exécute FloSalon.",
+    "signInFirst": "Connectez-vous d'abord en tant que propriétaire.",
+    "nothingYet": "Il n'y a encore rien à sauvegarder.",
+    "safetyCopy": "Vos données d'avant la restauration sont enregistrées ici :"
   },
   "checks": {
     "required": "Remplissez ce champ.",
@@ -353,6 +381,7 @@
       "loyalty": "Fidélité",
       "printers": "Imprimantes",
       "phoneAccess": "Accès par téléphone",
+      "backup": "Sauvegarde",
       "support": "Assistance"
     }
   },

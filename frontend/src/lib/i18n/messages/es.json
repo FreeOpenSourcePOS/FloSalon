@@ -79,7 +79,35 @@
     "newerBackup": "Esta copia se hizo con una versión más nueva de FloSalon. Actualice primero la aplicación.",
     "backupNoOwner": "Esta copia no tiene ningún propietario activo.",
     "backupTooLarge": "El archivo de copia de seguridad es demasiado grande.",
-    "restoreFailed": "No se pudo restaurar la copia de seguridad."
+    "restoreFailed": "No se pudo restaurar la copia de seguridad.",
+    "backupNotAllowed": "Solo el propietario puede hacer copias o restaurarlas.",
+    "backupSaveFailed": "No se pudo guardar la copia de seguridad.",
+    "backupSameFile": "Elija otro lugar. Esa es la base de datos que FloSalon está usando.",
+    "backupCopyFailed": "No se pudieron copiar los datos actuales, así que no se restauró nada.",
+    "backupOpenFailed": "No se pudo abrir la carpeta."
+  },
+  "backup": {
+    "lastSaved": "Última copia que guardó: {date}",
+    "never": "Todavía no ha guardado ninguna copia de seguridad.",
+    "offDisk": "Guarde una copia en otro disco, como una memoria USB. Si este equipo se avería, las copias que hay en él también se pierden.",
+    "now": "Hacer copia ahora",
+    "saved": "Copia de seguridad guardada en {path}",
+    "restore": "Restaurar una copia",
+    "confirmTitle": "¿Reemplazar todo con esta copia?",
+    "confirmText": "Todo lo que hay aquí (tickets, clientes, servicios, personal y ajustes) se reemplazará con lo que contiene {file}. Antes se guarda una copia de los datos actuales. Se cerrará la sesión de todos.",
+    "confirm": "Reemplazar todo",
+    "cancel": "Cancelar",
+    "auto": "Hacer copia cada día",
+    "autoHint": "Guarda cada día una copia en este equipo y conserva las 7 últimas.",
+    "lastAuto": "Última copia automática: {date}",
+    "noAuto": "Todavía no hay ninguna copia automática.",
+    "autoFailed": "La copia automática falló: {reason}",
+    "openFolder": "Abrir la carpeta de copias",
+    "download": "Descargar copia",
+    "downloadNote": "Una copia descargada no incluye los PIN de recuperación. Para restaurarla, use el equipo que ejecuta FloSalon.",
+    "signInFirst": "Inicie sesión como propietario primero.",
+    "nothingYet": "Todavía no hay nada que copiar.",
+    "safetyCopy": "Sus datos de antes de la restauración están guardados aquí:"
   },
   "checks": {
     "required": "Completa este campo.",
@@ -353,6 +381,7 @@
       "loyalty": "Fidelidad",
       "printers": "Impresoras",
       "phoneAccess": "Acceso desde el teléfono",
+      "backup": "Copia de seguridad",
       "support": "Soporte"
     }
   },

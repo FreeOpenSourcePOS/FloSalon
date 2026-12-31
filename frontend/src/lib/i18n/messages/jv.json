@@ -79,7 +79,35 @@
     "newerBackup": "Cadhangan iki digawé déning FloSalon vèrsi luwih anyar. Anyari aplikasiné dhisik.",
     "backupNoOwner": "Cadhangan iki ora duwé pamilik aktif.",
     "backupTooLarge": "Berkas cadhangan kegedhèn.",
-    "restoreFailed": "Cadhangan ora bisa dipulihaké."
+    "restoreFailed": "Cadhangan ora bisa dipulihaké.",
+    "backupNotAllowed": "Mung sing duwe sing bisa nggawe cadhangan utawa mbalekake.",
+    "backupSaveFailed": "Cadhangan ora bisa disimpen.",
+    "backupSameFile": "Pilih panggonan liya. Kuwi database sing lagi dienggo FloSalon.",
+    "backupCopyFailed": "Data saiki ora bisa disalin, dadi ora ana sing dibalekake.",
+    "backupOpenFailed": "Folder ora bisa dibukak."
+  },
+  "backup": {
+    "lastSaved": "Cadhangan pungkasan sing sampeyan simpen: {date}",
+    "never": "Sampeyan durung nyimpen cadhangan.",
+    "offDisk": "Simpen salinan ing disk liya, kayata flashdisk USB. Yen komputer iki rusak, salinan ing njerone uga ilang.",
+    "now": "Cadhangake saiki",
+    "saved": "Cadhangan disimpen ing {path}",
+    "restore": "Balekake cadhangan",
+    "confirmTitle": "Ganti kabeh nganggo cadhangan iki?",
+    "confirmText": "Kabeh sing ana ing kene (tiket, pelanggan, layanan, staf lan setelan) bakal diganti karo isi {file}. Salinan data saiki disimpen dhisik. Kabeh wong bakal metu saka akune.",
+    "confirm": "Ganti kabeh",
+    "cancel": "Batal",
+    "auto": "Cadhangake saben dina",
+    "autoHint": "Nyimpen salinan ing komputer iki saben dina lan nyimpen 7 sing pungkasan.",
+    "lastAuto": "Cadhangan otomatis pungkasan: {date}",
+    "noAuto": "Durung ana cadhangan otomatis.",
+    "autoFailed": "Cadhangan otomatis gagal: {reason}",
+    "openFolder": "Bukak folder cadhangan",
+    "download": "Undhuh cadhangan",
+    "downloadNote": "Cadhangan sing diundhuh ora ngemot PIN pamulihan. Kanggo mbalekake, anggo komputer sing nglakokake FloSalon.",
+    "signInFirst": "Mlebu dhisik minangka sing duwe.",
+    "nothingYet": "Durung ana sing perlu dicadhangake.",
+    "safetyCopy": "Data sampeyan sadurunge dibalekake disimpen ing kene:"
   },
   "checks": {
     "required": "Isinen iki.",
@@ -353,6 +381,7 @@
       "loyalty": "Kasetyan",
       "printers": "Printer",
       "phoneAccess": "Akses telpon",
+      "backup": "Cadhangan",
       "support": "Pitulungan"
     }
   },
