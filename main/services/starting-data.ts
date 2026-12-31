@@ -67,9 +67,10 @@ function seedDemoPeople(ownerId: string): void {
     const date = new Date(today + day * 86_400_000).toISOString().slice(0, 10);
     saveAppointment({
       customer_id: `demo-customer-${customer + 1}`,
-      staff_id: `demo-staff-${staff + 1}`,
-      service_ids: [service],
       starts_at: `${date}T${time}`,
+      lines: [{ service_id: service, staff_id: `demo-staff-${staff + 1}` }],
+      // A made-up booking that falls outside working hours must not stop the signup.
+      book_anyway: true,
     }, ownerId);
   }
 }

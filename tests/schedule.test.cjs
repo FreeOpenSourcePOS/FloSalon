@@ -17,7 +17,7 @@ async function setup(t, timezone) {
     return { id, token };
   };
   const book = async (staff_id, starts_at) => ok(await app.call('POST', '/appointments',
-    { customer_name: 'Tara', staff_id, starts_at, service_ids: ['prod-1'] })).appointment;
+    { customer_name: 'Tara', starts_at, lines: [{ service_id: 'prod-1', staff_id }] })).appointment;
   const schedule = async (from, to = from, token) => ok(await app.call('GET', `/schedule?from=${from}&to=${to}`, undefined, token));
   return { app, add, book, schedule };
 }
@@ -72,7 +72,7 @@ test('leave, closed days and shift changes list the affected visits and move not
   await book(other.id, '2027-03-01T10:00');
   const unchanged = async () => {
     const after = ok(await app.call('GET', '/appointments?start_date=2027-03-01')).appointments.find((row) => row.id === visit.id);
-    assert.deepEqual([after.starts_at, after.status, after.staff_id], [visit.starts_at, visit.status, id]);
+    assert.deepEqual([after.starts_at, after.visit_status, after.lines[0].staff_id], [visit.starts_at, visit.visit_status, id]);
   };
 
   const leave = ok(await app.call('POST', '/schedule/blocks', { kind: 'leave', staff_id: id, date: '2027-03-01', reason: 'Fever' }));

@@ -201,8 +201,7 @@ function createMenu(): void {
     {
       label: 'File',
       submenu: [
-        { label: 'New Ticket', accelerator: 'CmdOrCtrl+N', click: () => mainWindow?.webContents.send('new-order') },
-        { label: 'Quick Search', accelerator: 'CmdOrCtrl+K', click: () => mainWindow?.webContents.send('quick-search') },
+        { label: 'New Ticket', accelerator: 'CmdOrCtrl+N', click: () => sendToShownWindow('new-order') },
         { type: 'separator' },
         { label: 'Backup Database', click: () => sendToShownWindow('backup-database') },
         { label: 'Restore Backup', click: () => sendToShownWindow('restore-backup') },
@@ -214,24 +213,28 @@ function createMenu(): void {
     {
       label: 'Tickets',
       submenu: [
-        { label: 'View All Tickets', accelerator: 'CmdOrCtrl+O', click: () => mainWindow?.webContents.send('view-orders') },
+        { label: 'View All Tickets', accelerator: 'CmdOrCtrl+O', click: () => sendToShownWindow('view-orders') },
+      ],
+    },
+    {
+      label: 'Salon',
+      submenu: [
+        { label: 'Appointments', click: () => sendToShownWindow('view-appointments') },
+        { label: 'Service Board', click: () => sendToShownWindow('view-board') },
       ],
     },
     {
       label: 'Reports',
       submenu: [
-        { label: 'Daily Summary', click: () => mainWindow?.webContents.send('report-daily') },
-        { label: 'Sales Report', click: () => mainWindow?.webContents.send('report-sales') },
-        { label: 'X Report', click: () => mainWindow?.webContents.send('report-x') },
-        { label: 'Z Report', click: () => mainWindow?.webContents.send('report-z') },
+        { label: 'Daily Summary', click: () => sendToShownWindow('report-daily') },
       ],
     },
     {
       label: 'Settings',
       submenu: [
-        { label: 'Business Settings', click: () => mainWindow?.webContents.send('settings-business') },
-        { label: 'Tax Settings', click: () => mainWindow?.webContents.send('settings-tax') },
-        { label: 'Printer Setup', click: () => mainWindow?.webContents.send('settings-printer') },
+        { label: 'Business Settings', click: () => sendToShownWindow('settings-business') },
+        { label: 'Tax Settings', click: () => sendToShownWindow('settings-tax') },
+        { label: 'Printer Setup', click: () => sendToShownWindow('settings-printer') },
       ],
     },
     {

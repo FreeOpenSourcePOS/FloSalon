@@ -25,9 +25,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   onMenuAction: (callback: (channel: string) => void) => {
     const channels = [
-      'new-order', 'quick-search', 'backup-database', 'restore-backup',
-      'view-orders', 'report-daily', 'report-sales', 'report-x', 'report-z',
-      'settings-business', 'settings-tax', 'settings-printer',
+      'new-order', 'backup-database', 'restore-backup', 'view-orders', 'view-appointments', 'view-board',
+      'report-daily', 'settings-business', 'settings-tax', 'settings-printer',
     ];
     const listeners = channels.map((channel) => {
       const listener = () => callback(channel);

@@ -19,6 +19,7 @@ import {
   Banknote,
   HandCoins,
   History,
+  SquareKanban,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
@@ -36,6 +37,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
   { href: '/appointments', label: 'appointments', icon: CalendarDays },
+  { href: '/board', label: 'board', icon: SquareKanban },
   { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },

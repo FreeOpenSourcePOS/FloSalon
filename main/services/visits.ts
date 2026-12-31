@@ -149,7 +149,7 @@ export function startService(visitId: string, lineId: string, input: unknown, us
     const unchanged = line.starts_at && target.staff_id === line.staff_id && target.resource_id === line.resource_id;
     const known = new Set(unchanged ? clashesOf(lines).map(clashKey) : []);
     const clashes = clashesOf(started).filter((clash) => !known.has(clashKey(clash)));
-    const accepted = acceptClashes(ownStaffId ? {} : body, placed(clashes, lines), userId, false);
+    const accepted = acceptClashes(ownStaffId ? {} : body, placed(clashes, lines), userId);
 
     // Where times were, so that an undo can put them back.
     const moved = started.flatMap((after, index) => (after.starts_at === lines[index].starts_at
@@ -275,7 +275,7 @@ export function addServices(visitId: string, input: unknown, userId: string) {
       throw new BookingError({ code: 'nobody_free', line: nobody[0] }, `Nobody is free for ${added[nobody[0]].name} at this time`);
     }
     const clashes = checkVisit(factsOf(row, lines), data, at).clashes.filter((clash) => added.some((line) => line.id === clash.line));
-    const accepted = acceptClashes(body, placed(clashes, added), userId, false);
+    const accepted = acceptClashes(body, placed(clashes, added), userId);
     changeVisit(visitId, userId, 'changed', () => {
       writeLines(visitId, lines, saved);
       if (allTickets(sharedWith(row)).length) putOnTicket(visitId, userId);

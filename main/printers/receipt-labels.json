@@ -29,7 +29,10 @@
     "invoiceBillOfSupply": "فاتورة وإيصال توريد",
     "taxableValue": "القيمة الخاضعة للضريبة {rate}",
     "untaxedValue": "قيمة بلا ضريبة",
-    "customer": "العميل"
+    "customer": "العميل",
+    "token": "الدور {number}",
+    "copy": "نسخة",
+    "ticket": "الفاتورة {number}"
   },
   "bn": {
     "phone": "ফোন",
@@ -61,7 +64,10 @@
     "invoiceBillOfSupply": "ইনভয়েস-সহ-বিল অব সাপ্লাই",
     "taxableValue": "করযোগ্য মূল্য {rate}",
     "untaxedValue": "করবিহীন মূল্য",
-    "customer": "গ্রাহক"
+    "customer": "গ্রাহক",
+    "token": "টোকেন {number}",
+    "copy": "কপি",
+    "ticket": "টিকিট {number}"
   },
   "de": {
     "phone": "Telefon",
@@ -93,7 +99,10 @@
     "invoiceBillOfSupply": "Rechnung mit steuerfreien Posten",
     "taxableValue": "Steuerpflichtiger Wert {rate}",
     "untaxedValue": "Wert ohne Steuer",
-    "customer": "Kunde"
+    "customer": "Kunde",
+    "token": "Nummer {number}",
+    "copy": "Kopie",
+    "ticket": "Bon {number}"
   },
   "en": {
     "phone": "Phone",
@@ -125,7 +134,10 @@
     "invoiceBillOfSupply": "Invoice-cum-Bill of Supply",
     "taxableValue": "Taxable value {rate}",
     "untaxedValue": "Value without tax",
-    "customer": "Customer"
+    "customer": "Customer",
+    "token": "Token {number}",
+    "copy": "Copy",
+    "ticket": "Ticket {number}"
   },
   "es": {
     "phone": "Teléfono",
@@ -157,7 +169,10 @@
     "invoiceBillOfSupply": "Factura y comprobante de suministro",
     "taxableValue": "Base imponible {rate}",
     "untaxedValue": "Valor sin impuesto",
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "token": "Turno {number}",
+    "copy": "Copia",
+    "ticket": "Ticket {number}"
   },
   "fa": {
     "phone": "تلفن",
@@ -189,7 +204,10 @@
     "invoiceBillOfSupply": "صورتحساب مالیاتی و عرضه",
     "taxableValue": "مبلغ مشمول مالیات {rate}",
     "untaxedValue": "مبلغ بدون مالیات",
-    "customer": "مشتری"
+    "customer": "مشتری",
+    "token": "نوبت {number}",
+    "copy": "رونوشت",
+    "ticket": "فیش {number}"
   },
   "fil": {
     "phone": "Telepono",
@@ -221,7 +239,10 @@
     "invoiceBillOfSupply": "Invoice at Bill ng Supply",
     "taxableValue": "Halagang may buwis {rate}",
     "untaxedValue": "Halagang walang buwis",
-    "customer": "Customer"
+    "customer": "Customer",
+    "token": "Numero {number}",
+    "copy": "Kopya",
+    "ticket": "Tiket {number}"
   },
   "fr": {
     "phone": "Téléphone",
@@ -253,7 +274,10 @@
     "invoiceBillOfSupply": "Facture et note de fourniture",
     "taxableValue": "Base taxable {rate}",
     "untaxedValue": "Montant sans taxe",
-    "customer": "Client"
+    "customer": "Client",
+    "token": "Numéro {number}",
+    "copy": "Copie",
+    "ticket": "Ticket {number}"
   },
   "ha": {
     "phone": "Waya",
@@ -285,7 +309,10 @@
     "invoiceBillOfSupply": "Takardar Haraji da Kaya",
     "taxableValue": "Darajar da ake haraji {rate}",
     "untaxedValue": "Darajar da ba haraji",
-    "customer": "Abokin ciniki"
+    "customer": "Abokin ciniki",
+    "token": "Lamba {number}",
+    "copy": "Kwafi",
+    "ticket": "Tikiti {number}"
   },
   "hi": {
     "phone": "फ़ोन",
@@ -317,7 +344,10 @@
     "invoiceBillOfSupply": "बीजक-सह-आपूर्ति बिल",
     "taxableValue": "कर योग्य मूल्य {rate}",
     "untaxedValue": "बिना कर का मूल्य",
-    "customer": "ग्राहक"
+    "customer": "ग्राहक",
+    "token": "टोकन {number}",
+    "copy": "कॉपी",
+    "ticket": "टिकट {number}"
   },
   "id": {
     "phone": "Telepon",
@@ -349,7 +379,10 @@
     "invoiceBillOfSupply": "Faktur sekaligus Nota Penyerahan",
     "taxableValue": "Nilai kena pajak {rate}",
     "untaxedValue": "Nilai tanpa pajak",
-    "customer": "Pelanggan"
+    "customer": "Pelanggan",
+    "token": "Antrean {number}",
+    "copy": "Salinan",
+    "ticket": "Tiket {number}"
   },
   "it": {
     "phone": "Telefono",
@@ -381,7 +414,10 @@
     "invoiceBillOfSupply": "Fattura e distinta di fornitura",
     "taxableValue": "Imponibile {rate}",
     "untaxedValue": "Valore senza imposta",
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "token": "Numero {number}",
+    "copy": "Copia",
+    "ticket": "Scontrino {number}"
   },
   "ja": {
     "phone": "電話",
@@ -413,7 +449,10 @@
     "invoiceBillOfSupply": "請求書兼供給明細書",
     "taxableValue": "課税対象額 {rate}",
     "untaxedValue": "非課税額",
-    "customer": "お客様"
+    "customer": "お客様",
+    "token": "受付番号 {number}",
+    "copy": "控え",
+    "ticket": "伝票 {number}"
   },
   "jv": {
     "phone": "Telpon",
@@ -445,7 +484,10 @@
     "invoiceBillOfSupply": "Faktur lan Nota Pasokan",
     "taxableValue": "Nilai kena pajeg {rate}",
     "untaxedValue": "Nilai tanpa pajeg",
-    "customer": "Pelanggan"
+    "customer": "Pelanggan",
+    "token": "Antrian {number}",
+    "copy": "Salinan",
+    "ticket": "Tiket {number}"
   },
   "ko": {
     "phone": "전화",
@@ -477,7 +519,10 @@
     "invoiceBillOfSupply": "계산서 겸 공급 명세서",
     "taxableValue": "과세 금액 {rate}",
     "untaxedValue": "비과세 금액",
-    "customer": "고객"
+    "customer": "고객",
+    "token": "대기번호 {number}",
+    "copy": "사본",
+    "ticket": "티켓 {number}"
   },
   "mr": {
     "phone": "फोन",
@@ -509,7 +554,10 @@
     "invoiceBillOfSupply": "बीजक-सह-पुरवठा बिल",
     "taxableValue": "करपात्र मूल्य {rate}",
     "untaxedValue": "कर नसलेले मूल्य",
-    "customer": "ग्राहक"
+    "customer": "ग्राहक",
+    "token": "टोकन {number}",
+    "copy": "प्रत",
+    "ticket": "तिकीट {number}"
   },
   "ne": {
     "phone": "फोन",
@@ -541,7 +589,10 @@
     "invoiceBillOfSupply": "बीजक तथा आपूर्ति बिल",
     "taxableValue": "कर योग्य मूल्य {rate}",
     "untaxedValue": "कर नलाग्ने मूल्य",
-    "customer": "ग्राहक"
+    "customer": "ग्राहक",
+    "token": "टोकन {number}",
+    "copy": "प्रतिलिपि",
+    "ticket": "टिकट {number}"
   },
   "nl": {
     "phone": "Telefoon",
@@ -573,7 +624,10 @@
     "invoiceBillOfSupply": "Factuur en leveringsnota",
     "taxableValue": "Belastbare waarde {rate}",
     "untaxedValue": "Waarde zonder belasting",
-    "customer": "Klant"
+    "customer": "Klant",
+    "token": "Nummer {number}",
+    "copy": "Kopie",
+    "ticket": "Bon {number}"
   },
   "pa": {
     "phone": "ਫ਼ੋਨ",
@@ -605,7 +659,10 @@
     "invoiceBillOfSupply": "ਇਨਵੌਇਸ-ਸਹਿ-ਸਪਲਾਈ ਬਿੱਲ",
     "taxableValue": "ਟੈਕਸਯੋਗ ਮੁੱਲ {rate}",
     "untaxedValue": "ਬਿਨਾਂ ਟੈਕਸ ਮੁੱਲ",
-    "customer": "ਗਾਹਕ"
+    "customer": "ਗਾਹਕ",
+    "token": "ਟੋਕਨ {number}",
+    "copy": "ਕਾਪੀ",
+    "ticket": "ਟਿਕਟ {number}"
   },
   "pt": {
     "phone": "Telefone",
@@ -637,7 +694,10 @@
     "invoiceBillOfSupply": "Fatura e nota de fornecimento",
     "taxableValue": "Valor tributável {rate}",
     "untaxedValue": "Valor sem imposto",
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "token": "Senha {number}",
+    "copy": "Cópia",
+    "ticket": "Conta {number}"
   },
   "ru": {
     "phone": "Телефон",
@@ -669,7 +729,10 @@
     "invoiceBillOfSupply": "Счёт и накладная на поставку",
     "taxableValue": "Облагаемая сумма {rate}",
     "untaxedValue": "Сумма без налога",
-    "customer": "Клиент"
+    "customer": "Клиент",
+    "token": "Номер {number}",
+    "copy": "Копия",
+    "ticket": "Чек {number}"
   },
   "sq": {
     "phone": "Telefoni",
@@ -701,7 +764,10 @@
     "invoiceBillOfSupply": "Faturë dhe faturë furnizimi",
     "taxableValue": "Vlera e tatueshme {rate}",
     "untaxedValue": "Vlera pa tatim",
-    "customer": "Klienti"
+    "customer": "Klienti",
+    "token": "Numri {number}",
+    "copy": "Kopje",
+    "ticket": "Fatura {number}"
   },
   "sw": {
     "phone": "Simu",
@@ -733,7 +799,10 @@
     "invoiceBillOfSupply": "Ankara na Hati ya Ugavi",
     "taxableValue": "Thamani inayotozwa kodi {rate}",
     "untaxedValue": "Thamani bila kodi",
-    "customer": "Mteja"
+    "customer": "Mteja",
+    "token": "Namba {number}",
+    "copy": "Nakala",
+    "ticket": "Tiketi {number}"
   },
   "ta": {
     "phone": "தொலைபேசி",
@@ -765,7 +834,10 @@
     "invoiceBillOfSupply": "விலைப்பட்டியல்-உடன்-வழங்கல் பட்டியல்",
     "taxableValue": "வரிக்குரிய மதிப்பு {rate}",
     "untaxedValue": "வரி இல்லாத மதிப்பு",
-    "customer": "வாடிக்கையாளர்"
+    "customer": "வாடிக்கையாளர்",
+    "token": "டோக்கன் {number}",
+    "copy": "நகல்",
+    "ticket": "டிக்கெட் {number}"
   },
   "te": {
     "phone": "ఫోన్",
@@ -797,7 +869,10 @@
     "invoiceBillOfSupply": "ఇన్‌వాయిస్-మరియు-సరఫరా బిల్లు",
     "taxableValue": "పన్ను విధించదగిన విలువ {rate}",
     "untaxedValue": "పన్ను లేని విలువ",
-    "customer": "కస్టమర్"
+    "customer": "కస్టమర్",
+    "token": "టోకెన్ {number}",
+    "copy": "కాపీ",
+    "ticket": "టికెట్ {number}"
   },
   "th": {
     "phone": "โทรศัพท์",
@@ -829,7 +904,10 @@
     "invoiceBillOfSupply": "ใบกำกับภาษีและใบส่งมอบ",
     "taxableValue": "มูลค่าที่ต้องเสียภาษี {rate}",
     "untaxedValue": "มูลค่าที่ไม่มีภาษี",
-    "customer": "ลูกค้า"
+    "customer": "ลูกค้า",
+    "token": "คิว {number}",
+    "copy": "สำเนา",
+    "ticket": "บิล {number}"
   },
   "tr": {
     "phone": "Telefon",
@@ -861,7 +939,10 @@
     "invoiceBillOfSupply": "Fatura ve Teslim Belgesi",
     "taxableValue": "Vergiye tabi tutar {rate}",
     "untaxedValue": "Vergisiz tutar",
-    "customer": "Müşteri"
+    "customer": "Müşteri",
+    "token": "Sıra {number}",
+    "copy": "Kopya",
+    "ticket": "Fiş {number}"
   },
   "uk": {
     "phone": "Телефон",
@@ -893,7 +974,10 @@
     "invoiceBillOfSupply": "Рахунок і накладна на постачання",
     "taxableValue": "Оподатковувана сума {rate}",
     "untaxedValue": "Сума без податку",
-    "customer": "Клієнт"
+    "customer": "Клієнт",
+    "token": "Номер {number}",
+    "copy": "Копія",
+    "ticket": "Чек {number}"
   },
   "ur": {
     "phone": "فون",
@@ -925,7 +1009,10 @@
     "invoiceBillOfSupply": "انوائس مع بل آف سپلائی",
     "taxableValue": "قابلِ ٹیکس رقم {rate}",
     "untaxedValue": "بغیر ٹیکس رقم",
-    "customer": "گاہک"
+    "customer": "گاہک",
+    "token": "ٹوکن {number}",
+    "copy": "نقل",
+    "ticket": "ٹکٹ {number}"
   },
   "vi": {
     "phone": "Điện thoại",
@@ -957,7 +1044,10 @@
     "invoiceBillOfSupply": "Hóa đơn kiêm phiếu cung ứng",
     "taxableValue": "Giá trị chịu thuế {rate}",
     "untaxedValue": "Giá trị không thuế",
-    "customer": "Khách hàng"
+    "customer": "Khách hàng",
+    "token": "Số {number}",
+    "copy": "Bản sao",
+    "ticket": "Hóa đơn {number}"
   },
   "zh": {
     "phone": "电话",
@@ -989,7 +1079,10 @@
     "invoiceBillOfSupply": "发票兼供应单",
     "taxableValue": "应税金额 {rate}",
     "untaxedValue": "免税金额",
-    "customer": "顾客"
+    "customer": "顾客",
+    "token": "号码 {number}",
+    "copy": "副本",
+    "ticket": "账单 {number}"
   },
   "zh-tw": {
     "phone": "電話",
@@ -1021,6 +1114,9 @@
     "invoiceBillOfSupply": "發票兼供應單",
     "taxableValue": "應稅金額 {rate}",
     "untaxedValue": "免稅金額",
-    "customer": "顧客"
+    "customer": "顧客",
+    "token": "號碼 {number}",
+    "copy": "副本",
+    "ticket": "帳單 {number}"
   }
 }

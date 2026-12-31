@@ -134,10 +134,12 @@ export function planLines({ visit, inputs, saved, startsAt, data, now }: PlanReq
     let ends: number | null = null;
     return drafts.map(({ input, index, old, product, any, id, staffId }) => {
       const person = any ? assigned.get(index) ?? null : staffId;
-      const terms = old ? null : termsFor(person, product);
+      // A walk-in for anyone has no agreed price until someone takes it.
+      const open = old && person && !old.staff_id && visit.source === 'walk_in' && old.order_item_id === null;
+      const terms = old && !open ? null : termsFor(person, product);
       const timing = Object.fromEntries(TIMINGS.map((field) => {
         if (input[field] !== undefined) return [field, readMinutes(input[field])];
-        if (old) return [field, old[field]];
+        if (old && !(terms && field === 'duration')) return [field, old[field]];
         return [field, field === 'duration' ? terms!.minutes : minutesOf(product[`${field}_minutes`])];
       })) as Pick<VisitLine, (typeof TIMINGS)[number]>;
 
@@ -155,8 +157,8 @@ export function planLines({ visit, inputs, saved, startsAt, data, now }: PlanReq
         id,
         service_id: old?.service_id ?? product.id,
         name: old?.name ?? product.name,
-        price: old?.price ?? terms!.price,
-        service_minutes: old?.service_minutes ?? terms!.minutes,
+        price: terms?.price ?? old!.price,
+        service_minutes: terms?.minutes ?? old!.service_minutes,
         staff_id: person,
         requested: any ? false : old && old.staff_id === person ? old.requested : true,
         resource_id: old?.resource_id ?? null,

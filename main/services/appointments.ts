@@ -10,7 +10,6 @@ import { acceptClashes, dateOf, draftVisit, object, text } from './visit-draft';
 import { BookingError, fail } from './visit-errors';
 import { addEvent, snapshot } from './visit-events';
 import { readGroup } from './visit-group';
-import { isOldShape } from './visit-old-shape';
 import { clientEnd, type StoredLine } from './visit-plan';
 import { getVisit, readRow, type VisitRow } from './visit-read';
 import { followSaved } from './visit-ticket';
@@ -49,12 +48,12 @@ export function writeLines(visitId: string, lines: StoredLine[], saved: StoredLi
   const db = getDatabase();
   const remove = db.prepare("UPDATE appointment_services SET status = 'removed' WHERE id = ?");
   for (const line of saved) if (!lines.some((kept) => kept.id === line.id)) remove.run(line.id);
-  // Service, price and progress of a saved line never change here.
+  // Service and progress of a saved line never change here; its price only as planLines() allows.
   const write = db.prepare(`INSERT INTO appointment_services (id, appointment_id, sort_order, product_id, name, price, service_minutes,
       staff_id, requested, resource_id, starts_at, duration, processing, finishing, cleanup, status, started_at, done_at, order_item_id)
     VALUES (@id, @visitId, @sort_order, @service_id, @name, @price, @service_minutes,
       @staff_id, @requested, @resource_id, @starts_at, @duration, @processing, @finishing, @cleanup, @status, @started_at, @done_at, @order_item_id)
-    ON CONFLICT (id) DO UPDATE SET sort_order = @sort_order, staff_id = @staff_id, requested = @requested, resource_id = @resource_id,
+    ON CONFLICT (id) DO UPDATE SET sort_order = @sort_order, price = @price, service_minutes = @service_minutes, staff_id = @staff_id, requested = @requested, resource_id = @resource_id,
       starts_at = @starts_at, duration = @duration, processing = @processing, finishing = @finishing, cleanup = @cleanup`);
   lines.forEach((line, sort_order) => write.run({ ...line, requested: line.requested ? 1 : 0, visitId, sort_order }));
 }
@@ -84,10 +83,8 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
   const body = object(input);
   const savedId = withTxn(() => {
     const row = id === undefined ? undefined : readRow(id);
-    // With a ticket, only a request that names lines can be followed onto it.
-    if (row?.order_id && body.version === undefined) fail('This appointment is already checked out', 409);
     if (row && (row.status === 'cancelled' || row.status === 'no_show')) fail('Book this appointment again before changing it', 409);
-    if (row && !isOldShape(body) && body.version !== row.version) throw new StaleError(getVisit(row.id));
+    if (row && body.version !== row.version) throw new StaleError(getVisit(row.id));
 
     const customer = readCustomer(body, row);
     const notes = body.notes === undefined ? row?.notes ?? null : text(body.notes, 'Notes', 2000);
@@ -97,7 +94,7 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
       const line = draft.nobody[0];
       throw new BookingError({ code: 'nobody_free', line }, `Nobody is free for ${draft.lines[line].name} at this time`);
     }
-    const accepted = acceptClashes(body, draft.clashes, userId, isOldShape(body));
+    const accepted = acceptClashes(body, draft.clashes, userId);
 
     const before = row ? snapshot(row.id) : null;
     const db = getDatabase();

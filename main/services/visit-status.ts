@@ -24,14 +24,10 @@ const REFUSALS: Record<StatusRefusal, [string, number]> = {
   note_required: ['A note is required for this reason', 400],
 };
 
-/**
- * `ownStaffId` limits the change to marking their own client as arrived. The old screen sends the status
- * alone: it has no reasons to choose, and its "completed" can be undone back to arrived.
- */
+/** `ownStaffId` limits the change to marking their own client as arrived. */
 export function setAppointmentStatus(id: string, input: unknown, userId: string, ownStaffId?: string) {
   const body = object(input);
-  const oldShape = body.version === undefined;
-  const to = (body.status === 'completed' ? 'done' : body.status) as VisitStatus;
+  const to = body.status as VisitStatus;
   if (!VISIT_STATUSES.includes(to)) fail(`Invalid status. Use: ${VISIT_STATUSES.join(', ')}`);
   const reason = (body.reason || null) as CancelReason | null;
   if (reason && !CANCEL_REASONS.includes(reason)) fail(`Invalid reason. Use: ${CANCEL_REASONS.join(', ')}`);
@@ -44,29 +40,21 @@ export function setAppointmentStatus(id: string, input: unknown, userId: string,
       if (to !== 'arrived') fail('Insufficient permissions', 403);
     }
     if (row.status === to) return;
-    if (!oldShape && body.version !== row.version) throw new StaleError(getVisit(id, ownStaffId));
+    if (body.version !== row.version) throw new StaleError(getVisit(id, ownStaffId));
 
     const lines = readLines([id]).get(id)!;
     const data = dataAround([row.starts_at, ...lines.map((line) => line.starts_at)]);
     const visit = { id, customer_id: row.customer_id, status: row.status, source: row.source, token: row.token, arrived_at: row.arrived_at, lines };
     const actor = { can_manage: ownStaffId === undefined, staff_id: ownStaffId ?? null };
     const at = new Date();
-    const refusalOf = (from: VisitStatus, target: VisitStatus) => statusRefusal({ ...visit, status: from }, {
-      to: target, actor, now: at,
-      cancelReason: reason ?? (oldShape ? 'other' : null),
-      note: note ?? (oldShape ? '-' : null),
-      paid: allTickets([id]).some(hasPayments),
-    }, data);
-    // The old screen's undo of "completed": reopen, then undo, both as the status table allows.
-    const undo = oldShape && row.status === 'done' && to === 'arrived' && lines.every((line) => !line.started_at);
-    if (undo) visit.lines = lines.map((line) => ({ ...line, status: 'pending' as const }));
-    const refusal = undo ? refusalOf('done', 'in_service') ?? refusalOf('in_service', 'arrived') : refusalOf(row.status, to);
+    const paid = allTickets([id]).some(hasPayments);
+    const refusal = statusRefusal(visit, { to, actor, now: at, cancelReason: reason, note, paid }, data);
     if (refusal) fail(...REFUSALS[refusal]);
 
     // "Book again" takes the time back, so it is checked like a new booking.
     const again = row.status === 'cancelled' || row.status === 'no_show';
     const accepted = again
-      ? acceptClashes(body, placed(checkVisit({ ...visit, status: to }, data, at).clashes, lines), userId, oldShape)
+      ? acceptClashes(body, placed(checkVisit({ ...visit, status: to }, data, at).clashes, lines), userId)
       : null;
 
     const db = getDatabase();

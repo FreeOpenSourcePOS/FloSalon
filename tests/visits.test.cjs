@@ -85,6 +85,16 @@ test('a walk-in waits with a token, once per request, and no ticket', async () =
   assert.equal((await app.call('POST', '/appointments/walk-in', body, asMina)).status, 403);
 });
 
+test('a walk-in for anyone gets the price of whoever takes it, also before the start', async () => {
+  const visit = await walkIn([line('prod-1', 'any'), line('prod-1', mina)]);
+  sql("INSERT INTO staff_services (staff_id, product_id, price, duration_minutes) VALUES (?, 'prod-1', 777, 20)").run(mina);
+  const { appointment } = ok(await app.call('PUT', `/appointments/${visit.id}`, {
+    version: visit.version, book_anyway: true, lines: visit.lines.map((saved) => ({ id: saved.id, staff_id: mina })),
+  }));
+  sql("DELETE FROM staff_services WHERE staff_id = ? AND product_id = 'prod-1'").run(mina);
+  assert.deepEqual(appointment.lines.map((saved) => saved.price), [777, visit.lines[1].price]);
+});
+
 test('tokens count again on each business day, also past midnight', async () => {
   const before = await walkIn([line('prod-1', mina)]);
   // A business day that starts an hour from now: this moment still belongs to yesterday.
