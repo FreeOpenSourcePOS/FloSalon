@@ -2,14 +2,22 @@ import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
 import { completeOrder, fromMinorUnits, orderTaxBreakdown, recalculateOrder, sendOrderError, toMinorUnits } from '../services/order-totals';
 import { generateBillNumber, todayBounds } from '../services/store-context';
+import type { AuthedRequest } from '../services/authorization';
+import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
 
 const router = Router();
 
 router.get('/', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
+    const userId = (req as AuthedRequest).user!.userId;
     let query = 'SELECT * FROM bills WHERE 1=1';
     const params: any[] = [];
+
+    if (!seesAll(userId)) {
+      query += ` AND order_id IN (SELECT id FROM orders WHERE ${ownOrder()})`;
+      params.push(userId, userId, userId);
+    }
 
     if (req.query.status) { query += ' AND payment_status = ?'; params.push(req.query.status); }
     if (req.query.order_id) { query += ' AND order_id = ?'; params.push(req.query.order_id); }
@@ -18,7 +26,7 @@ router.get('/', (req: Request, res: Response) => {
     query += ' ORDER BY created_at DESC';
     if (req.query.per_page) query += ` LIMIT ${parseInt(req.query.per_page as string)}`;
 
-    res.json({ bills: db.prepare(query).all(...params) });
+    res.json({ bills: db.prepare(query).all(...params).map((bill) => billFor(userId, bill)) });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
@@ -28,10 +36,11 @@ router.get('/:id', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     const bill = db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id);
-    if (!bill) return res.status(404).json({ error: 'Bill not found' });
+    const userId = (req as AuthedRequest).user!.userId;
+    if (!bill || !canSeeOrder(userId, (bill as any).order_id)) return res.status(404).json({ error: 'Bill not found' });
     const order = db.prepare('SELECT * FROM orders WHERE id = ?').get((bill as any).order_id);
     const customer = (bill as any).customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get((bill as any).customer_id) : null;
-    res.json({ bill: { ...bill, order, customer } });
+    res.json({ bill: { ...billFor(userId, bill), order, customer: customerFor(userId, customer) } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

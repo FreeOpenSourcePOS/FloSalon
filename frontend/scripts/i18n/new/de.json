@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Dieses Passwort beginnt oder endet mit einem Leerzeichen.",
   "checks.phoneShort": "Zu wenige Ziffern. Beispiel: {example}",
   "checks.phoneLong": "Zu viele Ziffern. Beispiel: {example}",
-  "checks.phoneInvalid": "Keine gültige Telefonnummer. Beispiel: {example}"
+  "checks.phoneInvalid": "Keine gültige Telefonnummer. Beispiel: {example}",
+  "business.networkAccess": "Andere Geräte in diesem Netzwerk zulassen",
+  "business.networkAccessHint": "Telefone, Tablets und Computer im selben Netzwerk können FloSalon öffnen und sich anmelden. Die Verbindung ist nicht verschlüsselt, nutzen Sie daher nur ein vertrauenswürdiges Netzwerk.",
+  "business.networkAddresses": "Öffnen Sie eine dieser Adressen auf dem anderen Gerät:"
 }

@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Nenosiri hili linaanza au kuishia na nafasi.",
   "checks.phoneShort": "Tarakimu hazitoshi. Mfano: {example}",
   "checks.phoneLong": "Tarakimu ni nyingi mno. Mfano: {example}",
-  "checks.phoneInvalid": "Nambari ya simu si sahihi. Mfano: {example}"
+  "checks.phoneInvalid": "Nambari ya simu si sahihi. Mfano: {example}",
+  "business.networkAccess": "Ruhusu vifaa vingine kwenye mtandao huu",
+  "business.networkAccessHint": "Simu, kompyuta kibao na kompyuta kwenye mtandao huo huo zinaweza kufungua FloSalon na kuingia. Muunganisho haujasimbwa, kwa hivyo tumia mtandao unaouamini tu.",
+  "business.networkAddresses": "Fungua mojawapo ya anwani hizi kwenye kifaa kingine:"
 }

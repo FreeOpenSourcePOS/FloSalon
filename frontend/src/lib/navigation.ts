@@ -7,7 +7,7 @@ export const PAGE_PERMISSIONS: Record<string, PermissionId> = {
   '/dashboard': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',
-  '/customers': 'customers.use',
+  '/customers': 'records.view-all',
   '/staff': 'staff.manage',
   '/settings': 'support.use',
 };

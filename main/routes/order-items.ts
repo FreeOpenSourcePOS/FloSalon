@@ -1,7 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson } from '../db';
-import { requirePermission } from '../services/authorization';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { sendOrderError, setItemCancelled } from '../services/order-totals';
+import { canSeeOrder } from '../services/visibility';
 
 const router = Router();
 
@@ -15,7 +16,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
 
     const db = getDatabase();
     const item = db.prepare('SELECT * FROM order_items WHERE id = ?').get(req.params.id) as any;
-    if (!item) return res.status(404).json({ error: 'Order item not found' });
+    if (!item || !canSeeOrder((req as AuthedRequest).user!.userId, item.order_id)) return res.status(404).json({ error: 'Order item not found' });
     // Restoring re-totals the order and needs a permission.
     if (item.status === 'cancelled') return res.status(409).json({ error: 'This item is cancelled. Restore it first.' });
 

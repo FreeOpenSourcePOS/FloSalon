@@ -319,7 +319,10 @@
     "showOnBill": "Shfaq në faturë",
     "currencyChange": "Të ndryshohet monedha nga {from} në {to}? Çmimet dhe faturat e kaluara mbajnë të njëjtat shifra dhe nuk konvertohen.",
     "offlineMode": "Modaliteti pa internet",
-    "offlineModeHint": "Çaktivizon çdo lidhje opsionale me internetin: raportet në telefon, kërkesat për mbështetje dhe kontrollin e përditësimeve. Biletat, faturimi dhe printimi vazhdojnë të punojnë."
+    "offlineModeHint": "Çaktivizon çdo lidhje opsionale me internetin: raportet në telefon, kërkesat për mbështetje dhe kontrollin e përditësimeve. Biletat, faturimi dhe printimi vazhdojnë të punojnë.",
+    "networkAccess": "Lejo pajisje të tjera në këtë rrjet",
+    "networkAccessHint": "Telefonat, tabletët dhe kompjuterët në të njëjtin rrjet mund të hapin FloSalon dhe të hyjnë. Lidhja nuk është e enkriptuar, prandaj përdorni vetëm një rrjet të besuar.",
+    "networkAddresses": "Hapni një nga këto adresa në pajisjen tjetër:"
   },
   "appearance": {
     "storeWide": "Këto zgjedhje vlejnë për të gjitha pajisjet e sallonit.",

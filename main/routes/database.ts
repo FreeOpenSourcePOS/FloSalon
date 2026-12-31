@@ -12,6 +12,7 @@ router.get('/export', (req: Request, res: Response) => {
     
     const tables = db.prepare(`
       SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
+        AND name != 'revoked_sessions'
     `).all() as { name: string }[];
 
     const exportData: Record<string, any[]> = {};
@@ -75,7 +76,8 @@ router.post('/import', async (req: Request, res: Response) => {
     try {
       for (const tableName of importedTables) {
         const rows = importData[tableName];
-        if (!rows || !Array.isArray(rows)) continue;
+        // A file must not bring logged-out sessions back.
+        if (!rows || !Array.isArray(rows) || tableName === 'revoked_sessions') continue;
 
         if (overwrite && tableName === 'settings') {
           const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];

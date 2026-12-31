@@ -57,7 +57,9 @@ export const useAuthStore = create<AuthState>((set) => {
     },
 
     logout: () => {
-      api.post('/auth/logout').catch(() => {});
+      // Sent with the request: the token is gone from storage before the interceptor looks for it.
+      const headers = { Authorization: `Bearer ${localStorage.getItem('token')}` };
+      api.post('/auth/logout', undefined, { headers }).catch(() => {});
       localStorage.removeItem('token');
       set({ user: null, tenant: null });
     },

@@ -96,12 +96,14 @@ router.get('/', handle((req, res) => {
   if (req.query.role) { query += ' AND role = ?'; params.push(req.query.role); }
   if (req.query.active === 'true') query += ' AND is_active = 1';
   if (req.query.active === 'false') query += ' AND is_active = 0';
+  const full = hasPermission(actorId(req), 'staff.manage');
   if (req.query.search) {
-    query += ' AND (name LIKE ? OR email LIKE ? OR phone LIKE ?)';
-    params.push(...Array(3).fill(`%${req.query.search}%`));
+    // Matching on contact details would reveal them a few characters at a time.
+    const columns = full ? ['name', 'email', 'phone'] : ['name'];
+    query += ` AND (${columns.map((column) => `${column} LIKE ?`).join(' OR ')})`;
+    params.push(...columns.map(() => `%${req.query.search}%`));
   }
   const rows = getDatabase().prepare(`${query} ORDER BY role, name`).all(...params) as StaffRow[];
-  const full = hasPermission(actorId(req), 'staff.manage');
   res.json({
     staff: rows.map((row) => (full ? present(row) : { id: row.id, name: row.name, role: row.role, is_active: row.is_active, category_ids: present(row).category_ids })),
   });

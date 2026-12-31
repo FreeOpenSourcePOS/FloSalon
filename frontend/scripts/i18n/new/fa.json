@@ -207,5 +207,8 @@
   "checks.passwordSpace": "این گذرواژه با فاصله شروع یا تمام می‌شود.",
   "checks.phoneShort": "تعداد رقم‌ها کم است. نمونه: {example}",
   "checks.phoneLong": "تعداد رقم‌ها زیاد است. نمونه: {example}",
-  "checks.phoneInvalid": "شماره تلفن معتبر نیست. نمونه: {example}"
+  "checks.phoneInvalid": "شماره تلفن معتبر نیست. نمونه: {example}",
+  "business.networkAccess": "اجازه به دستگاه‌های دیگر این شبکه",
+  "business.networkAccessHint": "تلفن‌ها، تبلت‌ها و رایانه‌های همین شبکه می‌توانند FloSalon را باز کنند و وارد شوند. اتصال رمزگذاری نشده است، پس فقط از شبکه مورد اعتماد استفاده کنید.",
+  "business.networkAddresses": "یکی از این نشانی‌ها را در دستگاه دیگر باز کنید:"
 }

@@ -36,7 +36,11 @@ npm run build:mac # also build:win and build:linux
 
 The API listens on port 3001, or the next free port when another app such as FloCafe is using it.
 Set `PORT` to choose another. For `npm run dev:frontend`, set `NEXT_PUBLIC_API_URL` to the API address,
-such as `http://localhost:3001/api`.
+such as `http://localhost:3001/api`, and open the interface at `http://localhost:3000`, the only other
+origin the API accepts.
+
+Only this computer can reach FloSalon until the owner turns on **Allow other devices on this network**
+in Settings, under Business. It then also answers as `flosalon.local`. The connection is plain HTTP.
 
 | Folder | Contents |
 | --- | --- |

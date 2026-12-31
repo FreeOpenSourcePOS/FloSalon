@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { requireAnyPermission, requirePermission, type AuthedRequest } from '../services/authorization';
 import { activatePack, checkForUpdates, deactivatePack, describeTaxPacks, saveManualPack, TaxPackError } from '../services/tax-packs';
 
 const router = Router();
@@ -21,7 +21,8 @@ function handle(action: (req: Request) => unknown) {
 
 const userId = (req: Request) => (req as AuthedRequest).user!.userId;
 
-router.get('/', handle(describeTaxPacks));
+// The tax tab and the product editor read this.
+router.get('/', requireAnyPermission('tax.manage', 'catalog.manage'), handle(describeTaxPacks));
 
 router.post('/activate', manage, handle((req) => {
   activatePack(req.body ?? {}, userId(req));

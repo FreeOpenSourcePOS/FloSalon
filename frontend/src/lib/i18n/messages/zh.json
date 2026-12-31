@@ -319,7 +319,10 @@
     "showOnBill": "在账单上显示",
     "currencyChange": "将货币从 {from} 改为 {to}？价格和以往账单的数字保持不变，不会换算。",
     "offlineMode": "离线模式",
-    "offlineModeHint": "关闭所有可选的互联网连接：手机报表、支持工单和更新检查。小票、结账和打印仍可正常使用。"
+    "offlineModeHint": "关闭所有可选的互联网连接：手机报表、支持工单和更新检查。小票、结账和打印仍可正常使用。",
+    "networkAccess": "允许此网络上的其他设备",
+    "networkAccessHint": "同一网络上的手机、平板和电脑可以打开 FloSalon 并登录。连接未加密，请仅在您信任的网络上使用。",
+    "networkAddresses": "在其他设备上打开以下任一地址："
   },
   "appearance": {
     "storeWide": "这些选项适用于沙龙的所有设备。",

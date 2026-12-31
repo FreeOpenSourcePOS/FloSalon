@@ -2,12 +2,19 @@ import { Router, Request, Response } from 'express';
 import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
-import { requirePermissionForWrites } from '../services/authorization';
+import { requirePermission } from '../services/authorization';
 import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
+import { isNetworkAccessOn, setNetworkAccess } from '../services/network-access';
+import { MDNS_HOST, lanAddresses } from '../security/local-network';
 
 const router = Router();
-router.use('/tax', requirePermissionForWrites('tax.manage'));
-router.use(requirePermissionForWrites('settings.manage'));
+const manage = requirePermission('settings.manage');
+router.use('/tax', requirePermission('tax.manage'));
+// Only the store's currency, locale and time zone are for everyone; the rest is for who manages it.
+router.use((req, res, next) => {
+  if (req.method === 'GET' && /^\/regional\/?$/i.test(req.path)) next();
+  else manage(req, res, next);
+});
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -158,6 +165,30 @@ router.put('/offline-mode', (req: Request, res: Response) => {
   withTxn(() => writeSettings({ [OFFLINE_MODE_SETTING]: String(req.body.enabled) }));
   notifyOfflineModeChanged(req.body.enabled);
   res.json({ enabled: isOfflineMode() });
+});
+
+const networkOwner = requirePermission('network.manage');
+/** What another device types; `localPort` is the port this request arrived on. */
+const networkAccess = (req: Request) => ({
+  enabled: isNetworkAccessOn(),
+  addresses: [...lanAddresses(), MDNS_HOST].map((host) => `http://${host}:${req.socket.localPort}`),
+});
+
+router.get('/network-access', networkOwner, (req: Request, res: Response) => {
+  res.json(networkAccess(req));
+});
+
+router.put('/network-access', networkOwner, async (req: Request, res: Response) => {
+  if (typeof req.body?.enabled !== 'boolean') return res.status(400).json({ error: 'enabled must be a boolean' });
+  // Read now: turning access off can close the connection this came on.
+  const { addresses } = networkAccess(req);
+  try {
+    await setNetworkAccess(req.body.enabled);
+    res.json({ enabled: isNetworkAccessOn(), addresses });
+  } catch (error: any) {
+    console.error('[Server] Could not change network access:', error);
+    res.status(500).json({ error: error.message });
+  }
 });
 
 // ── Generic key-value routes ───────────────────────────────────────────────

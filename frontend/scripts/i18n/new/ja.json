@@ -207,5 +207,8 @@
   "checks.passwordSpace": "このパスワードは先頭または末尾にスペースがあります。",
   "checks.phoneShort": "桁数が足りません。例：{example}",
   "checks.phoneLong": "桁数が多すぎます。例：{example}",
-  "checks.phoneInvalid": "有効な電話番号ではありません。例：{example}"
+  "checks.phoneInvalid": "有効な電話番号ではありません。例：{example}",
+  "business.networkAccess": "このネットワーク上の他の端末を許可",
+  "business.networkAccessHint": "同じネットワーク上のスマートフォン、タブレット、パソコンから FloSalon を開いてログインできます。通信は暗号化されないため、信頼できるネットワークでのみ使用してください。",
+  "business.networkAddresses": "他の端末で次のいずれかのアドレスを開いてください："
 }

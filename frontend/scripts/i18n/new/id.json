@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Kata sandi ini diawali atau diakhiri spasi.",
   "checks.phoneShort": "Digit kurang. Contoh: {example}",
   "checks.phoneLong": "Digit terlalu banyak. Contoh: {example}",
-  "checks.phoneInvalid": "Nomor telepon tidak valid. Contoh: {example}"
+  "checks.phoneInvalid": "Nomor telepon tidak valid. Contoh: {example}",
+  "business.networkAccess": "Izinkan perangkat lain di jaringan ini",
+  "business.networkAccessHint": "Ponsel, tablet, dan komputer di jaringan yang sama dapat membuka FloSalon dan masuk. Koneksi tidak dienkripsi, jadi gunakan hanya jaringan yang Anda percayai.",
+  "business.networkAddresses": "Buka salah satu alamat ini di perangkat lain:"
 }

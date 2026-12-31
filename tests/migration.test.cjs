@@ -62,7 +62,7 @@ test('a v2 database gets the appointment book and keeps its tickets', () => {
   for (let start = 0; start < 2; start += 1) {
     db.initDatabase();
     live = db.getDatabase();
-    assert.equal(db.getSettingValue('schema_version'), '4');
+    assert.equal(db.getSettingValue('schema_version'), String(db.SCHEMA_VERSION));
     assert.equal(db.getSettingValue('theme_accent'), 'forest');
     assert.equal(live.prepare("SELECT total FROM orders WHERE order_number = 'T-1'").get().total, 42);
     assert.equal(live.prepare('SELECT COUNT(*) AS n FROM appointments').get().n, 0);

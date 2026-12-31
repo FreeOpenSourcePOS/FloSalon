@@ -207,5 +207,8 @@
   "checks.passwordSpace": "এই পাসওয়ার্ডের শুরুতে বা শেষে একটি স্পেস আছে।",
   "checks.phoneShort": "অঙ্ক কম হয়েছে। উদাহরণ: {example}",
   "checks.phoneLong": "অঙ্ক বেশি হয়েছে। উদাহরণ: {example}",
-  "checks.phoneInvalid": "ফোন নম্বরটি সঠিক নয়। উদাহরণ: {example}"
+  "checks.phoneInvalid": "ফোন নম্বরটি সঠিক নয়। উদাহরণ: {example}",
+  "business.networkAccess": "এই নেটওয়ার্কের অন্য ডিভাইসগুলোকে অনুমতি দিন",
+  "business.networkAccessHint": "একই নেটওয়ার্কের ফোন, ট্যাবলেট ও কম্পিউটার FloSalon খুলে সাইন ইন করতে পারবে। সংযোগটি এনক্রিপ্ট করা নয়, তাই শুধু বিশ্বস্ত নেটওয়ার্ক ব্যবহার করুন।",
+  "business.networkAddresses": "অন্য ডিভাইসে এই ঠিকানাগুলোর একটি খুলুন:"
 }

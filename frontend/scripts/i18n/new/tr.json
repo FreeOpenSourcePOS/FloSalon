@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Bu parola boşlukla başlıyor veya bitiyor.",
   "checks.phoneShort": "Eksik rakam var. Örnek: {example}",
   "checks.phoneLong": "Fazla rakam var. Örnek: {example}",
-  "checks.phoneInvalid": "Geçerli bir telefon numarası değil. Örnek: {example}"
+  "checks.phoneInvalid": "Geçerli bir telefon numarası değil. Örnek: {example}",
+  "business.networkAccess": "Bu ağdaki diğer cihazlara izin ver",
+  "business.networkAccessHint": "Aynı ağdaki telefonlar, tabletler ve bilgisayarlar FloSalon’u açıp oturum açabilir. Bağlantı şifrelenmez, bu yüzden yalnızca güvendiğiniz bir ağ kullanın.",
+  "business.networkAddresses": "Diğer cihazda şu adreslerden birini açın:"
 }

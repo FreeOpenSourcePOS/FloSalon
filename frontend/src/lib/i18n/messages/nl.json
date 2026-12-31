@@ -319,7 +319,10 @@
     "showOnBill": "Op de rekening tonen",
     "currencyChange": "De valuta wijzigen van {from} naar {to}? Prijzen en eerdere rekeningen houden hun getallen en worden niet omgerekend.",
     "offlineMode": "Offlinemodus",
-    "offlineModeHint": "Schakelt alle optionele internetverbindingen uit: rapporten op de telefoon, supporttickets en updatecontroles. Bonnen, afrekenen en printen blijven werken."
+    "offlineModeHint": "Schakelt alle optionele internetverbindingen uit: rapporten op de telefoon, supporttickets en updatecontroles. Bonnen, afrekenen en printen blijven werken.",
+    "networkAccess": "Andere apparaten op dit netwerk toestaan",
+    "networkAccessHint": "Telefoons, tablets en computers op hetzelfde netwerk kunnen FloSalon openen en inloggen. De verbinding is niet versleuteld, gebruik dus alleen een netwerk dat u vertrouwt.",
+    "networkAddresses": "Open een van deze adressen op het andere apparaat:"
   },
   "appearance": {
     "storeWide": "Deze keuzes gelden voor alle apparaten van de salon.",

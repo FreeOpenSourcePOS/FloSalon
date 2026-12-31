@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Dit wachtwoord begint of eindigt met een spatie.",
   "checks.phoneShort": "Te weinig cijfers. Voorbeeld: {example}",
   "checks.phoneLong": "Te veel cijfers. Voorbeeld: {example}",
-  "checks.phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}"
+  "checks.phoneInvalid": "Geen geldig telefoonnummer. Voorbeeld: {example}",
+  "business.networkAccess": "Andere apparaten op dit netwerk toestaan",
+  "business.networkAccessHint": "Telefoons, tablets en computers op hetzelfde netwerk kunnen FloSalon openen en inloggen. De verbinding is niet versleuteld, gebruik dus alleen een netwerk dat u vertrouwt.",
+  "business.networkAddresses": "Open een van deze adressen op het andere apparaat:"
 }

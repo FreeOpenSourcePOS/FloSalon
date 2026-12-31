@@ -319,7 +319,10 @@
     "showOnBill": "Faturada göster",
     "currencyChange": "Para birimi {from} yerine {to} olsun mu? Fiyatlar ve geçmiş faturalar aynı rakamlarla kalır, dönüştürülmez.",
     "offlineMode": "Çevrimdışı mod",
-    "offlineModeHint": "İsteğe bağlı tüm internet bağlantılarını kapatır: telefon raporları, destek talepleri ve güncelleme denetimleri. Fişler, faturalama ve yazdırma çalışmaya devam eder."
+    "offlineModeHint": "İsteğe bağlı tüm internet bağlantılarını kapatır: telefon raporları, destek talepleri ve güncelleme denetimleri. Fişler, faturalama ve yazdırma çalışmaya devam eder.",
+    "networkAccess": "Bu ağdaki diğer cihazlara izin ver",
+    "networkAccessHint": "Aynı ağdaki telefonlar, tabletler ve bilgisayarlar FloSalon’u açıp oturum açabilir. Bağlantı şifrelenmez, bu yüzden yalnızca güvendiğiniz bir ağ kullanın.",
+    "networkAddresses": "Diğer cihazda şu adreslerden birini açın:"
   },
   "appearance": {
     "storeWide": "Bu seçimler salondaki tüm cihazlar için geçerlidir.",

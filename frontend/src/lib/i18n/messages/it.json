@@ -319,7 +319,10 @@
     "showOnBill": "Mostra sul conto",
     "currencyChange": "Cambiare la valuta da {from} a {to}? I prezzi e i conti passati mantengono le stesse cifre e non vengono convertiti.",
     "offlineMode": "Modalità offline",
-    "offlineModeHint": "Disattiva tutte le connessioni Internet facoltative: report sul telefono, richieste di assistenza e ricerca di aggiornamenti. Ticket, conti e stampa continuano a funzionare."
+    "offlineModeHint": "Disattiva tutte le connessioni Internet facoltative: report sul telefono, richieste di assistenza e ricerca di aggiornamenti. Ticket, conti e stampa continuano a funzionare.",
+    "networkAccess": "Consenti altri dispositivi su questa rete",
+    "networkAccessHint": "Telefoni, tablet e computer sulla stessa rete possono aprire FloSalon e accedere. La connessione non è cifrata, quindi usa solo una rete affidabile.",
+    "networkAddresses": "Apri uno di questi indirizzi sull’altro dispositivo:"
   },
   "appearance": {
     "storeWide": "Queste scelte valgono per tutti i dispositivi del salone.",

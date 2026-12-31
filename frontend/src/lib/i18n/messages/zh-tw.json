@@ -319,7 +319,10 @@
     "showOnBill": "在帳單上顯示",
     "currencyChange": "將貨幣從 {from} 改為 {to}？價格和過往帳單的數字維持不變，不會換算。",
     "offlineMode": "離線模式",
-    "offlineModeHint": "關閉所有選用的網際網路連線：手機報表、支援工單和更新檢查。單據、結帳和列印仍可正常使用。"
+    "offlineModeHint": "關閉所有選用的網際網路連線：手機報表、支援工單和更新檢查。單據、結帳和列印仍可正常使用。",
+    "networkAccess": "允許此網路上的其他裝置",
+    "networkAccessHint": "同一網路上的手機、平板和電腦可以開啟 FloSalon 並登入。連線未加密，請僅在您信任的網路上使用。",
+    "networkAddresses": "在其他裝置上開啟下列任一位址："
   },
   "appearance": {
     "storeWide": "這些選項適用於沙龍的所有裝置。",

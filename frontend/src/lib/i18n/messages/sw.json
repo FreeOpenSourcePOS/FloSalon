@@ -319,7 +319,10 @@
     "showOnBill": "Onyesha kwenye bili",
     "currencyChange": "Ubadilishe sarafu kutoka {from} hadi {to}? Tarakimu za bei na bili za zamani zitabaki vilevile bila kubadilishwa.",
     "offlineMode": "Hali ya nje ya mtandao",
-    "offlineModeHint": "Huzima miunganisho yote ya hiari ya intaneti: ripoti za simu, tiketi za usaidizi na ukaguzi wa masasisho. Tiketi, bili na uchapishaji huendelea kufanya kazi."
+    "offlineModeHint": "Huzima miunganisho yote ya hiari ya intaneti: ripoti za simu, tiketi za usaidizi na ukaguzi wa masasisho. Tiketi, bili na uchapishaji huendelea kufanya kazi.",
+    "networkAccess": "Ruhusu vifaa vingine kwenye mtandao huu",
+    "networkAccessHint": "Simu, kompyuta kibao na kompyuta kwenye mtandao huo huo zinaweza kufungua FloSalon na kuingia. Muunganisho haujasimbwa, kwa hivyo tumia mtandao unaouamini tu.",
+    "networkAddresses": "Fungua mojawapo ya anwani hizi kwenye kifaa kingine:"
   },
   "appearance": {
     "storeWide": "Chaguo hizi zinatumika kwa vifaa vyote vya saluni.",

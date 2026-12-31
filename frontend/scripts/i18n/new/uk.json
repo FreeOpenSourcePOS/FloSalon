@@ -212,5 +212,8 @@
   "checks.passwordSpace": "Цей пароль починається або закінчується пробілом.",
   "checks.phoneShort": "Бракує цифр. Приклад: {example}",
   "checks.phoneLong": "Забагато цифр. Приклад: {example}",
-  "checks.phoneInvalid": "Недійсний номер телефону. Приклад: {example}"
+  "checks.phoneInvalid": "Недійсний номер телефону. Приклад: {example}",
+  "business.networkAccess": "Дозволити інші пристрої в цій мережі",
+  "business.networkAccessHint": "Телефони, планшети й комп’ютери в тій самій мережі зможуть відкрити FloSalon і увійти. З’єднання не зашифроване, тому користуйтеся лише надійною мережею.",
+  "business.networkAddresses": "Відкрийте одну з цих адрес на іншому пристрої:"
 }

@@ -319,7 +319,10 @@
     "showOnBill": "Afficher sur la facture",
     "currencyChange": "Changer la devise de {from} à {to} ? Les prix et les anciennes factures gardent leurs chiffres et ne sont pas convertis.",
     "offlineMode": "Mode hors ligne",
-    "offlineModeHint": "Désactive toutes les connexions Internet facultatives : rapports sur téléphone, demandes d’assistance et recherche de mises à jour. Les tickets, la facturation et l’impression continuent de fonctionner."
+    "offlineModeHint": "Désactive toutes les connexions Internet facultatives : rapports sur téléphone, demandes d’assistance et recherche de mises à jour. Les tickets, la facturation et l’impression continuent de fonctionner.",
+    "networkAccess": "Autoriser les autres appareils de ce réseau",
+    "networkAccessHint": "Les téléphones, tablettes et ordinateurs du même réseau peuvent ouvrir FloSalon et se connecter. La connexion n’est pas chiffrée : utilisez uniquement un réseau de confiance.",
+    "networkAddresses": "Ouvrez l’une de ces adresses sur l’autre appareil :"
   },
   "appearance": {
     "storeWide": "Ces choix s’appliquent à tous les appareils du salon.",

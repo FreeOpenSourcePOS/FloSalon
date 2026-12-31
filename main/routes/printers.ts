@@ -1,7 +1,8 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { getDatabase, now, withTxn } from '../db';
-import { requireAnyPermission, requirePermission } from '../services/authorization';
+import { hasPermission, requireAnyPermission, requirePermission, type AuthedRequest } from '../services/authorization';
+import { canSeeOrder } from '../services/visibility';
 import { detectConnectedPrinters } from '../printers/detect';
 import { discoverLanPrinters, type LanPrinter } from '../printers/lan-discovery';
 import { validateNetworkPrinterTarget } from '../printers/network-target';
@@ -93,6 +94,9 @@ function makeDefault(id: string): void {
   db.prepare('UPDATE printers SET is_default = 1, updated_at = ? WHERE id = ?').run(now(), id);
 }
 
+const orderOfBill = (billId: unknown) =>
+  (getDatabase().prepare('SELECT order_id FROM bills WHERE id = ?').get(billId) as { order_id: number } | undefined)?.order_id;
+
 /** While there are printers, one of them is the default. */
 function ensureDefault(exceptId = ''): void {
   if (getDefaultPrinter()) return;
@@ -114,9 +118,18 @@ function respond(res: Response, printer: PrinterRow, outcome: PrintOutcome): voi
   });
 }
 
-router.get('/', requireAnyPermission('printers.manage', 'printers.print'), handle((_req, res) => {
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+
+/** Where a printer is connected goes only to those who set printers up. */
+function visibleTo(req: Request, printer: PrinterRow) {
+  if (hasPermission(userOf(req), 'printers.manage')) return shape(printer);
+  const { ip_address: _ip, port: _port, usb_device_path: _path, ...rest } = shape(printer);
+  return rest;
+}
+
+router.get('/', requireAnyPermission('printers.manage', 'printers.print'), handle((req, res) => {
   const printers = getDatabase().prepare('SELECT * FROM printers ORDER BY is_default DESC, name').all() as PrinterRow[];
-  res.json({ printers: printers.map(shape) });
+  res.json({ printers: printers.map((printer) => visibleTo(req, printer)) });
 }));
 
 router.get('/profiles', manage, handle((_req, res) => {
@@ -138,6 +151,7 @@ router.get('/discover', manage, handle(async (_req, res) => {
 router.post('/print-bill', requirePermission('printers.print'), handle(async (req, res) => {
   const { billId, orderId, printer_id } = req.body ?? {};
   if (!billId && !orderId) return res.status(400).json({ error: 'billId or orderId is required' });
+  if (!canSeeOrder(userOf(req), billId ? orderOfBill(billId) : orderId)) return res.status(404).json({ error: 'Bill not found' });
   const printer = printer_id ? findPrinter(printer_id) : getDefaultPrinter();
   if (!printer) {
     return printer_id
@@ -158,12 +172,13 @@ router.post('/print-bill', requirePermission('printers.print'), handle(async (re
 }));
 
 router.post('/print-bill/:billId/printed', requirePermission('printers.print'), handle((req, res) => {
+  if (!canSeeOrder(userOf(req), orderOfBill(req.params.billId))) return res.status(404).json({ error: 'Bill not found' });
   const { changes } = getDatabase().prepare('UPDATE bills SET printed_at = ?, updated_at = ? WHERE id = ?').run(now(), now(), req.params.billId);
   return changes ? res.json({ success: true }) : res.status(404).json({ error: 'Bill not found' });
 }));
 
-router.get('/:id', requireAnyPermission('printers.manage', 'printers.print'), withPrinter((printer, _req, res) => {
-  res.json({ printer: shape(printer) });
+router.get('/:id', requireAnyPermission('printers.manage', 'printers.print'), withPrinter((printer, req, res) => {
+  res.json({ printer: visibleTo(req, printer) });
 }));
 
 router.get('/:id/status', manage, withPrinter(async (printer, _req, res) => {

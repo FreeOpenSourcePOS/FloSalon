@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Mật khẩu này bắt đầu hoặc kết thúc bằng khoảng trắng.",
   "checks.phoneShort": "Thiếu chữ số. Ví dụ: {example}",
   "checks.phoneLong": "Thừa chữ số. Ví dụ: {example}",
-  "checks.phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}"
+  "checks.phoneInvalid": "Số điện thoại không hợp lệ. Ví dụ: {example}",
+  "business.networkAccess": "Cho phép thiết bị khác trong mạng này",
+  "business.networkAccessHint": "Điện thoại, máy tính bảng và máy tính trong cùng mạng có thể mở FloSalon và đăng nhập. Kết nối không được mã hóa, vì vậy chỉ dùng mạng bạn tin cậy.",
+  "business.networkAddresses": "Mở một trong các địa chỉ này trên thiết bị kia:"
 }

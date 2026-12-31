@@ -4,6 +4,7 @@ import { hasPermission, type AuthedRequest } from '../services/authorization';
 import { returnStock, recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
 import { createOrder } from '../services/orders';
 import { todayBounds } from '../services/store-context';
+import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
 
 const router = Router();
 
@@ -12,11 +13,22 @@ function withItems(order: any) {
   return { ...order, items };
 }
 
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+
+// Every route naming a ticket: someone else's does not exist for a stylist.
+router.param('id', (req, res, next, id) => {
+  if (canSeeOrder(userOf(req), id)) next();
+  else res.status(404).json({ error: 'Order not found' });
+});
+
 router.get('/', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
+    const userId = userOf(req);
     let query = 'SELECT * FROM orders WHERE 1=1';
     const params: any[] = [];
+
+    if (!seesAll(userId)) { query += ` AND ${ownOrder()}`; params.push(userId, userId, userId); }
 
     if (req.query.status) { query += ' AND status = ?'; params.push(req.query.status); }
     if (req.query.today && req.query.today !== '0' && req.query.today !== 'false') {
@@ -35,7 +47,7 @@ router.get('/', (req: Request, res: Response) => {
       const customer = order.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(order.customer_id) : null;
       const stylist = order.stylist_id ? db.prepare('SELECT id, name, role FROM users WHERE id = ?').get(order.stylist_id) : null;
       const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(order.id) as any;
-      return { ...order, items, customer, stylist, bill };
+      return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill) };
     });
 
     res.json({ orders: ordersWithRelations });
@@ -55,7 +67,7 @@ router.get('/:id', (req: Request, res: Response) => {
     const stylist = (order as any).stylist_id ? db.prepare('SELECT id, name, role FROM users WHERE id = ?').get((order as any).stylist_id) : null;
     const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(req.params.id);
 
-    res.json({ order: { ...order, items, customer, stylist, bill } });
+    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill) } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

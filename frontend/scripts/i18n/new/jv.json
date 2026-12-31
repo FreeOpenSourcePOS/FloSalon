@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Tembung sandi iki diwiwiti utawa dipungkasi nganggo spasi.",
   "checks.phoneShort": "Digite kurang. Tuladha: {example}",
   "checks.phoneLong": "Digite kakehan. Tuladha: {example}",
-  "checks.phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}"
+  "checks.phoneInvalid": "Nomer telpon ora bener. Tuladha: {example}",
+  "business.networkAccess": "Idinake piranti liya ing jaringan iki",
+  "business.networkAccessHint": "Telpon, tablet lan komputer ing jaringan sing padha bisa mbukak FloSalon lan mlebu. Sambungane ora dienkripsi, mula gunakna mung jaringan sing dipercaya.",
+  "business.networkAddresses": "Bukak salah siji alamat iki ing piranti liyane:"
 }

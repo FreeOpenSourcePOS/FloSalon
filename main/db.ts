@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 let db: Database.Database;
 
@@ -299,6 +299,9 @@ function runMigrations(): void {
   if (currentVersion < 4) {
     db.transaction(migrateToV4)();
   }
+  if (currentVersion < 5) {
+    db.transaction(migrateToV5)();
+  }
 
   console.log('[DB] Migrations complete');
 }
@@ -428,6 +431,12 @@ function migrateToV3(): void {
 function migrateToV4(): void {
   db.prepare("UPDATE settings SET value = 'forest' WHERE key = 'theme_accent' AND value = 'rose'").run();
   db.prepare("UPDATE settings SET value = '4' WHERE key = 'schema_version'").run();
+}
+
+/** v5: sessions that were logged out, kept until their tokens expire. */
+function migrateToV5(): void {
+  db.exec('CREATE TABLE IF NOT EXISTS revoked_sessions (session_key TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)');
+  db.prepare("UPDATE settings SET value = '5' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {
@@ -763,7 +772,7 @@ export function upsertSettings(entries: Record<string, string | undefined | null
 
 /** Settings owned by a service: never readable or writable through the generic settings API or an export. */
 export function isInternalSettingKey(key: string): boolean {
-  return key === 'jwt_secret' || key === 'schema_version' || key.startsWith('cloud_') || key.startsWith('connect_');
+  return key === 'jwt_secret' || key === 'schema_version' || key === 'network_access' || key.startsWith('cloud_') || key.startsWith('connect_');
 }
 
 const databaseReplacedListeners = new Set<() => void>();

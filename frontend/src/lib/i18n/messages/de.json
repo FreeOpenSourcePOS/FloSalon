@@ -319,7 +319,10 @@
     "showOnBill": "Auf der Rechnung anzeigen",
     "currencyChange": "Währung von {from} auf {to} ändern? Preise und frühere Rechnungen behalten ihre Zahlen und werden nicht umgerechnet.",
     "offlineMode": "Offline-Modus",
-    "offlineModeHint": "Schaltet alle optionalen Internetverbindungen aus: Berichte auf dem Handy, Support-Anfragen und Update-Prüfungen. Tickets, Abrechnung und Druck funktionieren weiter."
+    "offlineModeHint": "Schaltet alle optionalen Internetverbindungen aus: Berichte auf dem Handy, Support-Anfragen und Update-Prüfungen. Tickets, Abrechnung und Druck funktionieren weiter.",
+    "networkAccess": "Andere Geräte in diesem Netzwerk zulassen",
+    "networkAccessHint": "Telefone, Tablets und Computer im selben Netzwerk können FloSalon öffnen und sich anmelden. Die Verbindung ist nicht verschlüsselt, nutzen Sie daher nur ein vertrauenswürdiges Netzwerk.",
+    "networkAddresses": "Öffnen Sie eine dieser Adressen auf dem anderen Gerät:"
   },
   "appearance": {
     "storeWide": "Diese Einstellungen gelten für alle Geräte des Salons.",

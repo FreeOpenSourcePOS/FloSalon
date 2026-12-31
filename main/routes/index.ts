@@ -16,7 +16,8 @@ import { databaseRoutes } from './database';
 import { connectRoutes } from './connect';
 import { supportTicketRoutes } from './support-ticket';
 import { taxPackRoutes } from './tax-packs';
-import { requirePermission, requirePermissionForWrites } from '../services/authorization';
+import { requirePermission, requirePermissionForWrites, type AuthedRequest } from '../services/authorization';
+import { canSeeCustomer, customerFor } from '../services/visibility';
 import { previewOrder, sendOrderError, setItemCancelled } from '../services/order-totals';
 import { getDatabase } from '../db';
 
@@ -48,7 +49,7 @@ export function registerRoutes(app: Express): void {
     }
   });
 
-  app.get('/api/customers-search', (req, res) => {
+  app.get('/api/customers-search', requirePermission('records.view-all'), (req, res) => {
     try {
       const { q } = req.query;
       if (!q || String(q).length < 2) return res.json([]);
@@ -66,9 +67,13 @@ export function registerRoutes(app: Express): void {
       const { phone } = req.query;
       if (!phone) return res.status(400).json({ error: 'Phone number required' });
       const db = getDatabase();
-      const customer = db.prepare('SELECT * FROM customers WHERE phone = ?').get(phone);
-      if (customer) res.json({ found: true, customer });
-      else res.json({ found: false, customer: null });
+      const customer = db.prepare('SELECT * FROM customers WHERE phone = ?').get(phone) as { id: string } | undefined;
+      if (!customer) return res.json({ found: false, customer: null });
+      // A full number finds a walk-in; the notes come only once they are one's own customer.
+      const userId = (req as AuthedRequest).user!.userId;
+      const found = customerFor(userId, customer);
+      if (!canSeeCustomer(userId, customer.id)) delete found.notes;
+      res.json({ found: true, customer: found });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

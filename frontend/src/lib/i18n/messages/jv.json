@@ -319,7 +319,10 @@
     "showOnBill": "Tampilake ing tagihan",
     "currencyChange": "Ganti mata uang saka {from} dadi {to}? Angka rega lan tagihan lawas tetep padha lan ora dikonversi.",
     "offlineMode": "Mode offline",
-    "offlineModeHint": "Mateni kabeh sambungan internet opsional: laporan telpon, tiket pitulungan, lan pamriksan nganyari. Tiket, tagihan, lan nyithak tetep mlaku."
+    "offlineModeHint": "Mateni kabeh sambungan internet opsional: laporan telpon, tiket pitulungan, lan pamriksan nganyari. Tiket, tagihan, lan nyithak tetep mlaku.",
+    "networkAccess": "Idinake piranti liya ing jaringan iki",
+    "networkAccessHint": "Telpon, tablet lan komputer ing jaringan sing padha bisa mbukak FloSalon lan mlebu. Sambungane ora dienkripsi, mula gunakna mung jaringan sing dipercaya.",
+    "networkAddresses": "Bukak salah siji alamat iki ing piranti liyane:"
   },
   "appearance": {
     "storeWide": "Pilihan iki lumaku kanggo kabeh piranti salon.",

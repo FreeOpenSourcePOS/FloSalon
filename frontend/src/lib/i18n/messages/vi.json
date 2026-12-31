@@ -319,7 +319,10 @@
     "showOnBill": "Hiển thị trên hóa đơn",
     "currencyChange": "Đổi tiền tệ từ {from} sang {to}? Các con số của giá và hóa đơn cũ giữ nguyên, không quy đổi.",
     "offlineMode": "Chế độ ngoại tuyến",
-    "offlineModeHint": "Tắt mọi kết nối internet tùy chọn: báo cáo trên điện thoại, yêu cầu hỗ trợ và kiểm tra cập nhật. Phiếu, thanh toán và in ấn vẫn hoạt động."
+    "offlineModeHint": "Tắt mọi kết nối internet tùy chọn: báo cáo trên điện thoại, yêu cầu hỗ trợ và kiểm tra cập nhật. Phiếu, thanh toán và in ấn vẫn hoạt động.",
+    "networkAccess": "Cho phép thiết bị khác trong mạng này",
+    "networkAccessHint": "Điện thoại, máy tính bảng và máy tính trong cùng mạng có thể mở FloSalon và đăng nhập. Kết nối không được mã hóa, vì vậy chỉ dùng mạng bạn tin cậy.",
+    "networkAddresses": "Mở một trong các địa chỉ này trên thiết bị kia:"
   },
   "appearance": {
     "storeWide": "Các lựa chọn này áp dụng cho mọi thiết bị của salon.",

@@ -2,7 +2,8 @@ import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { v4 as uuidv4 } from 'uuid';
 import { getAllSettings, getDatabase, getSettingValue, now, upsertSettings, withTxn } from '../db';
-import { authRateLimit, signSession, type SessionUser } from '../middleware/auth';
+import { authRateLimit, revokeSession, signSession, type SessionUser } from '../middleware/auth';
+import { isLoopbackAddress } from '../security/local-network';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { PERMISSIONS, roleHasPermission, type PermissionId } from '../../shared/permissions';
@@ -90,17 +91,18 @@ router.post('/login', authRateLimit(), (req: Request, res: Response) => {
 });
 
 router.post('/tenants/select', (req: Request, res: Response) => {
-  const { userId, role } = currentUser(req);
-  res.json({ access_token: signSession(userId, role), token_type: 'bearer', tenant: buildLocalTenant(role) });
+  const { userId, role, sid } = currentUser(req);
+  res.json({ access_token: signSession(userId, role, sid), token_type: 'bearer', tenant: buildLocalTenant(role) });
 });
 
-router.post('/logout', (_req: Request, res: Response) => {
+router.post('/logout', (req: Request, res: Response) => {
+  revokeSession(req.headers.authorization);
   res.json({ message: 'Logged out successfully' });
 });
 
 router.post('/refresh', (req: Request, res: Response) => {
-  const { userId, role } = currentUser(req);
-  res.json({ access_token: signSession(userId, role), token_type: 'bearer', expires_in: 86400 });
+  const { userId, role, sid } = currentUser(req);
+  res.json({ access_token: signSession(userId, role, sid), token_type: 'bearer', expires_in: 86400 });
 });
 
 router.get('/me', (req: Request, res: Response) => {
@@ -135,6 +137,8 @@ router.get('/setup/status', (_req: Request, res: Response) => {
 /** Creates the owner account and regional settings. Works once, while there are no users. */
 router.post('/setup/initialize', authRateLimit(), (req: Request, res: Response) => {
   try {
+    // The socket's own address: forwarded headers are whatever the caller typed.
+    if (!isLoopbackAddress(req.socket.remoteAddress)) return res.status(403).json({ error: 'Set up FloSalon on the computer it runs on' });
     if (!needsSetup()) return res.status(409).json({ error: 'This salon is already set up' });
     const { name, email, password, business_name, language } = req.body;
     if (!name || !email || !password) return res.status(400).json({ error: 'Name, email, and password are required' });

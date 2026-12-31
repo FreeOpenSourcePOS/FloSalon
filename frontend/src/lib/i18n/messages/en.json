@@ -319,7 +319,10 @@
     "showOnBill": "Show on the bill",
     "currencyChange": "Change the currency from {from} to {to}? Prices and past bills keep their numbers and are not converted.",
     "offlineMode": "Offline mode",
-    "offlineModeHint": "Turns off every optional internet connection: phone reports, support tickets and update checks. Tickets, billing and printing keep working."
+    "offlineModeHint": "Turns off every optional internet connection: phone reports, support tickets and update checks. Tickets, billing and printing keep working.",
+    "networkAccess": "Allow other devices on this network",
+    "networkAccessHint": "Phones, tablets and computers on the same network can open FloSalon and sign in. The connection is not encrypted, so use only a network you trust.",
+    "networkAddresses": "Open one of these addresses on the other device:"
   },
   "appearance": {
     "storeWide": "These choices apply to every device of the salon.",

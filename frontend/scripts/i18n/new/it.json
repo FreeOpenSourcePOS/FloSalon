@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Questa password inizia o finisce con uno spazio.",
   "checks.phoneShort": "Mancano delle cifre. Esempio: {example}",
   "checks.phoneLong": "Ci sono troppe cifre. Esempio: {example}",
-  "checks.phoneInvalid": "Numero di telefono non valido. Esempio: {example}"
+  "checks.phoneInvalid": "Numero di telefono non valido. Esempio: {example}",
+  "business.networkAccess": "Consenti altri dispositivi su questa rete",
+  "business.networkAccessHint": "Telefoni, tablet e computer sulla stessa rete possono aprire FloSalon e accedere. La connessione non è cifrata, quindi usa solo una rete affidabile.",
+  "business.networkAddresses": "Apri uno di questi indirizzi sull’altro dispositivo:"
 }

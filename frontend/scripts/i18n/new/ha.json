@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Wannan kalmar sirri tana farawa ko ƙarewa da sarari.",
   "checks.phoneShort": "Lambobin sun yi kaɗan. Misali: {example}",
   "checks.phoneLong": "Lambobin sun yi yawa. Misali: {example}",
-  "checks.phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}"
+  "checks.phoneInvalid": "Lambar waya ba daidai ba ce. Misali: {example}",
+  "business.networkAccess": "Ba wa sauran na’urorin wannan hanyar sadarwa dama",
+  "business.networkAccessHint": "Wayoyi, kwamfutar hannu da kwamfutocin da ke kan hanyar sadarwa ɗaya za su iya buɗe FloSalon su shiga. Ba a ɓoye haɗin ba, don haka yi amfani da hanyar sadarwar da ka yarda da ita kawai.",
+  "business.networkAddresses": "Buɗe ɗaya daga cikin waɗannan adireshi a ɗayar na’urar:"
 }

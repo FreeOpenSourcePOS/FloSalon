@@ -62,12 +62,12 @@ test('activation rules: country, dates, disclaimer, unknown packs and permission
   assert.equal((await app.call('POST', '/tax-packs/deactivate', {}, 'not-a-token')).status, 401);
 });
 
-test('staff without the permission can read packs but not change them, or cancel items', async () => {
+test('staff without the permission cannot read or change packs, or cancel items', async () => {
   store('IN', 'INR');
   ok(await app.call('POST', '/staff', { name: 'Ravi', phone: '9123456780', password: 'ravi-pass', role: 'stylist' }));
   const login = ok(await app.call('POST', '/auth/login', { identifier: '9123456780', login: '9123456780', phone: '9123456780', password: 'ravi-pass' }, 'none'));
   const as = login.access_token;
-  assert.equal((await app.call('GET', '/tax-packs', undefined, as)).status, 200);
+  assert.equal((await app.call('GET', '/tax-packs', undefined, as)).status, 403);
   for (const [method, path] of [['POST', '/activate'], ['POST', '/deactivate'], ['PUT', '/manual'], ['POST', '/check-updates']]) {
     assert.equal((await app.call(method, `/tax-packs${path}`, {}, as)).status, 403, path);
   }
@@ -77,7 +77,8 @@ test('staff without the permission can read packs but not change them, or cancel
   assert.equal((await app.call('PATCH', `/orders/${o.id}/items/${item}/cancel`, {}, as)).status, 403);
   assert.equal((await app.call('PATCH', `/order-items/${o.id}/items/${item}/cancel`, {}, as)).status, 403);
   assert.equal(ok(await app.call('PATCH', `/orders/${o.id}/items/${item}/cancel`)).order.total, 0);
-  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' }, as)).status, 409);
+  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' }, as)).status, 404); // Not their ticket.
+  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' })).status, 409);
 });
 
 test('changing country stops the pack, and changing back resumes it', async () => {

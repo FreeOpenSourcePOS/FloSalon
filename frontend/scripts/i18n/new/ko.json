@@ -207,5 +207,8 @@
   "checks.passwordSpace": "이 비밀번호는 앞이나 뒤에 공백이 있습니다.",
   "checks.phoneShort": "자릿수가 부족합니다. 예: {example}",
   "checks.phoneLong": "자릿수가 너무 많습니다. 예: {example}",
-  "checks.phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}"
+  "checks.phoneInvalid": "올바른 전화번호가 아닙니다. 예: {example}",
+  "business.networkAccess": "이 네트워크의 다른 기기 허용",
+  "business.networkAccessHint": "같은 네트워크의 휴대전화, 태블릿, 컴퓨터에서 FloSalon을 열고 로그인할 수 있습니다. 연결이 암호화되지 않으므로 신뢰할 수 있는 네트워크에서만 사용하세요.",
+  "business.networkAddresses": "다른 기기에서 다음 주소 중 하나를 여세요:"
 }

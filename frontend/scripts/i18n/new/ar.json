@@ -208,5 +208,8 @@
   "checks.passwordSpace": "تبدأ كلمة المرور هذه أو تنتهي بمسافة.",
   "checks.phoneShort": "عدد الأرقام أقل من المطلوب. مثال: {example}",
   "checks.phoneLong": "عدد الأرقام أكثر من المطلوب. مثال: {example}",
-  "checks.phoneInvalid": "رقم الهاتف غير صالح. مثال: {example}"
+  "checks.phoneInvalid": "رقم الهاتف غير صالح. مثال: {example}",
+  "business.networkAccess": "السماح للأجهزة الأخرى على هذه الشبكة",
+  "business.networkAccessHint": "يمكن للهواتف والأجهزة اللوحية وأجهزة الكمبيوتر على الشبكة نفسها فتح FloSalon وتسجيل الدخول. الاتصال غير مشفّر، فاستخدم شبكة تثق بها فقط.",
+  "business.networkAddresses": "افتح أحد هذه العناوين على الجهاز الآخر:"
 }

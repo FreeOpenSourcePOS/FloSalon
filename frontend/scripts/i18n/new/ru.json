@@ -210,5 +210,8 @@
   "checks.passwordSpace": "Этот пароль начинается или заканчивается пробелом.",
   "checks.phoneShort": "Не хватает цифр. Пример: {example}",
   "checks.phoneLong": "Слишком много цифр. Пример: {example}",
-  "checks.phoneInvalid": "Недействительный номер телефона. Пример: {example}"
+  "checks.phoneInvalid": "Недействительный номер телефона. Пример: {example}",
+  "business.networkAccess": "Разрешить другие устройства в этой сети",
+  "business.networkAccessHint": "Телефоны, планшеты и компьютеры в той же сети смогут открыть FloSalon и войти. Соединение не зашифровано, поэтому используйте только надёжную сеть.",
+  "business.networkAddresses": "Откройте один из этих адресов на другом устройстве:"
 }

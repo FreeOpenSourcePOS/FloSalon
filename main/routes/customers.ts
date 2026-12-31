@@ -1,9 +1,13 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, getSettingValue, now } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
-import { requirePermission } from '../services/authorization';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { canSeeCustomer, customerFor, seesAll } from '../services/visibility';
 
 const router = Router();
+/** The customer list, its search, wallets and edits. */
+const everyone = requirePermission('records.view-all');
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
 
 function getWalletBalance(customerId: string | number): number {
   const db = getDatabase();
@@ -31,7 +35,7 @@ router.delete('/admin/cleanup', requirePermission('customers.delete'), (req: Req
   }
 });
 
-router.get('/', (req: Request, res: Response) => {
+router.get('/', everyone, (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     let query = 'SELECT c.*, COALESCE((SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id), 0) as visits_count, COALESCE((SELECT SUM(total) FROM orders o WHERE o.customer_id = c.id), 0) as total_spent FROM customers c WHERE 1=1';
@@ -56,7 +60,7 @@ router.get('/', (req: Request, res: Response) => {
   }
 });
 
-router.get('/search', (req: Request, res: Response) => {
+router.get('/search', everyone, (req: Request, res: Response) => {
   try {
     const { q } = req.query;
     if (!q || String(q).length < 2) {
@@ -82,9 +86,10 @@ router.get('/:id', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(req.params.id);
-    if (!customer) {
+    if (!customer || !canSeeCustomer(userOf(req), req.params.id)) {
       return res.status(404).json({ error: 'Customer not found' });
     }
+    if (!seesAll(userOf(req))) return res.json({ customer: customerFor(userOf(req), customer) });
 
     const walletBalance = getWalletBalance(req.params.id);
     const loyaltyHistory = db.prepare(`
@@ -101,7 +106,7 @@ router.get('/:id', (req: Request, res: Response) => {
   }
 });
 
-router.get('/:id/wallet', (req: Request, res: Response) => {
+router.get('/:id/wallet', everyone, (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     const customerId = req.params.id;
@@ -160,14 +165,14 @@ router.post('/', (req: Request, res: Response) => {
     );
 
     const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(id);
-    res.status(201).json({ customer });
+    res.status(201).json({ customer: customerFor(userOf(req), customer) });
   } catch (error: any) {
     console.error('[Customer POST error]', error);
     res.status(500).json({ message: 'Failed to create customer: ' + error.message });
   }
 });
 
-router.put('/:id', (req: Request, res: Response) => {
+router.put('/:id', everyone, (req: Request, res: Response) => {
   try {
     const {
       name, email, address, notes, gstin, customer_state_code

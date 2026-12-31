@@ -319,7 +319,10 @@
     "showOnBill": "Ipakita sa bill",
     "currencyChange": "Palitan ang pera mula {from} patungong {to}? Mananatili ang mga numero ng presyo at lumang bill at hindi iko-convert.",
     "offlineMode": "Mode na walang internet",
-    "offlineModeHint": "Pinapatay ang lahat ng opsyonal na koneksyon sa internet: mga ulat sa telepono, support ticket, at pagtingin ng update. Gagana pa rin ang mga ticket, billing, at pag-print."
+    "offlineModeHint": "Pinapatay ang lahat ng opsyonal na koneksyon sa internet: mga ulat sa telepono, support ticket, at pagtingin ng update. Gagana pa rin ang mga ticket, billing, at pag-print.",
+    "networkAccess": "Payagan ang ibang device sa network na ito",
+    "networkAccessHint": "Mabubuksan ng mga telepono, tablet at computer sa parehong network ang FloSalon at makakapag-sign in. Hindi naka-encrypt ang koneksyon, kaya gumamit lang ng network na pinagkakatiwalaan mo.",
+    "networkAddresses": "Buksan ang isa sa mga address na ito sa kabilang device:"
   },
   "appearance": {
     "storeWide": "Para sa lahat ng device ng salon ang mga pagpipiliang ito.",

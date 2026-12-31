@@ -319,7 +319,10 @@
     "showOnBill": "Nuna a kan lissafi",
     "currencyChange": "A canza kuɗi daga {from} zuwa {to}? Lambobin farashi da na tsofaffin lissafi za su kasance yadda suke, ba za a canza su ba.",
     "offlineMode": "Yanayin ba a kan layi ba (Offline mode)",
-    "offlineModeHint": "Yana kashe duk haɗin intanet na zaɓi: rahotannin waya, tikitin tallafi da duba sabuntawa. Tikiti, lissafi da bugawa suna ci gaba da aiki."
+    "offlineModeHint": "Yana kashe duk haɗin intanet na zaɓi: rahotannin waya, tikitin tallafi da duba sabuntawa. Tikiti, lissafi da bugawa suna ci gaba da aiki.",
+    "networkAccess": "Ba wa sauran na’urorin wannan hanyar sadarwa dama",
+    "networkAccessHint": "Wayoyi, kwamfutar hannu da kwamfutocin da ke kan hanyar sadarwa ɗaya za su iya buɗe FloSalon su shiga. Ba a ɓoye haɗin ba, don haka yi amfani da hanyar sadarwar da ka yarda da ita kawai.",
+    "networkAddresses": "Buɗe ɗaya daga cikin waɗannan adireshi a ɗayar na’urar:"
   },
   "appearance": {
     "storeWide": "Waɗannan zaɓuɓɓuka sun shafi duk na'urorin salon.",

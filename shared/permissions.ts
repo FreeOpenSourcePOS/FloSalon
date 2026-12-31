@@ -17,6 +17,8 @@ export const PERMISSIONS = {
   'bills.manage': COUNTER,
   'customers.use': ALL_STAFF,
   'customers.delete': OWNER_MANAGER,
+  /** Every ticket, bill and customer. Without it, only those one works on or created. */
+  'records.view-all': COUNTER,
   'catalog.manage': OWNER_MANAGER,
   'reports.view': OWNER_MANAGER,
   'staff.manage': OWNER_MANAGER,
@@ -30,6 +32,8 @@ export const PERMISSIONS = {
   'mobile-access.manage': OWNER_MANAGER,
   'support.use': ALL_STAFF,
   'database.manage': OWNER,
+  /** Letting other devices on the network reach FloSalon. */
+  'network.manage': OWNER,
 } as const satisfies Record<string, readonly Role[]>;
 
 export type PermissionId = keyof typeof PERMISSIONS;

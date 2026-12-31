@@ -208,5 +208,8 @@
   "checks.passwordSpace": "Esta senha começa ou termina com um espaço.",
   "checks.phoneShort": "Faltam dígitos. Exemplo: {example}",
   "checks.phoneLong": "Há dígitos demais. Exemplo: {example}",
-  "checks.phoneInvalid": "Número de telefone inválido. Exemplo: {example}"
+  "checks.phoneInvalid": "Número de telefone inválido. Exemplo: {example}",
+  "business.networkAccess": "Permitir outros dispositivos desta rede",
+  "business.networkAccessHint": "Celulares, tablets e computadores na mesma rede podem abrir o FloSalon e entrar. A conexão não é criptografada, então use apenas uma rede confiável.",
+  "business.networkAddresses": "Abra um destes endereços no outro dispositivo:"
 }

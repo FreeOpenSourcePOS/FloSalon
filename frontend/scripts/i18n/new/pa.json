@@ -207,5 +207,8 @@
   "checks.passwordSpace": "ਇਸ ਪਾਸਵਰਡ ਦੇ ਸ਼ੁਰੂ ਜਾਂ ਅੰਤ ਵਿੱਚ ਖਾਲੀ ਥਾਂ ਹੈ।",
   "checks.phoneShort": "ਅੰਕ ਘੱਟ ਹਨ। ਉਦਾਹਰਨ: {example}",
   "checks.phoneLong": "ਅੰਕ ਵੱਧ ਹਨ। ਉਦਾਹਰਨ: {example}",
-  "checks.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਸਹੀ ਨਹੀਂ ਹੈ। ਉਦਾਹਰਨ: {example}"
+  "checks.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਸਹੀ ਨਹੀਂ ਹੈ। ਉਦਾਹਰਨ: {example}",
+  "business.networkAccess": "ਇਸ ਨੈੱਟਵਰਕ ਦੇ ਹੋਰ ਡਿਵਾਈਸਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ",
+  "business.networkAccessHint": "ਇਸੇ ਨੈੱਟਵਰਕ ਦੇ ਫ਼ੋਨ, ਟੈਬਲੇਟ ਅਤੇ ਕੰਪਿਊਟਰ FloSalon ਖੋਲ੍ਹ ਕੇ ਸਾਈਨ ਇਨ ਕਰ ਸਕਦੇ ਹਨ। ਕਨੈਕਸ਼ਨ ਇਨਕ੍ਰਿਪਟਡ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਵਰਤੋ।",
+  "business.networkAddresses": "ਦੂਜੇ ਡਿਵਾਈਸ 'ਤੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਪਤਾ ਖੋਲ੍ਹੋ:"
 }

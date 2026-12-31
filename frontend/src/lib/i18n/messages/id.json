@@ -319,7 +319,10 @@
     "showOnBill": "Tampilkan di tagihan",
     "currencyChange": "Ubah mata uang dari {from} ke {to}? Angka harga dan tagihan lama tetap sama dan tidak dikonversi.",
     "offlineMode": "Mode offline",
-    "offlineModeHint": "Mematikan semua koneksi internet opsional: laporan ponsel, tiket dukungan, dan pemeriksaan pembaruan. Tiket, penagihan, dan pencetakan tetap berfungsi."
+    "offlineModeHint": "Mematikan semua koneksi internet opsional: laporan ponsel, tiket dukungan, dan pemeriksaan pembaruan. Tiket, penagihan, dan pencetakan tetap berfungsi.",
+    "networkAccess": "Izinkan perangkat lain di jaringan ini",
+    "networkAccessHint": "Ponsel, tablet, dan komputer di jaringan yang sama dapat membuka FloSalon dan masuk. Koneksi tidak dienkripsi, jadi gunakan hanya jaringan yang Anda percayai.",
+    "networkAddresses": "Buka salah satu alamat ini di perangkat lain:"
   },
   "appearance": {
     "storeWide": "Pilihan ini berlaku untuk semua perangkat salon.",

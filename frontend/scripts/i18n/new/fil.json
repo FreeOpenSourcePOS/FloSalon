@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Nagsisimula o nagtatapos sa espasyo ang password na ito.",
   "checks.phoneShort": "Kulang ang mga digit. Halimbawa: {example}",
   "checks.phoneLong": "Sobra ang mga digit. Halimbawa: {example}",
-  "checks.phoneInvalid": "Hindi wastong numero ng telepono. Halimbawa: {example}"
+  "checks.phoneInvalid": "Hindi wastong numero ng telepono. Halimbawa: {example}",
+  "business.networkAccess": "Payagan ang ibang device sa network na ito",
+  "business.networkAccessHint": "Mabubuksan ng mga telepono, tablet at computer sa parehong network ang FloSalon at makakapag-sign in. Hindi naka-encrypt ang koneksyon, kaya gumamit lang ng network na pinagkakatiwalaan mo.",
+  "business.networkAddresses": "Buksan ang isa sa mga address na ito sa kabilang device:"
 }

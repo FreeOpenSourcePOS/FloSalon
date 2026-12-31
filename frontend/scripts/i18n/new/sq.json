@@ -207,5 +207,8 @@
   "checks.passwordSpace": "Ky fjalëkalim fillon ose mbaron me hapësirë.",
   "checks.phoneShort": "Mungojnë shifra. Shembull: {example}",
   "checks.phoneLong": "Ka shumë shifra. Shembull: {example}",
-  "checks.phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}"
+  "checks.phoneInvalid": "Numri i telefonit nuk është i vlefshëm. Shembull: {example}",
+  "business.networkAccess": "Lejo pajisje të tjera në këtë rrjet",
+  "business.networkAccessHint": "Telefonat, tabletët dhe kompjuterët në të njëjtin rrjet mund të hapin FloSalon dhe të hyjnë. Lidhja nuk është e enkriptuar, prandaj përdorni vetëm një rrjet të besuar.",
+  "business.networkAddresses": "Hapni një nga këto adresa në pajisjen tjetër:"
 }

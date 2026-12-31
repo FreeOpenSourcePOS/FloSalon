@@ -207,5 +207,8 @@
   "checks.passwordSpace": "此密碼的開頭或結尾有空格。",
   "checks.phoneShort": "位數不足。例如：{example}",
   "checks.phoneLong": "位數過多。例如：{example}",
-  "checks.phoneInvalid": "不是有效的電話號碼。例如：{example}"
+  "checks.phoneInvalid": "不是有效的電話號碼。例如：{example}",
+  "business.networkAccess": "允許此網路上的其他裝置",
+  "business.networkAccessHint": "同一網路上的手機、平板和電腦可以開啟 FloSalon 並登入。連線未加密，請僅在您信任的網路上使用。",
+  "business.networkAddresses": "在其他裝置上開啟下列任一位址："
 }

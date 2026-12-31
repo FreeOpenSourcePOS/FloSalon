@@ -207,5 +207,8 @@
   "checks.passwordSpace": "اس پاس ورڈ کے شروع یا آخر میں خالی جگہ ہے۔",
   "checks.phoneShort": "ہندسے کم ہیں۔ مثال: {example}",
   "checks.phoneLong": "ہندسے زیادہ ہیں۔ مثال: {example}",
-  "checks.phoneInvalid": "یہ فون نمبر درست نہیں ہے۔ مثال: {example}"
+  "checks.phoneInvalid": "یہ فون نمبر درست نہیں ہے۔ مثال: {example}",
+  "business.networkAccess": "اس نیٹ ورک کے دوسرے آلات کو اجازت دیں",
+  "business.networkAccessHint": "اسی نیٹ ورک کے فون، ٹیبلٹ اور کمپیوٹر FloSalon کھول کر سائن ان کر سکتے ہیں۔ کنکشن انکرپٹڈ نہیں ہے، اس لیے صرف قابلِ اعتماد نیٹ ورک استعمال کریں۔",
+  "business.networkAddresses": "دوسرے آلے پر ان میں سے کوئی ایک پتہ کھولیں:"
 }

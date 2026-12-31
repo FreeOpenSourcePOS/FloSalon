@@ -1,8 +1,10 @@
 import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, session, shell } from 'electron';
 import * as path from 'path';
-import { Bonjour } from 'bonjour-service';
 import { initDatabase, closeDatabase } from './db';
 import { startServer, stopServer, getLocalIP, getServerPort, isServerRunning } from './server';
+import { MDNS_HOST } from './security/local-network';
+import { syncMdns, stopMdns } from './services/mdns';
+import { isNetworkAccessOn, onNetworkAccessChange } from './services/network-access';
 import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
 import { connectConnector } from './services/connect/connector';
@@ -94,7 +96,6 @@ function checkForUpdates(): void {
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
-let bonjour: Bonjour | null = null;
 let isQuitting = false;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
@@ -185,30 +186,6 @@ function createTray(): void {
   }
 }
 
-function startMdns(): void {
-  try {
-    bonjour = new Bonjour();
-    bonjour.publish({
-      name: 'FloSalon',
-      type: 'http',
-      port: getServerPort(),
-      host: 'flosaloon',
-      txt: { version: app.getVersion() },
-    });
-    const ip = getLocalIP();
-    console.log(`[mDNS] Advertising flosaloon.local:${getServerPort()}  (IP fallback: http://${ip}:${getServerPort()})`);
-  } catch (err) {
-    console.warn('[mDNS] Could not start Bonjour:', err);
-  }
-}
-
-function stopMdns(): void {
-  if (bonjour) {
-    bonjour.unpublishAll(() => bonjour?.destroy());
-    bonjour = null;
-  }
-}
-
 function createMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     // macOS shows the first menu under the app's name.
@@ -272,7 +249,10 @@ function createMenu(): void {
 }
 
 function showAbout(): void {
-  const ip = getLocalIP();
+  const port = getServerPort();
+  const addresses = isNetworkAccessOn()
+    ? [`URL: http://${MDNS_HOST}:${port}`, `IP:  http://${getLocalIP()}:${port}`]
+    : [`URL: http://localhost:${port}`];
   dialog.showMessageBox({
     type: 'info',
     title: 'About FloSalon',
@@ -284,8 +264,7 @@ function showAbout(): void {
       '',
       'A self-hosted, offline-first Salon POS system.',
       '',
-      `URL: http://flosaloon.local:${getServerPort()}`,
-      `IP:  http://${ip}:${getServerPort()}`,
+      ...addresses,
     ].join('\n'),
   });
 }
@@ -300,8 +279,10 @@ async function initialize(): Promise<void> {
     console.log('[FloSalon] Starting local server...');
     await startServer();
 
-    console.log('[FloSalon] Starting mDNS advertisement...');
-    startMdns();
+    // Advertised only while other devices are allowed.
+    const advertise = (enabled: boolean) => syncMdns(enabled, getServerPort(), app.getVersion());
+    onNetworkAccessChange(advertise);
+    advertise(isNetworkAccessOn());
 
     console.log('[FloSalon] Initializing printer...');
     await initPrinter();
