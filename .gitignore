@@ -8,3 +8,6 @@ release/
 .env.local
 .DS_Store
 .claude/
+*.provisionprofile
+*.p8
+*.p12

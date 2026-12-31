@@ -62,7 +62,7 @@ export function startServer(): Promise<void> {
         business_name: getSettingValue('business_name') || '',
         country: getSettingValue('country') || '',
         language: getSettingValue('language') || 'en',
-        theme_accent: getSettingValue('theme_accent') || 'rose',
+        theme_accent: getSettingValue('theme_accent') || 'forest',
         theme_mode: getSettingValue('theme_mode') || 'light',
       });
     });

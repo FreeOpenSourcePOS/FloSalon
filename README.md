@@ -6,6 +6,10 @@ Next.js interface, and shares much of its code with FloCafe.
 
 The original feature checklist is in [docs/planning.md](docs/planning.md).
 
+## Download
+
+Installers for Windows, macOS and Linux are on the [releases page](https://github.com/FreeOpenSourcePOS/FloSalon/releases).
+
 ## What it does
 
 - **Tickets and bills:** services and retail products, a person per service, discounts, part payments, cash change, loyalty wallet.
@@ -41,7 +45,7 @@ such as `http://localhost:3001/api`.
 | `frontend/` | Next.js interface; texts are in `src/lib/i18n/messages` |
 | `tests/` | Tests against the compiled API with a temporary database |
 
-App icons are missing: add `assets/icon.icns`, `icon.ico` and `icon.png` before making a release.
+Releases and store listings are described in [docs/releasing.md](docs/releasing.md).
 
 ## License
 

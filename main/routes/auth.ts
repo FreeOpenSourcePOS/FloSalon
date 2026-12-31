@@ -32,7 +32,7 @@ function buildLocalTenant(role: string) {
     locale: regional?.locale || 'en',
     timezone: regional?.timezone || s.timezone || 'UTC',
     language: s.language || 'en',
-    theme_accent: s.theme_accent || 'rose',
+    theme_accent: s.theme_accent || 'forest',
     theme_mode: s.theme_mode || 'light',
     plan: 'desktop',
     status: 'active',

@@ -48,75 +48,75 @@
   }
 }
 
-/* Accent values here are the default 'rose'; lib/theme-palette.mjs overrides them at runtime. */
+/* Accent values here are the default 'forest'; lib/theme-palette.mjs overrides them at runtime. */
 :root {
   color-scheme: light;
-  --accent-solid: #B4325F;
-  --accent-hover: #972A50;
-  --accent-tint: #F6E6EC;
-  --accent-text: #B4325F;
-  --accent-dark-solid: #B63662;
-  --accent-dark-hover: #992D52;
-  --accent-dark-tint: #431F2B;
-  --accent-dark-text: #CE7895;
+  --accent-solid: #2B7550;
+  --accent-hover: #246243;
+  --accent-tint: #E6EEEA;
+  --accent-text: #2B7550;
+  --accent-dark-solid: #2B7550;
+  --accent-dark-hover: #246243;
+  --accent-dark-tint: #1D3228;
+  --accent-dark-text: #6FA188;
 
-  --background: #FDFBFB;
-  --foreground: #1C1517;
+  --background: #FBFCFB;
+  --foreground: #161A18;
   --card: #FFFFFF;
-  --card-foreground: #1C1517;
+  --card-foreground: #161A18;
   --primary: var(--accent-solid);
   --primary-hover: var(--accent-hover);
   --primary-foreground: #FFFFFF;
-  --secondary: #F6F0F1;
-  --secondary-foreground: #2A2023;
-  --muted: #F6F0F1;
-  --muted-foreground: #6B5D61;
+  --secondary: #F0F3F1;
+  --secondary-foreground: #202623;
+  --muted: #F0F3F1;
+  --muted-foreground: #5B655F;
   --accent: var(--accent-tint);
   --accent-foreground: var(--accent-text);
   --destructive: #B3261E;
   --destructive-solid: #B3261E;
-  --border: #E8DEE0;
-  --input: #CDBFC3;
+  --border: #DFE5E1;
+  --input: #BEC8C2;
   --ring: var(--accent-solid);
-  --sidebar: #FAF5F6;
-  --sidebar-foreground: #1C1517;
+  --sidebar: #F6F8F7;
+  --sidebar-foreground: #161A18;
   --sidebar-primary: var(--accent-solid);
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: var(--accent-tint);
   --sidebar-accent-foreground: var(--accent-text);
-  --sidebar-border: #E8DEE0;
+  --sidebar-border: #DFE5E1;
   --radius: 0.625rem;
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B5D61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B655F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .dark {
   color-scheme: dark;
-  --background: #171214;
-  --foreground: #F3ECEE;
-  --card: #1F191B;
-  --card-foreground: #F3ECEE;
+  --background: #121514;
+  --foreground: #ECF1EE;
+  --card: #191D1B;
+  --card-foreground: #ECF1EE;
   --primary: var(--accent-dark-solid);
   --primary-hover: var(--accent-dark-hover);
   --primary-foreground: #FFFFFF;
-  --secondary: #2B2326;
-  --secondary-foreground: #F3ECEE;
-  --muted: #2B2326;
-  --muted-foreground: #B3A5A9;
+  --secondary: #242A27;
+  --secondary-foreground: #ECF1EE;
+  --muted: #242A27;
+  --muted-foreground: #A5B0AA;
   --accent: var(--accent-dark-tint);
   --accent-foreground: var(--accent-dark-text);
   --destructive: #FF9A92;
   --destructive-solid: #B3261E;
-  --border: #3A3034;
-  --input: #5A4C51;
+  --border: #303834;
+  --input: #4C5751;
   --ring: var(--accent-dark-text);
-  --sidebar: #1B1517;
-  --sidebar-foreground: #F3ECEE;
+  --sidebar: #151917;
+  --sidebar-foreground: #ECF1EE;
   --sidebar-primary: var(--accent-dark-solid);
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: var(--accent-dark-tint);
   --sidebar-accent-foreground: var(--accent-dark-text);
-  --sidebar-border: #3A3034;
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B3A5A9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --sidebar-border: #303834;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A5B0AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 body {

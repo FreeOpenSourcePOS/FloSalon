@@ -85,7 +85,7 @@ async function main() {
 
   // macOS menu bar template: only alpha counts, so the rear blade is translucent.
   const black = mark
-    .replace('fill="#EDB4C7" stroke="#EDB4C7"', 'fill="#000" stroke="#000" opacity="0.6"')
+    .replace('fill="#A6D3BB" stroke="#A6D3BB"', 'fill="#000" stroke="#000" opacity="0.6"')
     .replace('fill="#FFFFFF" stroke="#FFFFFF"', 'fill="#000" stroke="#000"');
   const template = svg(scaled(1.3, black));
   await render(template, 18).png().toFile(path.join(assets, 'trayTemplate.png'));

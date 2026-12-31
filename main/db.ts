@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 let db: Database.Database;
 
@@ -296,6 +296,9 @@ function runMigrations(): void {
   if (currentVersion < 3) {
     db.transaction(migrateToV3)();
   }
+  if (currentVersion < 4) {
+    db.transaction(migrateToV4)();
+  }
 
   console.log('[DB] Migrations complete');
 }
@@ -371,7 +374,7 @@ function migrateToV2(): void {
   const setDefault = db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)');
   setDefault.run('language', 'en');
   setDefault.run('business_day_start_time', '00:00');
-  setDefault.run('theme_accent', 'rose');
+  setDefault.run('theme_accent', 'forest');
   setDefault.run('theme_mode', 'light');
   // v1 kept the receipt address and phone under two pairs of keys.
   for (const [from, to] of [['address', 'business_address'], ['phone', 'business_phone']]) {
@@ -419,6 +422,12 @@ function migrateToV3(): void {
     );
   `);
   db.prepare("UPDATE settings SET value = '3' WHERE key = 'schema_version'").run();
+}
+
+/** v4: green took the place of rose as the default colour, which every store had saved. */
+function migrateToV4(): void {
+  db.prepare("UPDATE settings SET value = 'forest' WHERE key = 'theme_accent' AND value = 'rose'").run();
+  db.prepare("UPDATE settings SET value = '4' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {

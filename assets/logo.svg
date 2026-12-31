@@ -3,9 +3,9 @@
      Source for every app icon: run `npm run icons` after editing.
      scripts/build-icons.cjs reads the ids "tile" and "mark". -->
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect id="tile" width="512" height="512" rx="114" fill="#B4325F"/>
+  <rect id="tile" width="512" height="512" rx="114" fill="#2B7550"/>
   <g id="mark">
-    <g fill="#EDB4C7" stroke="#EDB4C7">
+    <g fill="#A6D3BB" stroke="#A6D3BB">
       <path stroke="none" d="M194 176 L440 402 C370 420 288 358 232 296 L164 210 Z"/>
       <circle cx="146" cy="156" r="51" fill="none" stroke-width="38"/>
     </g>

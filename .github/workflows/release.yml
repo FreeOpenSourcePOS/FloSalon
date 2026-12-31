@@ -1,0 +1,108 @@
+# Builds the installers. A pull request that touches packaging builds and starts them, without Apple signing.
+# A tag such as v0.2.0 builds signed ones and puts them in a draft release, which a person then publishes.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+    paths: ['package.json', 'package-lock.json', 'build/**', 'scripts/smoke-packaged.mjs', '.github/workflows/release.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  npm_config_script_shell: bash
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows, runner: windows-2025, args: --win }
+          - { name: mac, runner: macos-15, args: --mac }
+          - { name: linux-x64, runner: ubuntu-24.04, args: --linux --x64 }
+          - { name: linux-arm64, runner: ubuntu-24.04-arm, args: --linux --arm64 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Check that the tag matches the version
+        if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:frontend
+      - name: Build
+        if: matrix.name != 'mac'
+        run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Build for Mac without Apple signing
+        if: matrix.name == 'mac' && github.event_name == 'pull_request'
+        run: npx electron-builder ${{ matrix.args }} --publish never -c.mac.identity=- -c.mac.notarize=false
+      - name: Build for Mac, signed and notarized
+        if: matrix.name == 'mac' && github.event_name == 'push'
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTS }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_API_KEY_BASE64 APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            [ -n "${!name}" ] || { echo "::error::The secret for $name is not set, see docs/releasing.md"; exit 1; }
+          done
+          export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+          echo "$APPLE_API_KEY_BASE64" | base64 --decode > "$APPLE_API_KEY"
+          npx electron-builder ${{ matrix.args }} --publish never -c.forceCodeSigning=true -c.mac.notarize=true
+          rm -f "$APPLE_API_KEY"
+          for app in release/mac*/FloSalon.app; do
+            codesign --verify --deep --strict "$app"
+            xcrun stapler validate "$app"
+          done
+      - name: Start the packaged app
+        run: ${{ startsWith(matrix.name, 'linux') && 'xvfb-run -a' || '' }} npm run smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            release/flosalon-*
+            release/latest*.yml
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    name: Draft release
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: files
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd files && sha256sum flosalon-* > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" files/* --draft --verify-tag \
+            --title "FloSalon ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"

@@ -1,4 +1,4 @@
-export const DEFAULT_ACCENT: string;
+export const DEFAULT_ACCENT: 'forest';
 export const accents: Readonly<Record<'rose' | 'plum' | 'coral' | 'amber' | 'forest' | 'teal', string>>;
 export const surfaces: Readonly<Record<'light' | 'dark', readonly string[]>>;
 export function contrast(a: string, b: string): number;

@@ -22,7 +22,7 @@ function businessShape(s: Record<string, string>) {
     currency:        s.currency        || '',
     country:         s.country         || '',
     language:        s.language        || 'en',
-    theme_accent:    s.theme_accent    || 'rose',
+    theme_accent:    s.theme_accent    || 'forest',
     theme_mode:      s.theme_mode      || 'light',
     business_day_start_time: normalizeBusinessDayStartTime(s.business_day_start_time),
     gstin:           s.gstin           || '',
