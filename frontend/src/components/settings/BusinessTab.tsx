@@ -12,6 +12,7 @@ import { usePrefsStore } from '@/store/prefs';
 import { CountryPicker } from '@/components/CountryPicker';
 import { CurrencySelect } from '@/components/CurrencySelect';
 import { PhoneInput } from '@/components/PhoneInput';
+import RecoveryPinCard from '@/components/settings/RecoveryPinCard';
 import { LanguageSelect } from '@/components/RegionSelects';
 import { TimeZoneSelect } from '@/components/TimeZoneSelect';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ export default function BusinessTab() {
   const apiError = useApiError();
   const language = usePrefsStore((state) => state.language);
   const refreshTenant = useAuthStore((state) => state.refreshTenant);
+  const isOwner = useAuthStore((state) => state.user?.role === 'owner');
   const [form, setForm] = useState<Business | null>(null);
   const [saved, setSaved] = useState<Business | null>(null);
   const set = (values: Partial<Business>) => setForm((current) => current && { ...current, ...values });
@@ -109,6 +111,7 @@ export default function BusinessTab() {
           <div className="sm:col-span-2"><Button type="submit">{tc('save')}</Button></div>
         </form>
       </Section>
+      {isOwner && <RecoveryPinCard />}
       <OfflineModeCard />
     </div>
   );

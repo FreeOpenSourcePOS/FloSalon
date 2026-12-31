@@ -16,6 +16,14 @@ const KNOWN = {
   'This staff member already has an appointment at this time': 'slotTaken',
   'This time is skipped when the clocks change': 'timeSkipped',
   'This appointment is already checked out': 'alreadyCheckedOut',
+  'Wrong account or recovery PIN': 'wrongRecovery',
+  'Current password is incorrect': 'wrongPassword',
+  'This only works on the computer that runs FloSalon': 'thisComputerOnly',
+  'This file is not a FloSalon backup': 'notBackup',
+  'This backup was made by a newer version of FloSalon. Update the app first.': 'newerBackup',
+  'This backup has no active owner': 'backupNoOwner',
+  'The backup file is too large': 'backupTooLarge',
+  'The backup could not be restored': 'restoreFailed',
 } as const;
 
 /** Text for a failed request: a translation when the API's English message is known, else the given fallback with that message. */
