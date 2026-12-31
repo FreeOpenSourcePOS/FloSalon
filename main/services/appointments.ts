@@ -13,9 +13,10 @@ import { readGroup } from './visit-group';
 import { isOldShape } from './visit-old-shape';
 import { clientEnd, type StoredLine } from './visit-plan';
 import { getVisit, readRow, type VisitRow } from './visit-read';
+import { followSaved } from './visit-ticket';
 import type { ScheduleData } from '../../shared/scheduling-types';
 
-export { checkOutAppointment, releaseTicket } from './appointment-checkout';
+export { checkOutAppointment } from './appointment-checkout';
 export { checkAppointment } from './visit-draft';
 export { listAppointments } from './visit-read';
 export { setAppointmentStatus } from './visit-status';
@@ -26,7 +27,7 @@ function e164(value: unknown): string | null {
   return phone.e164;
 }
 
-function readCustomer(body: any, old?: VisitRow) {
+export function readCustomer(body: any, old?: VisitRow) {
   const pick = (key: 'customer_id' | 'customer_name' | 'customer_phone') => (body[key] === undefined ? old?.[key] : body[key]);
   const id = pick('customer_id') || null;
   if (id && id !== old?.customer_id) {
@@ -44,7 +45,7 @@ function readCustomer(body: any, old?: VisitRow) {
   return { customer_id: null, customer_name: name, customer_phone: e164(pick('customer_phone')) };
 }
 
-function writeLines(visitId: string, lines: StoredLine[], saved: StoredLine[]): void {
+export function writeLines(visitId: string, lines: StoredLine[], saved: StoredLine[]): void {
   const db = getDatabase();
   const remove = db.prepare("UPDATE appointment_services SET status = 'removed' WHERE id = ?");
   for (const line of saved) if (!lines.some((kept) => kept.id === line.id)) remove.run(line.id);
@@ -83,7 +84,8 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
   const body = object(input);
   const savedId = withTxn(() => {
     const row = id === undefined ? undefined : readRow(id);
-    if (row?.order_id) fail('This appointment is already checked out', 409);
+    // With a ticket, only a request that names lines can be followed onto it.
+    if (row?.order_id && body.version === undefined) fail('This appointment is already checked out', 409);
     if (row && (row.status === 'cancelled' || row.status === 'no_show')) fail('Book this appointment again before changing it', 409);
     if (row && !isOldShape(body) && body.version !== row.version) throw new StaleError(getVisit(row.id));
 
@@ -113,6 +115,7 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
           'booked', @notes, @group_id, @userId, @now, @now)`).run(values);
     }
     writeLines(visitId, draft.lines, draft.saved);
+    if (row) followSaved(visitId, row, draft.saved, draft.lines, userId);
     addEvent(visitId, userId, row ? eventType(draft.saved, draft.lines) : 'created', { data: { before, after: snapshot(visitId) } });
     if (accepted) addEvent(visitId, userId, accepted.type, { reason: accepted.reason, data: accepted.data });
     return visitId;

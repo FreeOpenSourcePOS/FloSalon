@@ -34,7 +34,7 @@ const SELECT = `
   SELECT a.id, c.id AS customer_id, COALESCE(c.name, a.customer_name) AS customer_name,
     CASE WHEN c.id IS NULL THEN a.customer_phone ELSE c.phone END AS customer_phone, c.notes AS customer_notes,
     a.starts_at, a.duration_minutes, a.business_date, a.status, a.source, a.token, a.group_id, g.one_ticket,
-    g.payer_customer_id, a.arrived_at, a.cancel_reason, a.notes, a.order_id, o.order_number, o.total AS order_total,
+    g.payer_customer_id, a.arrived_at, a.cancel_reason, a.notes, a.order_id, o.order_number,
     a.version, a.created_by, a.created_at, a.updated_at
   FROM appointments a
   LEFT JOIN customers c ON c.id = a.customer_id
@@ -61,7 +61,6 @@ export interface VisitRow {
   notes: string | null;
   order_id: number | null;
   order_number: string | null;
-  order_total: number | null;
   version: number;
 }
 
@@ -94,8 +93,33 @@ export function clientRecords(customerIds: string[]): Map<string, ClientRecord> 
   return new Map(rows.map(({ customer_id, ...record }) => [customer_id, record]));
 }
 
+/**
+ * The tickets of each visit, oldest first: the first one, those its lines are on, and those its products
+ * went on (kept in the history, as nothing else links a product to a visit).
+ */
+export function ticketsOf(ids: string[]): Map<string, number[]> {
+  const rows = getDatabase().prepare(`
+    WITH wanted AS (SELECT value AS id FROM json_each(?))
+    SELECT DISTINCT t.visit_id, t.order_id FROM (
+      SELECT id AS visit_id, order_id FROM appointments WHERE id IN wanted
+      UNION ALL
+      SELECT l.appointment_id, i.order_id FROM appointment_services l JOIN order_items i ON i.id = l.order_item_id
+        WHERE l.status != 'removed' AND l.appointment_id IN wanted
+      UNION ALL
+      SELECT e.appointment_id, i.order_id FROM visit_events e JOIN json_each(e.data, '$.items') added
+        JOIN order_items i ON i.id = added.value
+        WHERE e.type = 'changed' AND i.status != 'cancelled' AND e.appointment_id IN wanted
+    ) t JOIN orders o ON o.id = t.order_id AND o.status != 'cancelled' ORDER BY t.order_id`)
+    .all(JSON.stringify(ids)) as { visit_id: string; order_id: number }[];
+  const byVisit = new Map<string, number[]>(ids.map((id) => [id, []]));
+  for (const { visit_id, order_id } of rows) byVisit.get(visit_id)!.push(order_id);
+  return byVisit;
+}
+
+/** A ticket with no bill yet is all still to pay. */
 function billFacts(orderIds: number[]): Map<number, BillFacts[]> {
-  const rows = getDatabase().prepare(`SELECT order_id, total, paid_amount AS paid FROM bills WHERE order_id ${inList}`)
+  const rows = getDatabase().prepare(`SELECT o.id AS order_id, COALESCE(b.total, o.total) AS total, COALESCE(b.paid_amount, 0) AS paid
+    FROM orders o LEFT JOIN bills b ON b.order_id = o.id WHERE o.id ${inList}`)
     .all(JSON.stringify(orderIds)) as (BillFacts & { order_id: number })[];
   const byOrder = new Map<number, BillFacts[]>();
   for (const { order_id, ...bill } of rows) byOrder.set(order_id, [...(byOrder.get(order_id) ?? []), bill]);
@@ -141,7 +165,8 @@ export function presentVisits(rows: VisitRow[]) {
   const people = named(`SELECT id, name FROM ${PEOPLE} people`);
   const resources = named('SELECT id, name FROM resources');
   const needs = attention(rows, lines);
-  const bills = billFacts(rows.flatMap((row) => row.order_id ?? []));
+  const tickets = ticketsOf(rows.map((row) => row.id));
+  const bills = billFacts([...tickets.values()].flat());
   const records = clientRecords(rows.flatMap((row) => row.customer_id ?? []));
 
   const presentLine = (line: StoredLine) => ({
@@ -169,7 +194,7 @@ export function presentVisits(rows: VisitRow[]) {
   return rows.map((row) => {
     const all = lines.get(row.id)!.map(presentLine);
     const first = all.find((line) => line.staff_id);
-    const total = row.order_total ?? 0;
+    const orderIds = tickets.get(row.id)!;
     return {
       id: row.id,
       customer_id: row.customer_id,
@@ -192,8 +217,7 @@ export function presentVisits(rows: VisitRow[]) {
       duration_minutes: row.duration_minutes,
       status: OLD_STATUS[row.status],
       visit_status: row.status,
-      // A ticket with no bill yet is all still to pay.
-      stage: visitStage(row.status, row.order_id ? bills.get(row.order_id) ?? [{ total, paid: 0 }] : []),
+      stage: visitStage(row.status, orderIds.flatMap((id) => bills.get(id)!)),
       source: row.source,
       token: row.token,
       arrived_at: row.arrived_at,
@@ -203,6 +227,7 @@ export function presentVisits(rows: VisitRow[]) {
       payer_customer_id: row.payer_customer_id,
       order_id: row.order_id,
       order_number: row.order_number,
+      order_ids: orderIds,
       version: row.version,
       client_record: (row.customer_id && records.get(row.customer_id)) || null,
       needs_attention: needs.has(row.id),

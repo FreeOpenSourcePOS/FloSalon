@@ -7,6 +7,7 @@ import { TaxEngine, type TaxCalculation } from './tax-engine';
 import { getActivePack, getPackVersion } from './tax-packs';
 import { ownRateCategory, ownRatesPack } from './own-rates';
 import { ownTerms } from './staff';
+import { followItem } from './visit-ticket';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
@@ -379,7 +380,7 @@ export function previewOrder(body: any) {
 }
 
 /** Inserts the items and takes their stock. Call inside a transaction, then recalculateOrder(). */
-export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: number[] }): void {
+export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[] }): void {
   requireItems(items);
   const db = getDatabase();
   const store = loadStore();
@@ -497,23 +498,29 @@ export function returnStock(productId: unknown, quantity: number): void {
     .run(quantity, now(), productId);
 }
 
-/** Cancels or restores one item and returns the order as the routes send it. */
-export function setItemCancelled(orderId: string, itemId: string, cancelled: boolean): any {
+/** From the Tickets screen: the visit follows. Returns the order as the routes send it. */
+export function setItemCancelled(orderId: string, itemId: string, cancelled: boolean, userId: string): any {
+  return withTxn(() => {
+    const updated = markItem(orderId, itemId, cancelled);
+    followItem(Number(itemId), cancelled, userId);
+    return { ...updated, items: getDatabase().prepare('SELECT * FROM order_items WHERE order_id = ?').all(orderId).map(parseItemJson) };
+  });
+}
+
+/** Cancels or restores one item: its stock, then the totals. Call inside a transaction. */
+export function markItem(orderId: number | string, itemId: number | string, cancelled: boolean): any {
   const db = getDatabase();
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId) as any;
   if (!order) throw new OrderInputError('Order not found', 404);
   const item = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?').get(itemId, orderId) as any;
   if (!item) throw new OrderInputError('Item not found in this order', 404);
   if (['cancelled', 'completed'].includes(order.status)) throw new OrderInputError(`This order is ${order.status}`, 409);
-  return withTxn(() => {
-    if ((item.status === 'cancelled') !== cancelled) {
-      if (cancelled) returnStock(item.product_id, item.quantity);
-      else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
-    }
-    db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
-    const updated = recalculateOrder(orderId);
-    return { ...updated, items: db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(orderId).map(parseItemJson) };
-  });
+  if ((item.status === 'cancelled') !== cancelled) {
+    if (cancelled) returnStock(item.product_id, item.quantity);
+    else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
+  }
+  db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
+  return recalculateOrder(orderId);
 }
 
 export function sendOrderError(res: any, error: any): void {

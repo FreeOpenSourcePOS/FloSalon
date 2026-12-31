@@ -7,6 +7,8 @@ import { acceptClashes, dataAround, object, placed, text } from './visit-draft';
 import { fail } from './visit-errors';
 import { addEvent, snapshot } from './visit-events';
 import { getVisit, readLines, readRow } from './visit-read';
+import { hasPayments } from './orders';
+import { allTickets, dropFromTicket } from './visit-ticket';
 import { onVisit } from './visibility';
 
 const REFUSALS: Record<StatusRefusal, [string, number]> = {
@@ -43,7 +45,6 @@ export function setAppointmentStatus(id: string, input: unknown, userId: string,
     }
     if (row.status === to) return;
     if (!oldShape && body.version !== row.version) throw new StaleError(getVisit(id, ownStaffId));
-    if (row.order_id) fail('This appointment is already checked out', 409);
 
     const lines = readLines([id]).get(id)!;
     const data = dataAround([row.starts_at, ...lines.map((line) => line.starts_at)]);
@@ -54,6 +55,7 @@ export function setAppointmentStatus(id: string, input: unknown, userId: string,
       to: target, actor, now: at,
       cancelReason: reason ?? (oldShape ? 'other' : null),
       note: note ?? (oldShape ? '-' : null),
+      paid: allTickets([id]).some(hasPayments),
     }, data);
     // The old screen's undo of "completed": reopen, then undo, both as the status table allows.
     const undo = oldShape && row.status === 'done' && to === 'arrived' && lines.every((line) => !line.started_at);
@@ -70,6 +72,8 @@ export function setAppointmentStatus(id: string, input: unknown, userId: string,
     const db = getDatabase();
     const before = snapshot(id);
     const stamp = now();
+    // Their services leave the ticket with them.
+    if (to === 'cancelled' || to === 'no_show') dropFromTicket(id);
     db.prepare(`UPDATE appointments SET status = @to,
         arrived_at = CASE @to WHEN 'arrived' THEN COALESCE(arrived_at, @stamp) WHEN 'booked' THEN NULL ELSE arrived_at END,
         cancel_reason = CASE @to WHEN 'cancelled' THEN @reason WHEN 'booked' THEN NULL ELSE cancel_reason END,

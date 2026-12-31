@@ -273,11 +273,11 @@ test('groups, search, filters and the mark for what needs attention', async () =
   sql().prepare('UPDATE appointments SET token = 41 WHERE id = ?').run(child.id);
   assert.deepEqual((await list('q=%2341')).map((v) => v.id), [child.id]);
   const { order, appointment } = ok(await app.call('POST', `/appointments/${mother.id}/checkout`));
-  assert.deepEqual((await list(`q=${order.order_number}`)).map((v) => v.id), [mother.id]);
+  assert.deepEqual((await list(`q=${order.order_number}`)).map((v) => v.id).sort(), [mother.id, child.id].sort());
   assert.equal(appointment.stage, 'ready_to_pay');
   const { bill } = ok(await app.call('POST', '/bills/generate', { order_id: order.id }));
   ok(await app.call('POST', `/bills/${bill.id}/payment`, { method: 'cash', amount: 100 }));
-  assert.equal((await list(`q=${order.order_number}`))[0].stage, 'part_paid');
+  assert.equal((await list(`q=${order.order_number}`)).find((v) => v.id === mother.id).stage, 'part_paid');
   assert.deepEqual(await list('q=%25'), []);
   assert.deepEqual((await list(`start_date=${day}&status=done`)).map((v) => v.id), [mother.id]);
   assert.deepEqual((await list(`start_date=${day}&staff_id=${bela}`)).map((v) => v.id), [child.id]);
