@@ -1,18 +1,27 @@
-/** Starts the packaged app from release/ with an empty profile and checks that it serves its API and interface. */
+/**
+ * Starts the packaged app from release/ with an empty profile and checks that it serves its API and interface.
+ * `npm run smoke -- x64` starts the Intel app on an Apple silicon Mac, `-- universal` the universal one.
+ */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 
+const arch = process.argv[2] ?? process.arch;
 const release = path.resolve('release');
 const folder = readdirSync(release).find((name) => ({
-  darwin: process.arch === 'arm64' ? /^mac-arm64$/ : /^mac$/, win32: /^win-unpacked$/, linux: /^linux(-arm64)?-unpacked$/,
+  darwin: arch === 'x64' ? /^mac$/ : new RegExp(`^mac-${arch}$`), win32: /^win-unpacked$/, linux: /^linux(-arm64)?-unpacked$/,
 })[process.platform].test(name));
 const program = path.join(release, folder ?? '', { darwin: 'FloSalon.app/Contents/MacOS/FloSalon', win32: 'FloSalon.exe', linux: 'flosalon' }[process.platform]);
 if (!existsSync(program)) throw new Error(`Not found: ${program}`);
 
 const profile = mkdtempSync(path.join(os.tmpdir(), 'flosalon-smoke-'));
-const port = 3987;
+// A free port, so that no other app can answer in its place.
+const port = await new Promise((done, failed) => {
+  const probe = createServer().once('error', failed);
+  probe.listen(0, () => { const { port: free } = probe.address(); probe.close(() => done(free)); });
+});
 const app = spawn(program, [`--user-data-dir=${profile}`, ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], {
   env: { ...process.env, PORT: String(port) },
 });
@@ -39,5 +48,5 @@ if (failure) {
   console.error(`${failure}\n${output}`);
   process.exit(1);
 }
-console.log(`FloSalon ${version} starts on ${process.platform} ${process.arch}`);
+console.log(`FloSalon ${version} starts on ${process.platform} ${arch}`);
 process.exit(0);

@@ -9,7 +9,7 @@ const { TAX_PACK_CATALOG_URL } = require('../dist/main/tax-packs/catalog');
 const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');
 const signed = (text) => crypto.sign(null, Buffer.from(text), privateKey).toString('base64');
 const bundled = (country, version = '1.0.0') => BUNDLED_COUNTRY_PACKS.find((pack) => pack.country === country && pack.version === version);
-const india = (change = {}) => JSON.stringify({ ...bundled('IN'), version: '1.0.1', ...change });
+const india = (change = {}) => JSON.stringify({ ...bundled('IN'), minFloVersion: '0.2.0', version: '1.0.1', ...change });
 
 let app;
 before(async () => { app = await startApp(); });
@@ -299,4 +299,12 @@ test('a pack that ends hands over to its next version, and open orders keep thei
   assert.deepEqual([active.version, active.expired], ['1.1.0', false]);
   const added = ok(await app.call('POST', `/orders/${open.id}/items`, { items: [{ product_id: p.id }] }, token)).order;
   assert.equal(version(added), '1.0.0');
+});
+
+test('only packs from before the first release may name 1.0.0 on an older app', () => {
+  const check = (pack) => packs.validatePack(pack, pack.country).checks.find(({ id }) => id === 'app-version').passed;
+  assert.equal(check(bundled('IN')), true);
+  assert.equal(check({ ...bundled('IN'), version: '1.0.1' }), false);
+  assert.equal(check({ ...bundled('IN'), version: '1.0.1', minFloVersion: '0.2.0' }), true);
+  assert.equal(check({ ...bundled('IN'), id: 'salon-new' }), false);
 });

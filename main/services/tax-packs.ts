@@ -191,8 +191,13 @@ export interface PackCheck {
   message: string;
 }
 
-/** The first packs name 1.0.0, from before the app's first release, 0.2.0. Every release runs them. */
-const FIRST_PACKS_VERSION = '1.0.0';
+/**
+ * Packs made before the app's first release, 0.2.0, name 1.0.0 but run on every release: the ones bundled then
+ * and the rates an owner entered by hand. Any other pack must fit the app's version.
+ */
+const predatesFirstRelease = (pack: CountryPack): boolean =>
+  pack.minFloVersion === '1.0.0' &&
+  (pack.publisher === 'local' || BUNDLED_COUNTRY_PACKS.some((bundled) => bundled.id === pack.id && bundled.version === pack.version));
 
 /** Everything a pack must satisfy before it may calculate a bill, whatever its origin. */
 export function validatePack(pack: CountryPack, country: string): { valid: boolean; checks: PackCheck[] } {
@@ -220,7 +225,7 @@ export function validatePack(pack: CountryPack, country: string): { valid: boole
     return Number.isFinite(from) && (pack.effectiveTo === undefined || Date.parse(pack.effectiveTo) >= from);
   });
   add('app-version', `Runs on this FloSalon version (needs ${pack?.minFloVersion})`, () =>
-    /^\d+\.\d+\.\d+$/.test(pack.minFloVersion) && (pack.minFloVersion === FIRST_PACKS_VERSION || compareVersions(app.getVersion().replace(/[-+].*$/, ''), pack.minFloVersion) >= 0));
+    /^\d+\.\d+\.\d+$/.test(pack.minFloVersion) && (predatesFirstRelease(pack) || compareVersions(app.getVersion().replace(/[-+].*$/, ''), pack.minFloVersion) >= 0));
   add('unique-ids', 'Category and rule ids are unique', () =>
     categories.length > 0 && categoryIds.size === categories.length && ruleIds.size === rules.length);
   add('defaults', 'Default categories exist', () =>

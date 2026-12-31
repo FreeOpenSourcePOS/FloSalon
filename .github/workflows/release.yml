@@ -39,12 +39,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      - name: Check that the tag matches the version
+      - name: Check that the tag is on main and matches the version
         if: github.event_name == 'push'
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")" || { echo "::error::$GITHUB_REF_NAME does not match package.json"; exit 1; }
       - run: npm ci
       - run: npm test
       - run: npm run build:frontend
@@ -76,6 +79,9 @@ jobs:
           done
       - name: Start the packaged app
         run: ${{ startsWith(matrix.name, 'linux') && 'xvfb-run -a' || '' }} npm run smoke
+      - name: Start the packaged Intel Mac app
+        if: matrix.name == 'mac'
+        run: npm run smoke -- x64
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.name }}
