@@ -8,6 +8,7 @@ import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import { isPhoneOk, toE164 } from '@/lib/phone';
+import { offers, termsFor } from '@/lib/staff';
 import type { Appointment, AppointmentService, Customer, Product, StaffMember } from '@/lib/types';
 import { useAuthStore } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
@@ -37,6 +38,7 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
   const to = useTranslations('orders');
   const tp = useTranslations('pos');
   const ts = useTranslations('products');
+  const tst = useTranslations('staff');
   const apiError = useApiError();
   const { money, number } = useFormat();
   const country = useAuthStore((state) => state.tenant?.country) || '';
@@ -69,11 +71,23 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
     return () => { current = false; clearTimeout(timer); };
   }, [search]);
 
-  const categoryOf = (service: AppointmentService) => products.find((p) => p.id === service.product_id)?.category_id;
-  const able = staff.filter((person) => person.id === staffId || !person.category_ids?.length
-    || services.every((service) => { const category = categoryOf(service); return !category || person.category_ids!.includes(category); }));
+  const productOf = (service: AppointmentService) => products.find((p) => p.id === service.product_id);
+  const able = staff.filter((person) => person.id === staffId || (person.does_services
+    && services.every((service) => { const product = productOf(service); return !product || offers(person, product); })));
   // Someone who has left still keeps the appointments booked with them.
-  const gone = editing && !staff.some((person) => person.id === editing.staff_id) ? editing : null;
+  const gone = editing?.staff_id && !staff.some((person) => person.id === editing.staff_id) ? editing : null;
+
+  /** A service being added takes the chosen person's price and length; a booked one keeps its own. */
+  function chooseStaff(id: string) {
+    const person = staff.find((one) => one.id === id);
+    const next = services.map((service) => {
+      const product = editing?.services.includes(service) ? undefined : productOf(service);
+      return product ? { ...service, ...termsFor(person, product) } : service;
+    });
+    const minutes = (list: AppointmentService[]) => list.reduce((sum, service) => sum + service.duration_minutes, 0);
+    setStaffId(id);
+    changeServices(next, minutes(next) - minutes(services));
+  }
 
   function changeServices(next: AppointmentService[], minutes: number) {
     setServices(next);
@@ -84,8 +98,8 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
   function addService(id: string) {
     const product = products.find((p) => p.id === id);
     if (!product) return;
-    const minutes = product.service_duration_minutes || 0;
-    changeServices([...services, { product_id: product.id, name: product.name, price: product.price, duration_minutes: minutes }], minutes);
+    const terms = termsFor(staff.find((person) => person.id === staffId), product);
+    changeServices([...services, { product_id: product.id, name: product.name, ...terms }], terms.duration_minutes);
   }
 
   async function save(event: React.FormEvent) {
@@ -162,8 +176,8 @@ export function AppointmentForm({ editing, slot, staff, products, onSaved }: {
         </Select>
       </Field>
 
-      <Field label={to('stylist')} htmlFor="appointment_staff">
-        <Select id="appointment_staff" value={staffId} onChange={(e) => setStaffId(e.target.value)} required>
+      <Field label={to('stylist')} htmlFor="appointment_staff" hint={staff.some((person) => person.does_services) ? undefined : tst('nobody')}>
+        <Select id="appointment_staff" value={staffId} onChange={(e) => chooseStaff(e.target.value)} required>
           <option value="">{tp('assignStylist')}</option>
           {gone && <option value={gone.staff_id}>{gone.staff_name}</option>}
           {able.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}

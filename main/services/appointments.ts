@@ -10,7 +10,7 @@ import { businessDateForInstant, dayBoundsInTimezone, formatStoreLocalDateTime, 
 import { businessDateOf, writeLines, type OldService } from './appointment-lines';
 import { OrderInputError } from './order-totals';
 import { createOrder } from './orders';
-import { PEOPLE } from './staff';
+import { ownTerms, PEOPLE } from './staff';
 import { storeContext } from './store-context';
 import { onVisit } from './visibility';
 
@@ -164,7 +164,7 @@ function readStart(value: unknown, old?: AppointmentRow): string {
 }
 
 /** A service already on the appointment keeps the name, duration and price it was booked with. */
-function readServices(value: unknown, booked: BookedService[]): BookedService[] {
+function readServices(value: unknown, booked: BookedService[], staffId: string | null): BookedService[] {
   if (!Array.isArray(value) || value.length === 0) return fail('At least one service is required');
   if (value.length > MAX_SERVICES) return fail('Too many services');
   const left = [...booked];
@@ -175,11 +175,12 @@ function readServices(value: unknown, booked: BookedService[]): BookedService[] 
       ? getDatabase().prepare("SELECT * FROM products WHERE id = ? AND kind = 'service' AND is_active = 1 AND deleted_at IS NULL").get(id) as any
       : undefined;
     if (!product) return fail('Service not found');
+    const own = ownTerms(staffId, product.id);
     return {
       product_id: product.id,
       name: product.name,
-      duration_minutes: Math.max(0, Math.round(Number(product.service_duration_minutes) || 0)),
-      price: Number(product.price) || 0,
+      duration_minutes: own.duration_minutes ?? Math.max(0, Math.round(Number(product.service_duration_minutes) || 0)),
+      price: own.price ?? (Number(product.price) || 0),
     };
   });
 }
@@ -218,11 +219,12 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
     if (old && FREES_THE_SLOT.includes(old.status)) fail('Book this appointment again before changing it', 409);
 
     const booked = old ? servicesOf(old.id) : [];
-    const services = old && body.service_ids === undefined ? booked : readServices(body.service_ids, booked);
+    const staffId = readStaff(body.staff_id, old);
+    const services = old && body.service_ids === undefined ? booked : readServices(body.service_ids, booked, staffId);
     const values = {
       id: old?.id ?? randomUUID(),
       ...readCustomer(body, old),
-      staff_id: readStaff(body.staff_id, old),
+      staff_id: staffId,
       starts_at: readStart(body.starts_at, old),
       duration_minutes: checkDuration(
         body.duration_minutes ?? (old && body.service_ids === undefined

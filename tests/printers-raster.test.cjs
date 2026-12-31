@@ -39,8 +39,8 @@ const receipt = (settings = {}, options = {}) => renderReceipt({
 test('English text receipts keep their exact bytes', () => {
   const hash = (latin) => createHash('sha256')
     .update(buildEscPos(receipt({}, { latin }).lines, { columns: 42, latin, cut: 'partial', copies: 2, openDrawer: true })).digest('hex');
-  // Taken from the version before receipts could be images.
-  assert.deepEqual([hash(true), hash(false)], ['0aa947c0d6394850929689403fb13e43ddbbe387521a24e9dc884f6686bdd1fd', '9591c0fb78c6485d7eef0e425d34ec8f059b67cbf78ff7a076f984c0fd4717e6']);
+  // Taken from the version before receipts could be images, with the staff label now "Served by".
+  assert.deepEqual([hash(true), hash(false)], ['ddc09dcc8d732196706652f61716b226cfc1716e40184d443cdcd79d4bf2038d', 'a24eda5024340362131deabda88f76c58a5ee4f38615a4ee787148dde30b86eb']);
 });
 
 test('image commands', () => {

@@ -39,17 +39,18 @@ test('setup, sessions, staff and settings', async (t) => {
 
   // Permissions
   assert.equal((await call('POST', '/staff', { name: 'O', email: 'o@example.com', password: 'o-pass', role: 'owner' }, asManager)).status, 403);
-  assert.equal((await call('PUT', `/staff/${created.body.user.id}`, { password: 'taken' }, asManager)).status, 403);
-  assert.equal((await call('PUT', `/staff/${created.body.user.id}`, { is_active: false }, asOwner)).status, 400);
+  assert.equal((await call('PUT', `/staff/${created.body.user.id}/signin`, { password: 'taken' }, asManager)).status, 403);
+  assert.equal((await call('DELETE', `/staff/${created.body.user.id}/signin`, undefined, asOwner)).status, 400);
   assert.equal((await call('GET', '/reports/daily', undefined, asStylist)).status, 403);
   assert.equal((await call('GET', '/db/export', undefined, asManager)).status, 403);
   assert.equal((await call('PUT', '/settings/business', { business_name: 'X' }, asStylist)).status, 403);
   const seen = (await call('GET', '/staff', undefined, asStylist)).body.staff[0];
-  assert.deepEqual(Object.keys(seen).sort(), ['category_ids', 'id', 'is_active', 'name', 'role']);
+  assert.deepEqual(Object.keys(seen).sort(), ['category_ids', 'colour', 'does_services', 'id', 'is_active', 'job_title', 'name', 'role', 'services']);
 
   // A password reset by a manager ends the old session.
   await new Promise((resolve) => setTimeout(resolve, 1100));
-  assert.equal((await call('PUT', `/staff/${stylist.body.staff.id}`, { password: 'new-pass' }, asManager)).status, 200);
+  const { id, version } = stylist.body.staff;
+  assert.equal((await call('PUT', `/staff/${id}/signin`, { password: 'new-pass', version }, asManager)).status, 200);
   assert.equal((await call('GET', '/orders', undefined, asStylist)).status, 401);
   assert.equal((await call('DELETE', `/staff/${manager.body.staff.id}`, undefined, asOwner)).status, 200);
   assert.equal((await call('GET', '/orders', undefined, asManager)).status, 401);

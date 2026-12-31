@@ -272,6 +272,7 @@ function Tickets({ list }: { list: Order[] | null }) {
 
 function Appointments({ list }: { list: Appointment[] | null }) {
   const t = useTranslations('appointments');
+  const ts = useTranslations('staff');
   const { time } = useFormat();
   // Those still to come or in progress first; what is over only fills an otherwise empty list.
   const now = Date.now();
@@ -287,7 +288,7 @@ function Appointments({ list }: { list: Appointment[] | null }) {
               <bdi className="w-18 shrink-0 font-semibold tabular-nums">{time(entry.starts_at)}</bdi>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{entry.customer_name}</span>
-                <span className="block truncate text-xs text-muted-foreground">{entry.services.map((service) => service.name).join(', ')} · {entry.staff_name}</span>
+                <span className="block truncate text-xs text-muted-foreground">{entry.services.map((service) => service.name).join(', ')} · {entry.staff_name ?? ts('needsPerson')}</span>
               </span>
               <Badge tone={APPOINTMENT_TONES[entry.status]}>{t(`status.${entry.status}`)}</Badge>
             </li>

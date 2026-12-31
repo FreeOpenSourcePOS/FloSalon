@@ -6,6 +6,7 @@ import { aggregateTaxBreakdown, calculateItemTax, type TaxBreakdown } from './ta
 import { TaxEngine, type TaxCalculation } from './tax-engine';
 import { getActivePack, getPackVersion } from './tax-packs';
 import { ownRateCategory, ownRatesPack } from './own-rates';
+import { ownTerms } from './staff';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
@@ -127,7 +128,13 @@ function readProduct(item: any): any {
   return product;
 }
 
-function requestedLine(item: any, product: any, index: number, store: Store): Line {
+/** The product at the price of the person doing the service. A price in the request is never read. */
+function pricedFor(product: any, staffId: unknown): any {
+  if (product.kind === 'retail') return product;
+  return { ...product, price: ownTerms(staffId, product.id).price ?? product.price };
+}
+
+function requestedLine(item: any,product: any, index: number, store: Store): Line {
   const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100_000) {
     throw new OrderInputError(`Quantity for ${product.name} must be a whole number of at least 1`);
@@ -337,7 +344,7 @@ export function previewOrder(body: any) {
   const items = body?.items;
   requireItems(items);
   const store = loadStore();
-  const products = items.map(readProduct);
+  const products = items.map((item) => pricedFor(readProduct(item), item.performed_by_user_id || body.stylist_id));
   const totals = computeTotals(
     currentMode(store),
     items.map((item, index) => requestedLine(item, products[index], index, store)),
@@ -380,7 +387,8 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
   const mode = options.isNewOrder ? currentMode(store) : storedMode(order.tax_snapshot);
   const products = items.map((item, index) => {
     const product = readProduct(item);
-    return { ...product, price: options.agreedPrices?.[index] ?? product.price };
+    const agreed = options.agreedPrices?.[index];
+    return agreed === undefined ? pricedFor(product, item.performed_by_user_id || options.stylistId) : { ...product, price: agreed };
   });
   const totals = computeTotals(mode, items.map((item, index) => requestedLine(item, products[index], index, store)), loadCustomer(options.customerId), new Decimal(0), store);
   if (options.isNewOrder) db.prepare('UPDATE orders SET tax_snapshot = ? WHERE id = ?').run(totals.tax_snapshot, orderId);

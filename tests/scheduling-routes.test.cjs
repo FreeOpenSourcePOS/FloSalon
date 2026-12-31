@@ -24,11 +24,6 @@ test('each stub admits only who may use it', async (t) => {
   const others = await book(ids.other, '10:00');
 
   const routes = [
-    ...['signin', 'services'].flatMap((end) => [['PUT', `/staff/x/${end}`, MANAGERS]]),
-    ['DELETE', '/staff/x/signin', MANAGERS],
-    ['GET', '/staff/x/services', MANAGERS],
-    ['POST', '/staff/x/leave-salon', MANAGERS],
-    ['POST', '/staff/x/return', MANAGERS],
     ['GET', '/schedule?from=2027-03-01&to=2027-03-02', EVERYONE],
     ['PUT', '/schedule/hours', MANAGERS],
     ['PUT', '/schedule/staff/x/week', MANAGERS],

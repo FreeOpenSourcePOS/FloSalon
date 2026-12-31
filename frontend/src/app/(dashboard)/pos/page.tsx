@@ -11,6 +11,7 @@ import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import { toE164 } from '@/lib/phone';
 import { printBill } from '@/lib/printing';
+import { offers, termsFor } from '@/lib/staff';
 import type { Bill, CartLine, Category, Customer, Order, Product, StaffMember } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useAuthStore, useCan } from '@/store/auth';
@@ -88,8 +89,8 @@ export default function PosPage() {
       const allowed = user?.category_ids?.length ? new Set(user.category_ids) : null;
       setCategories(catsRes.data.categories.filter((c: Category) => !allowed || allowed.has(c.id)));
       setProducts(prodsRes.data.products.filter((p: Product) => !allowed || (p.category_id !== null && allowed.has(p.category_id))));
-      // Anyone can do the work, since owners often do in small salons. Stylists come first.
-      const staff: StaffMember[] = staffRes.data.staff;
+      // Whoever does services, whatever their role. Stylists come first.
+      const staff = (staffRes.data.staff as StaffMember[]).filter((s) => s.does_services);
       setStylists([...staff.filter((s) => s.role === 'stylist'), ...staff.filter((s) => s.role !== 'stylist')]);
     } catch (err) {
       toast.error(apiError(err, tc('loadFailed')));
@@ -132,8 +133,9 @@ export default function PosPage() {
     if (!customer && paymentMethod === 'wallet') setPaymentMethod('cash');
   }, [customer, paymentMethod]);
 
-  const stylistsFor = (product: Product) =>
-    stylists.filter((s) => !s.category_ids?.length || (product.category_id !== null && s.category_ids.includes(product.category_id)));
+  const stylistsFor = (product: Product) => stylists.filter((s) => offers(s, product));
+  /** At the price of the person chosen for the line. */
+  const priceOf = useCallback((line: CartLine) => termsFor(stylists.find((s) => s.id === line.stylist_id), line.product).price, [stylists]);
 
   const filteredProducts = products.filter((p) => {
     if (activeCategory && p.category_id !== activeCategory) return false;
@@ -173,8 +175,8 @@ export default function PosPage() {
     product_id: l.product.id,
     quantity: l.quantity,
     performed_by_user_id: l.stylist_id,
-    discount_amount: roundMoney((l.product.price * l.quantity * discountPercent) / 100),
-  })), [cart, discountPercent, roundMoney]);
+    discount_amount: roundMoney((priceOf(l) * l.quantity * discountPercent) / 100),
+  })), [cart, discountPercent, roundMoney, priceOf]);
 
   // The API works out tax, so the ticket shows what the bill will charge.
   useEffect(() => {
@@ -195,12 +197,13 @@ export default function PosPage() {
     return () => { current = false; clearTimeout(timer); };
   }, [items, customer, apiError, tc]);
 
-  const subtotal = cart.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
+  const subtotal = cart.reduce((sum, l) => sum + priceOf(l) * l.quantity, 0);
   const discountAmount = items.reduce((sum, item) => sum + item.discount_amount, 0);
   const total = tax?.total ?? subtotal - discountAmount;
   const payingCash = canBill && paymentMethod === 'cash';
   const cashShort = payingCash && cash !== '' && Number(cash) < total;
-  const missingStylist = cart.some((l) => l.product.kind === 'service' && !l.stylist_id);
+  // A service nobody on the staff does can still be sold.
+  const missingStylist = cart.some((l) => l.product.kind === 'service' && !l.stylist_id && stylistsFor(l.product).length > 0);
 
   function clearTicket() {
     setCart([]);
@@ -373,6 +376,7 @@ export default function PosPage() {
               <TicketLine
                 key={l.product.id}
                 line={l}
+                price={priceOf(l)}
                 stylists={stylistsFor(l.product)}
                 onQuantity={(delta) => updateQuantity(l.product.id, delta)}
                 onStylist={(id) => updateStylist(l.product.id, id)}

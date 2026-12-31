@@ -207,6 +207,23 @@ export interface StaffMember {
   is_active: number;
   has_pin?: boolean;
   category_ids?: string[];
+  job_title?: string | null;
+  colour?: string | null;
+  does_services: boolean;
+  services: StaffService[];
+  /** The fields below come only with `staff.manage`. */
+  left_on?: string | null;
+  version: number;
+  sign_in: boolean;
+  signin_phone?: string | null;
+}
+
+/** What one person does differently from the service's own settings. */
+export interface StaffService {
+  service_id: string;
+  offered: boolean;
+  price: number | null;
+  duration_minutes: number | null;
 }
 
 export interface AppointmentService {

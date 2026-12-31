@@ -39,6 +39,7 @@ export default function AppointmentsPage() {
   const tb = useTranslations('bill');
   const tc = useTranslations('common');
   const td = useTranslations('dashboard');
+  const ts = useTranslations('staff');
   const apiError = useApiError();
   const { fullDate, time } = useFormat();
   const user = useAuthStore((state) => state.user);
@@ -76,14 +77,15 @@ export default function AppointmentsPage() {
     }).catch((err) => toast.error(apiError(err, tc('loadFailed'))));
   }, [canManage, apiError, tc]);
 
-  const appointments = day?.appointments ?? [];
+  // A booking whose person has left can be without one.
+  const appointments = (day?.appointments ?? []).map((appointment) => (appointment.staff_id ? appointment
+    : { ...appointment, staff_id: '', staff_name: ts('needsPerson') }));
   const opened = appointments.find((appointment) => appointment.id === openId) ?? null;
 
-  // Stylists always have a column; anyone else gets one on days they are booked.
+  // Who does services always has a column; anyone else gets one on days they are booked.
   const columns = new Map<string, string>();
   if (canManage) {
-    const stylists = staff.filter((person) => person.role === 'stylist');
-    for (const person of stylists.length ? stylists : staff) columns.set(person.id, person.name);
+    for (const person of staff.filter((one) => one.does_services)) columns.set(person.id, person.name);
   } else if (user) columns.set(user.id, user.name);
   for (const appointment of appointments) columns.set(appointment.staff_id, appointment.staff_name);
 

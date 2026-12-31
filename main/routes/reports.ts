@@ -137,7 +137,7 @@ router.get('/staff-performance', handle((req) => {
       COALESCE(SUM(w.quantity), 0) AS services_performed,
       COALESCE(SUM(w.subtotal), 0) AS total_sales
     FROM ${PEOPLE} u LEFT JOIN work w ON w.user_id = u.id
-    WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
+    WHERE (u.does_services = 1 AND u.is_active = 1) OR w.user_id IS NOT NULL
     GROUP BY u.id, u.name, u.role
     ORDER BY total_sales DESC, u.name
   `).all(windowOf(from, to, ctx)) as { total_sales: number }[];

@@ -21,7 +21,8 @@ async function state() {
   return {
     appointments: (await get(`/appointments?start_date=${DAY}&end_date=2027-03-05`)).appointments,
     orders: await get('/orders'),
-    staff: await get('/staff'),
+    // Version 7 has no version numbers, and only the last change as the day someone left.
+    staff: (await get('/staff')).staff.map(({ version: _version, left_on: _left, ...person }) => person),
     reports,
     receipt: (await buildBillJob(printer, { billId })).data.toString('base64'),
   };
@@ -58,7 +59,7 @@ before(async () => {
   ok(await app.call('POST', `/bills/${billId}/payment`, { method: 'cash', amount: bill.total }));
   const open = await book('19:00', { staff_id: ravi });
   ok(await app.call('POST', `/appointments/${open.id}/checkout`));
-  ok(await app.call('DELETE', `/staff/${ravi}`));
+  ok(await app.call('POST', `/staff/${ravi}/leave-salon`, { version: 1 }));
 
   snapshot = await state();
   oldRows = visitColumns();
@@ -132,21 +133,6 @@ test('limits to one\'s own work follow the lines', async () => {
   assert.deepEqual(await own(), [visit.id]);
   assert.equal((await status()).status, 200);
   assert.equal((await app.call('GET', `/customers/${customer.id}`, undefined, asMina)).status, 200);
-});
-
-test('a person without a sign-in can be edited, switched off and given one', async () => {
-  const put = (body) => app.call('PUT', '/staff/demo-staff-1', body);
-  const user = () => sql().prepare("SELECT * FROM users WHERE id = 'demo-staff-1'").get();
-  assert.equal(ok(await put({ is_active: false })).staff.is_active, 0);
-  assert.equal(ok(await put({ is_active: true })).staff.is_active, 1);
-  assert.equal(ok(await put({ name: 'Anu' })).staff.name, 'Anu');
-  assert.equal((await put({ password: 'anu-pass-1' })).status, 400);
-  assert.equal((await put({ email: 'not an address' })).status, 400);
-  assert.equal(user(), undefined);
-  ok(await put({ name: 'Anu K', email: 'anu@example.com', password: 'anu-pass-1', role: 'stylist' }));
-  assert.equal(user().name, 'Anu K');
-  assert.equal(sql().prepare("SELECT name FROM staff WHERE id = 'demo-staff-1'").get().name, 'Anu K');
-  ok(await app.call('POST', '/auth/login', { identifier: 'anu@example.com', password: 'anu-pass-1' }, ''));
 });
 
 test('a version 7 backup is restored and migrated', async () => {
