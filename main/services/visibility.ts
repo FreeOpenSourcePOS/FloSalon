@@ -47,19 +47,14 @@ export function ownVisit(staffId: string, visit: PresentedVisit) {
   const start = starts[0] ?? visit.starts_at;
   const end = ends[ends.length - 1] ?? visit.ends_at;
   const {
-    id, customer_name, customer_phone, customer_notes, notes, business_date, status, visit_status, source, token, arrived_at, version,
+    id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
   } = visit;
   return {
-    id, customer_name, customer_phone, customer_notes, notes, business_date, status, visit_status, source, token, arrived_at, version,
-    staff_id: lines[0]?.staff_id ?? null,
-    staff_name: lines[0]?.staff_name ?? null,
+    id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
     starts_at: start,
     ends_at: end,
     local_start: lines.find((line) => line.starts_at === start)?.local_start ?? visit.local_start,
     duration_minutes: Math.round((Date.parse(end) - Date.parse(start)) / 60_000),
-    services: lines.map((line) => ({
-      product_id: line.service_id, name: line.name, duration_minutes: line.duration + line.processing + line.finishing,
-    })),
     lines,
   };
 }

@@ -18,7 +18,7 @@ test('each stub admits only who may use it', async (t) => {
     tokens[role] = ok(await app.call('POST', '/auth/login', { identifier, password: 'some-pass' }, '')).access_token;
   }
   const book = async (staff_id, time) => ok(await app.call('POST', '/appointments',
-    { customer_name: 'Tara', staff_id, starts_at: `2027-03-01T${time}`, service_ids: ['prod-1'] })).appointment.id;
+    { customer_name: 'Tara', starts_at: `2027-03-01T${time}`, lines: [{ service_id: 'prod-1', staff_id }] })).appointment.id;
   const own = await book(ids.stylist, '10:00');
   const others = await book(ids.other, '10:00');
   const lineOf = (visit) => app.db.getDatabase().prepare('SELECT id FROM appointment_services WHERE appointment_id = ?').get(visit).id;

@@ -107,7 +107,7 @@ test('work on a ticket or an appointment opens it', async () => {
   const { customer } = ok(await as(owner)('POST', '/customers', { name: 'Booked' }));
   assert.equal((await get(mina, `/customers/${customer.id}`)).status, 404);
   ok(await as(cashier)('POST', '/appointments', {
-    customer_id: customer.id, staff_id: mina.id, starts_at: '2027-05-01T10:00', duration_minutes: 30, service_ids: ['prod-1'],
+    customer_id: customer.id, starts_at: '2027-05-01T10:00', lines: [{ service_id: 'prod-1', staff_id: mina.id }],
   }));
   assert.equal((await get(mina, `/customers/${customer.id}`)).status, 200);
   assert.equal((await get(ravi, `/customers/${customer.id}`)).status, 404);

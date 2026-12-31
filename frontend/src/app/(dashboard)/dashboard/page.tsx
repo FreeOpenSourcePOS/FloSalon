@@ -5,12 +5,11 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
-import { FREES_THE_SLOT } from '@shared/appointments';
 import { useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
-import type { Appointment, Order } from '@/lib/types';
-import { STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
+import type { Order, Visit } from '@/lib/types';
+import { isGone, stageKey, STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
 import { RankedList } from '@/components/dashboard/RankedList';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
@@ -46,7 +45,7 @@ interface Report {
   lastWeek: Summary | null;
 }
 /** What is happening now, whatever period is chosen. */
-interface Current { inService: number; tickets: Order[]; appointments: Appointment[] }
+interface Current { inService: number; tickets: Order[]; appointments: Visit[] }
 
 type Mode = 'day' | 'month' | 'range';
 
@@ -276,14 +275,14 @@ function Tickets({ list }: { list: Order[] | null }) {
   );
 }
 
-function Appointments({ list }: { list: Appointment[] | null }) {
-  const t = useTranslations('appointments');
+function Appointments({ list }: { list: Visit[] | null }) {
+  const t = useTranslations('calendar');
   const ts = useTranslations('staff');
   const { time } = useFormat();
   // Those still to come or in progress first; what is over only fills an otherwise empty list.
   const now = Date.now();
-  const booked = (list ?? []).filter((entry) => !FREES_THE_SLOT.includes(entry.status));
-  const ahead = booked.filter((entry) => entry.status !== 'completed' && Date.parse(entry.ends_at) > now);
+  const booked = (list ?? []).filter((entry) => !isGone(entry.visit_status));
+  const ahead = booked.filter((entry) => entry.visit_status !== 'done' && Date.parse(entry.ends_at) > now);
   const rows = (ahead.length ? ahead : booked.slice(-LIST)).slice(0, LIST);
   return (
     <Section icon={CalendarDays} color="amber" title={t('title')} action={<ViewAll href="/appointments" />}>
@@ -294,9 +293,11 @@ function Appointments({ list }: { list: Appointment[] | null }) {
               <bdi className="w-18 shrink-0 font-semibold tabular-nums">{time(entry.starts_at)}</bdi>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{entry.customer_name}</span>
-                <span className="block truncate text-xs text-muted-foreground">{entry.services.map((service) => service.name).join(', ')} · {entry.staff_name ?? ts('needsPerson')}</span>
+                <span className="block truncate text-xs text-muted-foreground">
+                  {entry.lines.map((line) => line.name).join(', ')} · {[...new Set(entry.lines.map((line) => line.staff_name ?? ts('needsPerson')))].join(', ')}
+                </span>
               </span>
-              <Badge tone={APPOINTMENT_TONES[entry.status]}>{t(`status.${entry.status}`)}</Badge>
+              <Badge tone={APPOINTMENT_TONES[entry.visit_status]}>{t(stageKey(entry.visit_status, entry.stage))}</Badge>
             </li>
           ))}
         </ul>

@@ -13,7 +13,8 @@ const login = (identifier, password) => call('POST', '/auth/login', { identifier
 /** Sends an edit on the version now saved. */
 const edit = async (method, id, end, body = {}, as) => call(method, `/staff/${id}${end}`, { version: (await get(id)).version, ...body }, as);
 const book = async (staff_id, starts_at, service_ids = ['prod-1']) =>
-  ok(await call('POST', '/appointments', { customer_name: 'Tara', staff_id, starts_at, service_ids })).appointment;
+  ok(await call('POST', '/appointments',
+    { customer_name: 'Tara', starts_at, lines: service_ids.map((service_id) => ({ service_id, staff_id })) })).appointment;
 const staffOf = (visit) => sql().prepare('SELECT staff_id FROM appointment_services WHERE appointment_id = ?').get(visit.id).staff_id;
 
 before(async () => {
@@ -91,7 +92,7 @@ test('the person\'s own price applies to booking, POS and preview; a price in th
   assert.deepEqual(order.items.map((item) => item.unit_price), [500, 350]);
 
   const visit = await book(ben, '2027-05-03T10:00');
-  assert.deepEqual([visit.services[0].price, visit.services[0].duration_minutes, visit.duration_minutes], [500, 45, 45]);
+  assert.deepEqual([visit.lines[0].price, visit.lines[0].duration, visit.duration_minutes], [500, 45, 45]);
   ok(await edit('PUT', ben, '/services', { services: [{ service_id: 'prod-1', price: 700 }] }));
   const checkout = ok(await call('POST', `/appointments/${visit.id}/checkout`));
   assert.equal(sql().prepare('SELECT unit_price FROM order_items WHERE order_id = ?').get(checkout.order.id).unit_price, 500);
@@ -128,7 +129,9 @@ test('leaving moves bookings without making a clash, or leaves them without a pe
   const { today } = require('../dist/main/services/store-context').storeContext();
   assert.deepEqual([done.staff.left_on, done.staff.is_active, done.staff.sign_in], [today, 0, false]);
   assert.equal(sql().prepare("SELECT COUNT(*) AS n FROM visit_events WHERE type = 'staff_changed'").get().n, 2);
-  assert.equal((await call('POST', '/appointments', { customer_name: 'Uma', staff_id: from, starts_at: '2027-06-02T10:00', service_ids: ['prod-1'] })).status, 400);
+  const gone = { customer_name: 'Uma', starts_at: '2027-06-02T10:00', lines: [{ service_id: 'prod-1', staff_id: from }] };
+  const refusal = await call('POST', '/appointments', { ...gone, book_anyway: true });
+  assert.deepEqual([refusal.status, refusal.body.clashes[0].type], [409, 'staff_unavailable']);
   assert.equal((await edit('PUT', from, '/signin', { email: 'f@example.com', password: 'fay-pass', role: 'stylist' })).status, 409);
 
   const back = ok(await edit('POST', from, '/return')).staff;

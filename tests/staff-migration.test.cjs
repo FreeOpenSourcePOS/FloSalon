@@ -22,8 +22,8 @@ async function state() {
     // Version 7 stored no version numbers, and of a line only the service, its price and its time.
     appointments: (await get(`/appointments?start_date=${DAY}&end_date=2027-03-05`)).appointments
       .map(({ version: _version, lines, ...visit }) => ({
-        // One person per visit, too: who does the first line is in `staff_id`.
-        ...visit, lines: lines.map((l) => [l.service_id, l.name, l.price, l.starts_at, l.duration, l.status]),
+        // And one person per visit: the first line's.
+        ...visit, staff: lines[0].staff_id, lines: lines.map((l) => [l.service_id, l.name, l.price, l.starts_at, l.duration, l.status]),
       })),
     orders: await get('/orders'),
     // Version 7 has no version numbers, and only the last change as the day someone left.
@@ -48,25 +48,28 @@ before(async () => {
   // As the migration finds it: with stylists, the owner is not one of them.
   sql().prepare("UPDATE staff SET does_services = 0 WHERE id = (SELECT id FROM users WHERE role = 'owner')").run();
 
-  const book = async (time, body = {}) => ok(await app.call('POST', '/appointments', {
-    customer_name: 'Tara', staff_id: mina, starts_at: `${DAY}T${time}`, service_ids: ['prod-1'], ...body,
-  })).appointment;
-  const status = async (id, value) => ok(await app.call('PATCH', `/appointments/${id}/status`, { status: value }));
+  const book = async (time, { staff = mina, services = ['prod-1'], durations = [], ...body } = {}) =>
+    ok(await app.call('POST', '/appointments', {
+      customer_name: 'Tara', starts_at: `${DAY}T${time}`, book_anyway: true,
+      lines: services.map((service_id, i) => ({ service_id, staff_id: staff, duration: durations[i] })), ...body,
+    })).appointment;
+  const status = async (id, value) => ok(await app.call('PATCH', `/appointments/${id}/status`, { status: value, version: 1 }));
+  // Version 7 had no reason to cancel with, and a no-show can only be set after the start time.
+  const was = async (time, value) => sql().prepare('UPDATE appointments SET status = ? WHERE id = ?').run(value, (await book(time)).id);
 
-  await book('09:00', { service_ids: ['prod-1', 'prod-5'], duration_minutes: 120, notes: 'longer than its services' });
-  await book('11:30', { service_ids: ['prod-1', 'prod-5'], duration_minutes: 20 });
+  await book('09:00', { services: ['prod-1', 'prod-5'], durations: [30, 90], notes: 'longer than its services' });
+  await book('11:30', { services: ['prod-1', 'prod-5'], durations: [20, 0] });
   await status((await book('12:00')).id, 'arrived');
-  await status((await book('13:00')).id, 'completed');
-  await status((await book('14:00')).id, 'cancelled');
-  // A no-show can only be set after the start time, and this day is still to come.
-  sql().prepare("UPDATE appointments SET status = 'no_show' WHERE id = ?").run((await book('15:00')).id);
-  await book('10:00', { staff_id: 'demo-staff-1' });
-  const paid = await book('16:00', { staff_id: ravi, service_ids: ['prod-6', 'prod-6'], customer_phone: '+12025550123' });
+  await status((await book('13:00')).id, 'done');
+  await was('14:00', 'cancelled');
+  await was('15:00', 'no_show');
+  await book('10:00', { staff: 'demo-staff-1' });
+  const paid = await book('16:00', { staff: ravi, services: ['prod-6', 'prod-6'], customer_phone: '+12025550123' });
   const { order } = ok(await app.call('POST', `/appointments/${paid.id}/checkout`));
   const { bill } = ok(await app.call('POST', '/bills/generate', { order_id: order.id }));
   billId = bill.id;
   ok(await app.call('POST', `/bills/${billId}/payment`, { method: 'cash', amount: bill.total }));
-  const open = await book('19:00', { staff_id: ravi });
+  const open = await book('19:00', { staff: ravi });
   ok(await app.call('POST', `/appointments/${open.id}/checkout`));
   ok(await app.call('POST', `/staff/${ravi}/leave-salon`, { version: 1 }));
 
@@ -127,11 +130,12 @@ test('a visit has one line per service, filling its time', () => {
 });
 
 test('limits to one\'s own work follow the lines', async () => {
-  const visit = ok(await app.call('POST', '/appointments', { customer_name: 'Uma', staff_id: 'demo-staff-1', starts_at: '2027-03-02T10:00', service_ids: ['prod-1', 'prod-5'] })).appointment;
+  const lines = ['prod-1', 'prod-5'].map((service_id) => ({ service_id, staff_id: 'demo-staff-1' }));
+  const visit = ok(await app.call('POST', '/appointments', { customer_name: 'Uma', starts_at: '2027-03-02T10:00', lines })).appointment;
   const { customer } = ok(await app.call('POST', '/customers', { name: 'Uma', phone: '+12025550188' }));
-  ok(await app.call('PUT', `/appointments/${visit.id}`, { customer_id: customer.id }));
+  ok(await app.call('PUT', `/appointments/${visit.id}`, { version: 1, customer_id: customer.id }));
   const own = async () => ok(await app.call('GET', '/appointments?start_date=2027-03-02', undefined, asMina)).appointments.map((a) => a.id);
-  const status = () => app.call('PATCH', `/appointments/${visit.id}/status`, { status: 'arrived' }, asMina);
+  const status = () => app.call('PATCH', `/appointments/${visit.id}/status`, { status: 'arrived', version: 2 }, asMina);
   // The old column says nothing any more.
   sql().prepare('UPDATE appointments SET staff_id = ? WHERE id = ?').run(mina, visit.id);
   assert.deepEqual(await own(), []);
@@ -164,7 +168,8 @@ test('an export from version 7 is imported and converted', async () => {
   const data = Object.fromEntries(sql().prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
     .all().map(({ name }) => [name, rows(name)]));
   reopen();
-  ok(await app.call('POST', '/appointments', { customer_name: 'Later', staff_id: mina, starts_at: '2027-03-03T10:00', service_ids: ['prod-1'] }));
+  ok(await app.call('POST', '/appointments',
+    { customer_name: 'Later', starts_at: '2027-03-03T10:00', lines: [{ service_id: 'prod-1', staff_id: mina }] }));
   ok(await app.call('POST', '/db/import', { data: { schema_version: '7', data }, overwrite: true }));
   assert.deepEqual(await state(), before);
   assert.deepEqual(sql().pragma('foreign_key_check'), []);

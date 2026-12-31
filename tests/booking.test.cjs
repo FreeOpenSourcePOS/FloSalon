@@ -1,4 +1,4 @@
-// The booking API with visits of several lines. The old request shape is in appointments.test.cjs.
+// The booking API with visits of several lines. The basic rules of the book are in appointments.test.cjs.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { startApp } = require('./helpers/app.cjs');
@@ -51,8 +51,8 @@ test('lines run in series or together, with terms from the service or the person
     ['10:00', bela, 999, 20, 0, 0, 0, true],
     ['12:15', anu, 350, 30, 0, 0, 5, true],
   ]);
-  assert.deepEqual([visit.duration_minutes, visit.local_start, visit.staff_id, visit.version], [165, '2027-04-05T10:00', anu, 1]);
-  assert.deepEqual([visit.status, visit.visit_status, visit.stage, visit.needs_attention], ['booked', 'booked', 'booked', false]);
+  assert.deepEqual([visit.duration_minutes, visit.local_start, visit.version], [165, '2027-04-05T10:00', 1]);
+  assert.deepEqual([visit.visit_status, visit.stage, visit.needs_attention], ['booked', 'booked', false]);
 
   // What was booked stays as booked when the service changes; a changed person keeps the price.
   sql().prepare("UPDATE products SET price = 2000, processing_minutes = 5 WHERE id = 'prod-3'").run();
@@ -146,7 +146,7 @@ test('warnings can be booked anyway, some things never', async () => {
   const desk = sql().prepare("SELECT id FROM staff WHERE name = 'cash'").get().id;
   const refused = await post({ starts_at: `${day}12:00`, lines: [line('prod-1', desk)], override: { reason: 'x' } });
   assert.deepEqual(clashTypes(refused), ['staff_unavailable']);
-  assert.equal((await post({ starts_at: `${day}12:00`, staff_id: desk, service_ids: ['prod-1'] })).status, 409);
+  assert.equal((await post({ starts_at: `${day}12:00`, lines: [line('prod-1', desk)], book_anyway: true })).status, 409);
   assert.equal(sql().prepare('SELECT does_services AS n FROM staff WHERE id = ?').get(desk).n, 0);
   assert.equal((await post({ starts_at: `${day}12:00`, lines: [line('prod-1', 'nobody')] })).status, 400);
   assert.equal((await post({ starts_at: `${day}12:00`, lines: [] })).status, 400);
@@ -167,18 +167,10 @@ test('two bookings of one slot at once, and a stale edit', async () => {
   assert.equal((await put(visit.id, { lines: [{ id: visit.lines[0].id }] })).status, 409);
 });
 
-test('the old request shape never flattens a visit with several people or special timing', async () => {
-  const day = '2027-04-10T';
-  const several = await book(`${day}10:00`, [line('prod-1', anu), line('prod-1', bela)]);
-  const special = await book(`${day}14:00`, [line('prod-3', chitra)]);
-  for (const visit of [several, special]) {
-    const res = await put(visit.id, { staff_id: anu, service_ids: ['prod-1'], starts_at: `${day}17:00`, duration_minutes: 30 });
-    assert.equal(res.status, 409);
-    assert.match(res.body.error, /several people or special timing/);
-    // Notes alone leave the lines alone.
-    assert.equal(ok(await put(visit.id, { notes: 'kept' })).appointment.lines.length, visit.lines.length);
-  }
-  // Checking out a visit of several people gives each line to its own person.
+test('checking out a visit of several people gives each line to its own person', async () => {
+  const several = await book('2027-04-10T10:00', [line('prod-1', anu), line('prod-1', bela)]);
+  // A change of the notes alone leaves the lines alone.
+  assert.equal(ok(await put(several.id, { version: 1, notes: 'kept' })).appointment.lines.length, 2);
   const { order } = ok(await app.call('POST', `/appointments/${several.id}/checkout`));
   const ticket = ok(await app.call('GET', `/orders/${order.id}`)).order;
   assert.deepEqual(ticket.items.map((i) => i.performed_by_user_id), [anu, bela]);
@@ -193,7 +185,7 @@ test('statuses follow the table, with reasons, and count against the client', as
   assert.equal((await status(visit, 'no_show')).status, 409); // Not before the start.
   assert.equal((await status(visit, 'in_service')).status, 409); // No line has started.
   await set('confirmed');
-  assert.deepEqual([visit.status, visit.visit_status], ['booked', 'confirmed']);
+  assert.equal(visit.visit_status, 'confirmed');
   assert.equal((await status(visit, 'arrived', {}, asAnu)).status, 200);
   visit = (await list('start_date=2027-04-12'))[0];
   assert.deepEqual([visit.visit_status, visit.stage], ['arrived', 'waiting']);
@@ -225,7 +217,7 @@ test('statuses follow the table, with reasons, and count against the client', as
   // Done without starting, then reopened while unpaid.
   visit = await past();
   await set('done');
-  assert.deepEqual([visit.status, visit.stage, visit.lines[0].status], ['completed', 'ready_to_pay', 'done']);
+  assert.deepEqual([visit.visit_status, visit.stage, visit.lines[0].status], ['done', 'ready_to_pay', 'done']);
   await set('in_service');
   assert.equal(visit.lines[0].status, 'pending');
   await set('arrived');

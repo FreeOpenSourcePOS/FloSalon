@@ -10,7 +10,6 @@ import { hasPermission } from './authorization';
 import { scheduleData } from './schedule';
 import { storeContext } from './store-context';
 import { clashError, fail, type PlacedClash } from './visit-errors';
-import { isOldShape, oldLines } from './visit-old-shape';
 import { clientEnd, localTime, planLines, readWall, type LineInput, type StoredLine } from './visit-plan';
 import { clientRecords, readLines, readRow, type VisitRow } from './visit-read';
 
@@ -57,7 +56,7 @@ export function draftVisit(body: any, row: VisitRow | undefined, customerId: str
     token: row?.token ?? null,
     arrived_at: row?.arrived_at ?? null,
   };
-  const inputs: LineInput[] | null = isOldShape(body) ? oldLines(body, row, saved) : body.lines ?? null;
+  const inputs: LineInput[] | null = body.lines ?? null;
   if (!inputs && !row) fail('At least one service is required');
 
   const startsAt = body.starts_at === undefined ? row?.starts_at ?? null : readWall(body.starts_at, row?.starts_at, timezone);
@@ -91,10 +90,9 @@ export function draftVisit(body: any, row: VisitRow | undefined, customerId: str
 
 /**
  * Warnings need `book_anyway` and overrides need `override {reason}` from someone allowed to; some clashes
- * can never be booked. Returns what to record when something was booked over. The old screen has no
- * "book anyway", so only a busy person stops it.
+ * can never be booked. Returns what to record when something was booked over.
  */
-export function acceptClashes(body: any, clashes: PlacedClash[], userId: string, oldShape: boolean) {
+export function acceptClashes(body: any, clashes: PlacedClash[], userId: string) {
   if (!clashes.length) return null;
   const reason = text(object(body.override).reason, 'Reason', 200);
   if (body.override !== undefined && !reason) fail('A reason is required');
@@ -105,7 +103,7 @@ export function acceptClashes(body: any, clashes: PlacedClash[], userId: string,
     if (!reason) throw clashError(overrides);
     if (!hasPermission(userId, 'appointments.override')) fail('Only an owner or manager can book over this', 403);
   }
-  const warnings = clashes.filter((clash) => clash.severity === 'warn' && (!oldShape || clash.type === 'staff_busy'));
+  const warnings = clashes.filter((clash) => clash.severity === 'warn');
   if (warnings.length && !reason && body.book_anyway !== true) throw clashError(warnings);
   return { type: overrides.length ? 'override' : 'book_anyway', reason, data: { clashes } };
 }
