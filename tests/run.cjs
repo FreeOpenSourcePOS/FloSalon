@@ -8,7 +8,7 @@ const only = process.argv.slice(2);
 const files = fs.readdirSync(__dirname)
   .filter((name) => name.endsWith('.test.cjs') && (!only.length || only.some((part) => name.includes(part))))
   .map((name) => path.join(__dirname, name));
-run({ files, concurrency: 4, execArgv: ['--require', path.join(__dirname, 'helpers/electron-mock.cjs')] })
+run({ files, concurrency: 4, timeout: 120_000, execArgv: ['--require', path.join(__dirname, 'helpers/electron-mock.cjs')] })
   .on('test:fail', () => { process.exitCode = 1; })
   .compose(new spec())
   .pipe(process.stdout);

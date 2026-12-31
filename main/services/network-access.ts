@@ -32,5 +32,5 @@ export async function setNetworkAccess(enabled: boolean): Promise<void> {
   }
 }
 
-// A restored backup brings its own choice with it.
+// A restore keeps this computer's choice (restoreBackup); listeners only catch up.
 onDatabaseReplaced(() => { notify().catch((error) => console.error('[Server] Could not apply network access:', error)); });

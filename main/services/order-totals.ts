@@ -5,14 +5,18 @@ import type { CountryPack, TaxBehavior } from '../tax-packs/types';
 import { aggregateTaxBreakdown, calculateItemTax, type TaxBreakdown } from './tax';
 import { TaxEngine, type TaxCalculation } from './tax-engine';
 import { getActivePack, getPackVersion } from './tax-packs';
+import { ownRateCategory, ownRatesPack } from './own-rates';
 
 /**
- * How an order is taxed. It is fixed when the order is created, so changing packs or registration
- * never re-prices an open order: `legacy` uses the product's own tax_type and tax_rate.
+ * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
+ * an open order. `legacy` uses the product's own tax_type and tax_rate; `own` does too, for a registered Indian
+ * store without a pack, and takes the bill discount off before tax.
  */
 type TaxMode =
   | { mode: 'legacy' }
-  | { mode: 'unregistered'; pack: CountryPack }
+  | { mode: 'own' }
+  | { mode: 'composition' }
+  | { mode: 'unregistered'; pack?: CountryPack }
   | { mode: 'pack'; pack: CountryPack };
 
 interface Store {
@@ -20,6 +24,9 @@ interface Store {
   currency: string;
   digits: number;
   stateCode: string;
+  registered: boolean;
+  /** An Indian composition dealer, who may not collect tax. */
+  composition: boolean;
 }
 
 interface Line {
@@ -31,6 +38,8 @@ interface Line {
   soldAs?: { categoryId: string | null; behavior: TaxBehavior };
   taxCategoryId?: string | null;
   kind?: 'service' | 'retail';
+  /** A service in India, taxed where it is performed. */
+  localSupply?: boolean;
   taxType: string;
   taxRate: number;
   /** Stored legacy tax, kept as charged. */
@@ -72,19 +81,28 @@ function loadStore(): Store {
   const settings = getAllSettings();
   const country = (settings.country || 'IN').toUpperCase();
   const currency = resolveTenantCurrency(settings.currency, country);
-  return { country, currency, digits: getCurrencyFractionDigits(currency), stateCode: settings.state_code || '' };
+  const registered = settings.tax_registered === 'true';
+  return {
+    country, currency, digits: getCurrencyFractionDigits(currency), stateCode: settings.state_code || '', registered,
+    composition: country === 'IN' && registered && settings.tax_scheme === 'composition',
+  };
 }
 
-/** With an active pack an unregistered store charges no tax; without one nothing changes from v1. */
-function currentMode(): TaxMode {
+/** Outside India an unregistered store is only untaxed with a pack; without one nothing changes from v1. */
+function currentMode(store: Store): TaxMode {
+  if (store.composition) return { mode: 'composition' };
   const pack = getActivePack();
-  if (!pack) return { mode: 'legacy' };
-  return { mode: getAllSettings().tax_registered === 'true' ? 'pack' : 'unregistered', pack };
+  const india = store.country === 'IN';
+  if (!store.registered && (india || pack)) return { mode: 'unregistered', ...(pack ? { pack } : {}) };
+  if (pack) return { mode: 'pack', pack };
+  return { mode: india ? 'own' : 'legacy' };
 }
 
 function storedMode(snapshotJson: string | null): TaxMode {
   if (!snapshotJson) return { mode: 'legacy' };
   const snapshot = JSON.parse(snapshotJson);
+  if (snapshot.mode === 'own' || snapshot.mode === 'composition') return { mode: snapshot.mode };
+  if (snapshot.mode === 'unregistered' && !snapshot.packId) return { mode: 'unregistered' };
   const pack = getPackVersion(snapshot.packId, snapshot.packVersion);
   if (!pack) throw new OrderInputError(`Tax pack ${snapshot.packId}@${snapshot.packVersion} used by this order is missing`, 409);
   return { mode: snapshot.mode === 'unregistered' ? 'unregistered' : 'pack', pack };
@@ -125,6 +143,7 @@ function requestedLine(item: any, product: any, index: number, store: Store): Li
     discount,
     taxCategoryId: product.tax_category_id,
     kind: product.kind === 'retail' ? 'retail' : 'service',
+    localSupply: store.country === 'IN' && product.kind !== 'retail',
     taxType: product.tax_type || 'none',
     taxRate: Number(product.tax_rate) || 0,
   };
@@ -132,13 +151,15 @@ function requestedLine(item: any, product: any, index: number, store: Store): Li
 
 function storedLine(row: any, store: Store): Line {
   const item = parseItemJson(row);
-  const sold = row.tax_snapshot ? JSON.parse(row.tax_snapshot).line : null;
+  const snapshot = row.tax_snapshot ? JSON.parse(row.tax_snapshot) : null;
+  const sold = snapshot?.line ?? null;
   return {
     id: String(row.id),
     unit: new Decimal(row.unit_price).plus(addonsPerUnit(item.addons, store.digits)),
     quantity: row.quantity,
     discount: new Decimal(row.discount_amount || 0),
     ...(sold ? { soldAs: { categoryId: sold.categoryId, behavior: sold.taxBehavior } } : {}),
+    localSupply: snapshot?.supply === 'local',
     taxType: row.tax_type || 'none',
     taxRate: 0,
     legacyTax: { amount: row.tax_amount || 0, breakdown: Array.isArray(item.tax_breakdown) ? item.tax_breakdown : [] },
@@ -177,6 +198,7 @@ function runPack(pack: CountryPack, lines: Line[], extraDiscounts: Decimal[] | n
         lineId: line.id,
         kind: 'product',
         productKind: line.kind,
+        localSupply: line.localSupply,
         quantity: String(line.quantity),
         unitPrice: line.unit.toString(),
         discount: line.discount.plus(extraDiscounts?.[index] ?? 0).toString(),
@@ -214,10 +236,13 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
   const grosses = lines.map((line) => grossOf(line, digits));
   const subtotal = sum(grosses);
 
-  if (mode.mode === 'pack') {
+  if (mode.mode === 'pack' || mode.mode === 'own') {
+    const priced = mode.mode === 'pack' ? lines
+      : lines.map((line) => (line.soldAs ? line : { ...line, taxCategoryId: ownRateCategory(line.taxType, line.taxRate) }));
+    const pack = mode.mode === 'pack' ? mode.pack
+      : ownRatesPack(priced.map((line) => line.soldAs?.categoryId ?? line.taxCategoryId ?? ''));
     const discount = Decimal.min(billDiscount, subtotal);
-    const full = runPack(mode.pack, lines, null, customer, store);
-    const final = discount.isZero() ? full : runPack(mode.pack, lines, shareDiscount(grosses, discount, digits), customer, store);
+    const final = runPack(pack, priced, discount.isZero() ? null : shareDiscount(grosses, discount, digits), customer, store);
     const inclusive = (calculation: TaxCalculation) =>
       sum(calculation.lines.filter((line) => line.taxBehavior === 'inclusive').map((line) => new Decimal(line.taxAmount)));
     return {
@@ -233,7 +258,10 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
           tax_breakdown: engineBreakdown(result),
           tax_type: result.taxBehavior === 'exempt' ? 'none' : result.taxBehavior,
           total: grosses[index].plus(result.taxBehavior === 'inclusive' ? 0 : tax).toNumber(),
-          tax_snapshot: JSON.stringify({ mode: 'pack', packId: final.packId, packVersion: final.packVersion, line: result }),
+          tax_snapshot: JSON.stringify({
+            mode: mode.mode, packId: final.packId, packVersion: final.packVersion, line: result,
+            ...(line.localSupply ? { supply: 'local' } : {}),
+          }),
         };
       }),
       subtotal: subtotal.toNumber(),
@@ -243,16 +271,21 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
       tax_breakdown: aggregateTaxBreakdown(final.lines.map(engineBreakdown), digits),
       round_off: Number(final.payableRoundingAdjustment),
       total: Number(final.payableTotal),
-      tax_snapshot: JSON.stringify({ mode: 'pack', ...final.snapshot }),
+      tax_snapshot: JSON.stringify({ mode: mode.mode, ...final.snapshot }),
     };
   }
 
+  const untaxed = mode.mode === 'unregistered' || mode.mode === 'composition';
+  // An older open order in India still takes new items, but only a regular registered store may tax them.
+  const mayCharge = store.country !== 'IN' || (store.registered && !store.composition);
   const taxes = lines.map((line, index) => {
-    if (mode.mode === 'unregistered') return { amount: 0, breakdown: [] as TaxBreakdown[], type: 'none' };
+    const none = { amount: 0, breakdown: [] as TaxBreakdown[], type: 'none' };
+    if (untaxed) return none;
     if (line.legacyTax) return { ...line.legacyTax, type: line.taxType };
+    if (!mayCharge) return none;
     const result = calculateItemTax(
       { country: store.country, business_type: 'salon', state_code: store.stateCode },
-      { tax_type: line.taxType, tax_rate: line.taxRate },
+      { tax_type: line.taxType, tax_rate: line.taxRate, kind: line.kind },
       grosses[index].toNumber(),
       customer ?? null,
       digits,
@@ -265,8 +298,9 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
   const discount = mode.mode === 'legacy' ? billDiscount : Decimal.min(billDiscount, subtotal);
   const exact = Decimal.max(0, subtotal.plus(added).minus(discount)).toDecimalPlaces(digits, Decimal.ROUND_HALF_UP);
   const total = legacyPayable(exact, store);
-  const stamp = mode.mode === 'unregistered'
-    ? JSON.stringify({ mode: 'unregistered', packId: mode.pack.id, packVersion: mode.pack.version })
+  const stampPack = mode.mode === 'unregistered' ? mode.pack : undefined;
+  const stamp = untaxed
+    ? JSON.stringify({ mode: mode.mode, ...(stampPack ? { packId: stampPack.id, packVersion: stampPack.version } : {}) })
     : null;
   return {
     lines: lines.map((line, index) => ({
@@ -305,7 +339,7 @@ export function previewOrder(body: any) {
   const store = loadStore();
   const products = items.map(readProduct);
   const totals = computeTotals(
-    currentMode(),
+    currentMode(store),
     items.map((item, index) => requestedLine(item, products[index], index, store)),
     loadCustomer(body.customer_id),
     new Decimal(0),
@@ -343,7 +377,7 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
   const db = getDatabase();
   const store = loadStore();
   const order = db.prepare('SELECT tax_snapshot FROM orders WHERE id = ?').get(orderId) as { tax_snapshot: string | null };
-  const mode = options.isNewOrder ? currentMode() : storedMode(order.tax_snapshot);
+  const mode = options.isNewOrder ? currentMode(store) : storedMode(order.tax_snapshot);
   const products = items.map((item, index) => {
     const product = readProduct(item);
     return { ...product, price: options.agreedPrices?.[index] ?? product.price };
@@ -354,8 +388,8 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
   const insert = db.prepare(`
     INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity,
       subtotal, tax_amount, tax_breakdown, tax_type, discount_amount, total, variant_selection,
-      modifier_selection, addons, special_instructions, performed_by_user_id, tax_snapshot, status, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
+      modifier_selection, addons, special_instructions, performed_by_user_id, tax_snapshot, hsn_sac, status, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
   `);
   items.forEach((item, index) => {
     const product = products[index];
@@ -368,7 +402,7 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
       new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber(), quantity,
       line.subtotal, line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type, line.discount_amount, line.total,
       JSON.stringify(item.variant_selection ?? null), JSON.stringify(item.modifier_selection ?? null), JSON.stringify(item.addons ?? null),
-      item.special_instructions || null, item.performed_by_user_id || options.stylistId || null, line.tax_snapshot, now(), now(),
+      item.special_instructions || null, item.performed_by_user_id || options.stylistId || null, line.tax_snapshot, product.hsn_sac ?? null, now(), now(),
     );
   });
 }
@@ -391,7 +425,7 @@ export function recalculateOrder(orderId: number | bigint | string): any {
   const subtotal = lines.reduce((sum, line) => sum.plus(grossOf(line, store.digits)), new Decimal(0));
   const totals = computeTotals(mode, lines, loadCustomer(order.customer_id), billDiscount(order, subtotal, store.digits), store);
 
-  if (mode.mode === 'pack') {
+  if (mode.mode === 'pack' || mode.mode === 'own') {
     // Document rounding can move a minor unit between lines when one is added or cancelled.
     const update = db.prepare('UPDATE order_items SET tax_amount = ?, tax_breakdown = ?, total = ?, tax_snapshot = ? WHERE id = ?');
     totals.lines.forEach((line, index) => update.run(line.tax_amount, JSON.stringify(line.tax_breakdown), line.total, line.tax_snapshot, rows[index].id));

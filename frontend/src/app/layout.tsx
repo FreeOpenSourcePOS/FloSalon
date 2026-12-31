@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
+import { BackupHost } from "@/components/BackupHost";
 import AuthGuard from "@/components/layout/AuthGuard";
 import Providers from "@/components/Providers";
 import { BOOT_SCRIPT } from "@/lib/boot-script";
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body className="antialiased">
         <Providers>
           <AuthGuard>{children}</AuthGuard>
+          <BackupHost />
         </Providers>
         <Toaster
           position="top-center"

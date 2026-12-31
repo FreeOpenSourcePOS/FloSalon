@@ -15,6 +15,9 @@ const PUBLIC_ROUTES = new Set([
   'POST /api/auth/logout',
   'GET /api/auth/setup/status',
   'POST /api/auth/setup/initialize',
+  // These two answer only this computer (security/loopback).
+  'POST /api/auth/setup/restore',
+  'POST /api/auth/recover-password',
 ]);
 
 const SESSION_SECONDS = 86_400;

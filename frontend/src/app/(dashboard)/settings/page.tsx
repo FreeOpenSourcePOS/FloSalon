@@ -1,6 +1,6 @@
 'use client';
 
-import { Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { DatabaseBackup, Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -8,6 +8,7 @@ import type { PermissionId } from '@shared/permissions';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
 import AppearanceTab from '@/components/settings/AppearanceTab';
+import BackupTab from '@/components/settings/BackupTab';
 import BusinessTab from '@/components/settings/BusinessTab';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
@@ -23,6 +24,7 @@ const TABS = [
   { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
   { key: 'printers', icon: Printer, permission: 'printers.manage', Panel: PrintersTab },
   { key: 'phoneAccess', icon: Smartphone, permission: 'mobile-access.manage', Panel: ConnectTab },
+  { key: 'backup', icon: DatabaseBackup, permission: 'database.manage', Panel: BackupTab },
   { key: 'support', icon: LifeBuoy, permission: 'support.use', Panel: SupportTab },
 ] as const satisfies readonly { key: string; icon: LucideIcon; permission: PermissionId; Panel: React.ComponentType }[];
 

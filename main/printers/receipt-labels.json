@@ -23,7 +23,13 @@
     "change": "الباقي",
     "balanceDue": "المبلغ المستحق",
     "thanks": "شكرًا لك!",
-    "plainWarning": "طُبعت الصفحة كنص عادي لتعذّر رسمها كصورة."
+    "plainWarning": "طُبعت الصفحة كنص عادي لتعذّر رسمها كصورة.",
+    "taxInvoice": "فاتورة ضريبية",
+    "billOfSupply": "إيصال توريد",
+    "invoiceBillOfSupply": "فاتورة وإيصال توريد",
+    "taxableValue": "القيمة الخاضعة للضريبة {rate}",
+    "untaxedValue": "قيمة بلا ضريبة",
+    "customer": "العميل"
   },
   "bn": {
     "phone": "ফোন",
@@ -49,7 +55,13 @@
     "change": "ফেরত",
     "balanceDue": "বকেয়া",
     "thanks": "ধন্যবাদ!",
-    "plainWarning": "পাতাটি ছবি হিসেবে আঁকা যায়নি, তাই সাধারণ লেখায় ছাপা হয়েছে।"
+    "plainWarning": "পাতাটি ছবি হিসেবে আঁকা যায়নি, তাই সাধারণ লেখায় ছাপা হয়েছে।",
+    "taxInvoice": "ট্যাক্স ইনভয়েস",
+    "billOfSupply": "বিল অব সাপ্লাই",
+    "invoiceBillOfSupply": "ইনভয়েস-সহ-বিল অব সাপ্লাই",
+    "taxableValue": "করযোগ্য মূল্য {rate}",
+    "untaxedValue": "করবিহীন মূল্য",
+    "customer": "গ্রাহক"
   },
   "de": {
     "phone": "Telefon",
@@ -75,7 +87,13 @@
     "change": "Rückgeld",
     "balanceDue": "Restbetrag",
     "thanks": "Vielen Dank!",
-    "plainWarning": "Die Seite wurde als einfacher Text gedruckt, weil sie nicht als Bild erstellt werden konnte."
+    "plainWarning": "Die Seite wurde als einfacher Text gedruckt, weil sie nicht als Bild erstellt werden konnte.",
+    "taxInvoice": "Steuerrechnung",
+    "billOfSupply": "Lieferschein ohne Steuerausweis",
+    "invoiceBillOfSupply": "Rechnung mit steuerfreien Posten",
+    "taxableValue": "Steuerpflichtiger Wert {rate}",
+    "untaxedValue": "Wert ohne Steuer",
+    "customer": "Kunde"
   },
   "en": {
     "phone": "Phone",
@@ -101,7 +119,13 @@
     "change": "Change",
     "balanceDue": "Balance due",
     "thanks": "Thank you!",
-    "plainWarning": "The page was printed as plain text because it could not be drawn as an image."
+    "plainWarning": "The page was printed as plain text because it could not be drawn as an image.",
+    "taxInvoice": "Tax Invoice",
+    "billOfSupply": "Bill of Supply",
+    "invoiceBillOfSupply": "Invoice-cum-Bill of Supply",
+    "taxableValue": "Taxable value {rate}",
+    "untaxedValue": "Value without tax",
+    "customer": "Customer"
   },
   "es": {
     "phone": "Teléfono",
@@ -127,7 +151,13 @@
     "change": "Cambio",
     "balanceDue": "Saldo pendiente",
     "thanks": "¡Gracias!",
-    "plainWarning": "La página se imprimió como texto simple porque no se pudo generar como imagen."
+    "plainWarning": "La página se imprimió como texto simple porque no se pudo generar como imagen.",
+    "taxInvoice": "Factura con impuestos",
+    "billOfSupply": "Comprobante de suministro",
+    "invoiceBillOfSupply": "Factura y comprobante de suministro",
+    "taxableValue": "Base imponible {rate}",
+    "untaxedValue": "Valor sin impuesto",
+    "customer": "Cliente"
   },
   "fa": {
     "phone": "تلفن",
@@ -153,7 +183,13 @@
     "change": "باقی پول",
     "balanceDue": "مانده بدهی",
     "thanks": "سپاسگزاریم!",
-    "plainWarning": "صفحه به‌صورت متن ساده چاپ شد، چون رسم آن به‌صورت تصویر ممکن نبود."
+    "plainWarning": "صفحه به‌صورت متن ساده چاپ شد، چون رسم آن به‌صورت تصویر ممکن نبود.",
+    "taxInvoice": "صورتحساب مالیاتی",
+    "billOfSupply": "صورتحساب عرضه",
+    "invoiceBillOfSupply": "صورتحساب مالیاتی و عرضه",
+    "taxableValue": "مبلغ مشمول مالیات {rate}",
+    "untaxedValue": "مبلغ بدون مالیات",
+    "customer": "مشتری"
   },
   "fil": {
     "phone": "Telepono",
@@ -179,7 +215,13 @@
     "change": "Sukli",
     "balanceDue": "Balanseng babayaran",
     "thanks": "Salamat!",
-    "plainWarning": "Inilimbag ang pahina bilang simpleng teksto dahil hindi ito maiguhit bilang larawan."
+    "plainWarning": "Inilimbag ang pahina bilang simpleng teksto dahil hindi ito maiguhit bilang larawan.",
+    "taxInvoice": "Invoice ng Buwis",
+    "billOfSupply": "Bill ng Supply",
+    "invoiceBillOfSupply": "Invoice at Bill ng Supply",
+    "taxableValue": "Halagang may buwis {rate}",
+    "untaxedValue": "Halagang walang buwis",
+    "customer": "Customer"
   },
   "fr": {
     "phone": "Téléphone",
@@ -205,7 +247,13 @@
     "change": "Monnaie rendue",
     "balanceDue": "Reste à payer",
     "thanks": "Merci !",
-    "plainWarning": "La page a été imprimée en texte simple, car elle n’a pas pu être dessinée en image."
+    "plainWarning": "La page a été imprimée en texte simple, car elle n’a pas pu être dessinée en image.",
+    "taxInvoice": "Facture avec taxe",
+    "billOfSupply": "Note de fourniture",
+    "invoiceBillOfSupply": "Facture et note de fourniture",
+    "taxableValue": "Base taxable {rate}",
+    "untaxedValue": "Montant sans taxe",
+    "customer": "Client"
   },
   "ha": {
     "phone": "Waya",
@@ -231,7 +279,13 @@
     "change": "Canji",
     "balanceDue": "Saura biya",
     "thanks": "Mun gode!",
-    "plainWarning": "An buga shafin a matsayin rubutu kawai saboda ba a iya zana shi a matsayin hoto ba."
+    "plainWarning": "An buga shafin a matsayin rubutu kawai saboda ba a iya zana shi a matsayin hoto ba.",
+    "taxInvoice": "Takardar Haraji",
+    "billOfSupply": "Takardar Kaya",
+    "invoiceBillOfSupply": "Takardar Haraji da Kaya",
+    "taxableValue": "Darajar da ake haraji {rate}",
+    "untaxedValue": "Darajar da ba haraji",
+    "customer": "Abokin ciniki"
   },
   "hi": {
     "phone": "फ़ोन",
@@ -257,7 +311,13 @@
     "change": "वापसी राशि",
     "balanceDue": "बकाया राशि",
     "thanks": "धन्यवाद!",
-    "plainWarning": "पेज को चित्र के रूप में नहीं बनाया जा सका, इसलिए इसे सादे टेक्स्ट में छापा गया।"
+    "plainWarning": "पेज को चित्र के रूप में नहीं बनाया जा सका, इसलिए इसे सादे टेक्स्ट में छापा गया।",
+    "taxInvoice": "कर बीजक",
+    "billOfSupply": "आपूर्ति बिल",
+    "invoiceBillOfSupply": "बीजक-सह-आपूर्ति बिल",
+    "taxableValue": "कर योग्य मूल्य {rate}",
+    "untaxedValue": "बिना कर का मूल्य",
+    "customer": "ग्राहक"
   },
   "id": {
     "phone": "Telepon",
@@ -283,7 +343,13 @@
     "change": "Kembalian",
     "balanceDue": "Sisa tagihan",
     "thanks": "Terima kasih!",
-    "plainWarning": "Halaman dicetak sebagai teks biasa karena tidak dapat digambar sebagai gambar."
+    "plainWarning": "Halaman dicetak sebagai teks biasa karena tidak dapat digambar sebagai gambar.",
+    "taxInvoice": "Faktur Pajak",
+    "billOfSupply": "Nota Penyerahan",
+    "invoiceBillOfSupply": "Faktur sekaligus Nota Penyerahan",
+    "taxableValue": "Nilai kena pajak {rate}",
+    "untaxedValue": "Nilai tanpa pajak",
+    "customer": "Pelanggan"
   },
   "it": {
     "phone": "Telefono",
@@ -309,7 +375,13 @@
     "change": "Resto",
     "balanceDue": "Saldo dovuto",
     "thanks": "Grazie!",
-    "plainWarning": "La pagina è stata stampata come testo semplice perché non è stato possibile crearla come immagine."
+    "plainWarning": "La pagina è stata stampata come testo semplice perché non è stato possibile crearla come immagine.",
+    "taxInvoice": "Fattura fiscale",
+    "billOfSupply": "Distinta di fornitura",
+    "invoiceBillOfSupply": "Fattura e distinta di fornitura",
+    "taxableValue": "Imponibile {rate}",
+    "untaxedValue": "Valore senza imposta",
+    "customer": "Cliente"
   },
   "ja": {
     "phone": "電話",
@@ -335,7 +407,13 @@
     "change": "お釣り",
     "balanceDue": "未払い残高",
     "thanks": "ありがとうございます！",
-    "plainWarning": "ページを画像として描画できなかったため、プレーンテキストで印刷しました。"
+    "plainWarning": "ページを画像として描画できなかったため、プレーンテキストで印刷しました。",
+    "taxInvoice": "税額請求書",
+    "billOfSupply": "供給明細書",
+    "invoiceBillOfSupply": "請求書兼供給明細書",
+    "taxableValue": "課税対象額 {rate}",
+    "untaxedValue": "非課税額",
+    "customer": "お客様"
   },
   "jv": {
     "phone": "Telpon",
@@ -361,7 +439,13 @@
     "change": "Susuk",
     "balanceDue": "Sisa tagihan",
     "thanks": "Matur nuwun!",
-    "plainWarning": "Kaca dicithak minangka teks biasa amarga ora bisa digambar minangka gambar."
+    "plainWarning": "Kaca dicithak minangka teks biasa amarga ora bisa digambar minangka gambar.",
+    "taxInvoice": "Faktur Pajeg",
+    "billOfSupply": "Nota Pasokan",
+    "invoiceBillOfSupply": "Faktur lan Nota Pasokan",
+    "taxableValue": "Nilai kena pajeg {rate}",
+    "untaxedValue": "Nilai tanpa pajeg",
+    "customer": "Pelanggan"
   },
   "ko": {
     "phone": "전화",
@@ -387,7 +471,13 @@
     "change": "거스름돈",
     "balanceDue": "미결제 금액",
     "thanks": "감사합니다!",
-    "plainWarning": "페이지를 이미지로 그릴 수 없어 일반 텍스트로 인쇄했습니다."
+    "plainWarning": "페이지를 이미지로 그릴 수 없어 일반 텍스트로 인쇄했습니다.",
+    "taxInvoice": "세금 계산서",
+    "billOfSupply": "공급 명세서",
+    "invoiceBillOfSupply": "계산서 겸 공급 명세서",
+    "taxableValue": "과세 금액 {rate}",
+    "untaxedValue": "비과세 금액",
+    "customer": "고객"
   },
   "mr": {
     "phone": "फोन",
@@ -413,7 +503,13 @@
     "change": "परत रक्कम",
     "balanceDue": "देय शिल्लक",
     "thanks": "धन्यवाद!",
-    "plainWarning": "पान चित्र म्हणून तयार करता आले नाही, म्हणून ते साध्या मजकुरात छापले."
+    "plainWarning": "पान चित्र म्हणून तयार करता आले नाही, म्हणून ते साध्या मजकुरात छापले.",
+    "taxInvoice": "कर बीजक",
+    "billOfSupply": "पुरवठा बिल",
+    "invoiceBillOfSupply": "बीजक-सह-पुरवठा बिल",
+    "taxableValue": "करपात्र मूल्य {rate}",
+    "untaxedValue": "कर नसलेले मूल्य",
+    "customer": "ग्राहक"
   },
   "ne": {
     "phone": "फोन",
@@ -439,7 +535,13 @@
     "change": "फिर्ता रकम",
     "balanceDue": "बाँकी रकम",
     "thanks": "धन्यवाद!",
-    "plainWarning": "पृष्ठलाई चित्रका रूपमा बनाउन नसकिएकाले सादा पाठमा छापियो।"
+    "plainWarning": "पृष्ठलाई चित्रका रूपमा बनाउन नसकिएकाले सादा पाठमा छापियो।",
+    "taxInvoice": "कर बीजक",
+    "billOfSupply": "आपूर्ति बिल",
+    "invoiceBillOfSupply": "बीजक तथा आपूर्ति बिल",
+    "taxableValue": "कर योग्य मूल्य {rate}",
+    "untaxedValue": "कर नलाग्ने मूल्य",
+    "customer": "ग्राहक"
   },
   "nl": {
     "phone": "Telefoon",
@@ -465,7 +567,13 @@
     "change": "Wisselgeld",
     "balanceDue": "Openstaand bedrag",
     "thanks": "Bedankt!",
-    "plainWarning": "De pagina is als platte tekst afgedrukt omdat er geen afbeelding van gemaakt kon worden."
+    "plainWarning": "De pagina is als platte tekst afgedrukt omdat er geen afbeelding van gemaakt kon worden.",
+    "taxInvoice": "Btw-factuur",
+    "billOfSupply": "Leveringsnota",
+    "invoiceBillOfSupply": "Factuur en leveringsnota",
+    "taxableValue": "Belastbare waarde {rate}",
+    "untaxedValue": "Waarde zonder belasting",
+    "customer": "Klant"
   },
   "pa": {
     "phone": "ਫ਼ੋਨ",
@@ -491,7 +599,13 @@
     "change": "ਵਾਪਸੀ ਰਕਮ",
     "balanceDue": "ਬਕਾਇਆ ਰਕਮ",
     "thanks": "ਧੰਨਵਾਦ!",
-    "plainWarning": "ਪੰਨਾ ਚਿੱਤਰ ਵਜੋਂ ਨਹੀਂ ਬਣ ਸਕਿਆ, ਇਸ ਲਈ ਇਹ ਸਾਦੇ ਟੈਕਸਟ ਵਿੱਚ ਛਾਪਿਆ ਗਿਆ।"
+    "plainWarning": "ਪੰਨਾ ਚਿੱਤਰ ਵਜੋਂ ਨਹੀਂ ਬਣ ਸਕਿਆ, ਇਸ ਲਈ ਇਹ ਸਾਦੇ ਟੈਕਸਟ ਵਿੱਚ ਛਾਪਿਆ ਗਿਆ।",
+    "taxInvoice": "ਟੈਕਸ ਇਨਵੌਇਸ",
+    "billOfSupply": "ਸਪਲਾਈ ਬਿੱਲ",
+    "invoiceBillOfSupply": "ਇਨਵੌਇਸ-ਸਹਿ-ਸਪਲਾਈ ਬਿੱਲ",
+    "taxableValue": "ਟੈਕਸਯੋਗ ਮੁੱਲ {rate}",
+    "untaxedValue": "ਬਿਨਾਂ ਟੈਕਸ ਮੁੱਲ",
+    "customer": "ਗਾਹਕ"
   },
   "pt": {
     "phone": "Telefone",
@@ -517,7 +631,13 @@
     "change": "Troco",
     "balanceDue": "Saldo devedor",
     "thanks": "Obrigado!",
-    "plainWarning": "A página foi impressa como texto simples porque não foi possível gerá-la como imagem."
+    "plainWarning": "A página foi impressa como texto simples porque não foi possível gerá-la como imagem.",
+    "taxInvoice": "Fatura com imposto",
+    "billOfSupply": "Nota de fornecimento",
+    "invoiceBillOfSupply": "Fatura e nota de fornecimento",
+    "taxableValue": "Valor tributável {rate}",
+    "untaxedValue": "Valor sem imposto",
+    "customer": "Cliente"
   },
   "ru": {
     "phone": "Телефон",
@@ -543,7 +663,13 @@
     "change": "Сдача",
     "balanceDue": "Остаток к оплате",
     "thanks": "Спасибо!",
-    "plainWarning": "Страница напечатана простым текстом, так как её не удалось отрисовать как изображение."
+    "plainWarning": "Страница напечатана простым текстом, так как её не удалось отрисовать как изображение.",
+    "taxInvoice": "Налоговый счёт",
+    "billOfSupply": "Счёт на поставку",
+    "invoiceBillOfSupply": "Счёт и накладная на поставку",
+    "taxableValue": "Облагаемая сумма {rate}",
+    "untaxedValue": "Сумма без налога",
+    "customer": "Клиент"
   },
   "sq": {
     "phone": "Telefoni",
@@ -569,7 +695,13 @@
     "change": "Kusuri",
     "balanceDue": "Për t’u paguar",
     "thanks": "Faleminderit!",
-    "plainWarning": "Faqja u printua si tekst i thjeshtë, sepse nuk mund të vizatohej si figurë."
+    "plainWarning": "Faqja u printua si tekst i thjeshtë, sepse nuk mund të vizatohej si figurë.",
+    "taxInvoice": "Faturë tatimore",
+    "billOfSupply": "Faturë furnizimi",
+    "invoiceBillOfSupply": "Faturë dhe faturë furnizimi",
+    "taxableValue": "Vlera e tatueshme {rate}",
+    "untaxedValue": "Vlera pa tatim",
+    "customer": "Klienti"
   },
   "sw": {
     "phone": "Simu",
@@ -595,7 +727,13 @@
     "change": "Chenji",
     "balanceDue": "Salio linalodaiwa",
     "thanks": "Asante!",
-    "plainWarning": "Ukurasa ulichapishwa kama maandishi ya kawaida kwa sababu haukuweza kuchorwa kama picha."
+    "plainWarning": "Ukurasa ulichapishwa kama maandishi ya kawaida kwa sababu haukuweza kuchorwa kama picha.",
+    "taxInvoice": "Ankara ya Kodi",
+    "billOfSupply": "Hati ya Ugavi",
+    "invoiceBillOfSupply": "Ankara na Hati ya Ugavi",
+    "taxableValue": "Thamani inayotozwa kodi {rate}",
+    "untaxedValue": "Thamani bila kodi",
+    "customer": "Mteja"
   },
   "ta": {
     "phone": "தொலைபேசி",
@@ -621,7 +759,13 @@
     "change": "மீதி சில்லறை",
     "balanceDue": "நிலுவைத் தொகை",
     "thanks": "நன்றி!",
-    "plainWarning": "பக்கத்தைப் படமாக வரைய முடியாததால், அது எளிய உரையாக அச்சிடப்பட்டது."
+    "plainWarning": "பக்கத்தைப் படமாக வரைய முடியாததால், அது எளிய உரையாக அச்சிடப்பட்டது.",
+    "taxInvoice": "வரி விலைப்பட்டியல்",
+    "billOfSupply": "வழங்கல் பட்டியல்",
+    "invoiceBillOfSupply": "விலைப்பட்டியல்-உடன்-வழங்கல் பட்டியல்",
+    "taxableValue": "வரிக்குரிய மதிப்பு {rate}",
+    "untaxedValue": "வரி இல்லாத மதிப்பு",
+    "customer": "வாடிக்கையாளர்"
   },
   "te": {
     "phone": "ఫోన్",
@@ -647,7 +791,13 @@
     "change": "తిరిగి ఇచ్చిన చిల్లర",
     "balanceDue": "చెల్లించాల్సిన బకాయి",
     "thanks": "ధన్యవాదాలు!",
-    "plainWarning": "పేజీని చిత్రంగా గీయలేకపోయినందున సాదా వచనంగా ముద్రించబడింది."
+    "plainWarning": "పేజీని చిత్రంగా గీయలేకపోయినందున సాదా వచనంగా ముద్రించబడింది.",
+    "taxInvoice": "పన్ను ఇన్‌వాయిస్",
+    "billOfSupply": "సరఫరా బిల్లు",
+    "invoiceBillOfSupply": "ఇన్‌వాయిస్-మరియు-సరఫరా బిల్లు",
+    "taxableValue": "పన్ను విధించదగిన విలువ {rate}",
+    "untaxedValue": "పన్ను లేని విలువ",
+    "customer": "కస్టమర్"
   },
   "th": {
     "phone": "โทรศัพท์",
@@ -673,7 +823,13 @@
     "change": "เงินทอน",
     "balanceDue": "ยอดค้างชำระ",
     "thanks": "ขอบคุณ!",
-    "plainWarning": "พิมพ์หน้านี้เป็นข้อความธรรมดา เพราะไม่สามารถวาดเป็นภาพได้"
+    "plainWarning": "พิมพ์หน้านี้เป็นข้อความธรรมดา เพราะไม่สามารถวาดเป็นภาพได้",
+    "taxInvoice": "ใบกำกับภาษี",
+    "billOfSupply": "ใบส่งมอบสินค้าและบริการ",
+    "invoiceBillOfSupply": "ใบกำกับภาษีและใบส่งมอบ",
+    "taxableValue": "มูลค่าที่ต้องเสียภาษี {rate}",
+    "untaxedValue": "มูลค่าที่ไม่มีภาษี",
+    "customer": "ลูกค้า"
   },
   "tr": {
     "phone": "Telefon",
@@ -699,7 +855,13 @@
     "change": "Para üstü",
     "balanceDue": "Kalan tutar",
     "thanks": "Teşekkür ederiz!",
-    "plainWarning": "Sayfa görüntü olarak çizilemediği için düz metin olarak yazdırıldı."
+    "plainWarning": "Sayfa görüntü olarak çizilemediği için düz metin olarak yazdırıldı.",
+    "taxInvoice": "Vergi Faturası",
+    "billOfSupply": "Teslim Belgesi",
+    "invoiceBillOfSupply": "Fatura ve Teslim Belgesi",
+    "taxableValue": "Vergiye tabi tutar {rate}",
+    "untaxedValue": "Vergisiz tutar",
+    "customer": "Müşteri"
   },
   "uk": {
     "phone": "Телефон",
@@ -725,7 +887,13 @@
     "change": "Решта",
     "balanceDue": "Залишок до сплати",
     "thanks": "Дякуємо!",
-    "plainWarning": "Сторінку надруковано простим текстом, бо її не вдалося намалювати як зображення."
+    "plainWarning": "Сторінку надруковано простим текстом, бо її не вдалося намалювати як зображення.",
+    "taxInvoice": "Податковий рахунок",
+    "billOfSupply": "Рахунок на постачання",
+    "invoiceBillOfSupply": "Рахунок і накладна на постачання",
+    "taxableValue": "Оподатковувана сума {rate}",
+    "untaxedValue": "Сума без податку",
+    "customer": "Клієнт"
   },
   "ur": {
     "phone": "فون",
@@ -751,7 +919,13 @@
     "change": "بقایا واپسی",
     "balanceDue": "واجب الادا رقم",
     "thanks": "شکریہ!",
-    "plainWarning": "صفحہ تصویر کے طور پر نہیں بن سکا، اس لیے سادہ متن میں پرنٹ کیا گیا۔"
+    "plainWarning": "صفحہ تصویر کے طور پر نہیں بن سکا، اس لیے سادہ متن میں پرنٹ کیا گیا۔",
+    "taxInvoice": "ٹیکس انوائس",
+    "billOfSupply": "بل آف سپلائی",
+    "invoiceBillOfSupply": "انوائس مع بل آف سپلائی",
+    "taxableValue": "قابلِ ٹیکس رقم {rate}",
+    "untaxedValue": "بغیر ٹیکس رقم",
+    "customer": "گاہک"
   },
   "vi": {
     "phone": "Điện thoại",
@@ -777,7 +951,13 @@
     "change": "Tiền thừa",
     "balanceDue": "Còn phải trả",
     "thanks": "Cảm ơn quý khách!",
-    "plainWarning": "Trang được in dưới dạng văn bản thuần vì không thể vẽ thành hình ảnh."
+    "plainWarning": "Trang được in dưới dạng văn bản thuần vì không thể vẽ thành hình ảnh.",
+    "taxInvoice": "Hóa đơn thuế",
+    "billOfSupply": "Phiếu cung ứng",
+    "invoiceBillOfSupply": "Hóa đơn kiêm phiếu cung ứng",
+    "taxableValue": "Giá trị chịu thuế {rate}",
+    "untaxedValue": "Giá trị không thuế",
+    "customer": "Khách hàng"
   },
   "zh": {
     "phone": "电话",
@@ -803,7 +983,13 @@
     "change": "找零",
     "balanceDue": "待付金额",
     "thanks": "谢谢惠顾！",
-    "plainWarning": "无法将页面绘制为图像，因此已按纯文本打印。"
+    "plainWarning": "无法将页面绘制为图像，因此已按纯文本打印。",
+    "taxInvoice": "税务发票",
+    "billOfSupply": "供应单",
+    "invoiceBillOfSupply": "发票兼供应单",
+    "taxableValue": "应税金额 {rate}",
+    "untaxedValue": "免税金额",
+    "customer": "顾客"
   },
   "zh-tw": {
     "phone": "電話",
@@ -829,6 +1015,12 @@
     "change": "找零",
     "balanceDue": "待付金額",
     "thanks": "謝謝惠顧！",
-    "plainWarning": "無法將頁面繪製為圖像，因此已以純文字列印。"
+    "plainWarning": "無法將頁面繪製為圖像，因此已以純文字列印。",
+    "taxInvoice": "稅務發票",
+    "billOfSupply": "供應單",
+    "invoiceBillOfSupply": "發票兼供應單",
+    "taxableValue": "應稅金額 {rate}",
+    "untaxedValue": "免稅金額",
+    "customer": "顧客"
   }
 }

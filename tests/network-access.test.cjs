@@ -61,16 +61,17 @@ after(async () => {
   fs.rmSync(site, { recursive: true, force: true });
 });
 
-test('setup works only from this computer, whatever a forwarded header says', async () => {
+test('setup works only from this computer, whatever a forwarded header says', async (t) => {
   app.db.upsertSettings({ network_access: '1' }); // So the request gets as far as the route.
   const listener = http.createServer(server.createApp(null));
   let from = '192.168.1.20';
   listener.on('connection', (socket) => Object.defineProperty(socket, 'remoteAddress', { value: from }));
   const to = await listen(listener, '127.0.0.1');
+  t.after(() => listener.close());
   const setup = () => request({
     port: to, method: 'POST', path: '/api/auth/setup/initialize',
     headers: { 'X-Forwarded-For': '127.0.0.1', 'X-Real-IP': '127.0.0.1', Forwarded: 'for=127.0.0.1' },
-    body: { name: 'Asha', email: 'owner@example.com', password: 'owner-pass', country: 'IN' },
+    body: { name: 'Asha', email: 'owner@example.com', password: 'owner-pass', country: 'IN', recovery_pin: '482915', terms_accepted: true },
   });
   for (const address of ['192.168.1.20', '::ffff:192.168.1.20', 'fe80::1', undefined]) {
     from = address;
@@ -82,7 +83,6 @@ test('setup works only from this computer, whatever a forwarded header says', as
   assert.equal(app.db.getDatabase().prepare('SELECT COUNT(*) AS n FROM users').get().n, 0);
   from = '::ffff:127.0.0.1';
   assert.equal((await setup()).status, 200);
-  listener.close();
 });
 
 test('only this computer is accepted as the Host, and only its own pages as the Origin', async (t) => {
@@ -104,18 +104,18 @@ test('only this computer is accepted as the Host, and only its own pages as the 
   }
 });
 
-test('pages get a policy that allows their own inline scripts and no others', async () => {
+test('pages get a policy that allows their own inline scripts and no others', async (t) => {
   const hash = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
   assert.deepEqual(inlineScriptHashes(site).sort(), [hash(INLINE), hash('\nb()')].sort());
   const listener = http.createServer(server.createApp(site));
   const to = await listen(listener, '127.0.0.1');
+  t.after(() => listener.close());
   for (const url of ['/', '/pos/', '/api/health']) {
     const { status, headers } = await request({ port: to, path: url });
     assert.equal(status, 200, url);
     const script = headers['content-security-policy'].split('; ').find((part) => part.startsWith('script-src'));
     assert.ok(script.includes(hash(INLINE)) && !script.includes('unsafe'), script);
   }
-  listener.close();
 });
 
 test('loopback only until the owner allows other devices, and data stays', async (t) => {

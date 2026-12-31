@@ -12,7 +12,7 @@ test('setup, sessions, staff and settings', async (t) => {
   assert.equal((await call('GET', '/auth/me')).status, 401);
   assert.deepEqual((await call('GET', '/auth/setup/status')).body, { needsSetup: true });
 
-  const owner = { name: 'Asha', email: 'owner@example.com', phone: '98765 43210', password: 'owner-pass', business_name: 'Glow', country: 'IN' };
+  const owner = { name: 'Asha', email: 'owner@example.com', phone: '98765 43210', password: 'owner-pass', business_name: 'Glow', country: 'IN', recovery_pin: '482915', terms_accepted: true };
   assert.equal((await call('POST', '/auth/setup/initialize', { ...owner, country: 'XX' })).status, 400);
   const created = await call('POST', '/auth/setup/initialize', owner);
   assert.equal(created.status, 200);

@@ -6,7 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
 import { normalizeBusinessDayStartTime } from '../shared/business-date';
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 7;
 
 let db: Database.Database;
 
@@ -15,7 +15,7 @@ export function getDbPath(): string {
   return path.join(userDataPath, 'flosaloon.db');
 }
 
-function getBackupDir(): string {
+export function getBackupDir(): string {
   return path.join(app.getPath('userData'), 'backups');
 }
 
@@ -170,98 +170,66 @@ function getColumns(dbInstance: Database.Database, tableName: string): string[] 
   }
 }
 
-function getTables(dbInstance: Database.Database): string[] {
-  try {
-    const tables = dbInstance.prepare(`
-      SELECT name FROM sqlite_master WHERE type='table'
-      AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
-    `).all() as { name: string }[];
-    return tables.map(t => t.name);
-  } catch {
-    return [];
-  }
-}
-
 export interface RestoreResult {
   success: boolean;
-  mode: 'direct' | 'data_only' | 'full';
   backupSchemaVersion: number;
   currentSchemaVersion: number;
-  tablesRestored: number;
   error?: string;
 }
 
-export function restoreBackup(backupPath: string, forceDirect: boolean = false): RestoreResult {
+/** Replaces the whole database with the backup. An older one is migrated forward; a newer one is refused. */
+export function restoreBackup(backupPath: string): RestoreResult {
   const backupDb = new Database(backupPath, { readonly: true });
   const metaRow = backupDb.prepare(`SELECT value FROM _flo_meta WHERE key = 'schema_version'`).get() as { value: string } | undefined;
   const backupSchemaVersion = metaRow ? parseInt(metaRow.value, 10) : 0;
   backupDb.close();
 
-  const currentDb = getDatabase();
-  const currentVersion = getCurrentSchemaVersion();
+  const currentSchemaVersion = getCurrentSchemaVersion();
+  const versions = { backupSchemaVersion, currentSchemaVersion };
+  if (!(backupSchemaVersion > 0 && backupSchemaVersion <= currentSchemaVersion)) {
+    return { success: false, ...versions, error: 'The backup is from another version of FloSalon' };
+  }
+  // Whether other devices may connect is this computer's choice, so a backup cannot switch it on.
+  const networkAccess = getSettingValue('network_access') || '0';
+  // The file is copied whole and migrated forward by initDatabase().
+  const error = replaceDatabaseFile(backupPath);
+  if (error) return { success: false, ...versions, error };
+  upsertSettings({ network_access: networkAccess });
+  notifyDatabaseReplaced();
+  return { success: true, ...versions };
+}
 
-  // An older backup is copied whole and migrated forward by initDatabase().
-  if (forceDirect || (backupSchemaVersion > 0 && backupSchemaVersion <= currentVersion)) {
-    const tablesRestored = getTables(currentDb).length;
-    closeDatabase();
-    const dbPath = getDbPath();
-    fs.copyFileSync(backupPath, dbPath);
+/** Puts `source` in place of the database. If it cannot be opened, the current one comes back and the reason is returned. */
+function replaceDatabaseFile(source: string): string | null {
+  const dbPath = getDbPath();
+  const previous = `${dbPath}.before-restore`;
+  const incoming = `${dbPath}.restoring`;
+  const install = (file: string) => {
     for (const suffix of ['-wal', '-shm']) fs.rmSync(dbPath + suffix, { force: true });
+    fs.renameSync(file, dbPath);
     initDatabase();
-    notifyDatabaseReplaced();
-    return { success: true, mode: 'direct', backupSchemaVersion, currentSchemaVersion: currentVersion, tablesRestored };
-  }
-
-  return dataOnlyRestore(backupPath, backupSchemaVersion, currentVersion);
-}
-
-function dataOnlyRestore(backupPath: string, backupVersion: number, currentVersion: number): RestoreResult {
-  const backupDb = new Database(backupPath, { readonly: true });
-  const currentDb = getDatabase();
-
-  const backupTables = getTables(backupDb);
-  const currentTables = getTables(currentDb);
-  const commonTables = backupTables.filter(t => currentTables.includes(t));
-  let tablesRestored = 0;
-
-  // SQLite refuses ATTACH inside a transaction, and foreign keys must be off while tables are swapped.
-  currentDb.pragma('foreign_keys = OFF');
-  currentDb.prepare('ATTACH DATABASE ? AS backup').run(backupPath);
-  currentDb.exec('BEGIN IMMEDIATE');
+  };
+  let keepPrevious = false;
   try {
-    for (const tableName of commonTables) {
-      const backupCols = getColumns(backupDb, tableName);
-      const currentCols = getColumns(currentDb, tableName);
-      const commonCols = backupCols.filter(c => currentCols.includes(c));
-      if (commonCols.length === 0) continue;
-
-      currentDb.exec(`DELETE FROM ${tableName}`);
-      const colList = commonCols.join(', ');
-      currentDb.exec(`INSERT INTO ${tableName} (${colList}) SELECT ${colList} FROM backup.${tableName}`);
-      tablesRestored++;
+    fs.rmSync(previous, { force: true });
+    fs.copyFileSync(source, incoming);
+    db.prepare('VACUUM INTO ?').run(previous);
+    closeDatabase();
+    try {
+      install(incoming);
+      return null;
+    } catch (error: any) {
+      console.error('[DB] Restore failed, putting the previous database back:', error);
+      keepPrevious = true;
+      closeDatabase();
+      install(previous);
+      keepPrevious = false;
+      return error.message;
     }
-    currentDb.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('schema_version', ?)").run(String(currentVersion));
-    currentDb.exec('COMMIT');
-    notifyDatabaseReplaced();
-    return { success: true, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored };
-  } catch (error: any) {
-    currentDb.exec('ROLLBACK');
-    return { success: false, mode: 'data_only', backupSchemaVersion: backupVersion, currentSchemaVersion: currentVersion, tablesRestored: 0, error: error.message };
   } finally {
-    currentDb.exec('DETACH DATABASE backup');
-    currentDb.pragma('foreign_keys = ON');
-    backupDb.close();
-  }
-}
-
-export function getSchemaVersionFromBackup(backupPath: string): number {
-  try {
-    const backupDb = new Database(backupPath, { readonly: true });
-    const metaRow = backupDb.prepare(`SELECT value FROM _flo_meta WHERE key = 'schema_version'`).get() as { value: string } | undefined;
-    backupDb.close();
-    return metaRow ? parseInt(metaRow.value, 10) : 0;
-  } catch {
-    return 0;
+    fs.rmSync(incoming, { force: true });
+    // If even the way back failed, this file is the only copy left.
+    if (!keepPrevious) fs.rmSync(previous, { force: true });
   }
 }
 
@@ -301,6 +269,12 @@ function runMigrations(): void {
   }
   if (currentVersion < 5) {
     db.transaction(migrateToV5)();
+  }
+  if (currentVersion < 6) {
+    db.transaction(migrateToV6)();
+  }
+  if (currentVersion < 7) {
+    db.transaction(migrateToV7)();
   }
 
   console.log('[DB] Migrations complete');
@@ -433,10 +407,30 @@ function migrateToV4(): void {
   db.prepare("UPDATE settings SET value = '4' WHERE key = 'schema_version'").run();
 }
 
-/** v5: sessions that were logged out, kept until their tokens expire. */
+/** v5: the owner's recovery PIN and the accepted terms. Services are no longer added before signup. */
 function migrateToV5(): void {
-  db.exec('CREATE TABLE IF NOT EXISTS revoked_sessions (session_key TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)');
+  addColumn('users', 'recovery_pin_hash', 'TEXT');
+  addColumn('users', 'terms_accepted_at', 'TEXT');
+  addColumn('users', 'terms_version', 'TEXT');
+  // An install nobody has signed up on still holds the services older versions added at first start.
+  // Without users nobody can have changed them, and signup now asks what to start with.
+  if (!db.prepare('SELECT 1 FROM users').get()) {
+    db.exec(`DELETE FROM products WHERE id IN (${Array.from({ length: 12 }, (_, i) => `'prod-${i + 1}'`).join()});
+      DELETE FROM categories WHERE id IN ('cat-1', 'cat-2', 'cat-3', 'cat-4', 'cat-5');`);
+  }
   db.prepare("UPDATE settings SET value = '5' WHERE key = 'schema_version'").run();
+}
+
+/** v6: HSN/SAC codes. An order item keeps the code it was sold under. */
+function migrateToV6(): void {
+  for (const table of ['products', 'order_items']) addColumn(table, 'hsn_sac', 'TEXT');
+  db.prepare("UPDATE settings SET value = '6' WHERE key = 'schema_version'").run();
+}
+
+/** v7: sessions that were logged out, kept until their tokens expire. */
+function migrateToV7(): void {
+  db.exec('CREATE TABLE IF NOT EXISTS revoked_sessions (session_key TEXT PRIMARY KEY, expires_at INTEGER NOT NULL)');
+  db.prepare("UPDATE settings SET value = '7' WHERE key = 'schema_version'").run();
 }
 
 function createSchema(): void {
@@ -670,6 +664,7 @@ function createSchema(): void {
   `);
 }
 
+/** Base settings and the default printer. Services come from the choice made at signup (services/starting-data). */
 function seedData(): void {
   const insert = (key: string, value: string) =>
     db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run(key, value);
@@ -694,38 +689,6 @@ function seedData(): void {
 
   // No default accounts: the first run creates the owner through /api/auth/setup/initialize.
   db.prepare(`INSERT OR IGNORE INTO printers (id, name, connection_type, paper_width, is_default) VALUES (?, ?, ?, ?, ?)`).run('printer-1', 'Thermal Printer', 'usb', '80mm', 1);
-
-  const cats = [
-    ['cat-1', 'Hair',     '#EC4899', '✂️', 1],
-    ['cat-2', 'Nail',     '#8B5CF6', '💅', 2],
-    ['cat-3', 'Facial',   '#F59E0B', '💆', 3],
-    ['cat-4', 'Massage',  '#6366F1', '🧘', 4],
-    ['cat-5', 'Retail',   '#10B981', '🛒', 5],
-  ];
-  for (const [id, name, color, icon, sort] of cats) {
-    db.prepare(`INSERT OR IGNORE INTO categories (id, name, color, icon, sort_order) VALUES (?, ?, ?, ?, ?)`).run(id, name, color, icon, sort);
-  }
-
-  const products = [
-    ['prod-1',  'cat-1', 'Haircut',            350,  30, 'service', 1],
-    ['prod-2',  'cat-1', 'Hair Wash & Dry',     250,  20, 'service', 2],
-    ['prod-3',  'cat-1', 'Hair Color',         1800,  90, 'service', 3],
-    ['prod-4',  'cat-1', 'Hair Straightening', 2500, 120, 'service', 4],
-    ['prod-5',  'cat-2', 'Manicure',            400,  45, 'service', 1],
-    ['prod-6',  'cat-2', 'Pedicure',            500,  60, 'service', 2],
-    ['prod-7',  'cat-3', 'Basic Facial',        600,  60, 'service', 1],
-    ['prod-8',  'cat-3', 'Gold Facial',        1800,  75, 'service', 2],
-    ['prod-9',  'cat-4', 'Swedish Massage',    1200,  60, 'service', 1],
-    ['prod-10', 'cat-4', 'Deep Tissue Massage',1800,  90, 'service', 2],
-    ['prod-11', 'cat-5', 'Shampoo (500ml)',     350,   0, 'retail',  1],
-    ['prod-12', 'cat-5', 'Conditioner (250ml)', 280,  0, 'retail',  2],
-  ];
-  for (const [id, catId, name, price, duration, kind, sort] of products) {
-    db.prepare(`
-      INSERT OR IGNORE INTO products (id, category_id, name, price, service_duration_minutes, kind, sort_order, is_active)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 1)
-    `).run(id, catId, name, price, duration, kind, sort);
-  }
 
   console.log('[DB] Seed data loaded');
 }
@@ -772,7 +735,7 @@ export function upsertSettings(entries: Record<string, string | undefined | null
 
 /** Settings owned by a service: never readable or writable through the generic settings API or an export. */
 export function isInternalSettingKey(key: string): boolean {
-  return key === 'jwt_secret' || key === 'schema_version' || key === 'network_access' || key.startsWith('cloud_') || key.startsWith('connect_');
+  return key === 'jwt_secret' || key === 'schema_version' || key === 'recovery_attempts' || key === 'network_access' || key.startsWith('backup_') || key.startsWith('cloud_') || key.startsWith('connect_');
 }
 
 const databaseReplacedListeners = new Set<() => void>();

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { PermissionId } from '@shared/permissions';
+import type { StartingData } from '@shared/signup';
 import api from '@/lib/api';
 import type { User, Tenant } from '@/lib/types';
 import { usePrefsStore } from '@/store/prefs';
@@ -14,6 +15,9 @@ export interface SetupData {
   currency: string;
   timezone: string;
   language: string;
+  recovery_pin: string;
+  terms_accepted: boolean;
+  starting_data: StartingData;
 }
 
 interface AuthState {

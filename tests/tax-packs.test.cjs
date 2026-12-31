@@ -253,18 +253,18 @@ function fakeCatalog(artifact, { digest, signature = signed(artifact), host = 'h
 
 test('check-updates installs a newer signed pack without activating it', async () => {
   store('IN', 'INR');
-  const { fetch } = fakeCatalog(india({ version: '1.0.3' }));
+  const { fetch } = fakeCatalog(india({ version: '1.2.0' }), { version: '1.2.0' });
   const result = await packs.checkForUpdates(fetch, publicKey);
   assert.equal(result.status, 'ok');
-  assert.deepEqual(result.installed.map((pack) => [pack.version, pack.origin, pack.is_active]), [['1.0.3', 'signed', false]]);
+  assert.deepEqual(result.installed.map((pack) => [pack.version, pack.origin, pack.is_active]), [['1.2.0', 'signed', false]]);
   assert.equal(packs.getActivePack(), null);
   assert.deepEqual((await packs.checkForUpdates(fetch, publicKey)).installed, []);
 });
 
 test('check-updates refuses bad downloads and fails softly', async () => {
-  const text = india({ version: '1.0.4' });
+  const text = india({ version: '1.2.1' });
   const status = async (options, artifact = text) => {
-    const { fetch } = fakeCatalog(artifact, { version: '1.0.4', ...options });
+    const { fetch } = fakeCatalog(artifact, { version: '1.2.1', ...options });
     const result = await packs.checkForUpdates(fetch, publicKey);
     assert.deepEqual(result.installed, []);
     return result.status;
@@ -272,7 +272,7 @@ test('check-updates refuses bad downloads and fails softly', async () => {
   assert.equal(await status({ digest: '0'.repeat(64) }), 'unavailable');
   assert.equal(await status({ signature: 'AAAA' }), 'unavailable');
   assert.equal(await status({ host: 'https://example.com/releases' }), 'unavailable');
-  assert.equal(await status({}, india({ version: '1.0.9' })), 'unavailable'); // catalog says 1.0.4
+  assert.equal(await status({}, india({ version: '1.2.9' })), 'unavailable'); // catalog says 1.2.1
   assert.equal((await packs.checkForUpdates(async () => new Response('Not Found', { status: 404 }))).status, 'unavailable');
   assert.equal((await packs.checkForUpdates(async () => { throw new Error('no network'); })).status, 'unavailable');
   set({ offline_mode: 'true' });

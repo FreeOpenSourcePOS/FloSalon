@@ -1,4 +1,5 @@
-// Tax without an active tax pack: the product's own tax_type and tax_rate, exactly as in v1.
+// Tax of orders that carry no snapshot: every order outside India without a tax pack, and older India orders still
+// open. Who may charge it at all is decided in order-totals.
 interface TenantInfo {
   country: string;
   business_type: string;
@@ -8,6 +9,7 @@ interface TenantInfo {
 interface Product {
   tax_type: string;
   tax_rate: number;
+  kind?: 'service' | 'retail';
 }
 
 interface Customer {
@@ -27,11 +29,6 @@ export interface TaxBreakdown {
   amount: number;
 }
 
-const INDIA_FIXED_RATES: Record<string, number> = {
-  restaurant: 5.0,
-  salon: 5.0,
-};
-
 const THAILAND_VAT_RATE = 7.0;
 
 function round(value: number, decimals: number = 2): number {
@@ -47,12 +44,6 @@ export function calculateItemTax(
 ): TaxResult {
   if (product.tax_type === 'none') {
     return { tax_amount: 0, tax_breakdown: [], tax_type: 'none' };
-  }
-
-  const isRegistered = true; // In self-hosted, we assume tax settings are configured
-
-  if (!isRegistered) {
-    return { tax_amount: 0, tax_breakdown: [], tax_type: product.tax_type };
   }
 
   switch (tenant.country) {
@@ -72,13 +63,7 @@ function calculateIndiaTax(
   customer: Customer | null,
   digits: number
 ): TaxResult {
-  let rate: number;
-
-  if (INDIA_FIXED_RATES[tenant.business_type]) {
-    rate = INDIA_FIXED_RATES[tenant.business_type];
-  } else {
-    rate = product.tax_rate || 0;
-  }
+  const rate = product.tax_rate || 0;
 
   if (rate <= 0) {
     return { tax_amount: 0, tax_breakdown: [], tax_type: product.tax_type };
@@ -86,8 +71,8 @@ function calculateIndiaTax(
 
   const taxAmount = computeTaxAmount(product.tax_type, taxableAmount, rate);
 
-  // Inter-state: IGST
-  if (customer?.gstin && customer?.customer_state_code && tenant.state_code) {
+  // Inter-state: IGST. A service is supplied where it is performed, so only goods can be.
+  if (product.kind !== 'service' && customer?.gstin && customer?.customer_state_code && tenant.state_code) {
     if (customer.customer_state_code !== tenant.state_code) {
       return {
         tax_amount: round(taxAmount, digits),

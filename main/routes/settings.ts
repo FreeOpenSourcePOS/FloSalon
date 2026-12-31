@@ -49,7 +49,8 @@ function taxShape(s: Record<string, string>) {
     tax_registered:       s.tax_registered === 'true',
     gstin:                s.gstin           || '',
     state_code:           s.state_code      || '',
-    tax_scheme:           s.tax_scheme      || 'regular',
+    // Composition is an Indian scheme, so it is not offered or reported anywhere else.
+    tax_scheme:           (s.country || 'IN') === 'IN' ? s.tax_scheme || 'regular' : 'regular',
     country:              s.country         || 'IN',
     loyalty_enabled:      s.loyalty_enabled === 'true',
     loyalty_expiry_days:  parseInt(s.loyalty_expiry_days  || '365'),
@@ -109,6 +110,12 @@ router.put('/tax', (req: Request, res: Response) => {
   try {
     const { tax_registered, gstin, state_code, tax_scheme, country } = req.body;
     const db = getDatabase();
+    if (tax_scheme !== undefined && !['regular', 'composition'].includes(tax_scheme)) {
+      return res.status(400).json({ error: 'Choose the regular or the composition scheme' });
+    }
+    if (tax_scheme === 'composition' && (country ?? (getAllSettings(db).country || 'IN')) !== 'IN') {
+      return res.status(400).json({ error: 'The composition scheme is only for stores in India' });
+    }
     upsertSettings(db, { tax_registered, gstin, state_code, tax_scheme, country });
     res.json(taxShape(getAllSettings(db)));
   } catch (error: any) {
