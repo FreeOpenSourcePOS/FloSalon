@@ -20,6 +20,7 @@ import { Modal } from '@/components/ui/modal';
 import { Notice } from '@/components/ui/notice';
 import { Select } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SwitchRow } from '@/components/ui/switch';
 
 type Status = 'online' | 'offline' | 'unknown' | 'paper_out' | 'cover_open';
 
@@ -48,6 +49,8 @@ export default function PrintersTab() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const set = (values: Partial<typeof form>) => setForm((current) => ({ ...current, ...values }));
+  const tb = useTranslations('board');
+  const [slipOnStart, setSlipOnStart] = useState(false);
 
   const checkStatus = useCallback(async (id: string) => {
     setStatuses((current) => ({ ...current, [id]: 'checking' }));
@@ -76,6 +79,11 @@ export default function PrintersTab() {
     detect();
     api.get('/printers/profiles').then((res) => setProfiles(res.data.profiles)).catch(() => {});
   }, [load, detect]);
+
+  useEffect(() => {
+    // Not found until it is turned on once, which means off.
+    api.get('/settings/slip_on_start').then((res) => setSlipOnStart(res.data.setting.value === 'true')).catch(() => {});
+  }, []);
 
   const profile = profiles.find((entry) => entry.id === form.profile_id);
   const queues = [...new Set([...installed.map((entry) => entry.name), form.usb_device_path].filter(Boolean))];
@@ -142,6 +150,17 @@ export default function PrintersTab() {
   async function makeDefault(printer: Printer) {
     await run(() => api.post(`/printers/${printer.id}/set-default`), tc('saved'), tc('saveFailed'));
     void load();
+  }
+
+  async function changeSlipOnStart(on: boolean) {
+    setSlipOnStart(on);
+    try {
+      await api.put('/settings/slip_on_start', { value: String(on) });
+      toast.success(tc('saved'));
+    } catch (err) {
+      setSlipOnStart(!on);
+      toast.error(apiError(err, tc('saveFailed')));
+    }
   }
 
   async function discover() {
@@ -215,6 +234,9 @@ export default function PrintersTab() {
             );
           })}
         </ul>
+        <div className="border-t border-border px-5 py-4">
+          <SwitchRow id="slip_on_start" label={tb('slipOnStart')} hint={tb('slipOnStartHint')} checked={slipOnStart} onChange={changeSlipOnStart} />
+        </div>
         <p className="border-t border-border px-5 py-3 text-xs text-muted-foreground">{t('latinOnly')}</p>
       </Section>
 
