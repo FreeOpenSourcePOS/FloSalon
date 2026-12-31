@@ -1,0 +1,44 @@
+# Builds the Microsoft Store package and keeps it as an artifact. Nothing is sent to the store.
+# The identity comes from repository variables, see docs/releasing.md.
+name: Microsoft Store package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  npm_config_script_shell: bash
+  APPX_IDENTITY_NAME: ${{ vars.APPX_IDENTITY_NAME }}
+  APPX_PUBLISHER: ${{ vars.APPX_PUBLISHER }}
+  APPX_PUBLISHER_DISPLAY_NAME: ${{ vars.APPX_PUBLISHER_DISPLAY_NAME }}
+
+jobs:
+  appx:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Check that the Partner Center identity is set
+        run: node scripts/build-appx.cjs --check
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:appx
+      - name: Start the packaged app
+        run: npm run smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: microsoft-store
+          path: release/*.appx
+          if-no-files-found: error
+          retention-days: 14
