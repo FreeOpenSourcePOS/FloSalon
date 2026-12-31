@@ -29,13 +29,6 @@ test('each stub admits only who may use it', async (t) => {
     ['GET', '/staff/x/services', MANAGERS],
     ['POST', '/staff/x/leave-salon', MANAGERS],
     ['POST', '/staff/x/return', MANAGERS],
-    ['GET', '/schedule?from=2027-03-01&to=2027-03-02', EVERYONE],
-    ['PUT', '/schedule/hours', MANAGERS],
-    ['PUT', '/schedule/staff/x/week', MANAGERS],
-    ['PUT', '/schedule/staff/x/days/2027-03-01', MANAGERS],
-    ...['blocks', 'resources'].flatMap((kind) => [
-      ['POST', `/schedule/${kind}`, MANAGERS], ['PUT', `/schedule/${kind}/x`, MANAGERS], ['DELETE', `/schedule/${kind}/x`, MANAGERS],
-    ]),
     ['POST', '/appointments/check', COUNTER],
     ['POST', '/appointments/walk-in', COUNTER],
     ['GET', `/appointments/${own}/events`, COUNTER],

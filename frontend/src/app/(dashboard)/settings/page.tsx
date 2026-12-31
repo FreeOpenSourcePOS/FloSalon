@@ -1,6 +1,6 @@
 'use client';
 
-import { DatabaseBackup, Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { Clock, DatabaseBackup, Gift, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -13,6 +13,7 @@ import BusinessTab from '@/components/settings/BusinessTab';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
 import PrintersTab from '@/components/settings/PrintersTab';
+import ScheduleTab from '@/components/settings/ScheduleTab';
 import SupportTab from '@/components/settings/SupportTab';
 import TaxTab from '@/components/settings/TaxTab';
 import { PageHeader } from '@/components/ui/page-header';
@@ -20,7 +21,8 @@ import { PageHeader } from '@/components/ui/page-header';
 const TABS = [
   { key: 'business', icon: Store, permission: 'settings.manage', Panel: BusinessTab },
   { key: 'appearance', icon: Palette, permission: 'settings.manage', Panel: AppearanceTab },
-  { key: 'tax', icon: Percent, permission: 'tax.manage', Panel: TaxTab },
+  { key: 'workingHours', icon: Clock, permission: 'schedule.manage', Panel: ScheduleTab },
+  { key: 'tax', icon: Percent,permission: 'tax.manage', Panel: TaxTab },
   { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
   { key: 'printers', icon: Printer, permission: 'printers.manage', Panel: PrintersTab },
   { key: 'phoneAccess', icon: Smartphone, permission: 'mobile-access.manage', Panel: ConnectTab },

@@ -49,6 +49,10 @@ export interface Product {
   barcode?: string;
   kind: 'service' | 'retail';
   service_duration_minutes: number;
+  processing_minutes?: number;
+  finishing_minutes?: number;
+  cleanup_minutes?: number;
+  resource_group?: string | null;
   is_active: number;
   sort_order: number;
   track_inventory: number;

@@ -17,6 +17,7 @@ import { Check, Field } from '@/components/ui/field';
 import { Select } from '@/components/ui/select';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
+import { ServiceTiming } from '@/components/products/ServiceTiming';
 import { Package, Pencil, Plus, Scissors, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -24,6 +25,7 @@ const EMPTY_FORM = {
   name: '', category_id: '', price: '', kind: 'service', service_duration_minutes: '30',
   sku: '', stock_quantity: '', low_stock_threshold: '5', track_inventory: false,
   tax_type: 'none', tax_rate: '0', tax_category_id: '', hsn_sac: '',
+  processing_minutes: '', finishing_minutes: '', cleanup_minutes: '', resource_group: '',
 };
 
 export default function ServicesPage() {
@@ -73,6 +75,8 @@ export default function ServicesPage() {
       sku: p.sku || '', stock_quantity: String(p.stock_quantity), low_stock_threshold: String(p.low_stock_threshold),
       track_inventory: p.track_inventory === 1, tax_type: p.tax_type, tax_rate: String(p.tax_rate),
       tax_category_id: p.tax_category_id || '', hsn_sac: p.hsn_sac || '',
+      processing_minutes: String(p.processing_minutes || ''), finishing_minutes: String(p.finishing_minutes || ''),
+      cleanup_minutes: String(p.cleanup_minutes || ''), resource_group: p.resource_group || '',
     });
     setOpen(true);
   }
@@ -94,6 +98,10 @@ export default function ServicesPage() {
       tax_rate: Number(form.tax_rate) || 0,
       tax_category_id: form.tax_category_id || null,
       hsn_sac: form.hsn_sac.trim() || null,
+      processing_minutes: isService ? Number(form.processing_minutes) || 0 : 0,
+      finishing_minutes: isService ? Number(form.finishing_minutes) || 0 : 0,
+      cleanup_minutes: isService ? Number(form.cleanup_minutes) || 0 : 0,
+      resource_group: isService ? form.resource_group || null : null,
     };
     try {
       if (editing) {
@@ -179,9 +187,12 @@ export default function ServicesPage() {
           </div>
 
           {form.kind === 'service' ? (
-            <Field label={t('duration')} htmlFor="product_duration">
-              <Input id="product_duration" type="number" value={form.service_duration_minutes} onChange={(e) => setForm({ ...form, service_duration_minutes: e.target.value })} required />
-            </Field>
+            <>
+              <Field label={t('duration')} htmlFor="product_duration">
+                <Input id="product_duration" type="number" value={form.service_duration_minutes} onChange={(e) => setForm({ ...form, service_duration_minutes: e.target.value })} required />
+              </Field>
+              <ServiceTiming duration={form.service_duration_minutes} value={form} onChange={(changes) => setForm({ ...form, ...changes })} />
+            </>
           ) : (
             <>
               <Field label="SKU" htmlFor="product_sku">
