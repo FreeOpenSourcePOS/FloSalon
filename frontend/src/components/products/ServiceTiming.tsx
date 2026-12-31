@@ -43,7 +43,7 @@ export function ServiceTiming({ duration, value, onChange }: { duration: string;
   const lengths = [active, processing, finishing, cleanup];
   const names = [...new Set([...groups, value.resource_group].filter(Boolean))];
   const minutesField = (key: 'processing_minutes' | 'finishing_minutes' | 'cleanup_minutes', label: string, hint?: string) => (
-    <Field label={label} htmlFor={`product_${key}`} hint={hint}>
+    <Field label={label} htmlFor={`product_${key}`} hint={hint} className={hint && 'sm:col-span-2'}>
       <Input id={`product_${key}`} type="number" min={0} max={1440} step={1} value={value[key]} placeholder="0"
         onChange={(event) => onChange({ [key]: event.target.value })} />
     </Field>
@@ -56,7 +56,7 @@ export function ServiceTiming({ duration, value, onChange }: { duration: string;
         {t('timing')}
       </summary>
       <div className="space-y-3 px-3.5 pb-3.5">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {minutesField('processing_minutes', t('processing'), t('processingHint'))}
           {minutesField('finishing_minutes', t('finishing'))}
           {minutesField('cleanup_minutes', t('cleanup'))}
