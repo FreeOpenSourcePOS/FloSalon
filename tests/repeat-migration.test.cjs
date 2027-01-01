@@ -1,4 +1,4 @@
-// A salon at schema 9 moves to 10: client records and the prepaid ledger. Only additions, so nothing changes value.
+// A salon at schema 9 is upgraded: client records and the prepaid ledger. Only additions, so nothing changes value.
 // Schema 7 and the versions after it are taken to the newest by tests/staff-migration.test.cjs.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -49,7 +49,7 @@ test('a failed migration leaves the version 9 file as it was', () => {
 
 test('every row and total stays, and the new columns are empty', async () => {
   app.db.initDatabase();
-  assert.equal(app.db.getSettingValue('schema_version'), '10');
+  assert.equal(app.db.getSettingValue('schema_version'), String(app.db.SCHEMA_VERSION));
   const now = dump(sql());
   for (const table of TABLES) {
     assert.equal(now[table].length, snapshot[table].length, table);

@@ -1422,8 +1422,6 @@
     "lateCancels": "Batal dadakan: {count}",
     "call": "Telpon",
     "whatsapp": "WhatsApp",
-    "reminder": "Kirim pangeling WhatsApp",
-    "reminderText": "Pangeling: janji temu panjenengan tanggal {date} jam {time}.",
     "openTicket": "Bukak tiket",
     "action": {
       "arrived": "Tandhani wis teka",

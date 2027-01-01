@@ -1,13 +1,14 @@
 import { Router, Request, Response } from 'express';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
-import {
-  checkAppointment, checkOutAppointment, listAppointments, saveAppointment, setAppointmentStatus,
-} from '../services/appointments';
+import { checkOutAppointment, listAppointments, setAppointmentStatus } from '../services/appointments';
 import { OrderInputError, sendOrderError } from '../services/order-totals';
 import { StaleError } from '../services/schedule';
+import {
+  bookAppointment, cancelSeries, changeAppointment, checkChange, checkSeries, repeatAppointment,
+} from '../services/series';
 import { BookingError } from '../services/visit-errors';
 import { listEvents } from '../services/visit-events';
-import { readRow } from '../services/visit-read';
+import { getVisit, readRow } from '../services/visit-read';
 
 const router = Router();
 const manage = requirePermission('appointments.manage');
@@ -33,13 +34,17 @@ router.get('/', handle((req) => {
   return listAppointments(req.query, own);
 }));
 
-router.post('/', manage, handle((req) => ({ appointment: saveAppointment(req.body, actorId(req)) }), 201));
-router.put('/:id', manage, handle((req) => ({ appointment: saveAppointment(req.body, actorId(req), req.params.id) })));
+router.post('/', manage, handle((req) => bookAppointment(req.body, actorId(req)), 201));
+router.post('/series/check', manage, handle((req) => checkSeries(req.body)));
+router.put('/:id', manage, handle((req) => changeAppointment(req.params.id, req.body, actorId(req))));
+router.post('/:id/repeat', manage, handle((req) => repeatAppointment(req.params.id, req.body, actorId(req)), 201));
+router.post('/:id/series/cancel', manage, handle((req) => cancelSeries(req.params.id, req.body, actorId(req))));
 router.patch('/:id/status', handle((req) => ({
   appointment: setAppointmentStatus(req.params.id, req.body, actorId(req), limitedTo(req)),
 })));
 router.post('/:id/checkout', manage, handle((req) => checkOutAppointment(req.params.id, actorId(req)), 201));
-router.post('/check', manage, handle((req) => checkAppointment(req.body)));
+router.post('/check', manage, handle((req) => checkChange(req.body)));
+router.get('/:id', manage, handle((req) => ({ appointment: getVisit(req.params.id) })));
 router.get('/:id/events', manage, handle((req) => ({ events: listEvents(readRow(req.params.id).id) })));
 
 export const appointmentRoutes = router;

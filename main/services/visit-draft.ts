@@ -5,12 +5,12 @@
 import { randomUUID } from 'node:crypto';
 import { businessDateForInstant } from '../../shared/business-date';
 import { checkVisit, freePeople, moveVisit } from '../../shared/scheduling';
-import type { Clash, ScheduleData, VisitStatus } from '../../shared/scheduling-types';
+import type { Clash, ScheduleData, Visit, VisitStatus } from '../../shared/scheduling-types';
 import { hasPermission } from './authorization';
 import { scheduleData } from './schedule';
 import { storeContext } from './store-context';
 import { clashError, fail, type PlacedClash } from './visit-errors';
-import { clientEnd, localTime, planLines, readWall, type LineInput, type StoredLine } from './visit-plan';
+import { clientEnd, localTime, planLines, readWall, type LineInput, type Plan, type PlanRequest, type StoredLine } from './visit-plan';
 import { clientRecords, readLines, readRow, type VisitRow } from './visit-read';
 
 const STEP_MS = 15 * 60_000;
@@ -44,8 +44,11 @@ const SCHEDULE_FIELDS = [
   'service_id', 'staff_id', 'resource_id', 'starts_at', 'duration', 'processing', 'finishing', 'cleanup',
 ] as const;
 
+/** The visits to judge against, made from the saved ones, when several change at once. */
+export type Others = (saved: Visit[]) => Visit[];
+
 /** Only lines that change are judged: what was accepted before does not have to be accepted again. */
-export function draftVisit(body: any, row: VisitRow | undefined, customerId: string | null) {
+export function draftVisit(body: any, row: VisitRow | undefined, customerId: string | null, others: Others = (saved) => saved) {
   const { timezone } = storeContext();
   const saved = row ? readLines([row.id]).get(row.id)! : [];
   const visit = {
@@ -66,7 +69,8 @@ export function draftVisit(body: any, row: VisitRow | undefined, customerId: str
       if (line?.starts_at !== undefined) asked.push(readWall(line.starts_at, undefined, timezone, index));
     });
   }
-  const data = dataAround(asked);
+  const around = dataAround(asked);
+  const data = { ...around, visits: others(around.visits) };
   const now = new Date();
 
   let lines = saved;
@@ -108,6 +112,13 @@ export function acceptClashes(body: any, clashes: PlacedClash[], userId: string)
   return { type: overrides.length ? 'override' : 'book_anyway', reason, data: { clashes } };
 }
 
+/** The plan when nothing would clash and somebody is free for every line, else null. */
+export function clearPlan(request: PlanRequest): Plan | null {
+  const plan = planLines(request);
+  const clear = !plan.nobody.length && !checkVisit({ ...request.visit, lines: plan.lines }, request.data, request.now).clashes.length;
+  return clear ? plan : null;
+}
+
 /** The next quarter hours of the same day at which nothing would clash and somebody is free. */
 function nextFree({ visit, saved, data, inputs, lines, now }: ReturnType<typeof draftVisit>): string[] {
   const starts = lines.flatMap((line) => (line.starts_at ? [Date.parse(line.starts_at)] : []));
@@ -126,26 +137,22 @@ function nextFree({ visit, saved, data, inputs, lines, now }: ReturnType<typeof 
         ? { ...input, starts_at: localTime(new Date(Date.parse(start) + at - first).toISOString(), data.timezone) }
         : input;
     });
-    let plan;
     try {
-      plan = planLines({ visit, inputs: later, saved, startsAt, data, now });
+      if (clearPlan({ visit, inputs: later, saved, startsAt, data, now })) found.push(localTime(startsAt, data.timezone));
     } catch {
       continue; // A time that the clocks skip.
-    }
-    if (!plan.nobody.length && !checkVisit({ ...visit, lines: plan.lines }, data, now).clashes.length) {
-      found.push(localTime(startsAt, data.timezone));
     }
   }
   return found;
 }
 
 /** What saving would meet, without saving anything. `id` names the visit being changed. */
-export function checkAppointment(input: unknown) {
+export function checkAppointment(input: unknown, others?: Others) {
   const body = object(input);
   const row = body.id === undefined ? undefined : readRow(String(body.id));
   const customerId = body.customer_id === undefined ? row?.customer_id ?? null : body.customer_id || null;
   if (customerId !== null && typeof customerId !== 'string') fail('Customer not found');
-  const draft = draftVisit(body, row, customerId);
+  const draft = draftVisit(body, row, customerId, others);
   const { visit, data, lines, nobody, clashes, now } = draft;
   return {
     clashes,

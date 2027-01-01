@@ -192,6 +192,8 @@ export interface CardClient {
   gstin?: string | null;
   created_at?: string;
   erased_at?: string | null;
+  /** "Do not message": never in the follow-up list. */
+  no_follow_up?: boolean;
 }
 
 export interface CardVisitService {

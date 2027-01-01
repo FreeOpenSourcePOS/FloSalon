@@ -74,7 +74,7 @@ export function readService(id: unknown) {
   return product ?? fail('Service not found');
 }
 
-const minutesOf = (value: unknown) => Math.min(MAX_MINUTES, Math.max(0, Math.round(Number(value) || 0)));
+export const minutesOf = (value: unknown) => Math.min(MAX_MINUTES, Math.max(0, Math.round(Number(value) || 0)));
 
 /** Price and length of a service with a person: their own terms, else the service's. */
 export function termsFor(staffId: string | null, product: any): { price: number; minutes: number } {

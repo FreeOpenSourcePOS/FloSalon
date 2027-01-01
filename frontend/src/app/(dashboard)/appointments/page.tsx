@@ -1,11 +1,12 @@
 'use client';
 
 /** The calendar: which view and date, and what is open beside it. */
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { addDays, commandFor, dayOfLocal, localOf, weekDates } from '@shared/calendar';
+import type { WaitlistEntry } from '@shared/daily-types';
 import { BookingForm, type Request, type Slot } from '@/components/appointments/BookingForm';
 import { KeysHelp } from '@/components/appointments/KeysHelp';
 import { ListView, type Filters } from '@/components/appointments/ListView';
@@ -23,10 +24,16 @@ import { WalkInForm } from '@/components/appointments/WalkInForm';
 import { WeekCounts } from '@/components/appointments/WeekCounts';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { IconButton } from '@/components/ui/icon-button';
 import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { WaitlistDraft } from '@/components/waitlist/booking';
+import { useFreedTimes } from '@/components/waitlist/useFreedTimes';
+import { WaitlistForm } from '@/components/waitlist/WaitlistForm';
+import { WaitlistPanel } from '@/components/waitlist/WaitlistPanel';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
+import { useLiveGet } from '@/hooks/useLiveGet';
 import api from '@/lib/api';
 import { formatDateForTenant } from '@/lib/countries';
 import type { Visit } from '@/lib/types';
@@ -38,14 +45,17 @@ const QUARTER_MS = 15 * 60_000;
 type Panel =
   | { kind: 'visit'; visit: Visit }
   | { kind: 'book'; request: Request; key: number }
-  | { kind: 'walkIn' };
+  | { kind: 'walkIn' }
+  | { kind: 'waitlist'; marked: string[] }
+  | { kind: 'entry'; entry: WaitlistEntry | null; draft?: WaitlistDraft; key: number };
 
 export default function AppointmentsPage() {
   const t = useTranslations('calendar');
   const ts = useTranslations('staff');
   const th = useTranslations('schedule');
   const tc = useTranslations('common');
-  const { fullDate, date: shortDate } = useFormat();
+  const td = useTranslations('daily');
+  const { fullDate, date: shortDate, number } = useFormat();
   const user = useAuthStore((state) => state.user);
   const country = useAuthStore((state) => state.tenant?.country) || '';
   const canManage = useCan('appointments.manage');
@@ -86,8 +96,14 @@ export default function AppointmentsPage() {
     window.history.replaceState(null, '', window.location.pathname);
   }, [canManage]);
 
+  const waitlist = useLiveGet<{ entries: WaitlistEntry[]; today: string }>(canManage ? '/waitlist' : null);
+  const waitingNow = waitlist.data?.entries.filter((entry) => entry.status === 'waiting' && !entry.passed);
+  const freed = useFreedTimes(canManage);
+  // Only those still waiting: one may have been booked since.
+  const fitting = freed.ids.filter((id) => waitingNow?.some((entry) => entry.id === id));
+
   const act = useAct(reload);
-  const move = useMoves(act, data?.schedule.timezone ?? 'UTC');
+  const move = useMoves(act, data?.schedule.timezone ?? 'UTC', freed.check);
 
   const person = canManage ? weekOf : user?.id ?? '';
   const needsPerson = ts('needsPerson');
@@ -130,9 +146,26 @@ export default function AppointmentsPage() {
   }
 
   const newBooking = (day = shownDate) => book({}, { date: day, time: usualTime(day) });
+  const showWaitlist = (marked: string[] = []) => setPanel({ kind: 'waitlist', marked });
+  const editEntry = (entry: WaitlistEntry | null, draft?: WaitlistDraft) => setPanel({ kind: 'entry', entry, draft, key: ++counter.current });
 
   // The client card's Book button: opens a booking with that client chosen, once the day has loaded.
   const apiError = useApiError();
+  const showVisit = (id: string) => {
+    api.get(`/appointments/${encodeURIComponent(id)}`).then(({ data: { appointment } }) => showFound(appointment))
+      .catch((err) => toast.error(apiError(err, tc('loadFailed'))));
+  };
+
+  // Reminders open a visit here.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('visit');
+    if (!id || !canManage) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    showVisit(id);
+    // Runs once: the address no longer asks afterwards.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canManage]);
+
   const loaded = !!data && !!choices;
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('book');
@@ -210,6 +243,7 @@ export default function AppointmentsPage() {
       && visit.lines.some((line) => !line.starts_at))
     : [];
   const title = !panel ? '' : panel.kind === 'visit' ? openVisit!.customer_name : panel.kind === 'walkIn' ? t('walkIn')
+    : panel.kind === 'waitlist' ? td('waitlist') : panel.kind === 'entry' ? td(panel.entry ? 'editEntry' : 'add')
     : panel.request.editing ? t('edit') : t('new');
 
   return (
@@ -236,12 +270,22 @@ export default function AppointmentsPage() {
         onKeys={() => setDialog('keys')}
         onWalkIn={() => setPanel({ kind: 'walkIn' })}
         onNew={() => { if (data) newBooking(); }}
+        waiting={waitingNow?.length ?? null}
+        onWaitlist={() => showWaitlist()}
       />
 
       {failed && (
         <Notice role="status">
           <span className="min-w-0 flex-1">{failed}</span>
           <Button size="sm" variant="outline" onClick={retry}>{th('retry')}</Button>
+        </Notice>
+      )}
+
+      {fitting.length > 0 && (
+        <Notice role="status">
+          <span className="min-w-0 flex-1">{td('waitingForTime', { count: number(fitting.length) })}</span>
+          <Button size="sm" variant="outline" onClick={() => showWaitlist(fitting)}>{td('show')}</Button>
+          <IconButton icon={X} label={tc('close')} onClick={freed.dismiss} />
         </Notice>
       )}
 
@@ -301,6 +345,7 @@ export default function AppointmentsPage() {
                 onEdit={() => book({ editing: openVisit }, bookAt(openVisit))}
                 onBookAgain={() => book({ copy: openVisit }, { date: data.today, time: usualTime(data.today) })}
                 onAddPerson={() => book({ groupWith: openVisit }, bookAt(openVisit))}
+                onFreed={freed.check}
               />
             )}
             {panel.kind === 'book' && (
@@ -311,11 +356,41 @@ export default function AppointmentsPage() {
                 schedule={data.schedule}
                 choices={choices}
                 reload={reload}
+                onWaitlist={(draft) => editEntry(null, draft)}
                 onSaved={(visit, addPerson) => {
+                  if (panel.request.editing) freed.check(panel.request.editing, visit);
+                  if (panel.request.waitlist) void waitlist.reload();
                   if (view !== 'list' && visit.business_date !== data.from) goTo(visit.business_date);
                   if (addPerson) book({ groupWith: visit }, dayOfLocal(visit.local_start, data.schedule.business_day_start));
                   else open(visit);
                 }}
+              />
+            )}
+            {panel.kind === 'waitlist' && (
+              <WaitlistPanel
+                entries={waitlist.data?.entries ?? null}
+                today={waitlist.data?.today ?? ''}
+                failed={waitlist.failed}
+                reload={waitlist.reload}
+                marked={panel.marked}
+                dayStart={data.schedule.business_day_start}
+                onBook={(entry, at) => {
+                  goTo(at.date);
+                  book({ waitlist: entry }, at);
+                }}
+                onEdit={editEntry}
+                onShowVisit={showVisit}
+              />
+            )}
+            {panel.kind === 'entry' && waitlist.data && (
+              <WaitlistForm
+                key={panel.key}
+                entry={panel.entry}
+                draft={panel.draft}
+                today={waitlist.data.today}
+                schedule={data.schedule}
+                choices={choices}
+                onSaved={() => { void waitlist.reload(); showWaitlist(); }}
               />
             )}
             {panel.kind === 'walkIn' && (

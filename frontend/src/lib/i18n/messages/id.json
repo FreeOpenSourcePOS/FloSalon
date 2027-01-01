@@ -1422,8 +1422,6 @@
     "lateCancels": "Batal mendadak: {count}",
     "call": "Telepon",
     "whatsapp": "WhatsApp",
-    "reminder": "Kirim pengingat WhatsApp",
-    "reminderText": "Pengingat: janji temu Anda pada {date} pukul {time}.",
     "openTicket": "Buka tiket",
     "action": {
       "arrived": "Tandai sudah datang",

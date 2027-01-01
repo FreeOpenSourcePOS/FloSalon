@@ -1422,8 +1422,6 @@
     "lateCancels": "직전 취소: {count}",
     "call": "전화",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp 알림 보내기",
-    "reminderText": "예약 안내: {date} {time}에 예약되어 있습니다.",
     "openTicket": "티켓 열기",
     "action": {
       "arrived": "도착으로 표시",

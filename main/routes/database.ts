@@ -23,10 +23,10 @@ const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
 /** Parents before the rows that point at them. Tables not named come first, in the order of the file. */
 const IMPORT_ORDER = [
   'staff', 'staff_services', 'resources', 'opening_hours', 'shift_patterns', 'shift_changes', 'time_blocks',
-  'appointment_groups', 'appointments', 'appointment_services', 'visit_events',
+  'appointment_groups', 'appointment_series', 'appointments', 'appointment_services', 'visit_events',
   'cash_days', 'cash_day_reports', 'expense_categories', 'payouts', 'cash_movements', 'refunds', 'refund_lines',
   'payments', 'tip_entries', 'order_item_staff', 'commission_rules', 'commission_entries',
-  'prepaid_plans', 'prepaid', 'prepaid_people', 'prepaid_entries',
+  'prepaid_plans', 'prepaid', 'prepaid_people', 'prepaid_entries', 'waitlist', 'client_messages',
 ];
 /** The money rows of v9, apart from the log. They point at tickets and bills, which an older file replaces. */
 const MONEY_TABLES = [
@@ -37,6 +37,9 @@ const MONEY_TABLES = [
 const REPEAT_TABLES = [
   'prepaid_entries', 'prepaid_people', 'prepaid', 'prepaid_plans', 'colour_formulas', 'patch_tests', 'client_health',
 ];
+
+/** The rows of v11, children first. */
+const DAILY_TABLES = ['client_messages', 'waitlist'];
 
 /**
  * An export from before v8 knows nothing of staff or visit lines. Its appointments are converted as the
@@ -144,6 +147,7 @@ router.post('/import', async (req: Request, res: Response) => {
         if (Array.isArray(importData.loyalty_ledger)) db.exec('DELETE FROM loyalty_ledger');
       }
       if (!(importSchemaVersion >= 10)) for (const table of REPEAT_TABLES) db.exec(`DELETE FROM ${table}`);
+      if (!(importSchemaVersion >= 11)) for (const table of DAILY_TABLES) db.exec(`DELETE FROM ${table}`);
       const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
       for (const tableName of ordered) {
         const rows = importData[tableName];

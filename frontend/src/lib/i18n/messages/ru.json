@@ -1422,8 +1422,6 @@
     "lateCancels": "Поздние отмены: {count}",
     "call": "Позвонить",
     "whatsapp": "WhatsApp",
-    "reminder": "Отправить напоминание в WhatsApp",
-    "reminderText": "Напоминание: вы записаны на {date}, {time}.",
     "openTicket": "Открыть талон",
     "action": {
       "arrived": "Отметить приход",

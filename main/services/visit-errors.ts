@@ -1,11 +1,11 @@
 /** The ways a booking is refused, shared by the files that make one. */
-import type { Clash, ClashType } from '../../shared/scheduling-types';
+import type { ClashType, PlacedClashView } from '../../shared/scheduling-types';
 import { OrderInputError } from './order-totals';
 
 export const fail = (message: string, status = 400): never => { throw new OrderInputError(message, status); };
 
 /** A clash with the place its line has in the request, since the screen has no id for a new line. */
-export type PlacedClash = Clash & { index: number };
+export type PlacedClash = PlacedClashView;
 
 const MESSAGES: Record<ClashType, string> = {
   staff_busy: 'This staff member already has an appointment at this time',

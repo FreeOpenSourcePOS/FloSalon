@@ -1422,8 +1422,6 @@
     "lateCancels": "ढिलो रद्द: {count}",
     "call": "कल गर्नुहोस्",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp रिमाइन्डर पठाउनुहोस्",
-    "reminderText": "रिमाइन्डर: तपाईंको अपोइन्टमेन्ट {date} मा {time} बजे छ।",
     "openTicket": "टिकट खोल्नुहोस्",
     "action": {
       "arrived": "आइपुगेको चिन्ह लगाउनुहोस्",

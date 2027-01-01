@@ -24,7 +24,8 @@ const findClient = (id: string): any => getDatabase().prepare('SELECT * FROM cus
 
 export function cardClient(row: any, full: boolean): CardClient {
   const { id, name, phone, notes, email, address, gstin, created_at, erased_at } = row;
-  return { id, name, phone, notes, ...(full ? { email, address, gstin, created_at, erased_at } : {}) };
+  const no_follow_up = !!row.no_follow_up;
+  return { id, name, phone, notes, ...(full ? { email, address, gstin, created_at, erased_at, no_follow_up } : {}) };
 }
 
 /** One row per visit or ticket: `at` is its instant, `ref` the appointment's or the ticket's id. */

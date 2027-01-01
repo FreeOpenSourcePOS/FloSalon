@@ -53,6 +53,15 @@ function cancelBalances(customerId: string, userId: string, asked: boolean): num
   return Math.round(left.reduce((sum, row) => sum + row.amount, 0) * 1000) / 1000;
 }
 
+/** Waitlist entries and the record of messages, also those of bookings made without a card under their phone. */
+function removeWaitingAndMessages(who: { client: string; phone: string | null }): void {
+  const db = getDatabase();
+  db.prepare(`DELETE FROM client_messages WHERE customer_id = @client
+    OR appointment_id IN (SELECT a.id FROM appointments a WHERE ${THEIRS})`).run(who);
+  // Takes the messages of the entries with it.
+  db.prepare('DELETE FROM waitlist WHERE customer_id = @client OR (customer_id IS NULL AND customer_phone = @phone)').run(who);
+}
+
 /** Empties names, phone and notes in the bookings, their history and the tickets. */
 function emptyBookings(who: { client: string; phone: string | null }): void {
   const db = getDatabase();
@@ -106,6 +115,7 @@ export function eraseClient(customerId: string, input: unknown, userId: string):
       adjustPoints(customerId, userId, { points: -Math.max(-1_000_000, Math.min(1_000_000, points)), reason: ERASED_NAME });
     }
     db.prepare('UPDATE loyalty_ledger SET description = NULL WHERE customer_id = ?').run(customerId);
+    removeWaitingAndMessages(who);
     emptyBookings(who);
     for (const table of ['client_health', 'patch_tests', 'colour_formulas', 'prepaid_people']) {
       db.prepare(`DELETE FROM ${table} WHERE customer_id = ?`).run(customerId);

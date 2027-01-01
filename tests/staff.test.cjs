@@ -152,6 +152,11 @@ test('only someone without history can be deleted', async () => {
   const res = await call('DELETE', `/staff/${ben}`);
   assert.deepEqual([res.status, res.body.code], [409, 'history']);
   const spare = (await add({ name: 'Spare', email: 's@example.com', password: 'spare-pass', role: 'stylist' })).id;
+  sql().prepare(`INSERT INTO waitlist (id, customer_name, service_ids, staff_id, date_from, date_to, created_at, updated_at)
+    VALUES ('w1', 'Wait', '[]', ?, '2027-01-01', '2027-01-01', '', '')`).run(spare);
+  const wanted = await call('DELETE', `/staff/${spare}`);
+  assert.deepEqual([wanted.status, wanted.body.code], [409, 'history']);
+  sql().prepare("DELETE FROM waitlist WHERE id = 'w1'").run();
   ok(await call('DELETE', `/staff/${spare}`));
   assert.equal(sql().prepare('SELECT 1 FROM staff WHERE id = ? UNION SELECT 1 FROM users WHERE id = ?').get(spare, spare), undefined);
 });

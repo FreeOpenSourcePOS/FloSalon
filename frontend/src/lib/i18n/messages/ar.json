@@ -1422,8 +1422,6 @@
     "lateCancels": "الإلغاءات المتأخرة: {count}",
     "call": "اتصال",
     "whatsapp": "WhatsApp",
-    "reminder": "إرسال تذكير عبر WhatsApp",
-    "reminderText": "تذكير: موعدك يوم {date} الساعة {time}.",
     "openTicket": "فتح التذكرة",
     "action": {
       "arrived": "تسجيل الوصول",

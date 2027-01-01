@@ -25,6 +25,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu';
 import { Segmented } from '@/components/ui/segmented';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SwitchRow } from '@/components/ui/switch';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
@@ -171,6 +172,13 @@ function CardView({ id }: { id: string }) {
 
       {erased && <p role="status" className="rounded-xl bg-secondary px-3.5 py-2.5 text-sm">{t('wasErased')}</p>}
       <Banner card={card} />
+      {canBook && !erased && client.no_follow_up !== undefined && (
+        <NoFollowUp
+          id={client.id}
+          value={client.no_follow_up}
+          onChange={(no_follow_up) => setCard((old) => old && { ...old, client: { ...old.client, no_follow_up } })}
+        />
+      )}
       {client.notes && <p className="whitespace-pre-wrap rounded-xl bg-secondary px-3.5 py-2.5 text-sm">{client.notes}</p>}
 
       <div className={spending ? 'grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]' : undefined}>
@@ -215,6 +223,32 @@ function CardView({ id }: { id: string }) {
           onErased={() => router.replace(canList ? '/customers' : '/appointments')}
         />
       )}
+    </div>
+  );
+}
+
+function NoFollowUp({ id, value, onChange }: { id: string; value: boolean; onChange: (value: boolean) => void }) {
+  const t = useTranslations('daily');
+  const tc = useTranslations('common');
+  const apiError = useApiError();
+  const [saving, setSaving] = useState(false);
+
+  async function save(next: boolean) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await api.put(`/reminders/clients/${encodeURIComponent(id)}/no-follow-up`, { value: next });
+      onChange(next);
+      toast.success(tc('saved'));
+    } catch (err) {
+      toast.error(apiError(err, tc('saveFailed')));
+    }
+    setSaving(false);
+  }
+
+  return (
+    <div className="max-w-md">
+      <SwitchRow id="no_follow_up" label={t('noFollowUpSwitch')} hint={t('noFollowUpHint')} checked={value} onChange={(next) => void save(next)} />
     </div>
   );
 }

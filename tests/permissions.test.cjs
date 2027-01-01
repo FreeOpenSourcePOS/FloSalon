@@ -81,8 +81,13 @@ const ROUTES = {
   `,
   'appointments.manage': `
     POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check
-    GET /appointments/:id/events | POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
+    GET /appointments/:id | GET /appointments/:id/events |POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
     POST /appointments/:id/lines | DELETE /appointments/:id/lines/:lineId | POST /appointments/:id/products | GET /board
+    GET /reminders | GET /reminders/follow-ups | POST /reminders/messages | DELETE /reminders/messages/:id
+    GET /reminders/settings | PUT /reminders/clients/:id/no-follow-up
+    GET /waitlist | GET /waitlist/matches | POST /waitlist | PUT /waitlist/:id | POST /waitlist/:id/close
+    POST /waitlist/:id/reopen | GET /waitlist/:id/openings
+    POST /appointments/series/check | POST /appointments/:id/repeat | POST /appointments/:id/series/cancel
   `,
   'schedule.manage': `
     PUT /schedule/hours | PUT /schedule/staff/:id/week | PUT /schedule/staff/:id/days/:date | DELETE /schedule/staff/:id/days/:date
@@ -116,7 +121,7 @@ const ROUTES = {
     POST ${base}/:id/leave-salon | POST ${base}/:id/return | GET ${base}/:id/services | PUT ${base}/:id/services
   `).join(''),
   'settings.manage': `
-    PUT /discounts/limits | PUT /settings/business | PUT /settings/loyalty | PUT /settings/offline-mode | PUT /settings/:key
+    PUT /discounts/limits | PUT /reminders/settings | PUT /settings/business | PUT /settings/loyalty | PUT /settings/offline-mode | PUT /settings/:key
     GET /settings | GET /settings/:key | GET /settings/business | GET /settings/loyalty | GET /settings/offline-mode
     GET /support-ticket | POST /support-ticket/retry
   `,

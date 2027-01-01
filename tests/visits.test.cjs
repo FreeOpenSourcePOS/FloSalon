@@ -101,9 +101,12 @@ test('tokens count again on each business day, also past midnight', async () => 
   set({ timezone: `Etc/GMT${ahead > 0 ? '-' : '+'}${Math.abs(ahead)}` });
   const before = await walkIn([line('prod-1', mina)]);
   set({ business_day_start_time: '07:00' }); // This moment still belongs to yesterday.
+  const taken = new Map(sql('SELECT business_date, MAX(token) AS token FROM appointments GROUP BY business_date').all()
+    .map((row) => [row.business_date, row.token]));
   const night = await walkIn([line('prod-1', mina)]);
   assert.ok(night.business_date < before.business_date);
-  assert.equal(night.token, 1);
+  // In the evening that day is also the one of the tests above.
+  assert.equal(night.token, (taken.get(night.business_date) ?? 0) + 1);
   set({ business_day_start_time: '00:00' });
   assert.equal((await walkIn([line('prod-1', mina)])).token, before.token + 1);
   set({ timezone: 'Asia/Kolkata' });

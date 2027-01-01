@@ -11,8 +11,9 @@ import { auditRow, insertAuditRows } from './services/audit';
 import { repairPaymentDetails } from './services/money-backfill';
 import { migrateToV9 } from './services/schema-v9';
 import { migrateToV10 } from './services/schema-v10';
+import { migrateToV11 } from './services/schema-v11';
 
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 let db: Database.Database;
 
@@ -279,6 +280,9 @@ function runMigrations(): void {
   }
   if (currentVersion < 10) {
     db.transaction(() => migrateToV10(db))();
+  }
+  if (currentVersion < 11) {
+    db.transaction(() => migrateToV11(db))();
   }
 
   console.log('[DB] Migrations complete');
