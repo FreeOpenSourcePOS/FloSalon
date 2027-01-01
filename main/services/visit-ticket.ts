@@ -307,8 +307,9 @@ export function followSaved(visitId: string, before: VisitRow, saved: StoredLine
   const shared = sharedWith(row);
   if (!allTickets(shared).length) return;
   const open = openTicket(shared);
-  if (open !== undefined && shared.length === 1 && row.customer_id !== before.customer_id) {
-    getDatabase().prepare('UPDATE orders SET customer_id = ? WHERE id = ?').run(row.customer_id, open);
+  if (open !== undefined && row.customer_id !== before.customer_id) {
+    // A group's ticket stays in the payer's name, but what the former client's package covers comes off it.
+    if (shared.length === 1) getDatabase().prepare('UPDATE orders SET customer_id = ? WHERE id = ?').run(row.customer_id, open);
     recalculateOrder(open);
   }
   putOnTicket(visitId, userId);

@@ -186,7 +186,7 @@ Screens: Settings › Packages and memberships (plan list and form); new page **
 | Rule | Detail |
 | --- | --- |
 | Plan | Name, fee, period, any of: percent off services, percent off products, included sessions (as package groups) |
-| One at a time | One active holding per client and plan. Renewal is a new sale; it starts the day after the old one ends, or today if that has passed |
+| One at a time | One active holding per client and plan. Renewal is a new sale; it starts the day after the old one ends, or today if that has passed. Nothing on it can be used before that day |
 | Renewal | By hand. Renewals tab: ending in the next 14 days (setting) or ended in the last 30, with a "Message" button (wa.me). No card is ever charged |
 | Unused sessions | Lapse with the period |
 | Value of sessions | Fee split by list price, but never more than their list price. What is left of the fee is the membership itself, earned on the day of sale |
@@ -199,7 +199,7 @@ Screens: Settings › Packages and memberships (plan list and form); new page **
 | Bill discount | Applies after, on the reduced total, under the person's limit |
 | Discount limit | The member part does not count and needs no reason or approval |
 | Package or membership session | A covered line gets no percent off |
-| Voucher, points | Ways of paying: they combine freely |
+| Voucher, points | Ways of paying: they combine freely. Points never pay for something prepaid, and a voucher never pays for a voucher; a change to a bill that would leave them doing so is refused |
 | Buying packages, vouchers, memberships | No member discount |
 | Group ticket | The ticket client's membership only |
 
@@ -212,7 +212,8 @@ Screens: Settings › Packages and memberships (plan list and form); new page **
 | People | Buyer (client, optional), receiver (client or name, optional). Whoever shows the code may spend it |
 | Expiry | Optional; owner default in months, empty = none. The screen warns that some laws set a minimum |
 | Spend | Payment method `prepaid_voucher`: type or scan the code, see the balance, take any part. No tip. Never more than the balance or what is due |
-| Wrong payment | `correctPayment` gives it back, as it does for points |
+| Wrong payment | `correctPayment` gives it back, as it does for points. Money already refunded cannot be corrected away to points or a voucher |
+| Months | N months end the day before the same date N months on; where that month is too short, on its last day |
 | Refund of a service paid by voucher | Goes back to the same voucher only |
 | Refund of the voucher | Unused value, manager or owner, as 3. A part-used voucher can be refunded for what is left |
 | Lost | Manager or owner: find by buyer, receiver or sale bill; old code becomes `replaced`, new code gets the balance and the same end date |
@@ -251,7 +252,7 @@ A voucher taxed when used is sold as a line with no tax. It is not "exempt sales
 | Figure | Meaning |
 | --- | --- |
 | Money received | Payment rows as today, without `prepaid_*` methods, without tips, less refunds |
-| of which paid in advance | On bills with sale lines, each payment row (vouchers too) counts the lines' share on its day: round(line value × paid so far / bill total), less what was counted before. Less `refund` entries |
+| of which paid in advance | On bills with sale lines, each payment row (vouchers too) counts the lines' share on its day: round(line value × paid so far / bill total), less what was counted before. Less `refund` entries. For a membership only the value held for sessions counts; the rest of the fee is earned that day |
 | Used from advances | `used` less `give_back` values, dated when the using bill is paid; a voucher payment on a bill with sale lines, on its own day |
 | **Earned** | Received − paid in advance + used from advances |
 | Held for clients | All unused value now, split into valid and past expiry. A "still owed" figure, not income |

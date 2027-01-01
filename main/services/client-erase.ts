@@ -8,6 +8,7 @@ import { audit } from './audit';
 import { hasPermission } from './authorization';
 import { liveClient, refuse } from './client-health';
 import { adjustPoints, pointsWallet } from './loyalty';
+import { isHeld } from './prepaid';
 import { storeContext } from './store-context';
 import { object } from './visit-draft';
 import { fail } from './visit-errors';
@@ -32,6 +33,9 @@ function refuseIfOpen(who: { client: string; phone: string | null }): void {
 /** Closes what is left of what they hold without money back, and answers its value. */
 function cancelBalances(customerId: string, userId: string, asked: boolean): number {
   const db = getDatabase();
+  // Someone it is shared with may have it on their ticket.
+  const held = db.prepare("SELECT id FROM prepaid WHERE customer_id = ? AND status = 'active'").all(customerId) as { id: string }[];
+  if (held.some((row) => isHeld(row.id))) refuse('unpaid_ticket', 'What this client holds is on a ticket that is not paid. Take the payment or cancel it first.');
   const left = db.prepare(`SELECT e.prepaid_id, e.group_index, SUM(e.sessions) AS sessions, SUM(e.amount) AS amount, SUM(e.base) AS base
     FROM prepaid_entries e JOIN prepaid p ON p.id = e.prepaid_id WHERE p.customer_id = ? AND p.status = 'active'
     GROUP BY e.prepaid_id, e.group_index HAVING SUM(e.sessions) > 0 OR SUM(e.amount) > 0.0005`)

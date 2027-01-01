@@ -211,72 +211,61 @@ export function writeCommission(billId: number): void {
   }
 }
 
-/** The part of a line's value that the bill still shows; the rest was covered and comes back with the session. */
-function shownShare(itemId: number, base: number): number {
-  const covered = coveredValue(itemId).base;
-  return covered ? toMinorUnits(base) / (toMinorUnits(base) + covered) : 1;
-}
-
-/** What was used on a paid line is given back: so much of its commission goes, as a negative entry. */
-export function reverseCovered(billId: number, itemId: number, given: number): void {
-  const db = getDatabase();
-  const { order_id } = db.prepare('SELECT order_id FROM bills WHERE id = ?').get(billId) as { order_id: number };
-  const base = toMinorUnits(lineMoney(order_id).find((line) => line.order_item_id === itemId)?.base ?? 0);
-  const total = base + coveredValue(itemId).base;
-  const part = total ? given / total : 1;
-  const written = db.prepare(`SELECT * FROM commission_entries
-    WHERE bill_id = ? AND order_item_id = ? AND refund_id IS NULL AND base >= 0 AND amount >= 0 ORDER BY id`)
-    .all(billId, itemId) as CommissionEntry[];
-  for (const entry of written) {
-    const baseBack = Math.round(toMinorUnits(entry.base) * part);
-    const amount = Math.round(toMinorUnits(entry.amount) * part);
-    if (!baseBack && !amount) continue;
-    insertEntry({
-      staff_id: entry.staff_id, bill_id: billId, order_item_id: itemId, refund_id: null, business_date: storeContext().today, at: now(),
-      share: entry.share, base: fromMinorUnits(-baseBack), rule_kind: entry.rule_kind, rule_value: entry.rule_value,
-      amount: fromMinorUnits(-amount),
-    });
-  }
-}
-
 /**
- * Takes back in proportion to what of each line has been refunded so far, so that several part refunds end at
- * exactly what was written.
+ * Brings what has been taken back of a line's commission in line with all that has been refunded of it and given
+ * back of what covered it. Worked out on the running total, so that several of these end at exactly what was
+ * written. `giving` is the covered value without tax that is about to be given back.
  */
+function takeBack(billId: number, itemId: number, refundId: number | null, date: string, giving = 0): void {
+  const db = getDatabase();
+  const entries = db.prepare('SELECT * FROM commission_entries WHERE bill_id = ? AND order_item_id = ? ORDER BY id')
+    .all(billId, itemId) as CommissionEntry[];
+  const isWritten = (entry: CommissionEntry) => entry.refund_id === null && entry.base >= 0 && entry.amount >= 0;
+  const written = entries.filter(isWritten);
+  if (!written.length) return;
+
+  const { order_id } = db.prepare('SELECT order_id FROM bills WHERE id = ?').get(billId) as { order_id: number };
+  const line = lineMoney(order_id).find((one) => one.order_item_id === itemId);
+  const net = toMinorUnits(line?.net ?? 0);
+  // `base` is what the bill shows of the line, `covered` what a session or voucher taxed at its sale did.
+  const base = toMinorUnits(line?.base ?? 0);
+  const covered = coveredValue(itemId).base;
+  const refunded = toMinorUnits((db.prepare(`SELECT COALESCE(SUM(l.amount), 0) AS n FROM refund_lines l JOIN refunds r ON r.id = l.refund_id
+    WHERE r.bill_id = ? AND l.order_item_id = ?`).get(billId, itemId) as { n: number }).n);
+  const given = giving + toMinorUnits((db.prepare(`SELECT COALESCE(SUM(e.base), 0) AS n FROM prepaid_entries e JOIN prepaid p ON p.id = e.prepaid_id
+    WHERE e.order_item_id = ? AND e.bill_id = ? AND e.reason = 'give_back' AND p.tax_at = 'sale'`).get(itemId, billId) as { n: number }).n);
+  const share = net ? refunded / net : 0;
+  // Nothing was worth anything: giving it back takes all.
+  const part = base + covered ? (share * base + given) / (base + covered) : refundId === null ? 1 : share;
+
+  const bases = written.map((entry) => toMinorUnits(entry.base));
+  const baseBack = split(Math.round(sum(bases) * part), bases);
+  written.forEach((entry, index) => {
+    const taken = entries.filter((row) => !isWritten(row) && row.staff_id === entry.staff_id);
+    const basis = -baseBack[index] - sum(taken.map((row) => toMinorUnits(row.base)));
+    const amount = -Math.round(toMinorUnits(entry.amount) * part) - sum(taken.map((row) => toMinorUnits(row.amount)));
+    if (!basis && !amount) return;
+    insertEntry({
+      staff_id: entry.staff_id, bill_id: billId, order_item_id: itemId, refund_id: refundId, business_date: date, at: now(),
+      share: entry.share, base: fromMinorUnits(basis), rule_kind: entry.rule_kind, rule_value: entry.rule_value,
+      amount: fromMinorUnits(amount),
+    });
+  });
+}
+
+/** What was used on a paid line is given back: so much of its commission goes. Call before the entries are made. */
+export function reverseCovered(billId: number, itemId: number, given: number): void {
+  takeBack(billId, itemId, null, storeContext().today, given);
+}
+
+/** Takes back in proportion to what of each line has been refunded. */
 export function reverseCommission(refundId: number): void {
   const db = getDatabase();
-  const refund = db.prepare('SELECT bill_id, order_id, business_date FROM refunds WHERE id = ?').get(refundId) as
-    { bill_id: number; order_id: number; business_date: string } | undefined;
+  const refund = db.prepare('SELECT bill_id, business_date FROM refunds WHERE id = ?').get(refundId) as
+    { bill_id: number; business_date: string } | undefined;
   if (!refund) return;
-  const money = new Map(lineMoney(refund.order_id).map((line) => [line.order_item_id, line]));
   const lines = db.prepare('SELECT order_item_id FROM refund_lines WHERE refund_id = ?').all(refundId) as { order_item_id: number }[];
-
-  for (const { order_item_id } of lines) {
-    const entries = db.prepare('SELECT * FROM commission_entries WHERE bill_id = ? AND order_item_id = ? ORDER BY id')
-      .all(refund.bill_id, order_item_id) as CommissionEntry[];
-    // A negative entry without a refund is a session given back.
-    const written = entries.filter((entry) => entry.refund_id === null && entry.base >= 0 && entry.amount >= 0);
-    const line = money.get(order_item_id);
-    const net = line && toMinorUnits(line.net);
-    if (!written.length || !net) continue;
-    const { refunded } = db.prepare(`SELECT SUM(l.amount) AS refunded FROM refund_lines l JOIN refunds r ON r.id = l.refund_id
-      WHERE r.bill_id = ? AND l.order_item_id = ?`).get(refund.bill_id, order_item_id) as { refunded: number };
-    const part = (toMinorUnits(refunded) / net) * shownShare(order_item_id, line!.base);
-    const bases = written.map((entry) => toMinorUnits(entry.base));
-    const baseBack = split(Math.round(sum(bases) * part), bases);
-
-    written.forEach((entry, index) => {
-      const taken = entries.filter((row) => row.refund_id !== null && row.staff_id === entry.staff_id);
-      const base = -baseBack[index] - sum(taken.map((row) => toMinorUnits(row.base)));
-      const amount = -Math.round(toMinorUnits(entry.amount) * part) - sum(taken.map((row) => toMinorUnits(row.amount)));
-      if (!base && !amount) return;
-      insertEntry({
-        staff_id: entry.staff_id, bill_id: refund.bill_id, order_item_id, refund_id: refundId, business_date: refund.business_date,
-        at: now(), share: entry.share, base: fromMinorUnits(base), rule_kind: entry.rule_kind, rule_value: entry.rule_value,
-        amount: fromMinorUnits(amount),
-      });
-    });
-  }
+  for (const { order_item_id } of lines) takeBack(refund.bill_id, order_item_id, refundId, refund.business_date);
 }
 
 /** The people who did the services, weighted by what their part came to; those who sold products where there are none. */
