@@ -12,6 +12,7 @@ import api from '@/lib/api';
 import type { Order } from '@/lib/types';
 import { cn, requestId } from '@/lib/utils';
 import { useCan } from '@/store/auth';
+import { BillRefunds } from '@/components/refunds/BillRefunds';
 import { BillActions } from '@/components/tickets/BillActions';
 import { BillPayments } from '@/components/tickets/BillPayments';
 import { CashFields } from '@/components/tickets/CashFields';
@@ -197,6 +198,7 @@ function Orders() {
 
             {selected.bill && <BillActions key={selected.id} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
             {/* On a paid ticket, "Add tip" and the refund button go here. */}
+            {paid && selected.bill && <BillRefunds key={selected.bill.id} bill={selected.bill} onChanged={() => load(true)} />}
 
             {isOpen && !paid && !cancelling && (
               <div className="flex gap-2">
