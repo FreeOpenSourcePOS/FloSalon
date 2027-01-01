@@ -10,8 +10,9 @@ import { insertOldAppointments } from './services/appointment-lines';
 import { auditRow, insertAuditRows } from './services/audit';
 import { repairPaymentDetails } from './services/money-backfill';
 import { migrateToV9 } from './services/schema-v9';
+import { migrateToV10 } from './services/schema-v10';
 
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 let db: Database.Database;
 
@@ -275,6 +276,9 @@ function runMigrations(): void {
   }
   if (currentVersion < 9) {
     db.transaction(() => migrateToV9(db))();
+  }
+  if (currentVersion < 10) {
+    db.transaction(() => migrateToV10(db))();
   }
 
   console.log('[DB] Migrations complete');

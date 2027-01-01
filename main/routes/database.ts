@@ -25,11 +25,16 @@ const IMPORT_ORDER = [
   'appointment_groups', 'appointments', 'appointment_services', 'visit_events',
   'cash_days', 'cash_day_reports', 'expense_categories', 'payouts', 'cash_movements', 'refunds', 'refund_lines',
   'payments', 'tip_entries', 'order_item_staff', 'commission_rules', 'commission_entries',
+  'prepaid_plans', 'prepaid', 'prepaid_people', 'prepaid_entries',
 ];
 /** The money rows of v9, apart from the log. They point at tickets and bills, which an older file replaces. */
 const MONEY_TABLES = [
   'payments', 'refunds', 'refund_lines', 'cash_days', 'cash_day_reports', 'cash_movements', 'order_item_staff',
   'commission_rules', 'commission_entries', 'tip_entries', 'payouts',
+];
+/** The rows of v10, children first. An older file replaces the clients and bills they belong to. */
+const REPEAT_TABLES = [
+  'prepaid_entries', 'prepaid_people', 'prepaid', 'prepaid_plans', 'colour_formulas', 'patch_tests', 'client_health',
 ];
 
 /**
@@ -137,6 +142,7 @@ router.post('/import', async (req: Request, res: Response) => {
         db.exec('DELETE FROM expense_categories WHERE key IS NULL');
         if (Array.isArray(importData.loyalty_ledger)) db.exec('DELETE FROM loyalty_ledger');
       }
+      if (!(importSchemaVersion >= 10)) for (const table of REPEAT_TABLES) db.exec(`DELETE FROM ${table}`);
       const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
       for (const tableName of ordered) {
         const rows = importData[tableName];

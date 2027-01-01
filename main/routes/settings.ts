@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
+import { DEFAULT_PREPAID_SETTINGS } from '../../shared/prepaid-types';
 import { audit, auditChange } from '../services/audit';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { loyaltySettings } from '../services/loyalty';
@@ -249,6 +250,7 @@ router.put('/:key', (req: Request, res: Response) => {
     }
     if (req.params.key === 'discount_limits') return res.status(400).json({ error: 'Use the discount settings for this value' });
     if (req.params.key === 'commission_base') return res.status(400).json({ error: 'Use the commission settings for this value' });
+    if (Object.hasOwn(DEFAULT_PREPAID_SETTINGS, req.params.key)) return res.status(400).json({ error: 'Use the package and voucher settings for this value' });
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });

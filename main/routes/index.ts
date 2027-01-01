@@ -25,6 +25,8 @@ import { refundRoutes } from './refunds';
 import { cashRoutes } from './cash';
 import { payRoutes } from './pay';
 import { auditRoutes } from './audit';
+import { clientRoutes } from './clients';
+import { prepaidRoutes } from './prepaid';
 import { requirePermission, requirePermissionForWrites, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor } from '../services/visibility';
 import { previewOrder, sendOrderError, setItemCancelled } from '../services/order-totals';
@@ -46,6 +48,8 @@ export function registerRoutes(app: Express): void {
   app.use('/api/print', requirePermission('printers.print'), printSlipRoutes);
   app.use('/api/bills', requirePermissionForWrites('bills.manage'), billRoutes);
   app.use('/api/customers', customerRoutes);
+  app.use('/api/clients', clientRoutes);
+  app.use('/api/prepaid', prepaidRoutes);
   app.use('/api/discounts', discountRoutes);
   app.use('/api/refunds', refundRoutes);
   app.use('/api/cash', cashRoutes);

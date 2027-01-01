@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Direction } from 'radix-ui';
 import { IntlProvider } from 'use-intl';
 import { getLanguageDirection, LANGUAGES } from '@/lib/i18n/languages';
-import type en from '@/lib/i18n/messages/en.json';
+import type { Messages } from '@/lib/i18n/loader';
 import { useAuthStore } from '@/store/auth';
 import { usePrefsStore } from '@/store/prefs';
 
@@ -18,7 +18,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
   if (!ready) return null;
   return (
-    <IntlProvider locale={LANGUAGES[language].locale} messages={messages as typeof en} timeZone={timeZone}>
+    <IntlProvider locale={LANGUAGES[language].locale} messages={messages as Messages} timeZone={timeZone}>
       <Direction.Provider dir={getLanguageDirection(language)}>{children}</Direction.Provider>
     </IntlProvider>
   );

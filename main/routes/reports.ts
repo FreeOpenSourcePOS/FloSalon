@@ -8,6 +8,7 @@ import { getDatabase, parseDbTimestamp } from '../db';
 import { buildSalesDataset, salesRegister, staffWork, windowOf } from '../services/sales-dataset';
 import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
+import { notBuilt } from './not-built';
 
 const router = Router();
 const MAX_DAYS = 1096;
@@ -155,5 +156,7 @@ router.get('/register', handle((req) => {
   const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
   return { ...salesRegister(from, to, ctx), from, to };
 }));
+
+router.get('/prepaid', notBuilt);
 
 export const reportRoutes = router;

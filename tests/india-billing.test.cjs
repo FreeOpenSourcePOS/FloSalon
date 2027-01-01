@@ -204,13 +204,13 @@ test('6: the receipt prints in every language and width, and stays as it was out
   assert.ok(!abroad.some((line) => /Tax Invoice|HSN|Customer|Taxable value|GSTIN/.test(line)));
 });
 
-test('8: version 1.1.0 is offered but never replaces 1.0.0 by itself', async () => {
+test('8: the newest version is offered but never replaces 1.0.0 by itself', async () => {
   india();
   sql("DELETE FROM tax_packs").run();
   ok(await activate('1.0.0'));
   const packs = ok(await app.call('GET', '/tax-packs'));
   assert.equal(packs.active.version, '1.0.0');
-  assert.deepEqual(packs.available.map((pack) => pack.version).sort(), ['1.0.0', '1.1.0']);
+  assert.deepEqual(packs.available.map((pack) => pack.version).sort(), ['1.0.0', '1.2.0']);
   const item = await product({});
   assert.equal(JSON.parse((await order([{ product_id: item.id }])).tax_snapshot).packVersion, '1.0.0');
 });

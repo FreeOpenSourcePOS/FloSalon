@@ -7,6 +7,7 @@ import { followAdded, releaseTicket } from '../services/visit-ticket';
 import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
+import { notBuilt } from './not-built';
 
 const router = Router();
 
@@ -128,6 +129,9 @@ router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), (req:
     sendOrderError(res, error);
   }
 });
+
+router.put('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'), notBuilt);
+router.delete('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'), notBuilt);
 
 router.patch('/:id/status', (req: Request, res: Response) => {
   try {

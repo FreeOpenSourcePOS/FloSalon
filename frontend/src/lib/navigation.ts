@@ -13,6 +13,8 @@ export const PAGE_PERMISSIONS: Record<string, PermissionId | readonly Permission
   '/products': 'catalog.manage',
   '/customers': 'records.view-all',
   '/staff': 'staff.manage',
+  '/customers/card': 'customers.use',
+  '/prepaid': 'prepaid.view',
   '/settings': 'support.use',
 };
 

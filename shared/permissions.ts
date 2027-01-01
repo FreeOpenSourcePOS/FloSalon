@@ -41,6 +41,19 @@ export const PERMISSIONS = {
   'audit.view': OWNER,
   'customers.use': SALON,
   'customers.delete': OWNER_MANAGER,
+  /** Allergies, health notes and patch tests. Stylists and assistants only for their own clients. */
+  'health.view': SALON,
+  'health.edit': SERVICE,
+  /** Starting a service after a reaction to its patch test. */
+  'health.override': OWNER_MANAGER,
+  'clients.merge': OWNER_MANAGER,
+  /** Packages, memberships and vouchers, and their entries. */
+  'prepaid.view': [...COUNTER, 'accountant'],
+  'prepaid.use': COUNTER,
+  'prepaid.adjust': OWNER_MANAGER,
+  'prepaid.cancel': OWNER,
+  /** Tax timing, commission on covered work, voucher terms and renewal reminders. */
+  'prepaid.settings': OWNER,
   /** Every ticket, bill and customer. Without it, only those one works on or created. */
   'records.view-all': COUNTER,
   'catalog.manage': OWNER_MANAGER,

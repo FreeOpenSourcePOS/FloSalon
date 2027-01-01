@@ -1,4 +1,5 @@
-// The table of docs/design/money.md 8, and that the new roles get from every route what it says.
+// The tables of docs/design/money.md 8 and repeat-visits.md 10, and that the new roles get from every route what
+// they say.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
@@ -17,6 +18,9 @@ const TABLE = {
   'staff.privileged.manage': 'Y-----', 'settings.manage': 'YY----', 'tax.manage': 'YY----', 'printers.manage': 'YY----',
   'printers.print': 'YYYYYY', 'cloud.manage': 'Y-----', 'mobile-access.manage': 'YY----', 'support.use': 'YYYYYY',
   'database.manage': 'Y-----', 'network.manage': 'Y-----',
+  'health.view': 'YYYYY-', 'health.edit': 'YYYY--', 'health.override': 'YY----', 'clients.merge': 'YY----',
+  'prepaid.view': 'YYY--Y', 'prepaid.use': 'YYY---', 'prepaid.adjust': 'YY----', 'prepaid.cancel': 'Y-----',
+  'prepaid.settings': 'Y-----',
 };
 
 // Every route of the API under the permission that decides it. 'signed-in' is open to every role, 'owner' is
@@ -39,10 +43,28 @@ const ROUTES = {
     POST /products | PUT /products/:id | DELETE /products/:id | POST /products/:id/stock
     POST /addon-groups | PUT /addon-groups/:id | DELETE /addon-groups/:id | POST /addon-groups/:groupId/addons
     PUT /addon-groups/:groupId/addons/:addonId | DELETE /addon-groups/:groupId/addons/:addonId
+    POST /prepaid/plans | PUT /prepaid/plans/:id
   `,
   'orders.use': `
     GET /orders | GET /orders/:id | POST /orders | POST /orders/:id/items | PATCH /orders/:id/status | PATCH /order-items/:id/status
+    GET /prepaid/plans
   `,
+  'health.view': 'GET /clients/:id/alerts',
+  'health.edit': `
+    PUT /clients/:id/health | POST /clients/:id/health/withdraw | POST /clients/:id/patch-tests | PUT /clients/patch-tests/:id
+  `,
+  'clients.merge': 'POST /clients/merge',
+  'prepaid.view': 'GET /prepaid | GET /prepaid/:id | GET /prepaid/renewals | GET /prepaid/settings',
+  'prepaid.use': `
+    POST /prepaid/lookup | POST /prepaid/:id/people | POST /prepaid/:id/print | GET /prepaid/:id/share
+    PUT /orders/:id/items/:itemId/prepaid | DELETE /orders/:id/items/:itemId/prepaid
+  `,
+  'prepaid.adjust': `
+    POST /prepaid/:id/extend | POST /prepaid/:id/reissue | POST /prepaid/:id/adjust | POST /prepaid/:id/give-back
+    POST /prepaid/:id/check | POST /prepaid/:id/refund
+  `,
+  'prepaid.cancel': 'POST /prepaid/:id/cancel',
+  'prepaid.settings': 'PUT /prepaid/settings',
   'orders.item.cancel': `
     PATCH /orders/:orderId/items/:itemId/cancel | PATCH /orders/:orderId/items/:itemId/restore
     PATCH /order-items/:orderId/items/:itemId/cancel | PATCH /order-items/:orderId/items/:itemId/restore
@@ -55,6 +77,7 @@ const ROUTES = {
   'appointments.use': `
     GET /appointments | PATCH /appointments/:id/status | GET /schedule
     POST /appointments/:id/lines/:lineId/start | POST /appointments/:id/lines/:lineId/done
+    GET /clients/:id/formulas | POST /clients/:id/formulas | PUT /clients/formulas/:id
   `,
   'appointments.manage': `
     POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check
@@ -66,7 +89,7 @@ const ROUTES = {
     POST /schedule/blocks | PUT /schedule/blocks/:id | DELETE /schedule/blocks/:id
     POST /schedule/resources | PUT /schedule/resources/:id | DELETE /schedule/resources/:id
   `,
-  'customers.use': 'POST /customers | GET /crm/lookup',
+  'customers.use': 'POST /customers | GET /crm/lookup | GET /clients/:id/card | GET /clients/:id/visits',
   'records.view-all': `
     GET /customers | GET /customers/search | GET /customers/:id/wallet | PUT /customers/:id | GET /customers-search
   `,
@@ -86,7 +109,7 @@ const ROUTES = {
   'audit.view': 'GET /audit | GET /audit/export',
   'reports.view': `
     GET /reports/daily-stats | GET /reports/summary | GET /reports/sales | GET /reports/staff-performance
-    GET /reports/top-services | GET /reports/register
+    GET /reports/top-services | GET /reports/register | GET /reports/prepaid
   `,
   'staff.manage': ['/staff', '/users'].map((base) => `
     GET ${base}/:id | POST ${base} | PUT ${base}/:id | DELETE ${base}/:id | PUT ${base}/:id/signin | DELETE ${base}/:id/signin
@@ -172,7 +195,8 @@ test('an assistant and an accountant get from every route what the table says', 
       const route = path.replace(':date', '2027-01-01').replace(':key', 'theme_mode').replace(/:\w+/g, '1');
       const res = await app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
       const told = `${role} ${method} ${route}: ${res.status} ${JSON.stringify(res.body)}`;
-      if (allowed) assert.ok(![401, 403].includes(res.status) && res.status < 500, told);
+      // 501 is a route that is not built yet.
+      if (allowed) assert.ok(![401, 403].includes(res.status) && (res.status < 500 || res.status === 501), told);
       else assert.equal(res.status, 403, told);
     }
   }
@@ -212,5 +236,58 @@ test('each new route admits who may use it', async () => {
       const res = await app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
       assert.equal(res.status, roles(TABLE[permission]).includes(role) ? admitted : 403, `${role} ${method} ${route}`);
     }
+  }
+});
+
+test('the routes for repeat visits check the permission, and who the client is, before they are built', async () => {
+  const ok = (res) => { assert.ok(res.status < 300, JSON.stringify(res.body)); return res.body; };
+  const sql = app.db.getDatabase();
+  const idOf = (role) => sql.prepare('SELECT id FROM users WHERE role = ?').get(role).id;
+  const client = async (name) => ok(await app.call('POST', '/customers', { name })).customer.id;
+  const theirs = await client('Theirs');
+  const other = await client('Other');
+  // A ticket with the stylist on its line and the assistant as its stylist: both may see the client.
+  const { order } = ok(await app.call('POST', '/orders', {
+    customer_id: theirs, stylist_id: idOf('assistant'), items: [{ product_id: 'prod-1', performed_by_user_id: idOf('stylist') }],
+  }));
+  const at = '2027-01-01T00:00:00.000Z';
+  const category = sql.prepare('SELECT id FROM categories LIMIT 1').get().id;
+  for (const [id, customer] of [['mine', theirs], ['not-mine', other]]) {
+    sql.prepare('INSERT INTO patch_tests (id, customer_id, category_id, tested_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
+      .run(id, customer, category, at, at, at);
+    sql.prepare(`INSERT INTO colour_formulas (id, customer_id, service_name, formula, business_date, created_at, updated_at)
+      VALUES (?, ?, 'Colour', '6.3', '2027-01-01', ?, ?)`).run(id, customer, at, at);
+  }
+
+  const clientRoutes = (customer, record) => [
+    ['GET', `/clients/${customer}/card`, 'customers.use'], ['GET', `/clients/${customer}/visits`, 'customers.use'],
+    ['GET', `/clients/${customer}/alerts`, 'health.view'], ['PUT', `/clients/${customer}/health`, 'health.edit'],
+    ['POST', `/clients/${customer}/health/withdraw`, 'health.edit'], ['POST', `/clients/${customer}/patch-tests`, 'health.edit'],
+    ['PUT', `/clients/patch-tests/${record}`, 'health.edit'], ['GET', `/clients/${customer}/formulas`, 'appointments.use'],
+    ['POST', `/clients/${customer}/formulas`, 'appointments.use'], ['PUT', `/clients/formulas/${record}`, 'appointments.use'],
+  ];
+  const line = `/orders/${order.id}/items/1/prepaid`;
+  const routes = [
+    ...clientRoutes(theirs, 'mine'), ['POST', '/clients/merge', 'clients.merge'],
+    ...listed.filter(([, , path]) => /^\/(prepaid|reports\/prepaid)/.test(path))
+      .map(([permission, method, path]) => [method, path.replace(':id', 'x'), permission]),
+    ['PUT', line, 'prepaid.use'], ['DELETE', line, 'prepaid.use'],
+  ];
+  const call = (method, route, role) => app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
+  for (const [index, role] of ROLE_KEYS.entries()) {
+    for (const [method, route, permission] of routes) {
+      assert.equal((await call(method, route, role)).status, TABLE[permission][index] === 'Y' ? 501 : 403, `${role} ${method} ${route}`);
+    }
+  }
+  for (const role of ['stylist', 'assistant']) {
+    for (const [method, route, permission] of clientRoutes(other, 'not-mine')) {
+      assert.equal((await call(method, route, role)).status, roleHasPermission(role, permission) ? 404 : 403, `${role} ${method} ${route}`);
+    }
+  }
+});
+
+test('prepaid settings are not written through the general settings', async () => {
+  for (const key of ['tax_when_voucher', 'commission_prepaid', 'renewal_reminder_days']) {
+    assert.equal((await app.call('PUT', `/settings/${key}`, { value: 'use' }, tokens.manager)).status, 400, key);
   }
 });

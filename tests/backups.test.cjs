@@ -5,6 +5,7 @@ const path = require('node:path');
 const electron = require('electron');
 const Database = require('better-sqlite3');
 const { startApp } = require('./helpers/app.cjs');
+const { toV9, seedV10, rowsOfV10 } = require('./helpers/v9.cjs');
 
 // The menu and the Settings card reach the main process through these; the dialogs answer as `pick` says.
 const handlers = new Map();
@@ -127,6 +128,28 @@ test('a backup restores what was saved, keeps a copy of what was there and signs
   assert.equal(again.status, 200);
   await ipc('backup:status', again.body.access_token);
   assert.equal(await ipc('backup:restore-notice'), null);
+});
+
+test('a new backup restores the v10 rows, and one from schema 9 is taken forward', async (t) => {
+  const { app, file } = await boot(t);
+  const older = file('v9.db');
+  await backups.saveBackup(older);
+  const copy = new Database(older);
+  toV9(copy);
+  copy.exec("UPDATE _flo_meta SET value = '9' WHERE key = 'schema_version'");
+  copy.close();
+
+  seedV10(app.db.getDatabase());
+  const rows = rowsOfV10(app.db.getDatabase());
+  const newer = file('v10.db');
+  await backups.saveBackup(newer);
+  app.db.getDatabase().exec('DELETE FROM prepaid_entries');
+  assert.equal((await backups.restoreFrom(newer)).error, undefined);
+  assert.deepEqual(rowsOfV10(app.db.getDatabase()), rows);
+
+  assert.equal((await backups.restoreFrom(older)).error, undefined);
+  assert.equal(app.db.getSettingValue('schema_version'), String(app.db.SCHEMA_VERSION));
+  assert.ok(rowsOfV10(app.db.getDatabase()).every((table) => table.length === 0));
 });
 
 test('nothing is restored when the current data cannot be copied', async (t) => {

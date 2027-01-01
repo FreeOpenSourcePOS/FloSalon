@@ -1,6 +1,7 @@
 import Decimal from 'decimal.js';
 import { app } from 'electron';
 import { createHash, verify, type KeyLike } from 'crypto';
+import { PREPAID_KINDS, TAX_TIMINGS } from '../../shared/prepaid-types';
 import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { getCountryByCode, getCurrencyFractionDigits, resolveTenantCurrency } from '../countries';
 import { BUNDLED_COUNTRY_PACKS } from '../tax-packs/bundled';
@@ -246,6 +247,9 @@ export function validatePack(pack: CountryPack, country: string): { valid: boole
       (key === 'businessTypes' && Array.isArray(value) && value.every((entry) => typeof entry === 'string' && entry)) ||
       (key === 'customerStateRelation' && ['interstate', 'intra_or_unspecified'].includes(value as string)) ||
       (key === 'customerExempt' && typeof value === 'boolean'))));
+  add('prepaid', 'Prepaid tax timing is recognised', () =>
+    Object.entries(pack.prepaidTax ?? {}).every(([kind, timing]) =>
+      (PREPAID_KINDS as readonly string[]).includes(kind) && (TAX_TIMINGS as readonly string[]).includes(timing)));
   add('rounding', 'Rounding policies are complete', () =>
     ['unit', 'line', 'document'].includes(pack.taxRounding.scope) &&
     ROUNDING_METHODS.includes(pack.taxRounding.method) &&

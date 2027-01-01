@@ -1,4 +1,6 @@
 // Turns the current database back into the shape of schema 8, keeping its data, so that migrating can be tested.
+const { toV9 } = require('./v9.cjs');
+
 const NEW_TABLES = [
   'payments', 'cash_days', 'cash_day_reports', 'cash_movements', 'expense_categories', 'refunds', 'refund_lines',
   'order_item_staff', 'commission_rules', 'commission_entries', 'tip_entries', 'payouts', 'audit_log',
@@ -10,6 +12,7 @@ const NEW_COLUMNS = {
 };
 
 function toV8(live) {
+  toV9(live);
   live.pragma('foreign_keys = OFF');
   for (const table of NEW_TABLES) live.exec(`DROP TABLE ${table}`);
   for (const [table, columns] of Object.entries(NEW_COLUMNS)) {

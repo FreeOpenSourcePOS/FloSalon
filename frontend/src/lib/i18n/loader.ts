@@ -1,14 +1,30 @@
 import en from './messages/en.json';
+import enClients from './messages/clients/en.json';
+import enPrepaid from './messages/prepaid/en.json';
+import enSell from './messages/sell/en.json';
 import { LANGUAGES, type Language } from './languages';
 
-export type Messages = Record<string, unknown>;
+/** The main file, and one file per area under the area's name. */
+export type Messages = typeof en & { clients: typeof enClients; sell: typeof enSell; prepaid: typeof enPrepaid };
 
 /** Shared locale message loader and cache with bundled English cold-boot
  * fallback and deduplicated in-flight dynamic chunk fetches. */
 const messageCache = new Map<Language, Messages>();
 const inFlightPromises = new Map<Language, Promise<Messages>>();
 
-messageCache.set('en', en as Messages);
+messageCache.set('en', { ...en, clients: enClients, sell: enSell, prepaid: enPrepaid });
+
+/** All of a language's files, so that no screen shows keys while an area is on its way. */
+async function loadAll(lang: Language): Promise<Messages> {
+  const files = await Promise.all([
+    LANGUAGES[lang].load(),
+    import(`./messages/clients/${lang}.json`),
+    import(`./messages/sell/${lang}.json`),
+    import(`./messages/prepaid/${lang}.json`),
+  ]);
+  const [main, clients, sell, prepaid] = files.map((file) => file.default ?? file);
+  return { ...main, clients, sell, prepaid } as Messages;
+}
 
 /** Synchronously cached messages for a language (undefined until loaded). */
 export function getCachedMessages(lang: Language): Messages | undefined {
@@ -29,9 +45,7 @@ export function loadLocaleMessages(lang: Language): Promise<Messages> {
   const inFlight = inFlightPromises.get(lang);
   if (inFlight) return inFlight;
 
-  const config = LANGUAGES[lang] ?? LANGUAGES.en;
-  const promise = (config.load ? config.load() : Promise.resolve({ default: en })).then((mod) => {
-    const messages = (mod.default ?? mod) as Messages;
+  const promise = loadAll(lang in LANGUAGES ? lang : 'en').then((messages) => {
     messageCache.set(lang, messages);
     inFlightPromises.delete(lang);
     return messages;

@@ -64,7 +64,7 @@ test('a failed migration leaves the version 8 file as it was', () => {
 
 test('nothing that was there changes value', () => {
   app.db.initDatabase();
-  assert.equal(app.db.getSettingValue('schema_version'), '9');
+  assert.equal(app.db.getSettingValue('schema_version'), String(app.db.SCHEMA_VERSION));
   const now = dump(sql());
   for (const table of TABLES) {
     for (const [index, old] of snapshot[table].entries()) {
