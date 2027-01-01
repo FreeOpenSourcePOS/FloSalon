@@ -28,6 +28,8 @@ import { History } from './History';
 import { LineRow } from './LineRow';
 import type { Choices, Schedule } from './model';
 import { ReasonDialog, type Answer, type Asking } from './ReasonDialog';
+import { RepeatDialog } from './repeat/RepeatDialog';
+import { SeriesTag } from './repeat/SeriesTag';
 import { stageKey, STATUS_ICONS, STATUS_TONES } from './status';
 import { useAct } from './useAct';
 
@@ -50,15 +52,17 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   const tb = useTranslations('bill');
   const tp = useTranslations('pos');
   const tcl = useTranslations('clients');
+  const tr = useTranslations('repeat');
   const hasCard = useCan('customers.use') && !!visit.customer_id;
   const router = useRouter();
-  const { fullDate, time, money, roundMoney } = useFormat();
+  const { fullDate, time, number, money, roundMoney } = useFormat();
   const tenant = useAuthStore((state) => state.tenant);
   const user = useAuthStore((state) => state.user);
   const canManage = useCan('appointments.manage');
   const canCancelItem = useCan('orders.item.cancel');
   const act = useAct(reload);
   const [asking, setAsking] = useState<Asking | null>(null);
+  const [repeating, setRepeating] = useState(false);
 
   const status = visit.visit_status;
   const gone = status === 'cancelled' || status === 'no_show';
@@ -83,7 +87,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   }), () => toast.success(tc('saved')));
 
   const action = (to: VisitStatus) => {
-    if (to === 'cancelled') setAsking({ kind: 'cancel' });
+    if (to === 'cancelled') setAsking({ kind: 'cancel', later: visit.series?.later });
     else if (to === 'no_show') setAsking({ kind: 'no_show' });
     else void setStatus(to);
   };
@@ -91,6 +95,12 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   function answered(answer: Answer) {
     const asked = asking!;
     setAsking(null);
+    if (answer.later) {
+      return void act.run(
+        () => api.post(`${path}/series/cancel`, { version: visit.version, reason: answer.reason, note: answer.note }),
+        ({ data }) => toast.success(tr('cancelled', { count: number(data.series.changed + 1) })),
+      );
+    }
     if (asked.kind !== 'remove') return void setStatus(asked.kind === 'cancel' ? 'cancelled' : 'no_show', answer);
     void act.run(() => api.delete(`${path}/lines/${asked.lineId}`, { data: { version: visit.version, reason: answer.note } }));
   }
@@ -130,6 +140,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{fullDate(visit.business_date)}</p>
           <p className="text-muted-foreground"><bdi>{time(visit.starts_at)} – {time(visit.ends_at)}</bdi>{visit.token !== null && ` · #${visit.token}`}</p>
+          <SeriesTag series={visit.series} className="text-muted-foreground" />
         </div>
         <Badge tone={STATUS_TONES[status]}><StatusIcon aria-hidden="true" className="size-3" /> {t(stageKey(status, visit.stage))}</Badge>
       </div>
@@ -211,6 +222,9 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         {canManage && status === 'done' && <Button variant="outline" size="sm" onClick={onBookAgain}>{t('action.again')}</Button>}
         {canManage && !gone && visit.stage !== 'paid' && <Button variant="outline" size="sm" onClick={onEdit}>{tc('edit')}</Button>}
         {canManage && !gone && <Button variant="outline" size="sm" onClick={onAddPerson}>{t('addPerson')}</Button>}
+        {canManage && !gone && !visit.group_id && (
+          <Button variant="outline" size="sm" onClick={() => setRepeating(true)}>{tr(visit.series ? 'addMore' : 'title')}</Button>
+        )}
         {canManage && phone && (status === 'booked' || status === 'confirmed') && (
           <Button variant="outline" size="sm" onClick={() => void whatsapp([
             t('reminderText', { date: fullDate(visit.business_date), time: time(visit.starts_at) }),
@@ -223,6 +237,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
 
       {canManage && <History visitId={visit.id} version={visit.version} />}
       <ReasonDialog asking={asking} onAnswer={answered} onClose={() => setAsking(null)} />
+      <RepeatDialog open={repeating} visit={visit} schedule={schedule} reload={reload} onClose={() => setRepeating(false)} />
       {act.dialog}
     </div>
   );

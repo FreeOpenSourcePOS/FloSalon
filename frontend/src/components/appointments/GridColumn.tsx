@@ -11,6 +11,7 @@ import type { Span } from '@shared/calendar';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import type { Column, Item, Shade } from './model';
+import { SeriesTag, useSeriesWords } from './repeat/SeriesTag';
 import { STATUS_ICONS, stageKey, useWallTime } from './status';
 
 /** Height of one minute. */
@@ -28,6 +29,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
   const time = useWallTime();
   const { visit, line, colour } = item;
   const tcl = useTranslations('clients');
+  const seriesWords = useSeriesWords();
   const Icon = STATUS_ICONS[visit.visit_status];
   const status = t(stageKey(visit.visit_status, visit.stage));
   const scale = (min: number) => min * PX;
@@ -37,6 +39,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
     from, visit.customer_name, line.name, person, status,
     line.requested ? t('requested') : '', visit.needs_attention ? t('needsAttention') : '',
     visit.client_alert ? tcl('hasAlert') : '',
+    visit.series ? seriesWords(visit.series).label : '',
   ].filter(Boolean).join(', ');
 
   return (
@@ -83,6 +86,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
             {visit.client_alert && <TriangleAlert aria-hidden="true" className="size-3 shrink-0 text-amber-700 dark:text-amber-300" />}
             <span className="truncate font-semibold">{visit.customer_name}</span>
             {line.requested && <span aria-hidden="true" className="shrink-0 font-bold">R</span>}
+            <SeriesTag series={visit.series} compact={item.lanes > 1} className="ms-auto" />
           </span>
           {visit.needs_attention && <span className="w-full truncate font-semibold text-destructive">{t('needsAttention')}</span>}
           <span className="w-full truncate"><bdi>{from}</bdi> · {line.name}</span>

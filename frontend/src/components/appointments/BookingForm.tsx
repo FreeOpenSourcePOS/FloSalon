@@ -4,7 +4,7 @@
  * Books a visit or changes one, beside the calendar. The check runs while typing and shows clashes at the
  * line they concern. Mount it anew for each booking.
  */
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { dayOfLocal, instantOf, localOf, localOnDay } from '@shared/calendar';
@@ -23,6 +23,9 @@ import { BookOver, ClashList } from './clash';
 import { ClientFields } from './ClientFields';
 import { emptyState, isReady, keepMine, newLine, requestOf, stateOf, type FormLine, type FormState } from './formState';
 import type { Choices, Schedule } from './model';
+import { LaterPart, RepeatPart } from './repeat/BookingParts';
+import { useBookingRepeat } from './repeat/useBookingRepeat';
+import { useSavedToast } from './repeat/useSavedToast';
 import { ServiceLine } from './ServiceLine';
 import { StaleNotice } from './StaleNotice';
 import { useWallTime } from './status';
@@ -71,6 +74,9 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
   const [refused, setRefused] = useState<{ key: string; clashes: PlacedClash[] } | null>(null);
   const [theirs, setTheirs] = useState<Visit | null>(null);
   const [saving, setSaving] = useState(false);
+  /** Set from the first click until the answer: a series sent twice would book twice. */
+  const sending = useRef(false);
+  const savedToast = useSavedToast();
 
   useEffect(() => {
     if (slot.at === seen) return;
@@ -94,9 +100,12 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
     ...(base ? { id: base.id } : {}),
   } : null;
   // Only what the check reads, so that typing a name or a note does not ask again.
-  const checkBody = body && {
+  const read = body && {
     id: body.id, customer_id: body.customer_id, starts_at: body.starts_at, lines: body.lines,
   };
+  const repeat = useBookingRepeat({ schedule, state, saved: base, fresh: !request.editing && !grouped, read });
+  // Later visits that move along are not in the way.
+  const checkBody = read && repeat.following ? { ...read, following: {} } : read;
   const key = JSON.stringify(checkBody);
   const check = useCheck(checkBody, timezone);
   const clashes = refused?.key === key ? refused.clashes : check.result?.clashes ?? [];
@@ -116,25 +125,29 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
   };
 
   async function save(accept: Accept, addPerson = false, from = state, version = base?.version) {
+    if (sending.current || repeat.unsettled) return;
     if (!from.lines.length) return void toast.error(t('serviceMissing'));
+    sending.current = true;
     setSaving(true);
     const sent = {
       ...requestOf(from, dayStart, timezone),
       ...accept,
+      ...repeat.request,
       ...(request.groupWith && !base ? { group_with: request.groupWith.id, ...(ticketMade ? {} : { one_ticket: oneTicket }) } : {}),
     };
     try {
       const { data } = base
         ? await api.put(`/appointments/${base.id}`, { ...sent, version })
         : await api.post('/appointments', sent);
-      toast.success(tc('saved'));
+      savedToast(repeat, data.series);
       await reload();
       onSaved(data.appointment, addPerson);
     } catch (err) {
       const problem = problemOf(err);
       if (problem?.code === 'clash') setRefused({ key, clashes: problem.clashes });
       else if (problem?.code === 'stale') setTheirs(problem.current);
-      else toast.error(failure(err));
+      else if (!repeat.series.refuse(err)) toast.error(failure(err));
+      sending.current = false;
       setSaving(false);
     }
   }
@@ -144,7 +157,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
     const button = (event.nativeEvent as SubmitEvent).submitter;
     void save({}, button?.getAttribute('value') === 'person');
   };
-  const blocked = saving || nobody || !!theirs;
+  const blocked = saving || nobody || !!theirs || repeat.unsettled;
 
   return (
     <form onSubmit={submit} className="space-y-4">
@@ -187,6 +200,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
         </Field>
       </div>
       {check.result?.in_past && <p role="status" className="text-xs text-muted-foreground">{t('inPast')}</p>}
+      {!request.editing && !grouped && <RepeatPart repeat={repeat} />}
 
       <div className="space-y-2">
         <h3 className="text-sm font-medium">{tn('services')}</h3>
@@ -233,8 +247,10 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
         </div>
       )}
 
+      <LaterPart repeat={repeat} />
+
       {clashes.length > 0 && !theirs ? (
-        <BookOver clashes={clashes} busy={saving} onAccept={(accept) => void save(accept)} />
+        <BookOver clashes={clashes} busy={saving || repeat.unsettled} onAccept={(accept) => void save(accept)} />
       ) : (
         <div className="flex flex-wrap gap-2">
           <Button type="submit" size="lg" className="flex-1" disabled={blocked || (ready && check.waiting)}>

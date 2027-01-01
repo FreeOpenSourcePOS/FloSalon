@@ -11,6 +11,7 @@ import { Select } from '@/components/ui/select';
 import { useFormat } from '@/hooks/useFormat';
 import type { Visit } from '@/lib/types';
 import type { Schedule } from './model';
+import { SeriesTag } from './repeat/SeriesTag';
 import { stageKey, STATUS_TONES } from './status';
 
 export interface Filters {
@@ -79,6 +80,7 @@ export function ListView({ visits, schedule, filters, from, to, loading, selecte
             </td>
             <td>
               <button type="button" className="rounded text-start font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">{visit.customer_name}</button>
+              <SeriesTag series={visit.series} className="ms-1.5 align-middle text-xs text-muted-foreground" />
               {visit.client_alert && (
                 <span className="ms-1.5 inline-flex align-middle text-amber-700 dark:text-amber-300" title={tcl('hasAlert')}>
                   <TriangleAlert aria-hidden="true" className="size-4" /><span className="sr-only">{tcl('hasAlert')}</span>
