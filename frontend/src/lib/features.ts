@@ -3,7 +3,7 @@
  * switches it on here.
  */
 export const SHOWN: Record<'cash' | 'pay' | 'audit' | 'discounts' | 'commission' | 'newRoles', boolean> = {
-  cash: false, // day close
+  cash: true, // day close
   pay: false, // commission and tips
   audit: false, // activity log
   discounts: false, // settings tab

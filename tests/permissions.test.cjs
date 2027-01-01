@@ -104,9 +104,9 @@ test('each new route admits who may use it', async () => {
   const routes = [
     ['GET', '/refunds', 'refunds.view'], ['GET', '/refunds/refundable/1', 'refunds.view'], ['GET', '/refunds/1', 'refunds.view'],
     ['POST', '/refunds/1/print', 'refunds.view'], ['POST', '/refunds', 'bills.manage'],
-    ['GET', '/cash/current', 'cash.day'], ['POST', '/cash/open', 'cash.day'], ['GET', '/cash/categories', 'cash.day'],
-    ['GET', '/cash/days', 'cash.view'], ['GET', '/cash/days/1', 'cash.view'], ['POST', '/cash/days/1/print', 'cash.view'],
-    ['POST', '/cash/1/reopen', 'cash.reopen'],
+    ['GET', '/cash/current', 'cash.day', 200], ['POST', '/cash/open', 'cash.day', 400], ['GET', '/cash/categories', 'cash.day', 200],
+    ['GET', '/cash/days', 'cash.view', 200], ['GET', '/cash/days/1', 'cash.view', 404], ['POST', '/cash/days/1/print', 'cash.view', 404],
+    ['POST', '/cash/1/reopen', 'cash.reopen', 400],
     ['GET', '/pay', 'pay.view-all'], ['GET', '/pay/x', 'pay.view-all'], ['GET', '/pay/mine', 'pay.own'], ['GET', '/pay/rules', 'pay.manage'],
     ['POST', '/pay/payouts', 'tips.payout'], ['PUT', '/discounts/limits', 'settings.manage'],
     ['GET', '/audit', 'audit.view'], ['GET', '/audit/export', 'audit.view'], ['GET', '/reports/register', 'reports.view'],
