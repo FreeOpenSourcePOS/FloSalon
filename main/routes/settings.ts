@@ -221,6 +221,7 @@ router.put('/:key', (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Use the business or offline mode settings for this value' });
     }
     if (req.params.key === 'discount_limits') return res.status(400).json({ error: 'Use the discount settings for this value' });
+    if (req.params.key === 'commission_base') return res.status(400).json({ error: 'Use the commission settings for this value' });
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });

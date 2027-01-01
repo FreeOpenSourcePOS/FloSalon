@@ -222,7 +222,7 @@ export function voidMovement(id: unknown, userId: string, body: any): { movement
     if (!row) throw new OrderInputError('Entry not found', 404);
     if (row.voided_at) return { movement: row };
     // A payout is cancelled where it was made, or its records would no longer match.
-    if (row.kind === 'payout') throw new OrderInputError('Cancel this payout under Pay', 409);
+    if (row.kind === 'payout' || row.payout_id) throw new OrderInputError('Cancel this payout under Pay', 409);
     if (row.cash_day_id !== openDayRow()?.id) throw new OrderInputError('The day of this entry is closed', 409);
     db.prepare('UPDATE cash_movements SET voided_at = ?, voided_by = ?, void_reason = ? WHERE id = ?').run(now(), userId, reason, row.id);
     audit({ userId, action: 'cash.voided', entity: 'cash_movement', entityId: row.id, amount: row.amount, reason });

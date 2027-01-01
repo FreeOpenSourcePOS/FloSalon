@@ -13,6 +13,9 @@ import type { Order } from '@/lib/types';
 import { cn, requestId } from '@/lib/utils';
 import { useCan } from '@/store/auth';
 import { usePointsPayment } from '@/components/loyalty/usePointsPayment';
+import { ItemStaff, useTicketStaff } from '@/components/pay/ItemStaff';
+import { TipActions } from '@/components/pay/TipActions';
+import { TipField } from '@/components/pay/TipField';
 import { BillRefunds } from '@/components/refunds/BillRefunds';
 import { BillActions } from '@/components/tickets/BillActions';
 import { BillPayments } from '@/components/tickets/BillPayments';
@@ -50,12 +53,14 @@ function Orders() {
   const [selectedId, setSelectedId] = useState<number | null>(linkedId);
   const [method, setMethod] = useState('cash');
   const [cash, setCash] = useState('');
+  const [tip, setTip] = useState('');
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   // Sent again when a payment is tried again, so it is not taken twice.
   const paymentRequest = useRef('');
   const selected = orders?.find((order) => order.id === selectedId) ?? null;
+  const ticketStaff = useTicketStaff(canBill ? selected?.id : undefined, selected);
 
   const load = useCallback(async (quiet = false) => {
     try {
@@ -84,6 +89,7 @@ function Orders() {
     setReason('');
     setMethod('cash');
     setCash('');
+    setTip('');
     paymentRequest.current = '';
   }
 
@@ -119,16 +125,21 @@ function Orders() {
     paymentRequest.current ||= requestId();
     const { data: paidRes } = await api.post(`/bills/${data.bill.id}/payment`, {
       method, client_request_id: paymentRequest.current,
-      amount: method === 'cash' && cash !== '' ? Number(cash) : method === 'wallet' ? Math.min(data.bill.balance, points.amount) : data.bill.balance,
+      amount: method === 'wallet' ? Math.min(data.bill.balance, points.amount)
+        : method !== 'cash' ? data.bill.balance : cash !== '' ? Number(cash) : data.bill.balance + tipped,
+      ...(tipped > 0 ? { tip: tipped } : {}),
     });
     paymentRequest.current = '';
+    setTip('');
     if (paidRes.points_earned > 0) toast(tl('earned', { points: number(paidRes.points_earned) }));
     if (paidRes.change > 0) toast(tp('change', { amount: money(paidRes.change) }), { duration: 15_000 });
   }, t('paymentRecorded'));
 
   const isOpen = selected ? ['pending', 'in-service'].includes(selected.status) : false;
   const due = selected ? selected.bill?.balance ?? selected.total : 0;
-  const cashShort = method === 'cash' && cash !== '' && Number(cash) < due;
+  // Points pay the bill only, never a tip.
+  const tipped = method === 'wallet' ? 0 : Number(tip) || 0;
+  const cashShort = method === 'cash' && cash !== '' && Number(cash) < due + tipped;
   const paid = selected?.bill?.payment_status === 'paid';
   const hasPayments = paid || (selected?.bill?.paid_amount ?? 0) > 0;
   const points = usePointsPayment(method === 'wallet' && canBill && isOpen && !paid ? selected?.customer?.id : undefined, due);
@@ -173,11 +184,16 @@ function Orders() {
             </div>
             <div className="rounded-xl border border-border text-sm">
               <ul className="space-y-2 p-4">
-                {/* Who did each line goes in its row here, while unpaid. */}
                 {selected.items?.map((item) => (
-                  <li key={item.id} className={cn('flex justify-between gap-3', item.status === 'cancelled' && 'text-muted-foreground line-through')}>
-                    <span>{item.product_name} <span className="text-muted-foreground">× {number(item.quantity)}</span></span>
-                    <span className="tabular-nums">{money(item.total)}</span>
+                  <li key={item.id}>
+                    <div className={cn('flex justify-between gap-3', item.status === 'cancelled' && 'text-muted-foreground line-through')}>
+                      <span>{item.product_name} <span className="text-muted-foreground">× {number(item.quantity)}</span></span>
+                      <span className="tabular-nums">{money(item.total)}</span>
+                    </div>
+                    {ticketStaff.staff && item.status !== 'cancelled' && (
+                      <ItemStaff key={item.id} itemId={item.id!} itemName={item.product_name} staff={ticketStaff.staff} editable={isOpen && !paid}
+                        onSaved={() => load(true)} />
+                    )}
                   </li>
                 ))}
                 {selected.discount_amount > 0 && (
@@ -206,14 +222,16 @@ function Orders() {
                 <Field label={tp('method')}>
                   <PaymentMethodSelect value={method} onChange={setMethod} allowWallet={!!selected.customer} />
                 </Field>
-                {method === 'cash' && <CashFields id="order_cash" due={due} value={cash} onChange={setCash} />}
+                {method !== 'wallet' && <TipField id="order_tip" value={tip} onChange={setTip} />}
+                {method === 'cash' && <CashFields id="order_cash" due={due + tipped} value={cash} onChange={setCash} />}
                 {points.note}
-                <Button size="xl" className="w-full" onClick={() => takePayment(selected)} disabled={busy || cashShort || (method === 'wallet' && points.amount <= 0)}>{t('takePayment')}</Button>
+                <Button size="xl" className="w-full" onClick={() => takePayment(selected)}
+                  disabled={busy || cashShort || tipped < 0 || (method === 'wallet' && points.amount <= 0)}>{t('takePayment')}</Button>
               </div>
             )}
 
             {selected.bill && <BillActions key={`actions_${selected.id}`} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
-            {/* On a paid ticket, "Add tip" and the refund button go here. */}
+            {paid && selected.bill && <TipActions key={`tip_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
             {paid && selected.bill && <BillRefunds key={`refunds_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
 
             {isOpen && !paid && !cancelling && (

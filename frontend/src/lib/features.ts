@@ -4,9 +4,9 @@
  */
 export const SHOWN: Record<'cash' | 'pay' | 'audit' | 'discounts' | 'commission' | 'newRoles', boolean> = {
   cash: true, // day close
-  pay: false, // commission and tips
+  pay: true, // commission and tips
   audit: false, // activity log
   discounts: true, // settings tab
-  commission: false, // settings tab
+  commission: true, // settings tab
   newRoles: false, // Assistant and Accountant in the sign-in form
 };

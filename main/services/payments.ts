@@ -5,6 +5,7 @@
 import type { Payment, PaymentKind } from '../../shared/money-types';
 import { getDatabase, now, withTxn } from '../db';
 import { audit } from './audit';
+import { writeTips } from './commission';
 import { earningBase, pointsEarned, redeemPoints, reearnPoints, undoRedeem } from './loyalty';
 import { completeOrder, fromMinorUnits, OrderInputError, toMinorUnits } from './order-totals';
 import { storeContext } from './store-context';
@@ -15,6 +16,8 @@ export interface NewPayment {
   method: string;
   amount: number;
   tip?: number;
+  /** Who the tip is for, as sent; else it is split by line value. */
+  tipShares?: unknown;
   userId: string;
   transactionId?: unknown;
   note?: unknown;
@@ -31,12 +34,16 @@ export function addPayment(row: NewPayment): void {
     business_date: storeContext().today,
     cash_day_id: (db.prepare("SELECT id FROM cash_days WHERE drawer_id = 'main' AND status = 'open'").get() as { id: number } | undefined)?.id ?? null,
   };
-  db.prepare(`INSERT INTO payments
+  const { lastInsertRowid } = db.prepare(`INSERT INTO payments
       (bill_id, refund_id, kind, method, amount, tip, at, business_date, user_id, cash_day_id, transaction_id, note, client_request_id)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
     row.billId, row.refundId ?? null, row.kind, row.method, row.amount, row.tip ?? 0, now(), day.business_date, row.userId, day.cash_day_id,
     row.transactionId ? String(row.transactionId) : null, row.note ? String(row.note) : null, row.clientRequestId ?? null,
   );
+  writeTips({
+    paymentId: Number(lastInsertRowid), billId: row.billId, method: row.method, tip: row.tip ?? 0, businessDate: day.business_date,
+    requestId: row.clientRequestId ?? null, shares: row.tipShares,
+  });
 }
 
 function billOf(billId: unknown): any {
@@ -115,7 +122,7 @@ export function payBill(billId: unknown, userId: string, body: any): { bill: any
       .run(fromMinorUnits(toMinorUnits(bill.paid_amount || 0) + applied), fromMinorUnits(outstanding - applied), status,
         JSON.stringify(details), status, at, at, bill.id);
     addPayment({
-      billId: bill.id, kind: 'payment', method, amount: paid, tip: fromMinorUnits(tipped), userId,
+      billId: bill.id, kind: 'payment', method, amount: paid, tip: fromMinorUnits(tipped), tipShares: body.tip_shares, userId,
       transactionId: transaction_id, note: notes, clientRequestId: request.id,
     });
     // After the row, so that what follows from a paid bill can read every payment.
@@ -142,7 +149,7 @@ export function addTip(billId: unknown, userId: string, body: any): { bill: any 
     if (!(tip > 0)) throw new OrderInputError('Tip must be more than zero');
     if (bill.payment_status !== 'paid') throw new OrderInputError('A tip can be added once the bill is paid', 409);
     const amount = fromMinorUnits(tip);
-    addPayment({ billId: bill.id, kind: 'tip', method, amount: 0, tip: amount, userId, clientRequestId: request.id });
+    addPayment({ billId: bill.id, kind: 'tip', method, amount: 0, tip: amount, tipShares: body.tip_shares, userId, clientRequestId: request.id });
     audit({ userId, action: 'tip.added', entity: 'bill', entityId: bill.id, amount, after: { method } });
     return { bill };
   });

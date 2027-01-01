@@ -1,7 +1,7 @@
 'use client';
 
 import type { CurrentDay, DayEntry } from '@shared/cash-day';
-import { LockKeyhole, Minus, Plus, Receipt, Tags } from 'lucide-react';
+import { HandCoins, LockKeyhole, Minus, Plus, Receipt, Tags } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
@@ -10,6 +10,7 @@ import { parseTimestamp, useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import { useCan } from '@/store/auth';
+import { PayTips } from '@/components/pay/PayTips';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
@@ -21,7 +22,7 @@ import { CloseDay } from './CloseDay';
 import { Categories, EntryForm, type EntryKind } from './EntryForm';
 import { Entries, Summary, useMethodName } from './Report';
 
-type Dialog = EntryKind | 'close' | 'categories';
+type Dialog = EntryKind | 'close' | 'categories' | 'tips';
 
 export function Today() {
   const t = useTranslations('cash');
@@ -30,6 +31,8 @@ export function Today() {
   const tp = useTranslations('payments');
   const { money, dateTime } = useFormat();
   const canSetUp = useCan('settings.manage');
+  const canPayTips = useCan('tips.payout');
+  const tpay = useTranslations('pay');
   const [data, setData] = useState<(CurrentDay & { long: boolean }) | null>(null);
   const [failed, setFailed] = useState(false);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -63,7 +66,7 @@ export function Today() {
   if (!data.day) return <OpenDay suggested={data.suggested_float} onOpened={load} />;
 
   const { report } = data.day;
-  const titles = { in: tr('dayIn'), out: tr('dayOut'), expense: tr('dayExpense'), close: t('closeDay'), categories: t('categories') };
+  const titles = { in: tr('dayIn'), out: tr('dayOut'), expense: tr('dayExpense'), close: t('closeDay'), categories: t('categories'), tips: tpay('payTips') };
 
   return (
     <div className="space-y-4">
@@ -75,6 +78,7 @@ export function Today() {
         <Button variant="outline" onClick={() => setDialog('in')}><Plus className="size-4" /> {tr('dayIn')}</Button>
         <Button variant="outline" onClick={() => setDialog('out')}><Minus className="size-4" /> {tr('dayOut')}</Button>
         <Button variant="outline" onClick={() => setDialog('expense')}><Receipt className="size-4" /> {tr('dayExpense')}</Button>
+        {canPayTips && <Button variant="outline" onClick={() => setDialog('tips')}><HandCoins className="size-4" /> {tpay('payTips')}</Button>}
         {canSetUp && <Button variant="ghost" onClick={() => setDialog('categories')}><Tags className="size-4" /> {t('categories')}</Button>}
         <Button onClick={() => setDialog('close')}><LockKeyhole className="size-4" /> {t('closeDay')}</Button>
       </div>
@@ -112,6 +116,7 @@ export function Today() {
       <Modal open={!!dialog} onClose={close} title={dialog ? titles[dialog] : ''}>
         {(dialog === 'in' || dialog === 'out' || dialog === 'expense') && <EntryForm key={dialog} kind={dialog} onSaved={saved} />}
         {dialog === 'categories' && <Categories />}
+        {dialog === 'tips' && <PayTips onPaid={() => void load()} />}
         {dialog === 'close' && <CloseDay day={data.day} onDone={saved} onChanged={load} />}
       </Modal>
       <Modal open={!!voiding} onClose={() => setVoiding(null)} title={t('void')}>

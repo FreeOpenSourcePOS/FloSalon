@@ -7,6 +7,7 @@ import Decimal from 'decimal.js';
 import { businessDateForInstant, dayBoundsInTimezone } from '../../shared/business-date';
 import type { Payment } from '../../shared/money-types';
 import { getDatabase, parseDbTimestamp } from '../db';
+import { itemStaff, split } from './commission';
 import { lineMoney } from './line-money';
 
 export type SalesWindowContext = {
@@ -226,23 +227,8 @@ export function staffWork(from: string, to: string, ctx: SalesWindowContext) {
   const { units, money } = minorUnits(ctx);
   const line = db.prepare(`SELECT i.id, i.quantity, i.performed_by_user_id, o.stylist_id
     FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = ?`);
-  const shared = db.prepare('SELECT staff_id, share FROM order_item_staff WHERE order_item_id = ? ORDER BY share DESC, staff_id');
-  const people = (item: any): { staff_id: string; share: number }[] => {
-    const rows = shared.all(item.id) as { staff_id: string; share: number }[];
-    // The main person is one of those who share, so rows without them are out of date.
-    if (rows.length && (!item.performed_by_user_id || rows.some((row) => row.staff_id === item.performed_by_user_id))) return rows;
-    const one = item.performed_by_user_id || item.stylist_id;
-    return one ? [{ staff_id: one, share: 100 }] : [];
-  };
-  /** The last person takes what is left. */
-  const split = (amount: number, rows: { share: number }[]) => {
-    let left = amount;
-    return rows.map((row, index) => {
-      const part = index === rows.length - 1 ? left : Math.round((amount * row.share) / 100);
-      left -= part;
-      return part;
-    });
-  };
+  const people = (item: any) => itemStaff(item.id, item.performed_by_user_id || item.stylist_id);
+  const weights = (rows: { share: number }[]) => rows.map((row) => row.share);
 
   const work = new Map<string, { quantity: number; amount: number }>();
   const add = (staffId: string, quantity: number, amount: number) => {
@@ -255,14 +241,14 @@ export function staffWork(from: string, to: string, ctx: SalesWindowContext) {
   for (const { order_id, id } of sold) {
     const item = line.get(id) as any;
     const rows = people(item);
-    split(netOf(order_id, id), rows).forEach((part, index) => add(rows[index].staff_id, item.quantity, part));
+    split(netOf(order_id, id), weights(rows)).forEach((part, index) => add(rows[index].staff_id, item.quantity, part));
   }
   for (const back of refundedLines(from, to, ctx)) {
     const item = line.get(back.order_item_id) as any;
     if (!item) continue;
     const rows = people(item);
-    const earlier = split(units(back.earlier), rows);
-    split(units(back.earlier) + units(back.amount), rows)
+    const earlier = split(units(back.earlier), weights(rows));
+    split(units(back.earlier) + units(back.amount), weights(rows))
       .forEach((part, index) => add(rows[index].staff_id, -back.quantity, earlier[index] - part));
   }
   return new Map([...work].map(([id, { quantity, amount }]) => [id, { quantity, sales: money(amount) }]));
