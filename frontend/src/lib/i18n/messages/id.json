@@ -289,7 +289,18 @@
         "created": "Mengembalikan dana tagihan"
       },
       "tip": {
-        "added": "Menambah tip"
+        "added": "Menambah tip",
+        "split": "Pembagian tip diubah"
+      },
+      "commission": {
+        "base": "Dasar perhitungan komisi diubah",
+        "rule": "Aturan komisi ditetapkan",
+        "rule_removed": "Aturan komisi dihapus"
+      },
+      "pay": {
+        "adjusted": "Penyesuaian bayaran ditambahkan",
+        "payout": "Bayaran ditandai sudah dibayar",
+        "payout_cancelled": "Pembayaran dibatalkan"
       },
       "points": {
         "adjusted": "Mengubah poin secara manual",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Poin per 1 yang dibelanjakan",
       "loyalty_redeem_value": "Nilai satu poin",
       "enabled": "Diizinkan",
-      "all": "Semua ponsel"
+      "all": "Semua ponsel",
+      "shares": "Pembagian tip",
+      "base": "Hitung persen dari",
+      "staff": "Siapa",
+      "target": "Apa",
+      "item": "Nama",
+      "commission": "Komisi"
     },
     "value": {
       "yes": "Ya",
@@ -406,7 +423,15 @@
       "percentage": "Persen",
       "fixed": "Jumlah tetap",
       "regular": "Reguler",
-      "composition": "Komposisi"
+      "composition": "Komposisi",
+      "everyone": "Semua orang",
+      "item": "Satu layanan atau produk",
+      "category": "Satu kategori",
+      "services": "Semua layanan",
+      "products": "Semua produk",
+      "after_discount": "Harga setelah diskon",
+      "before_discount": "Harga sebelum diskon",
+      "each": "{amount} per item"
     }
   },
   "region": {

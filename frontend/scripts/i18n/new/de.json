@@ -836,5 +836,13 @@
   "pay.targetCategory": "Eine Kategorie",
   "pay.targetServices": "Alle Leistungen",
   "pay.targetProducts": "Alle Produkte",
-  "pay.fixedAmount": "Fester Betrag"
+  "pay.fixedAmount": "Fester Betrag",
+  "audit.did.tip.split": "Trinkgeldaufteilung geändert",
+  "audit.did.commission.base": "Berechnungsgrundlage der Provision geändert",
+  "audit.did.commission.rule": "Provisionsregel festgelegt",
+  "audit.did.commission.rule_removed": "Provisionsregel entfernt",
+  "audit.did.pay.adjusted": "Vergütungskorrektur hinzugefügt",
+  "audit.did.pay.payout": "Vergütung als bezahlt markiert",
+  "audit.did.pay.payout_cancelled": "Auszahlung storniert",
+  "audit.field.shares": "Trinkgeldaufteilung"
 }

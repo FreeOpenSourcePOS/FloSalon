@@ -836,5 +836,13 @@
   "pay.targetCategory": "Een categorie",
   "pay.targetServices": "Alle diensten",
   "pay.targetProducts": "Alle producten",
-  "pay.fixedAmount": "Vast bedrag"
+  "pay.fixedAmount": "Vast bedrag",
+  "audit.did.tip.split": "Fooiverdeling gewijzigd",
+  "audit.did.commission.base": "Grondslag van de commissie gewijzigd",
+  "audit.did.commission.rule": "Commissieregel ingesteld",
+  "audit.did.commission.rule_removed": "Commissieregel verwijderd",
+  "audit.did.pay.adjusted": "Correctie op uitbetaling toegevoegd",
+  "audit.did.pay.payout": "Vergoeding als betaald gemarkeerd",
+  "audit.did.pay.payout_cancelled": "Uitbetaling geannuleerd",
+  "audit.field.shares": "Fooiverdeling"
 }

@@ -836,5 +836,13 @@
   "pay.targetCategory": "某個類別",
   "pay.targetServices": "全部服務",
   "pay.targetProducts": "全部商品",
-  "pay.fixedAmount": "固定金額"
+  "pay.fixedAmount": "固定金額",
+  "audit.did.tip.split": "變更了小費分配",
+  "audit.did.commission.base": "變更了抽成計算基準",
+  "audit.did.commission.rule": "設定了抽成規則",
+  "audit.did.commission.rule_removed": "移除了抽成規則",
+  "audit.did.pay.adjusted": "新增了薪資調整",
+  "audit.did.pay.payout": "將薪資標記為已支付",
+  "audit.did.pay.payout_cancelled": "取消了付款",
+  "audit.field.shares": "小費分配"
 }

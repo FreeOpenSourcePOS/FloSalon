@@ -20,7 +20,7 @@ import { Notice } from '@/components/ui/notice';
 import { Select } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const REASON_KEYS = {
+export const REASON_KEYS = {
   not_satisfied: 'reasonNotSatisfied', wrong_entry: 'reasonWrongEntry',
   product_returned: 'reasonProductReturned', double_charge: 'reasonDoubleCharge',
 } as const;

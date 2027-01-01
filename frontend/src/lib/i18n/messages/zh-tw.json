@@ -289,7 +289,18 @@
         "created": "帳單退款"
       },
       "tip": {
-        "added": "新增了小費"
+        "added": "新增了小費",
+        "split": "變更了小費分配"
+      },
+      "commission": {
+        "base": "變更了抽成計算基準",
+        "rule": "設定了抽成規則",
+        "rule_removed": "移除了抽成規則"
+      },
+      "pay": {
+        "adjusted": "新增了薪資調整",
+        "payout": "將薪資標記為已支付",
+        "payout_cancelled": "取消了付款"
       },
       "points": {
         "adjusted": "手動修改點數",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "每消費 1 可得點數",
       "loyalty_redeem_value": "每個積分的價值",
       "enabled": "允許",
-      "all": "所有手機"
+      "all": "所有手機",
+      "shares": "小費分配",
+      "base": "按什麼計算百分比",
+      "staff": "對象",
+      "target": "類型",
+      "item": "姓名",
+      "commission": "抽成"
     },
     "value": {
       "yes": "是",
@@ -406,7 +423,15 @@
       "percentage": "百分比",
       "fixed": "固定金額",
       "regular": "一般",
-      "composition": "綜合（Composition）"
+      "composition": "綜合（Composition）",
+      "everyone": "所有人",
+      "item": "單一服務或商品",
+      "category": "某個類別",
+      "services": "全部服務",
+      "products": "全部商品",
+      "after_discount": "折後價",
+      "before_discount": "折前價",
+      "each": "每件 {amount}"
     }
   },
   "region": {

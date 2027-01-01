@@ -302,6 +302,11 @@ export function billTips(billId: unknown): BillTips {
   };
 }
 
+/** A split as the activity log keeps it: with names, not ids. */
+const loggedSplit = ({ shares, people: known }: BillTips) => ({
+  shares: shares.map(({ staff_id, amount }) => ({ name: known.find((person) => person.id === staff_id)?.name ?? '—', amount })),
+});
+
 /** Splits every tip of a bill anew, until any of it is paid out. */
 export function splitTips(billId: unknown, userId: string, body: any): BillTips {
   return withTxn(() => {
@@ -320,7 +325,7 @@ export function splitTips(billId: unknown, userId: string, body: any): BillTips 
     const after = billTips(billId);
     audit({
       userId, action: 'tip.split', entity: 'bill', entityId: String(billId), amount: current.total,
-      before: current.shares, after: after.shares,
+      before: loggedSplit(current), after: loggedSplit(after),
     });
     return after;
   });

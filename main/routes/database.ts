@@ -4,6 +4,7 @@ import {
   addMissingStaff, createBackup, getDatabase, getSettingValue, isInternalSettingKey, removeDemoSignIns, SCHEMA_VERSION,
   tenantBusinessDayStartTime,
 } from '../db';
+import type { AuditAction } from '../../shared/money-types';
 import { insertOldAppointments } from '../services/appointment-lines';
 import { audit, auditRow, insertAuditRows } from '../services/audit';
 import type { AuthedRequest } from '../services/authorization';
@@ -15,7 +16,7 @@ import * as path from 'path';
 const router = Router();
 
 const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
-const logData = (req: Request, action: string) => audit({ userId: userOf(req), action, entity: 'database' });
+const logData = (req: Request, action: AuditAction) => audit({ userId: userOf(req), action, entity: 'database' });
 
 /** Neither sessions that were ended nor screen pairings travel in a file. */
 const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];

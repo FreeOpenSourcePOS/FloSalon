@@ -289,7 +289,18 @@
         "created": "Rimborsato un conto"
       },
       "tip": {
-        "added": "Aggiunta una mancia"
+        "added": "Aggiunta una mancia",
+        "split": "Ripartizione della mancia modificata"
+      },
+      "commission": {
+        "base": "Base di calcolo della provvigione modificata",
+        "rule": "Regola di provvigione impostata",
+        "rule_removed": "Regola di provvigione rimossa"
+      },
+      "pay": {
+        "adjusted": "Rettifica del compenso aggiunta",
+        "payout": "Compenso segnato come pagato",
+        "payout_cancelled": "Pagamento annullato"
       },
       "points": {
         "adjusted": "Punti modificati a mano",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Punti per 1 speso",
       "loyalty_redeem_value": "Valore di un punto",
       "enabled": "Consentito",
-      "all": "Tutti i telefoni"
+      "all": "Tutti i telefoni",
+      "shares": "Ripartizione della mancia",
+      "base": "Calcola la percentuale su",
+      "staff": "Chi",
+      "target": "Cosa",
+      "item": "Nome",
+      "commission": "Provvigioni"
     },
     "value": {
       "yes": "Sì",
@@ -406,7 +423,15 @@
       "percentage": "Percentuale",
       "fixed": "Importo fisso",
       "regular": "Ordinario",
-      "composition": "Forfettario (Composition)"
+      "composition": "Forfettario (Composition)",
+      "everyone": "Tutti",
+      "item": "Un servizio o prodotto",
+      "category": "Una categoria",
+      "services": "Tutti i servizi",
+      "products": "Tutti i prodotti",
+      "after_discount": "Prezzo dopo lo sconto",
+      "before_discount": "Prezzo prima dello sconto",
+      "each": "{amount} ciascuno"
     }
   },
   "region": {

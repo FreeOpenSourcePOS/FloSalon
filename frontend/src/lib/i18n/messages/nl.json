@@ -289,7 +289,18 @@
         "created": "Rekening terugbetaald"
       },
       "tip": {
-        "added": "Fooi toegevoegd"
+        "added": "Fooi toegevoegd",
+        "split": "Fooiverdeling gewijzigd"
+      },
+      "commission": {
+        "base": "Grondslag van de commissie gewijzigd",
+        "rule": "Commissieregel ingesteld",
+        "rule_removed": "Commissieregel verwijderd"
+      },
+      "pay": {
+        "adjusted": "Correctie op uitbetaling toegevoegd",
+        "payout": "Vergoeding als betaald gemarkeerd",
+        "payout_cancelled": "Uitbetaling geannuleerd"
       },
       "points": {
         "adjusted": "Punten handmatig gewijzigd",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Punten per 1 besteed",
       "loyalty_redeem_value": "Waarde van één punt",
       "enabled": "Toegestaan",
-      "all": "Alle telefoons"
+      "all": "Alle telefoons",
+      "shares": "Fooiverdeling",
+      "base": "Percentage berekenen over",
+      "staff": "Wie",
+      "target": "Wat",
+      "item": "Naam",
+      "commission": "Commissie"
     },
     "value": {
       "yes": "Ja",
@@ -406,7 +423,15 @@
       "percentage": "Procent",
       "fixed": "Vast bedrag",
       "regular": "Normaal",
-      "composition": "Forfaitair (Composition)"
+      "composition": "Forfaitair (Composition)",
+      "everyone": "Iedereen",
+      "item": "Eén dienst of product",
+      "category": "Een categorie",
+      "services": "Alle diensten",
+      "products": "Alle producten",
+      "after_discount": "Prijs na korting",
+      "before_discount": "Prijs vóór korting",
+      "each": "{amount} per stuk"
     }
   },
   "region": {

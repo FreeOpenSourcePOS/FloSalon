@@ -836,5 +836,13 @@
   "pay.targetCategory": "Une catégorie",
   "pay.targetServices": "Tous les services",
   "pay.targetProducts": "Tous les produits",
-  "pay.fixedAmount": "Montant fixe"
+  "pay.fixedAmount": "Montant fixe",
+  "audit.did.tip.split": "Répartition du pourboire modifiée",
+  "audit.did.commission.base": "Base de calcul de la commission modifiée",
+  "audit.did.commission.rule": "Règle de commission définie",
+  "audit.did.commission.rule_removed": "Règle de commission supprimée",
+  "audit.did.pay.adjusted": "Ajustement de paie ajouté",
+  "audit.did.pay.payout": "Paie marquée comme versée",
+  "audit.did.pay.payout_cancelled": "Versement annulé",
+  "audit.field.shares": "Répartition du pourboire"
 }

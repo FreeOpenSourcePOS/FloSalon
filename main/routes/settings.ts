@@ -3,6 +3,7 @@ import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now,
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
 import { DEFAULT_PREPAID_SETTINGS } from '../../shared/prepaid-types';
+import type { AuditAction } from '../../shared/money-types';
 import { audit, auditChange } from '../services/audit';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { loyaltySettings } from '../services/loyalty';
@@ -29,7 +30,7 @@ const upsertSettings = (_db: unknown, entries: Record<string, any>) =>
 const LOGGED = {
   'settings.tax': ['tax_registered', 'tax_scheme', 'gstin', 'state_code', 'country'],
   'settings.loyalty': ['loyalty_enabled', 'loyalty_expiry_days', 'loyalty_points_per_rs', 'loyalty_redeem_value'],
-};
+} satisfies Partial<Record<AuditAction, string[]>>;
 const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
 
 /** Runs `write` and records what it changed of them. */
@@ -38,7 +39,7 @@ function logged(req: Request, write: () => unknown): void {
     const before = readSettings();
     write();
     const after = readSettings();
-    for (const [action, keys] of Object.entries(LOGGED)) {
+    for (const [action, keys] of Object.entries(LOGGED) as [keyof typeof LOGGED, string[]][]) {
       // The salon's own tax number is no secret, unlike a client's, so it goes under a name that is not hidden.
       const values = (s: Record<string, string>) => Object.fromEntries(keys.map((key) => [key === 'gstin' ? 'tax_number' : key, s[key] ?? '']));
       auditChange({ userId: userOf(req), action, entity: 'settings' }, values(before), values(after));

@@ -23,7 +23,6 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
-import { SHOWN } from '@/lib/features';
 import { canOpen, cleanPath } from '@/lib/navigation';
 import { getLanguageDirection } from '@/lib/i18n/languages';
 import { cn } from '@/lib/utils';
@@ -43,9 +42,9 @@ const NAV_ITEMS = [
   { href: '/products', label: 'services', icon: Package },
   { href: '/customers', label: 'customers', icon: Users },
   { href: '/staff', label: 'staff', icon: UserCog },
-  ...(SHOWN.cash ? [{ href: '/cash', label: 'cash', icon: Banknote }] as const : []),
-  ...(SHOWN.pay ? [{ href: '/pay', label: 'pay', icon: HandCoins }] as const : []),
-  ...(SHOWN.audit ? [{ href: '/audit', label: 'audit', icon: History }] as const : []),
+  { href: '/cash', label: 'cash', icon: Banknote },
+  { href: '/pay', label: 'pay', icon: HandCoins },
+  { href: '/audit', label: 'audit', icon: History },
   { href: '/settings', label: 'settings', icon: Settings },
 ] as const;
 

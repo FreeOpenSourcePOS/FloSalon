@@ -836,5 +836,13 @@
   "pay.targetCategory": "एक श्रेणी",
   "pay.targetServices": "सर्व सेवा",
   "pay.targetProducts": "सर्व उत्पादने",
-  "pay.fixedAmount": "ठरावीक रक्कम"
+  "pay.fixedAmount": "ठरावीक रक्कम",
+  "audit.did.tip.split": "टिपची वाटणी बदलली",
+  "audit.did.commission.base": "कमिशन कशावर मोजायचे ते बदलले",
+  "audit.did.commission.rule": "कमिशनचा नियम ठरवला",
+  "audit.did.commission.rule_removed": "कमिशनचा नियम काढला",
+  "audit.did.pay.adjusted": "वेतनात समायोजन जोडले",
+  "audit.did.pay.payout": "वेतन दिले म्हणून नोंदवले",
+  "audit.did.pay.payout_cancelled": "पेमेंट रद्द केले",
+  "audit.field.shares": "टिपची वाटणी"
 }

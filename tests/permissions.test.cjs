@@ -230,8 +230,7 @@ test('each new route admits who may use it', async () => {
     ['POST', '/bills/1/tip', 'bills.manage', 400], ['POST', '/bills/1/payments/1/correct', 'payments.correct', 400],
     ['POST', '/customers/x/points', 'payments.correct', 400],
   ];
-  // Stubs answer 501; a built route refuses the empty body.
-  for (const [method, route, permission, admitted = 501] of routes) {
+  for (const [method, route, permission, admitted] of routes) {
     for (const role of ROLE_KEYS) {
       const res = await app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
       assert.equal(res.status, roles(TABLE[permission]).includes(role) ? admitted : 403, `${role} ${method} ${route}`);

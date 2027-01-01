@@ -836,5 +836,13 @@
   "pay.targetCategory": "ਇੱਕ ਸ਼੍ਰੇਣੀ",
   "pay.targetServices": "ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ",
   "pay.targetProducts": "ਸਾਰੇ ਉਤਪਾਦ",
-  "pay.fixedAmount": "ਨਿਸ਼ਚਿਤ ਰਕਮ"
+  "pay.fixedAmount": "ਨਿਸ਼ਚਿਤ ਰਕਮ",
+  "audit.did.tip.split": "ਟਿੱਪ ਦੀ ਵੰਡ ਬਦਲੀ",
+  "audit.did.commission.base": "ਕਮਿਸ਼ਨ ਕਿਸ ਉੱਤੇ ਗਿਣਿਆ ਜਾਵੇ, ਇਹ ਬਦਲਿਆ",
+  "audit.did.commission.rule": "ਕਮਿਸ਼ਨ ਨਿਯਮ ਤੈਅ ਕੀਤਾ",
+  "audit.did.commission.rule_removed": "ਕਮਿਸ਼ਨ ਨਿਯਮ ਹਟਾਇਆ",
+  "audit.did.pay.adjusted": "ਤਨਖਾਹ ਵਿੱਚ ਸੋਧ ਜੋੜੀ",
+  "audit.did.pay.payout": "ਤਨਖਾਹ ਅਦਾ ਕੀਤੀ ਵਜੋਂ ਦਰਜ ਕੀਤੀ",
+  "audit.did.pay.payout_cancelled": "ਭੁਗਤਾਨ ਰੱਦ ਕੀਤਾ",
+  "audit.field.shares": "ਟਿੱਪ ਦੀ ਵੰਡ"
 }

@@ -836,5 +836,13 @@
   "pay.targetCategory": "Una categoria",
   "pay.targetServices": "Tutti i servizi",
   "pay.targetProducts": "Tutti i prodotti",
-  "pay.fixedAmount": "Importo fisso"
+  "pay.fixedAmount": "Importo fisso",
+  "audit.did.tip.split": "Ripartizione della mancia modificata",
+  "audit.did.commission.base": "Base di calcolo della provvigione modificata",
+  "audit.did.commission.rule": "Regola di provvigione impostata",
+  "audit.did.commission.rule_removed": "Regola di provvigione rimossa",
+  "audit.did.pay.adjusted": "Rettifica del compenso aggiunta",
+  "audit.did.pay.payout": "Compenso segnato come pagato",
+  "audit.did.pay.payout_cancelled": "Pagamento annullato",
+  "audit.field.shares": "Ripartizione della mancia"
 }

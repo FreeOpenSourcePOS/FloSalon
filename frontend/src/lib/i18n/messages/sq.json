@@ -289,7 +289,18 @@
         "created": "Rimbursoi një faturë"
       },
       "tip": {
-        "added": "Shtoi një bakshish"
+        "added": "Shtoi një bakshish",
+        "split": "U ndryshua ndarja e bakshishit"
+      },
+      "commission": {
+        "base": "U ndryshua baza e llogaritjes së komisionit",
+        "rule": "U vendos një rregull komisioni",
+        "rule_removed": "U hoq një rregull komisioni"
+      },
+      "pay": {
+        "adjusted": "U shtua një rregullim page",
+        "payout": "Paga u shënua si e paguar",
+        "payout_cancelled": "Pagesa u anulua"
       },
       "points": {
         "adjusted": "Ndryshoi pikët me dorë",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Pikë për çdo 1 të shpenzuar",
       "loyalty_redeem_value": "Vlera e një pike",
       "enabled": "E lejuar",
-      "all": "Të gjithë telefonat"
+      "all": "Të gjithë telefonat",
+      "shares": "Ndarja e bakshishit",
+      "base": "Llogarite përqindjen mbi",
+      "staff": "Kush",
+      "target": "Çfarë",
+      "item": "Emri",
+      "commission": "Komisioni"
     },
     "value": {
       "yes": "Po",
@@ -406,7 +423,15 @@
       "percentage": "Përqindje",
       "fixed": "Shumë fikse",
       "regular": "E rregullt",
-      "composition": "E thjeshtuar (Composition)"
+      "composition": "E thjeshtuar (Composition)",
+      "everyone": "Të gjithë",
+      "item": "Një shërbim ose produkt",
+      "category": "Një kategori",
+      "services": "Të gjitha shërbimet",
+      "products": "Të gjitha produktet",
+      "after_discount": "Çmimin pas zbritjes",
+      "before_discount": "Çmimin para zbritjes",
+      "each": "{amount} secili"
     }
   },
   "region": {

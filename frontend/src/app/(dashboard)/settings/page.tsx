@@ -12,7 +12,6 @@ import BackupTab from '@/components/settings/BackupTab';
 import BusinessTab from '@/components/settings/BusinessTab';
 import CommissionTab from '@/components/settings/CommissionTab';
 import DiscountsTab from '@/components/settings/DiscountsTab';
-import { SHOWN } from '@/lib/features';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
 import PrintersTab from '@/components/settings/PrintersTab';
@@ -42,8 +41,7 @@ export default function SettingsPage() {
 function Settings() {
   const t = useTranslations('settings');
   const permissions = useAuthStore((state) => state.user?.permissions) ?? [];
-  const tabs = TABS.filter((entry) => permissions.includes(entry.permission)
-    && (entry.key !== 'discounts' && entry.key !== 'commission' || SHOWN[entry.key]));
+  const tabs = TABS.filter((entry) => permissions.includes(entry.permission));
   // Other places open a tab with ?tab=<key>.
   const linked = useSearchParams().get('tab');
   const [selected, setSelected] = useState<string | null>(linked);

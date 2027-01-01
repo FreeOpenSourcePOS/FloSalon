@@ -277,3 +277,10 @@ test('no password, PIN, token, client phone or client note is anywhere in the lo
   for (const secret of ['owner-pass', '482915', '22223333', ...tokens]) assert.ok(!log.includes(secret), secret);
   assert.ok(!/\$2[aby]\$/.test(log), 'no hashes');
 });
+
+test('every action the server writes has words on the screen', () => {
+  // The type of `action` keeps this list complete: the build refuses an action that is not on it.
+  const { AUDIT_ACTIONS } = require('../dist/shared/money-types');
+  const { did } = require('../frontend/src/lib/i18n/messages/en.json').audit;
+  assert.deepEqual(AUDIT_ACTIONS.filter((action) => typeof action.split('.').reduce((at, part) => at?.[part], did) !== 'string'), []);
+});

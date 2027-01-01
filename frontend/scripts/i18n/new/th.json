@@ -836,5 +836,13 @@
   "pay.targetCategory": "หมวดหมู่หนึ่ง",
   "pay.targetServices": "บริการทั้งหมด",
   "pay.targetProducts": "สินค้าทั้งหมด",
-  "pay.fixedAmount": "จำนวนคงที่"
+  "pay.fixedAmount": "จำนวนคงที่",
+  "audit.did.tip.split": "เปลี่ยนการแบ่งทิป",
+  "audit.did.commission.base": "เปลี่ยนฐานการคิดค่าคอมมิชชัน",
+  "audit.did.commission.rule": "ตั้งกฎค่าคอมมิชชัน",
+  "audit.did.commission.rule_removed": "ลบกฎค่าคอมมิชชัน",
+  "audit.did.pay.adjusted": "เพิ่มรายการปรับค่าตอบแทน",
+  "audit.did.pay.payout": "ทำเครื่องหมายว่าจ่ายค่าตอบแทนแล้ว",
+  "audit.did.pay.payout_cancelled": "ยกเลิกการจ่ายเงิน",
+  "audit.field.shares": "การแบ่งทิป"
 }

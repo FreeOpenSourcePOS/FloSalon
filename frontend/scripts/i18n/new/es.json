@@ -836,5 +836,13 @@
   "pay.targetCategory": "Una categoría",
   "pay.targetServices": "Todos los servicios",
   "pay.targetProducts": "Todos los productos",
-  "pay.fixedAmount": "Importe fijo"
+  "pay.fixedAmount": "Importe fijo",
+  "audit.did.tip.split": "Reparto de propina cambiado",
+  "audit.did.commission.base": "Base de cálculo de la comisión cambiada",
+  "audit.did.commission.rule": "Regla de comisión definida",
+  "audit.did.commission.rule_removed": "Regla de comisión eliminada",
+  "audit.did.pay.adjusted": "Ajuste de pago añadido",
+  "audit.did.pay.payout": "Pago marcado como pagado",
+  "audit.did.pay.payout_cancelled": "Pago anulado",
+  "audit.field.shares": "Reparto de propina"
 }

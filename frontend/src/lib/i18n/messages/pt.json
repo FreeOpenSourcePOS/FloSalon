@@ -289,7 +289,18 @@
         "created": "Reembolsou uma conta"
       },
       "tip": {
-        "added": "Adicionou uma gorjeta"
+        "added": "Adicionou uma gorjeta",
+        "split": "Divisão da gorjeta alterada"
+      },
+      "commission": {
+        "base": "Base de cálculo da comissão alterada",
+        "rule": "Regra de comissão definida",
+        "rule_removed": "Regra de comissão removida"
+      },
+      "pay": {
+        "adjusted": "Ajuste de pagamento adicionado",
+        "payout": "Pagamento marcado como pago",
+        "payout_cancelled": "Pagamento cancelado"
       },
       "points": {
         "adjusted": "Alterou pontos manualmente",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Pontos ganhos a cada 1 gasto",
       "loyalty_redeem_value": "Valor de um ponto",
       "enabled": "Permitido",
-      "all": "Todos os telefones"
+      "all": "Todos os telefones",
+      "shares": "Divisão da gorjeta",
+      "base": "Calcular a percentagem sobre",
+      "staff": "Quem",
+      "target": "O quê",
+      "item": "Nome",
+      "commission": "Comissão"
     },
     "value": {
       "yes": "Sim",
@@ -406,7 +423,15 @@
       "percentage": "Percentagem",
       "fixed": "Valor fixo",
       "regular": "Regular",
-      "composition": "Simplificado (Composition)"
+      "composition": "Simplificado (Composition)",
+      "everyone": "Todos",
+      "item": "Um serviço ou produto",
+      "category": "Uma categoria",
+      "services": "Todos os serviços",
+      "products": "Todos os produtos",
+      "after_discount": "Preço depois do desconto",
+      "before_discount": "Preço antes do desconto",
+      "each": "{amount} cada"
     }
   },
   "region": {

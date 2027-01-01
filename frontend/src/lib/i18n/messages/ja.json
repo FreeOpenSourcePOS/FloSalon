@@ -289,7 +289,18 @@
         "created": "会計を返金"
       },
       "tip": {
-        "added": "チップを追加"
+        "added": "チップを追加",
+        "split": "チップの分配を変更"
+      },
+      "commission": {
+        "base": "歩合の計算基準を変更",
+        "rule": "歩合ルールを設定",
+        "rule_removed": "歩合ルールを削除"
+      },
+      "pay": {
+        "adjusted": "報酬の調整を追加",
+        "payout": "報酬を支払済みにした",
+        "payout_cancelled": "支払いを取り消し"
       },
       "points": {
         "adjusted": "ポイントを手動で変更",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "利用額1あたりのポイント",
       "loyalty_redeem_value": "1ポイントの価値",
       "enabled": "許可",
-      "all": "すべてのスマホ"
+      "all": "すべてのスマホ",
+      "shares": "チップの分配",
+      "base": "割合の計算対象",
+      "staff": "対象者",
+      "target": "内容",
+      "item": "名前",
+      "commission": "歩合"
     },
     "value": {
       "yes": "はい",
@@ -406,7 +423,15 @@
       "percentage": "割合",
       "fixed": "定額",
       "regular": "標準",
-      "composition": "簡易（Composition）"
+      "composition": "簡易（Composition）",
+      "everyone": "全員",
+      "item": "サービスか商品1つ",
+      "category": "カテゴリー",
+      "services": "すべてのサービス",
+      "products": "すべての商品",
+      "after_discount": "割引後の価格",
+      "before_discount": "割引前の価格",
+      "each": "1点につき{amount}"
     }
   },
   "region": {

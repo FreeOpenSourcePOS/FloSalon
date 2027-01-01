@@ -289,7 +289,18 @@
         "created": "ردّ مبلغ فاتورة"
       },
       "tip": {
-        "added": "أضاف إكرامية"
+        "added": "أضاف إكرامية",
+        "split": "تم تغيير تقسيم البقشيش"
+      },
+      "commission": {
+        "base": "تم تغيير ما تُحسب عليه العمولة",
+        "rule": "تم تعيين قاعدة عمولة",
+        "rule_removed": "تمت إزالة قاعدة عمولة"
+      },
+      "pay": {
+        "adjusted": "تمت إضافة تعديل على الأجر",
+        "payout": "تم تعليم الأجر كمدفوع",
+        "payout_cancelled": "تم إلغاء دفعة أجر"
       },
       "points": {
         "adjusted": "غيّر النقاط يدويًا",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "النقاط لكل 1 يُنفَق",
       "loyalty_redeem_value": "قيمة النقطة الواحدة",
       "enabled": "مسموح",
-      "all": "كل الهواتف"
+      "all": "كل الهواتف",
+      "shares": "تقسيم البقشيش",
+      "base": "حساب النسبة على",
+      "staff": "من",
+      "target": "ماذا",
+      "item": "الاسم",
+      "commission": "العمولة"
     },
     "value": {
       "yes": "نعم",
@@ -406,7 +423,15 @@
       "percentage": "نسبة مئوية",
       "fixed": "مبلغ ثابت",
       "regular": "عادي",
-      "composition": "مبسّط (Composition)"
+      "composition": "مبسّط (Composition)",
+      "everyone": "الجميع",
+      "item": "خدمة أو منتج واحد",
+      "category": "فئة",
+      "services": "كل الخدمات",
+      "products": "كل المنتجات",
+      "after_discount": "السعر بعد الخصم",
+      "before_discount": "السعر قبل الخصم",
+      "each": "{amount} لكل وحدة"
     }
   },
   "region": {

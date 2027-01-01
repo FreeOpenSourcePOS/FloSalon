@@ -836,5 +836,13 @@
   "pay.targetCategory": "Isang kategorya",
   "pay.targetServices": "Lahat ng serbisyo",
   "pay.targetProducts": "Lahat ng produkto",
-  "pay.fixedAmount": "Nakapirming halaga"
+  "pay.fixedAmount": "Nakapirming halaga",
+  "audit.did.tip.split": "Binago ang hati ng tip",
+  "audit.did.commission.base": "Binago ang pinagbabatayan ng komisyon",
+  "audit.did.commission.rule": "Nagtakda ng tuntunin sa komisyon",
+  "audit.did.commission.rule_removed": "Nag-alis ng tuntunin sa komisyon",
+  "audit.did.pay.adjusted": "Nagdagdag ng pagsasaayos sa bayad",
+  "audit.did.pay.payout": "Minarkahang bayad na ang sahod",
+  "audit.did.pay.payout_cancelled": "Kinansela ang payout",
+  "audit.field.shares": "Hati ng tip"
 }

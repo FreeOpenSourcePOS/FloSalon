@@ -836,5 +836,13 @@
   "pay.targetCategory": "ఒక వర్గం",
   "pay.targetServices": "అన్ని సేవలు",
   "pay.targetProducts": "అన్ని ఉత్పత్తులు",
-  "pay.fixedAmount": "స్థిర మొత్తం"
+  "pay.fixedAmount": "స్థిర మొత్తం",
+  "audit.did.tip.split": "టిప్ పంపకం మార్చారు",
+  "audit.did.commission.base": "కమీషన్ దేనిపై లెక్కించాలో మార్చారు",
+  "audit.did.commission.rule": "కమీషన్ నియమం పెట్టారు",
+  "audit.did.commission.rule_removed": "కమీషన్ నియమం తొలగించారు",
+  "audit.did.pay.adjusted": "చెల్లింపులో సర్దుబాటు చేర్చారు",
+  "audit.did.pay.payout": "వేతనం చెల్లించినట్లు గుర్తించారు",
+  "audit.did.pay.payout_cancelled": "చెల్లింపు రద్దు చేశారు",
+  "audit.field.shares": "టిప్ పంపకం"
 }

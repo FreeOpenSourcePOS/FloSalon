@@ -837,5 +837,13 @@
   "pay.targetCategory": "فئة",
   "pay.targetServices": "كل الخدمات",
   "pay.targetProducts": "كل المنتجات",
-  "pay.fixedAmount": "مبلغ ثابت"
+  "pay.fixedAmount": "مبلغ ثابت",
+  "audit.did.tip.split": "تم تغيير تقسيم البقشيش",
+  "audit.did.commission.base": "تم تغيير ما تُحسب عليه العمولة",
+  "audit.did.commission.rule": "تم تعيين قاعدة عمولة",
+  "audit.did.commission.rule_removed": "تمت إزالة قاعدة عمولة",
+  "audit.did.pay.adjusted": "تمت إضافة تعديل على الأجر",
+  "audit.did.pay.payout": "تم تعليم الأجر كمدفوع",
+  "audit.did.pay.payout_cancelled": "تم إلغاء دفعة أجر",
+  "audit.field.shares": "تقسيم البقشيش"
 }

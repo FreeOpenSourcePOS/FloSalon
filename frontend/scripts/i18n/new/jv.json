@@ -836,5 +836,13 @@
   "pay.targetCategory": "Siji kategori",
   "pay.targetServices": "Kabèh layanan",
   "pay.targetProducts": "Kabèh produk",
-  "pay.fixedAmount": "Jumlah tetep"
+  "pay.fixedAmount": "Jumlah tetep",
+  "audit.did.tip.split": "Ngganti pambagéan tip",
+  "audit.did.commission.base": "Ngganti dhasar étungan komisi",
+  "audit.did.commission.rule": "Nyetel aturan komisi",
+  "audit.did.commission.rule_removed": "Mbusak aturan komisi",
+  "audit.did.pay.adjusted": "Nambah panyesuaian bayaran",
+  "audit.did.pay.payout": "Nandhani bayaran wis dibayar",
+  "audit.did.pay.payout_cancelled": "Mbatalaké pambayaran",
+  "audit.field.shares": "Pambagéan tip"
 }

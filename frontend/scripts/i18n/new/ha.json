@@ -836,5 +836,13 @@
   "pay.targetCategory": "Rukuni ɗaya",
   "pay.targetServices": "Duk ayyuka",
   "pay.targetProducts": "Duk kayayyaki",
-  "pay.fixedAmount": "Kuɗi tsayayye"
+  "pay.fixedAmount": "Kuɗi tsayayye",
+  "audit.did.tip.split": "An canja rabon tip",
+  "audit.did.commission.base": "An canja abin da ake lissafa kwamisho a kai",
+  "audit.did.commission.rule": "An saita ƙa'idar kwamisho",
+  "audit.did.commission.rule_removed": "An cire ƙa'idar kwamisho",
+  "audit.did.pay.adjusted": "An ƙara gyaran albashi",
+  "audit.did.pay.payout": "An yi alamar cewa an biya albashi",
+  "audit.did.pay.payout_cancelled": "An soke biyan kuɗi",
+  "audit.field.shares": "Rabon tip"
 }
