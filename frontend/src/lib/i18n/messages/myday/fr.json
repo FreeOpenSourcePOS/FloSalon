@@ -1,0 +1,12 @@
+{
+  "title": "Ma journée",
+  "menu": "Menu",
+  "offline": "L'ordinateur du salon est injoignable. Voici la dernière liste.",
+  "empty": "Rien de réservé ce jour-là.",
+  "free": "Libre",
+  "askDesk": "Demandez à l'accueil de démarrer cette prestation.",
+  "now": "En cours",
+  "upNext": "Client suivant",
+  "qr": "Code QR de l'adresse pour les téléphones",
+  "guests": "Pour les téléphones sur le Wi-Fi du salon. La connexion n'est pas chiffrée : placez les invités sur un autre Wi-Fi."
+}

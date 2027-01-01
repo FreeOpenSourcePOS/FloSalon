@@ -1,0 +1,12 @@
+{
+  "title": "Mein Tag",
+  "menu": "Menü",
+  "offline": "Der Salon-Computer ist nicht erreichbar. Dies ist die letzte Liste.",
+  "empty": "Für diesen Tag ist nichts gebucht.",
+  "free": "Frei",
+  "askDesk": "Bitten Sie den Empfang, dies zu starten.",
+  "now": "Jetzt",
+  "upNext": "Nächster Kunde",
+  "qr": "QR-Code der Adresse für Telefone",
+  "guests": "Für Telefone im WLAN des Salons. Die Verbindung ist nicht verschlüsselt, daher sollten Gäste ein anderes WLAN nutzen."
+}

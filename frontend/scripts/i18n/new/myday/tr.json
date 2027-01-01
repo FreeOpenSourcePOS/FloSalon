@@ -1,0 +1,12 @@
+{
+  "title": "Günüm",
+  "menu": "Menü",
+  "offline": "Salon bilgisayarına ulaşılamıyor. Bu, son listedir.",
+  "empty": "Bu gün için randevu yok.",
+  "free": "Boş",
+  "askDesk": "Bunu başlatmasını resepsiyondan isteyin.",
+  "now": "Şimdi",
+  "upNext": "Sıradaki müşteri",
+  "qr": "Telefonlar için adresin QR kodu",
+  "guests": "Salonun Wi-Fi ağındaki telefonlar için. Bağlantı şifreli değildir, bu yüzden misafirleri başka bir Wi-Fi ağına alın."
+}

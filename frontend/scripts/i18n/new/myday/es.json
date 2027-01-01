@@ -1,0 +1,12 @@
+{
+  "title": "Mi día",
+  "menu": "Menú",
+  "offline": "No se puede conectar con el ordenador del salón. Esta es la última lista.",
+  "empty": "No hay nada reservado para este día.",
+  "free": "Libre",
+  "askDesk": "Pide en recepción que inicien este servicio.",
+  "now": "Ahora",
+  "upNext": "Próximo cliente",
+  "qr": "Código QR de la dirección para teléfonos",
+  "guests": "Para teléfonos en el Wi-Fi del salón. La conexión no está cifrada, así que deja a los invitados en otro Wi-Fi."
+}

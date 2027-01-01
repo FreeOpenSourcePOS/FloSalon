@@ -20,11 +20,12 @@ import { useCan } from '@/store/auth';
 /** From a calendar entry it may not say whose it is. */
 type Formula = NonNullable<VisitClientExtras['last_formula']>;
 
-export function FormulaItem({ formula, appointmentId, onChanged }: {
+export function FormulaItem({ formula, appointmentId, onChanged, readOnly }: {
   formula: Formula;
   /** The visit a copy is written for. */
   appointmentId?: string;
   onChanged: () => void;
+  readOnly?: boolean;
 }) {
   const t = useTranslations('clients');
   const tc = useTranslations('common');
@@ -57,7 +58,7 @@ export function FormulaItem({ formula, appointmentId, onChanged }: {
           {[formula.service_name, date(formula.business_date), formula.staff_name].filter(Boolean).join(' · ')}
         </p>
       </div>
-      {canWrite && (current ? (
+      {canWrite && !readOnly && (current ? (
         <Button type="button" size="sm" variant="outline" aria-label={`${tc('edit')}: ${formula.service_name}`} onClick={() => setEditing(formula)}>
           <Pencil aria-hidden="true" className="size-4" /> {tc('edit')}
         </Button>

@@ -52,6 +52,7 @@ test('live reports', async (t) => {
     report_contract_version: 1, basis: 'daily-sales-export', view: 'dashboard', currency: 'INR', currency_symbol: '₹',
     fraction_digits: 2, timezone: 'Asia/Kolkata', business_day_start: '05:00', current_business_date: '2026-12-10',
     current_business_day_ends_at: '2026-12-10T23:30:00.000Z', from: '2026-12-10', to: '2026-12-10', generated_at: NOW.toISOString(),
+    store_type: 'salon',
   });
   assert.deepEqual(strip(dashboard), {
     total_sales: 1400.3, bill_count: 3, avg_order_value: 466.77, total_tax: 180, total_discount: 70,

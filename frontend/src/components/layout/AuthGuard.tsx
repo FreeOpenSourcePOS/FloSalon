@@ -22,7 +22,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
   if (!loading) {
     if (needsSetup) redirect = pathname === '/setup' ? null : '/setup';
     else if (!user) redirect = pathname === '/auth/login' ? null : '/auth/login';
-    else if (pathname === '/' || PUBLIC_PATHS.includes(pathname) || !canOpen(pathname, user.permissions)) redirect = firstScreen(user.permissions);
+    else if (pathname === '/' || PUBLIC_PATHS.includes(pathname) || !canOpen(pathname, user.permissions)) redirect = firstScreen(user.permissions, window.matchMedia('(max-width: 767px)').matches);
   }
 
   useEffect(() => {

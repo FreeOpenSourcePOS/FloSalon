@@ -1,0 +1,12 @@
+{
+  "title": "My day",
+  "menu": "Menu",
+  "offline": "The salon computer cannot be reached. This is the last list.",
+  "empty": "Nothing booked for this day.",
+  "free": "Free",
+  "askDesk": "Ask the front desk to start this.",
+  "now": "Now",
+  "upNext": "Next client",
+  "qr": "QR code of the address for phones",
+  "guests": "For phones on the salon Wi-Fi. The connection is not encrypted, so put guests on another Wi-Fi."
+}

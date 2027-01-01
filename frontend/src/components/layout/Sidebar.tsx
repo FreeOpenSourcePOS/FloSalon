@@ -23,6 +23,7 @@ import {
   History,
   SquareKanban,
   Ticket,
+  Sun,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
@@ -38,6 +39,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 
 const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
+  { href: '/my-day', label: 'myDay', icon: Sun },
   { href: '/appointments', label: 'appointments', icon: CalendarDays },
   { href: '/board', label: 'board', icon: SquareKanban },
   { href: '/reminders', label: 'reminders', icon: BellRing },
@@ -58,6 +60,7 @@ export default function Sidebar() {
   const t = useTranslations('nav');
   const td = useTranslations('daily');
   const tr = useTranslations('reports');
+  const tm = useTranslations('myday');
   const pathname = cleanPath(usePathname());
   const { user, tenant, logout } = useAuthStore();
   const [collapsed, setCollapsed] = useState(false);
@@ -77,10 +80,10 @@ export default function Sidebar() {
 
   const can = (permission: PermissionId) => user?.permissions.includes(permission) ?? false;
   // Staff who cannot change settings only get the Support tab there, so the link says so.
-  const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? [])).map((item) =>
+  const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? []) && (item.href !== '/my-day' || user?.does_services)).map((item) =>
     item.href === '/settings' && !can('settings.manage')
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
-      : { ...item, label: item.label === 'reminders' ? td('title') : item.label === 'reports' ? tr('title') : t(item.label) });
+      : { ...item, label: item.label === 'reminders' ? td('title') : item.label === 'reports' ? tr('title') : item.label === 'myDay' ? tm('title') : t(item.label) });
 
   const rtl = getLanguageDirection(usePrefsStore((state) => state.language)) === 'rtl';
   const beside = rtl ? 'left' : 'right';
