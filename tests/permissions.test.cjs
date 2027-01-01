@@ -227,6 +227,7 @@ test('each new route admits who may use it', async () => {
     ['GET', '/pay/rules', 'pay.manage', 200], ['GET', '/pay/tips', 'tips.payout', 200], ['GET', '/pay/orders/1/staff', 'bills.manage', 200],
     ['GET', '/pay/bills/999/tips', 'bills.manage', 404], ['POST', '/pay/payouts', 'tips.payout', 400], ['PUT', '/discounts/limits', 'settings.manage', 400],
     ['GET', '/audit', 'audit.view', 200], ['GET', '/audit/export', 'audit.view', 200], ['GET', '/reports/register', 'reports.view', 200],
+    ['GET', '/reports/prepaid', 'reports.view', 200],
     ['POST', '/bills/1/tip', 'bills.manage', 400], ['POST', '/bills/1/payments/1/correct', 'payments.correct', 400],
     ['POST', '/customers/x/points', 'payments.correct', 400],
   ];
@@ -268,7 +269,7 @@ test('the routes for repeat visits check the permission, and who the client is, 
   const line = `/orders/${order.id}/items/1/prepaid`;
   const routes = [
     ...clientRoutes(theirs, 'mine'), ['POST', '/clients/merge', 'clients.merge'],
-    ...listed.filter(([, , path]) => /^\/(prepaid|reports\/prepaid)/.test(path))
+    ...listed.filter(([, , path]) => path.startsWith('/prepaid'))
       .map(([permission, method, path]) => [method, path.replace(':id', 'x'), permission]),
     ['PUT', line, 'prepaid.use'], ['DELETE', line, 'prepaid.use'],
   ];
