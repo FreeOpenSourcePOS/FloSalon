@@ -1,6 +1,7 @@
 // The service board and the service slip: docs/design/scheduler.md 5.1, 5.3 and 6.2.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+require('./helpers/midday.cjs');
 const { startApp } = require('./helpers/app.cjs');
 
 let app, asCashier, asMina, mina, ravi, printer;

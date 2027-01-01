@@ -58,6 +58,9 @@ export interface Clash {
   with: string | null;
 }
 
+/** As the API answers it, with the place its line has in the request. */
+export type PlacedClashView = Clash & { index: number };
+
 export interface VisitLine {
   id: string;
   service_id: string;
