@@ -236,10 +236,14 @@ test('staff without manage read only their own lines, and no money', async () =>
   assert.deepEqual([own.customer_name, own.customer_phone, own.customer_notes, own.notes], ['Pia', '+919876544444', 'Allergic to PPD', 'Short']);
   assert.deepEqual([own.lines.length, own.lines[0].staff_id, own.duration_minutes], [1, anu, 45]);
   const json = JSON.stringify(seen);
-  for (const secret of [bela, 'bela', 'Basic Facial', 'prod-7', 'Room', 'price', '600', '400', 'order', 'stage', 'client_record',
+  for (const secret of [bela, 'bela', 'Basic Facial', 'prod-7', 'Room', 'price', 'order', 'stage', 'client_record',
     'customer_id', customer.id, theirs.id, 'Hidden']) {
     assert.ok(!json.includes(`${secret}`), `${secret} is visible`);
   }
+  // As whole values: a random id may contain the same digits.
+  const values = [];
+  JSON.stringify(seen, (_key, value) => { values.push(value); return value; });
+  for (const price of [600, 400]) assert.ok(!values.some((value) => typeof value !== 'object' && Number(value) === price), `${price} is visible`);
   assert.deepEqual(await list('q=Hidden', asAnu), []);
   assert.deepEqual(await list(`q=Hidden&staff_id=${anu}`, asAnu), []);
   const arrived = ok(await status(visit, 'arrived', {}, asAnu)).appointment;

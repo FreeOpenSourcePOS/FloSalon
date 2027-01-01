@@ -12,6 +12,10 @@ app.whenReady().then(async () => {
   const { drawLines } = require('../../dist/main/printers/raster-renderer');
   const { encodeRaster } = require('../../dist/main/printers/raster');
   const { buildEscPos } = require('../../dist/main/printers/escpos');
+  // On a busy machine Chromium can take longer to start than one receipt may take, so start it first.
+  for (let tries = 0; tries < 3; tries++) {
+    try { await drawLines({ lines: [{ text: '1' }], width: 384, language: 'en', rtl: false }); break; } catch { /* try again */ }
+  }
   const results = [];
   for (const { lines, width, language, rtl } of JSON.parse(fs.readFileSync(jobsFile, 'utf8'))) {
     try {
