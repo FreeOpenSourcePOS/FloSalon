@@ -480,7 +480,7 @@ export function previewOrder(body: any, userId?: string) {
 }
 
 /** Inserts the items and takes their stock. Call inside a transaction, then recalculateOrder(). */
-export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[]; userId?: string }): void {
+export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[]; userId: string | undefined }): void {
   requireItems(items);
   const db = getDatabase();
   const store = loadStore();

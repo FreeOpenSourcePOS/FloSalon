@@ -92,7 +92,11 @@ test('a purchase can be undone while that much is left; the cost stays', async (
 });
 
 const start = async (body = {}) => ok(await app.call('POST', '/stock/counts', body)).count;
-const counted = (count, item, value) => app.call('PUT', `/stock/counts/${count.id}/lines/${item.id}`, { counted: value });
+/** Counts as someone who sees the newest number, or the one of `seen`. */
+const counted = async (count, item, value, seen) => {
+  if (seen === undefined) seen = (await lineOf(count, item))?.counted_at ?? null;
+  return app.call('PUT', `/stock/counts/${count.id}/lines/${item.id}`, { counted: value, seen });
+};
 const finish = (count) => app.call('POST', `/stock/counts/${count.id}/finish`);
 const cancel = (count) => app.call('POST', `/stock/counts/${count.id}/cancel`);
 const lineOf = async (count, item) =>
@@ -119,6 +123,22 @@ test('a count applies the difference, so a sale in between is kept', async () =>
   assert.equal((await finish(count)).status, 409);
   assert.equal((await counted(count, item, 1)).status, 409);
   assert.equal((await cancel(count)).status, 409);
+});
+
+test('a number typed without having seen a newer one is refused, and so is taking that one back', async () => {
+  const item = await product();
+  const count = await start();
+  const { line: first } = ok(await counted(count, item, 12, null));
+  ok(await order(item, 1));
+  for (const value of [12, null]) {
+    const late = await counted(count, item, value, null);
+    assert.deepEqual([late.status, late.body.code], [409, 'count_changed']);
+  }
+  assert.equal((await app.call('PUT', `/stock/counts/${count.id}/lines/${item.id}`, { counted: 12 })).status, 400);
+  assert.deepEqual([(await lineOf(count, item)).expected, (await lineOf(count, item)).counted], [10, 12]);
+  ok(await finish(count));
+  assert.equal(quantityOf(item.id), 11);
+  assert.ok(first.counted_at);
 });
 
 test('one open count at a time; a count can be taken back, done again and cancelled', async () => {

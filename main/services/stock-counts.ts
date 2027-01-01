@@ -124,12 +124,16 @@ export function setCountLine(id: string, productId: string, input: unknown, user
   const sent = object(input).counted;
   if (sent === undefined) fail('Give the number counted, or null');
   const counted = sent === null ? null : readQuantity(sent, 'Counted');
+  const { seen } = object(input);
+  if (seen !== null && typeof seen !== 'string') fail('Give when the number you saw was counted, or null');
   return withTxn(() => {
     const db = getDatabase();
     const count = requireOpen(id);
     const product = readStocked(productId);
     if (!openRows(count, productId).length) fail('This product is not part of the count', 409);
     const line = () => openRows(count, productId);
+    // Saving takes the stock of this moment as expected, so a number from before someone else's would count a sale twice.
+    if (line()[0].counted_at !== seen) throw new BookingError({ code: 'count_changed' }, 'Someone else counted this product');
     if (counted === null) {
       // Looked up first: one moved out of the category is part of the count only through its line.
       const [before] = presentLines(count, line());

@@ -41,22 +41,36 @@ export function CountSheet({ id, onClosed }: { id: string; onClosed: () => Promi
   // One product's numbers are saved in the order they were typed.
   const queue = useRef<Record<string, Promise<void>>>({});
   const latest = useRef<Record<string, number>>({});
+  // What was typed while an earlier number of this screen was on its way follows that one: nobody else came between.
+  const own = useRef<Record<string, { seen: Set<string | null>; now: string | null }>>({});
 
   const mark = (productId: string, state: SaveState) => {
     if (alive.current) setStates((now) => ({ ...now, [productId]: state }));
   };
 
-  function save(productId: string, counted: number | null) {
+  function save(productId: string, counted: number | null, seen: string | null) {
     const turn = (latest.current[productId] = (latest.current[productId] ?? 0) + 1);
     mark(productId, 'saving');
     queue.current[productId] = (queue.current[productId] ?? Promise.resolve()).then(async () => {
       let state: SaveState = 'saved';
       try {
-        await api.put<CountLineResponse>(`${url}/lines/${encodeURIComponent(productId)}`, { counted });
+        const before = own.current[productId] ?? { seen: new Set(), now: null };
+        const from = before.seen.has(seen) ? before.now : seen;
+        const { data: answer } = await api.put<CountLineResponse>(`${url}/lines/${encodeURIComponent(productId)}`, { counted, seen: from });
+        before.seen.add(from);
+        before.now = answer.line.counted_at;
+        before.seen.delete(before.now);
+        own.current[productId] = before;
         if (alive.current) await reload();
       } catch (error) {
-        state = 'failed';
-        toast.error(apiError(error, tc('saveFailed')));
+        if (refusalOf(error)?.code === 'count_changed') {
+          state = 'changed';
+          delete own.current[productId];
+          if (alive.current) await reload();
+        } else {
+          state = 'failed';
+          toast.error(apiError(error, tc('saveFailed')));
+        }
       }
       if (latest.current[productId] === turn) mark(productId, state);
     });
@@ -159,7 +173,7 @@ export function CountSheet({ id, onClosed }: { id: string; onClosed: () => Promi
                 state={states[line.product_id]}
                 again={!!again?.ids.has(line.product_id)}
                 hidden={isHidden(line.product_id, `${line.product_name} ${line.sku ?? ''}`)}
-                onSave={(value) => save(line.product_id, value)}
+                onSave={(value, seen) => save(line.product_id, value, seen)}
                 onInvalid={() => mark(line.product_id, 'failed')}
               />
             ))}

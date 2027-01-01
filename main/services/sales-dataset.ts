@@ -485,6 +485,9 @@ export function staffCollections(from: string, to: string, ctx: SalesWindowConte
 
 export interface TaxPart { title: string; rate: number; amount: number }
 
+/** Tax of an old bill that does not say which one it was. */
+export const UNNAMED_TAX = { title: 'Tax', rate: 0 };
+
 /** In minor units and adding up to `tax`, whatever an old bill stored. */
 function taxParts(json: string | null, tax: number, units: (value: unknown) => number): TaxPart[] {
   if (!tax) return [];
@@ -492,7 +495,7 @@ function taxParts(json: string | null, tax: number, units: (value: unknown) => n
   try { const value = JSON.parse(json || '[]'); if (Array.isArray(value)) parsed = value; } catch { /* listed as one part */ }
   const parts = parsed.map((part) => ({ title: String(part.title), rate: Number(part.rate) || 0, amount: units(Number(part.amount)) }));
   const rest = tax - parts.reduce((sum, part) => sum + part.amount, 0);
-  if (rest) parts.push({ title: 'Tax', rate: 0, amount: rest });
+  if (rest) parts.push({ ...UNNAMED_TAX, amount: rest });
   return parts;
 }
 

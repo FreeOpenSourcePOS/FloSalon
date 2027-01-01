@@ -53,6 +53,14 @@ test('sale, cancelled line, restored line and cancelled ticket each say which ti
   assert.deepEqual(moves.map((move) => [move.order_number, move.product_name, move.balance]),
     [[ticket.order_number, item.name, 7], [ticket.order_number, item.name, 7]]);
   assert.ok(moves[0].id > moves[1].id);
+  // The file has every row, also those the list leaves out.
+  const insert = sql("INSERT INTO stock_moves (product_id, quantity, balance, reason, business_date, at) VALUES (?, 1, 1, 'adjust', '2020-01-01', '2020-01-01 10:00:00')");
+  const added = app.db.getDatabase().transaction(() => Array.from({ length: 5001 }, () => insert.run(item.id).lastInsertRowid))();
+  const old = `/stock/moves?product_id=${item.id}&reason=adjust`;
+  const list = ok(await app.call('GET', old));
+  const file = ok(await app.call('GET', `${old}&all=1`));
+  sql(`DELETE FROM stock_moves WHERE id >= ${added[0]}`).run();
+  assert.deepEqual([list.moves.length, list.more, file.moves.length, file.more], [5000, true, 5001, false]);
   const day = moves[0].business_date;
   assert.equal(ok(await app.call('GET', `/stock/moves?product_id=${item.id}&from=${day}&to=${day}`)).moves.length, 5);
   assert.equal(ok(await app.call('GET', `/stock/moves?product_id=${item.id}&to=2000-01-01`)).moves.length, 0);

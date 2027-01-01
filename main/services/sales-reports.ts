@@ -2,7 +2,7 @@
 import type { AppointmentCounts, AppointmentsReport, ItemsReport, TaxReport } from '../../shared/report-types';
 import { getDatabase } from '../db';
 import { lineMoney } from './line-money';
-import { buildSalesDataset, minorUnits, registerRows, type SalesWindowContext } from './sales-dataset';
+import { buildSalesDataset, minorUnits, registerRows, UNNAMED_TAX, type SalesWindowContext } from './sales-dataset';
 import { PEOPLE } from './staff';
 
 export function itemsReport(from: string, to: string, ctx: SalesWindowContext): ItemsReport {
@@ -39,7 +39,7 @@ export function taxReport(from: string, to: string, ctx: SalesWindowContext): Ta
   const db = getDatabase();
   const { units, money } = minorUnits(ctx);
   const items = db.prepare('SELECT id, tax_breakdown FROM order_items WHERE order_id = ?');
-  const refundLines = db.prepare('SELECT taxable, tax_breakdown FROM refund_lines WHERE refund_id = ?');
+  const refundLines = db.prepare('SELECT taxable, tax_amount, tax_breakdown FROM refund_lines WHERE refund_id = ?');
   const sums = new Map<string, { title: string; rate: number; taxable: number; tax: number; refunded: number }>();
 
   for (const row of registerRows(from, to, ctx).filter((entry) => entry.tax_reduced)) {
@@ -50,17 +50,26 @@ export function taxReport(from: string, to: string, ctx: SalesWindowContext): Ta
       sums.set(partKey(part), sum);
     }
     // The bill stores no value per tax, so it is added up from the lines that carry the tax.
-    let lines: { taxable: number; tax_breakdown: string | null }[];
+    let lines: { taxable: number; taxed: boolean; tax_breakdown: string | null }[];
     if (row.refund_id === null) {
       const stored = new Map((items.all(row.order_id) as { id: number; tax_breakdown: string | null }[])
         .map((item) => [item.id, item.tax_breakdown]));
-      lines = lineMoney(row.order_id!).map((line) => ({ taxable: units(line.base), tax_breakdown: stored.get(line.order_item_id) ?? null }));
+      lines = lineMoney(row.order_id!).map((line) => ({ taxable: units(line.base), taxed: line.tax !== 0, tax_breakdown: stored.get(line.order_item_id) ?? null }));
     } else {
-      lines = (refundLines.all(row.refund_id) as { taxable: number; tax_breakdown: string | null }[])
-        .map((line) => ({ taxable: -units(line.taxable), tax_breakdown: line.tax_breakdown }));
+      lines = (refundLines.all(row.refund_id) as { taxable: number; tax_amount: number; tax_breakdown: string | null }[])
+        .map((line) => ({ taxable: -units(line.taxable), taxed: line.tax_amount !== 0, tax_breakdown: line.tax_breakdown }));
     }
+    const listed = new Set(row.parts.map(partKey));
+    const unnamed = listed.has(partKey(UNNAMED_TAX)) ? sums.get(partKey(UNNAMED_TAX)) : undefined;
     for (const line of lines) {
-      for (const key of lineTaxes(line.tax_breakdown)) {
+      const keys = lineTaxes(line.tax_breakdown);
+      // Tax the bill does not name belongs to the lines whose taxes it does not name either.
+      // With none, it is a rest of taxes that are listed, and so is its value.
+      if (unnamed && line.taxed && !keys.some((key) => listed.has(key))) {
+        unnamed.taxable += line.taxable;
+        continue;
+      }
+      for (const key of keys) {
         const sum = sums.get(key);
         if (sum) sum.taxable += line.taxable;
       }

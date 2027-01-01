@@ -21,7 +21,7 @@ Only for products (`kind = 'retail'`) with `track_inventory`. One place. No batc
 
 **Purchases.** Supplier (optional), date, invoice number, lines of product, quantity and cost for one. Saving adds the stock at once and sets the product's `cost` to the newest cost. Cost is what the salon paid for one, with any tax it cannot claim back; FloSalon does not work out tax claims on purchases. Undo takes the stock out again, and is refused when less than that is left; the cost of the product stays. A purchase is not an expense of the day close: enter cash paid to a supplier there.
 
-**Counts.** One open count at a time, of all tracked products or one category. Each product counted keeps what was expected **at that moment**, so selling goes on during a count: finishing applies the difference, not the counted number. Not counted means not changed. When a difference would leave less than nothing, finishing is refused and names the products to count again. Before finishing, the screen shows the differences and what they are worth at cost.
+**Counts.** One open count at a time, of all tracked products or one category. Each product counted keeps what was expected **at that moment**, so selling goes on during a count: finishing applies the difference, not the counted number. Two people can count at once: a number typed without having seen someone else's newer one is refused, and theirs is shown. Not counted means not changed. When a difference would leave less than nothing, finishing is refused and names the products to count again. Before finishing, the screen shows the differences and what they are worth at cost.
 
 **Value** is quantity × current cost. It is a guide, not a figure for the accounts.
 

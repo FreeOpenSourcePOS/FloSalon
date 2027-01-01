@@ -115,11 +115,13 @@ export function listStock(): StockList {
   };
 }
 
+/** The newest ones for the screen, or with `all` every one, for the file. */
 export function listMoves(query: Record<string, unknown>): StockMoveList {
   const parts: string[] = [];
   const values: string[] = [];
   const add = (part: string, value: string) => { parts.push(part); values.push(value); };
   const given = (key: string) => (typeof query[key] === 'string' ? (query[key] as string) : '');
+  const all = given('all') === '1';
   if (given('product_id')) add('m.product_id = ?', given('product_id'));
   if (given('reason')) {
     if (!(STOCK_REASONS as readonly string[]).includes(given('reason'))) fail('Unknown reason');
@@ -138,7 +140,8 @@ export function listMoves(query: Record<string, unknown>): StockMoveList {
     LEFT JOIN stock_purchases s ON s.id = m.purchase_id
     LEFT JOIN users u ON u.id = m.created_by
     ${parts.length ? `WHERE ${parts.join(' AND ')}` : ''}
-    ORDER BY m.id DESC LIMIT ${STOCK_LIMITS.maxMoves + 1}`).all(...values) as StockMove[];
+    ORDER BY m.id DESC${all ? '' : ` LIMIT ${STOCK_LIMITS.maxMoves + 1}`}`).all(...values) as StockMove[];
+  if (all) return { moves: rows, more: false };
   return { moves: rows.slice(0, STOCK_LIMITS.maxMoves), more: rows.length > STOCK_LIMITS.maxMoves };
 }
 

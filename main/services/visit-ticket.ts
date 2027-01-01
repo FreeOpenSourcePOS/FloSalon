@@ -163,7 +163,7 @@ export function putOnTicket(visitId: string, userId: string, products: ProductIt
     orderId = createOrder({ userId, customerId: ticketCustomer(row, shared), items, agreedPrices }).id as number;
   } else {
     const { customer_id } = db.prepare('SELECT customer_id FROM orders WHERE id = ?').get(orderId) as { customer_id: string | null };
-    insertOrderItems(orderId, items, { customerId: customer_id, stylistId: null, isNewOrder: false, agreedPrices });
+    insertOrderItems(orderId, items, { customerId: customer_id, stylistId: null, isNewOrder: false, agreedPrices, userId });
     recalculateOrder(orderId);
   }
   nameTicket(orderId);

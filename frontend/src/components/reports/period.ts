@@ -15,6 +15,8 @@ export function rangeOf(preset: Preset, today: string): Range {
   return { from: `${to.slice(0, 8)}01`, to };
 }
 
-/** A whole date; a year still being typed is not one yet. */
+/** A whole date that exists; a year still being typed is not one yet. */
 export const isDate = (value: string | null): value is string =>
-  !!value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= '2000-01-01' && !Number.isNaN(Date.parse(value));
+  !!value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= '2000-01-01' && !Number.isNaN(Date.parse(value))
+  // 30 February parses, as a day in March.
+  && new Date(value).toISOString().slice(0, 10) === value;

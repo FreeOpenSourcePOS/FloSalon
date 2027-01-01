@@ -36,8 +36,8 @@ export default function MyDayPage() {
   const act = useAct(reload);
   const title = useRef<HTMLHeadingElement>(null);
 
-  // While another day is on its way the old one is not shown as it; after a failure the last one stays.
-  const shown = data && (data.asked === day || failed) ? data : null;
+  // Another day is never shown as the one asked for. What was read of this one stays after a failure.
+  const shown = data?.asked === day ? data : null;
   const rows = shown && user ? dayRows(shown, user.id) : [];
   const visits = rows.flatMap((row) => (row.kind === 'visit' ? [row.visit] : []));
   const step = (visit: MyVisit) => nextStep(visit, shown!.date, shown!.today);
@@ -88,7 +88,7 @@ export default function MyDayPage() {
         </Button>
         <h1 ref={title} tabIndex={-1} className="min-w-0 flex-1 text-center text-lg font-semibold outline-none">
           <span className="block text-sm font-medium text-muted-foreground max-md:sr-only">{t('title')}</span>
-          {shown ? fullDate(shown.date) : tc('loading')}
+          {shown ? fullDate(shown.date) : day ? fullDate(day) : tc('loading')}
         </h1>
         <Button variant="outline" size="icon" className="size-11" disabled={!data} aria-label={tca('next')} onClick={() => go(1)}>
           <ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" />

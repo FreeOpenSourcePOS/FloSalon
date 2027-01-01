@@ -225,6 +225,8 @@ export interface CountRequest {
 /** Body of `PUT /stock/counts/:id/lines/:productId`; null takes the count of the product back. */
 export interface CountLineRequest {
   counted: number | null;
+  /** `counted_at` of the line as it was when typing began. Another one by now is refused with `count_changed`. */
+  seen: string | null;
 }
 
 // ── Answers ─────────────────────────────────────────────────────────────────
@@ -244,10 +246,11 @@ export interface CountLineResponse { line: CountLine }
 
 /**
  * Refusals a screen may act on, all 409 with `code`: `not_enough` (an adjustment, or the undoing of a purchase,
- * would leave less than nothing; `products`), `count_open` (`count_id`), `recount` (`products` to count again).
+ * would leave less than nothing; `products`), `count_open` (`count_id`), `recount` (`products` to count again),
+ * `count_changed` (someone else counted that line first).
  */
 export interface StockRefusal {
-  code: 'not_enough' | 'count_open' | 'recount';
+  code: 'not_enough' | 'count_open' | 'recount' | 'count_changed';
   error: string;
   count_id?: string;
   products?: { id: string; name: string }[];

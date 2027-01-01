@@ -45,7 +45,7 @@ test('an export carries stock there and back; an older file gets its opening row
     client_request_id: 'one', date: '2020-05-01', supplier_id: supplier.id, lines: [{ product_id: item.id, quantity: 2, unit_cost: 5 }],
   }));
   const { count } = ok(await app.call('POST', '/stock/counts', {}));
-  ok(await app.call('PUT', `/stock/counts/${count.id}/lines/${item.id}`, { counted: 11 }));
+  ok(await app.call('PUT', `/stock/counts/${count.id}/lines/${item.id}`, { counted: 11, seen: null }));
   ok(await app.call('POST', `/stock/counts/${count.id}/finish`));
 
   const data = ok(await app.call('GET', '/db/export'));

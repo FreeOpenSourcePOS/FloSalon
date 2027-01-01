@@ -200,6 +200,10 @@ test('lines and products added or removed keep the ticket, its tax and the stock
   assert.equal((await post(visit, 'products', { version: sold.version, items: [{ product_id: 'oil', quantity: 1, price: 1 }] })).status, 200);
   assert.equal((await ticket(orderId)).items.at(-1).unit_price, 200);
   assert.equal(stock('oil'), 7);
+  // Also what goes on a ticket that was already there says who sold it.
+  const sellers = sql("SELECT created_by FROM stock_moves WHERE product_id = 'oil' AND reason = 'sale' AND order_id = ?").all(orderId);
+  assert.equal(sellers.length, 2);
+  assert.ok(sellers.every((move) => move.created_by));
 
   const more = ok(await addLines(visit, [line('prod-5', ravi)])).appointment;
   assert.equal((await totalsRight(orderId)).items.length, 5);

@@ -28,7 +28,7 @@ export function useMyDay(day: string) {
   const tc = useTranslations('common');
   const apiError = useApiError();
   const [data, setData] = useState<MyDay | null>(null);
-  const [failed, setFailed] = useState('');
+  const [failure, setFailure] = useState<{ asked: string; text: string } | null>(null);
   const latest = useRef(0);
 
   const load = useCallback(async () => {
@@ -38,10 +38,10 @@ export function useMyDay(day: string) {
       const { data: schedule } = await api.get('/schedule', { params: { from: list.start_date, to: list.start_date } });
       if (id !== latest.current) return;
       setData({ asked: day, date: list.start_date, today: list.today, visits: list.appointments, schedule });
-      setFailed('');
+      setFailure(null);
     } catch (err) {
       if (id !== latest.current) return;
-      setFailed(axios.isAxiosError(err) && !err.response ? t('offline') : apiError(err, tc('loadFailed')));
+      setFailure({ asked: day, text: axios.isAxiosError(err) && !err.response ? t('offline') : apiError(err, tc('loadFailed')) });
     }
   }, [day, apiError, t, tc]);
 
@@ -60,5 +60,6 @@ export function useMyDay(day: string) {
 
   useLive(['visits', 'schedule', 'staff'], () => void load());
 
-  return { data, failed, reload: load };
+  // What failed for another day says nothing about this one.
+  return { data, failed: failure?.asked === day ? failure.text : '', reload: load };
 }

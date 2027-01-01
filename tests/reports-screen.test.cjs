@@ -60,6 +60,21 @@ test('the tax report adds up to the register: CGST and SGST, inclusive and exclu
   assert.deepEqual((await sameAsRegister(s, today, today)).rows, []);
 });
 
+test('tax an old bill does not name has the value of the lines it was charged on', async (t) => {
+  const s = await salon();
+  t.after(() => s.close());
+  const cut = await s.service({ name: 'Cut', price: 1000, tax_type: 'exclusive', tax_rate: 18 });
+  const comb = await s.service({ name: 'Comb', price: 50, tax_type: 'none', tax_rate: 0 });
+  await s.sale([{ product_id: cut.id, quantity: 1 }, { product_id: comb.id, quantity: 1 }]);
+  const { today } = await s.call('GET', '/reports/today');
+  s.sql('UPDATE bills SET tax_breakdown = NULL').run();
+  const row = ['Tax', 0, 1000, 180];
+  const read = async () => (await sameAsRegister(s, today, today)).rows.map((part) => [part.title, part.rate, part.taxable, part.tax]);
+  assert.deepEqual(await read(), [row]);
+  s.sql('UPDATE order_items SET tax_breakdown = NULL').run();
+  assert.deepEqual(await read(), [row]);
+});
+
 test('sales by day, services and products', async (t) => {
   const s = await salon();
   t.after(() => s.close());

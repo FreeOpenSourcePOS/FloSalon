@@ -4,6 +4,7 @@ import { STOCK_REASONS, type StockList, type StockMove, type StockMoveList } fro
 import { Download, History } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { LoadFailed } from '@/components/reminders/LoadFailed';
 import { isDate } from '@/components/reports/period';
@@ -12,8 +13,10 @@ import { DataTable } from '@/components/ui/data-table';
 import { DateInput } from '@/components/ui/date-input';
 import { Field } from '@/components/ui/field';
 import { Select } from '@/components/ui/select';
+import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import { useLiveGet } from '@/hooks/useLiveGet';
+import api from '@/lib/api';
 import { useCan } from '@/store/auth';
 import { useReasonNames, useStockFile } from './shared';
 
@@ -39,6 +42,8 @@ export function HistoryTab({ productId }: { productId: string }) {
   const [reason, setReason] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [busy, setBusy] = useState(false);
+  const apiError = useApiError();
 
   const products = useLiveGet<StockList>('/stock', ['stock']);
   const wrongOrder = isDate(from) && isDate(to) && to < from;
@@ -56,12 +61,27 @@ export function HistoryTab({ productId }: { productId: string }) {
     move.purchase_number && t('purchaseRef', { number: move.purchase_number }),
   ].filter(Boolean).join(', ');
 
-  const download = () => file.save('stock-history', [
-    [t('when'), t('product'), tp('reason'), t('howMuch'), t('left'), tpay('who'), t('source'), tv('note')],
-    ...moves!.map((move) => [
-      dateTime(move.at), move.product_name, reasons[move.reason], move.quantity, move.balance, move.by_name, ref(move), move.note,
-    ]),
-  ]);
+  /** Every row, also those too old for the list. */
+  async function download() {
+    let all = moves!;
+    if (data!.more) {
+      setBusy(true);
+      try {
+        all = (await api.get<StockMoveList>(`/stock/moves?${query}`, { params: { all: 1 } })).data.moves;
+      } catch (error) {
+        toast.error(apiError(error, tc('loadFailed')));
+        return;
+      } finally {
+        setBusy(false);
+      }
+    }
+    file.save('stock-history', [
+      [t('when'), t('product'), tp('reason'), t('howMuch'), t('left'), tpay('who'), t('source'), tv('note')],
+      ...all.map((move) => [
+        dateTime(move.at), move.product_name, reasons[move.reason], move.quantity, move.balance, move.by_name, ref(move), move.note,
+      ]),
+    ]);
+  }
 
   return (
     <div className="space-y-4">
@@ -85,7 +105,7 @@ export function HistoryTab({ productId }: { productId: string }) {
             {STOCK_REASONS.map((value) => <option key={value} value={value}>{reasons[value]}</option>)}
           </Select>
         </Field>
-        <Button variant="outline" className="ms-auto self-end" disabled={!moves?.length} onClick={download}>
+        <Button variant="outline" className="ms-auto self-end" disabled={busy || !moves?.length} onClick={() => void download()}>
           <Download className="size-4" /> {ta('download')}
         </Button>
       </div>
