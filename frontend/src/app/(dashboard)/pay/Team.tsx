@@ -57,12 +57,17 @@ export function Team({ from, to }: { from: string; to: string }) {
       >
         {report?.rows.map((row) => (
           <tr key={row.staff_id}>
-            <td><Person name={row.name} /></td>
+            <td>
+              <button type="button" className="rounded text-start hover:underline" aria-label={`${t('details')}: ${row.name}`} onClick={() => setDetails(row)}>
+                <Person name={row.name} />
+              </button>
+            </td>
             {amounts.map((key) => (
               <td key={key} className={`whitespace-nowrap text-end tabular-nums ${key === 'due' ? 'font-semibold' : ''}`}><bdi>{money(row[key])}</bdi></td>
             ))}
             <td className="whitespace-nowrap text-end">
-              <Button variant="ghost" size="sm" aria-label={`${t('details')}: ${row.name}`} onClick={() => setDetails(row)}>{t('details')}</Button>
+              {/* In a narrower window the name opens the same. */}
+              <Button variant="ghost" size="sm" className="hidden xl:inline-flex" aria-label={`${t('details')}: ${row.name}`} onClick={() => setDetails(row)}>{t('details')}</Button>
               {canManage && row.due > 0 && (
                 <Button variant="outline" size="sm" aria-label={`${t('markPaid')}: ${row.name}`} onClick={() => setPaying(row)}>{t('markPaid')}</Button>
               )}

@@ -290,3 +290,11 @@ test('a new category has an id, so that a commission rule can name it', async ()
   const rule = { target: 'category', target_id: made.body.category.id, kind: 'percent', value: 10 };
   assert.equal((await app.call('PUT', '/pay/rules', { rule })).status, 200);
 });
+
+test('the day report names someone without a sign-in by their tip', async () => {
+  if (!ok(await app.call('GET', '/cash/current')).day) ok(await app.call('POST', '/cash/open', { opening_float: 0 }));
+  const { bill } = await ticket([[await product({ kind: 'service' }), 'helper']]);
+  await pay(bill, { amount: 130, tip: 30 });
+  const { tips } = ok(await app.call('GET', '/cash/current')).day.report;
+  assert.ok(tips.some((row) => row.name === 'helper' && row.amount >= 30), JSON.stringify(tips));
+});

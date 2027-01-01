@@ -5,6 +5,7 @@ import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { audit } from './audit';
 import { hasPermission } from './authorization';
 import { fromMinorUnits, OrderInputError, toMinorUnits } from './order-totals';
+import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
 
 export interface NewCashEntry {
@@ -118,7 +119,7 @@ function liveReport(day: CashDay): DayReport {
       WHERE i.status <> 'cancelled' AND ${paidOnDay}`);
 
   const given = db.prepare(`SELECT u.name, SUM(t.amount) AS amount FROM tip_entries t JOIN payments p ON p.id = t.payment_id
-      LEFT JOIN users u ON u.id = t.staff_id WHERE p.cash_day_id = ? GROUP BY t.staff_id ORDER BY u.name`)
+      LEFT JOIN ${PEOPLE} u ON u.id = t.staff_id WHERE p.cash_day_id = ? GROUP BY t.staff_id ORDER BY u.name`)
     .all(day.id) as { name: string | null; amount: number }[];
   const unassigned = sum('SELECT SUM(tip) AS total FROM payments WHERE cash_day_id = ?')
     - given.reduce((all, tip) => all + toMinorUnits(tip.amount), 0);

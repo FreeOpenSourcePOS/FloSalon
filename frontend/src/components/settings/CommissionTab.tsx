@@ -82,7 +82,7 @@ export default function CommissionTab() {
               <li key={rule.id} className="flex flex-wrap items-center gap-3 px-4 py-2">
                 <span className="min-w-0 flex-1 basis-32 truncate font-medium">{who(rule)}</span>
                 <span className="min-w-0 flex-1 basis-32 truncate">{what(rule)}</span>
-                <span className="tabular-nums"><bdi>{value(rule)}</bdi></span>
+                <span className="w-20 text-end tabular-nums"><bdi>{value(rule)}</bdi></span>
                 <Button variant="ghost" size="sm" disabled={busy} aria-label={`${tc('remove')}: ${who(rule)}, ${what(rule)}`}
                   onClick={() => void change({ remove: rule.id })}>{tc('remove')}</Button>
               </li>
