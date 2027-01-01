@@ -1,4 +1,5 @@
 /** What `GET /board` answers, as far as the board reads it. */
+import type { VisitClientExtras } from '@shared/client-types';
 import type { Clash, LineStatus, VisitStage, VisitStatus } from '@shared/scheduling-types';
 
 export interface BoardLine {
@@ -15,8 +16,9 @@ export interface BoardLine {
   finishing: number;
 }
 
-export interface BoardVisit {
+export interface BoardVisit extends VisitClientExtras {
   id: string;
+  customer_id: string | null;
   version: number;
   customer_name: string;
   customer_notes: string | null;

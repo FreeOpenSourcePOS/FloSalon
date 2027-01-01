@@ -1,0 +1,22 @@
+{
+"openCard":"客户档案","hasAlert":"过敏或健康备注","notFound":"未找到客户","more":"更多操作","since":"建档日期","wasErased":"该客户的数据已清除。",
+"coming":"即将到来","health":"健康","formulas":"染发配方","noVisits":"暂无到店记录","noComing":"没有即将到来的预约","noFormulas":"暂无配方","olderVisits":"查看更早的记录","bought":"购买：{items}",
+"spent":"消费金额","prepaidUsed":"已用预付金额","sessionsUsed":"已用次数","allergy":"过敏：{text}","healthNote":"健康备注：{text}","alertsFailed":"无法检查过敏和皮肤测试。",
+"allergies":"过敏","healthNotes":"健康备注","guardian":"父母或监护人","guardianHint":"仅限儿童。",
+"consent":"客户同意我们保存这些信息","consentFirst":"勾选后才能保存。","agreedOn":"{date} 同意，记录人：{name}","withdrawnOn":"{date} 已撤回同意",
+"withdraw":"撤回同意","withdrawText":"将删除过敏、健康备注和皮肤测试。染发配方保留。",
+"patchTests":"皮肤测试","recordTest":"记录测试","noTests":"没有皮肤测试记录","testNeedsConsent":"请先保存客户的同意，再记录测试。",
+"testedAt":"测试时间","badTime":"该时间不存在，请另选。","result":"结果","validTo":"有效期至 {date}","chooseCategory":"选择分类","noRules":"没有分类需要皮肤测试。请在服务中设置。",
+"results.pending":"待定","results.passed":"通过","results.reaction":"有反应","passedUntil":"皮肤测试（{category}）：通过，有效期至 {date}",
+"warning.none":"{category}：没有皮肤测试记录","warning.expired":"{category}：皮肤测试已于 {date} 过期","warning.too_soon":"{category}：皮肤测试时间太近，请等待 {hours} 小时。","warning.pending":"{category}：尚未记录皮肤测试结果","warning.reaction":"{category}：客户对皮肤测试有反应",
+"patchNeeded":"请检查皮肤测试","noCard":"没有客户档案，无法检查皮肤测试。","reactionApproval":"出现过反应后，需经理或店主批准。","startReason":"仍要开始的原因","startAnyway":"仍然开始",
+"formula":"配方","newFormula":"新配方","chooseService":"选择服务","formulaHint":"色号、双氧、时间。","copy":"复制","formulaCopied":"已复制为今天的配方",
+"merge":"合并档案","findOther":"按姓名、电话或邮箱查找另一档案","noMatch":"未找到其他档案","keepWhich":"保留哪个档案","kept":"保留此档案","removed":"删除此档案",
+"mergeText":"此操作无法撤销。到店记录、账单、积分和健康信息将转到保留的档案，另一档案会被删除。","mergeConfirm":"合并","merged":"档案已合并",
+"erase":"清除客户","eraseTitle":"清除 {name}？","eraseGoesTitle":"将清除","eraseGoes":"姓名、电话、邮箱、地址、备注、健康信息、皮肤测试、配方、积分和预约中的姓名。",
+"eraseStaysTitle":"将保留","eraseStays":"账单及金额。有税号的客户，已付发票上保留姓名和税号。","eraseBackups":"此前的备份文件仍包含这些数据。","cannotUndo":"此操作无法撤销。",
+"refused.unpaid_ticket":"有未付款的单据。请先收款或取消。","refused.coming_appointment":"还有未到的预约。请先取消。","refused.has_balance":"尚有预付余额。请先退款，或取消剩余部分。",
+"cancelLeft":"取消剩余部分，不退款","askOwner":"只有店主可以取消剩余部分。","erasedDone":"客户已清除",
+"needsTest":"需要皮肤测试","validDays":"有效期（天）","waitHours":"服务前等待（小时）","rulesHint":"180 天和 48 小时仅为建议，请按厂家说明执行。","noCategories":"还没有服务分类。",
+"backupHealth":"备份和导出文件含有客户健康备注，请妥善保管。"
+}

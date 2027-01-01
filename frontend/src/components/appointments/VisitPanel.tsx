@@ -6,11 +6,14 @@
  */
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Contact, MessageCircle, Phone } from 'lucide-react';
+import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { statusRefusal } from '@shared/scheduling';
 import type { VisitStatus } from '@shared/scheduling-types';
+import { AlertNote, ClientAlerts } from '@/components/clients/ClientAlerts';
+import { FormulaItem } from '@/components/clients/FormulaItem';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Notice } from '@/components/ui/notice';
@@ -46,6 +49,8 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   const tc = useTranslations('common');
   const tb = useTranslations('bill');
   const tp = useTranslations('pos');
+  const tcl = useTranslations('clients');
+  const hasCard = useCan('customers.use') && !!visit.customer_id;
   const router = useRouter();
   const { fullDate, time, money, roundMoney } = useFormat();
   const tenant = useAuthStore((state) => state.tenant);
@@ -138,6 +143,20 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         </Notice>
       )}
 
+      {/* A stylist's entry has no client id to ask with, only the alert it carries. */}
+      {!gone && (visit.customer_id ? (
+        <ClientAlerts
+          customerId={visit.customer_id}
+          serviceIds={visit.lines.filter((line) => line.status === 'pending').map((line) => line.service_id)}
+          date={visit.business_date}
+        />
+      ) : visit.client_alert && <AlertNote alert={visit.client_alert} />)}
+      {hasCard && (
+        <Link href={`/customers/card?id=${visit.customer_id}`} className="inline-flex items-center gap-1.5 rounded font-medium underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          <Contact aria-hidden="true" className="size-4" /> {tcl('openCard')}
+        </Link>
+      )}
+
       {phone && (
         <div className="flex flex-wrap items-center gap-2">
           <bdi dir="ltr" className="me-auto text-muted-foreground">{visit.customer_phone}</bdi>
@@ -156,6 +175,8 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
       )}
       {visit.customer_notes && <p className="whitespace-pre-wrap rounded-xl bg-amber-100 px-3 py-2 text-amber-900 dark:bg-amber-950 dark:text-amber-200">{visit.customer_notes}</p>}
       {visit.notes && <p className="whitespace-pre-wrap rounded-xl bg-secondary px-3 py-2">{visit.notes}</p>}
+
+      {visit.last_formula && !gone && <FormulaItem formula={visit.last_formula} appointmentId={visit.id} onChanged={() => void reload()} />}
 
       <div className="rounded-xl border border-border">
         <ul className="divide-y divide-border">

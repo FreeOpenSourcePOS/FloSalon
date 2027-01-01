@@ -1,7 +1,7 @@
 'use client';
 
 /** The visits of a range of dates as a table, filtered by status and person. */
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import { VISIT_STATUSES, type VisitStatus } from '@shared/scheduling-types';
 import { Badge } from '@/components/ui/badge';
@@ -36,6 +36,7 @@ export function ListView({ visits, schedule, filters, from, to, loading, selecte
   const tc = useTranslations('common');
   const tn = useTranslations('nav');
   const ts = useTranslations('staff');
+  const tcl = useTranslations('clients');
   const { date, time } = useFormat();
   const shown = visits.filter((visit) => (!filters.status || visit.visit_status === filters.status)
     && (!filters.staff || visit.lines.some((line) => line.staff_id === filters.staff)));
@@ -78,6 +79,11 @@ export function ListView({ visits, schedule, filters, from, to, loading, selecte
             </td>
             <td>
               <button type="button" className="rounded text-start font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">{visit.customer_name}</button>
+              {visit.client_alert && (
+                <span className="ms-1.5 inline-flex align-middle text-amber-700 dark:text-amber-300" title={tcl('hasAlert')}>
+                  <TriangleAlert aria-hidden="true" className="size-4" /><span className="sr-only">{tcl('hasAlert')}</span>
+                </span>
+              )}
               {visit.needs_attention && <span className="block text-xs font-semibold text-destructive">{t('needsAttention')}</span>}
             </td>
             <td>{visit.lines.map((line) => line.name).join(', ')}</td>

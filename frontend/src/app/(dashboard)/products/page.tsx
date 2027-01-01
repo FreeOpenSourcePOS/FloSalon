@@ -18,6 +18,7 @@ import { Select } from '@/components/ui/select';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
 import { ServiceTiming } from '@/components/products/ServiceTiming';
+import { PatchTestRules } from './PatchTestRules';
 import { Package, Pencil, Plus, Scissors, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -131,6 +132,7 @@ export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <PageHeader title={t('title')}>
+        <PatchTestRules />
         <Button onClick={openCreate}><Plus className="size-4" /> {tc('add')}</Button>
       </PageHeader>
 

@@ -1,0 +1,22 @@
+{
+"openCard":"Katin abokin ciniki","hasAlert":"Rashin lafiyar jiki ko bayanin lafiya","notFound":"Ba a sami abokin ciniki ba","more":"Karin ayyuka","since":"Abokin ciniki tun","wasErased":"An goge bayanan wannan abokin ciniki.",
+"coming":"Masu zuwa","health":"Lafiya","formulas":"Hadin launi","noVisits":"Babu ziyara tukuna","noComing":"Babu alƙawari mai zuwa","noFormulas":"Babu hadi tukuna","olderVisits":"Nuna tsofaffin ziyara","bought":"An saya: {items}",
+"spent":"Kudin da aka kashe","prepaidUsed":"An yi amfani daga biyan gaba","sessionsUsed":"Zaman da aka yi amfani","allergy":"Rashin lafiyar jiki: {text}","healthNote":"Bayanin lafiya: {text}","alertsFailed":"Ba a iya duba rashin lafiyar jiki da gwajin fata ba.",
+"allergies":"Abubuwan da ba su dace da jiki ba","healthNotes":"Bayanan lafiya","guardian":"Iyaye ko mai kula","guardianHint":"Ga yaro kawai.",
+"consent":"Abokin ciniki ya yarda mu ajiye wannan","consentFirst":"Yi alama don adanawa.","agreedOn":"An yarda ranar {date}, {name} ya rubuta","withdrawnOn":"An janye yarda ranar {date}",
+"withdraw":"Janye yarda","withdrawText":"Wannan zai goge rashin lafiyar jiki, bayanan lafiya da gwajin fata. Hadin launi zai rage.",
+"patchTests":"Gwajin fata","recordTest":"Rubuta gwaji","noTests":"Ba a rubuta gwajin fata ba","testNeedsConsent":"Fara adana yardar abokin ciniki, sannan a rubuta gwaji.",
+"testedAt":"Ranar gwaji","badTime":"Wannan lokacin babu shi. Zaɓi wani.","result":"Sakamako","validTo":"Yana aiki har {date}","chooseCategory":"Zaɓi rukuni","noRules":"Babu rukunin da ke bukatar gwajin fata. Saita wannan a Ayyuka.",
+"results.pending":"Ana jira","results.passed":"Ya wuce","results.reaction":"Jiki ya ki","passedUntil":"Gwajin fata ({category}): ya wuce, yana aiki har {date}",
+"warning.none":"{category}: ba a rubuta gwajin fata ba","warning.expired":"{category}: gwajin fata ya ƙare ranar {date}","warning.too_soon":"{category}: gwajin sabo ne sosai. Jira awa {hours} bayansa.","warning.pending":"{category}: ba a rubuta sakamakon gwajin ba tukuna","warning.reaction":"{category}: jikin abokin ciniki ya ki gwajin",
+"patchNeeded":"Duba gwajin fata","noCard":"Babu katin abokin ciniki, don haka ba za a iya duba gwajin fata ba.","reactionApproval":"Bayan jiki ya ki, dole manaja ko mai shago ya amince.","startReason":"Me ya sa za a fara duk da haka?","startAnyway":"Fara duk da haka",
+"formula":"Hadi","newFormula":"Sabon hadi","chooseService":"Zaɓi aiki","formulaHint":"Launuka, developer, lokaci.","copy":"Kwafi","formulaCopied":"An kwafa don yau",
+"merge":"Haɗa katuna","findOther":"Nemi ɗayan katin da suna, waya ko imel","noMatch":"Ba a sami wani kati ba","keepWhich":"Wane kati za a ajiye","kept":"Za a ajiye wannan katin","removed":"Za a cire wannan katin",
+"mergeText":"Ba za a iya mayar da wannan ba. Ziyara, lissafi, maki da bayanan lafiya za su koma katin da aka ajiye, a goge ɗayan.","mergeConfirm":"Haɗa","merged":"An haɗa katuna",
+"erase":"Goge abokin ciniki","eraseTitle":"A goge {name}?","eraseGoesTitle":"Abin da za a goge","eraseGoes":"Suna, waya, imel, adireshi, bayanai, bayanan lafiya, gwajin fata, hadi, maki da sunaye a alƙawura.",
+"eraseStaysTitle":"Abin da zai rage","eraseStays":"Lissafi da kuɗinsu. Abokin ciniki mai lambar haraji sunansa da lambar za su rage a takardun da aka biya.","eraseBackups":"Fayilolin ajiya na baya har yanzu suna ɗauke da waɗannan bayanan.","cannotUndo":"Ba za a iya mayar da wannan ba.",
+"refused.unpaid_ticket":"Akwai tikitin da ba a biya ba. Karɓi kuɗin ko soke shi tukuna.","refused.coming_appointment":"Akwai alƙawari mai zuwa. Soke shi tukuna.","refused.has_balance":"Akwai sauran biyan gaba. Fara mayar da kuɗi, ko a soke abin da ya rage.",
+"cancelLeft":"Soke abin da ya rage, ba tare da mayar da kuɗi ba","askOwner":"Mai shago kawai zai iya soke abin da ya rage.","erasedDone":"An goge abokin ciniki",
+"needsTest":"Yana bukatar gwajin fata","validDays":"Yana aiki na (kwanaki)","waitHours":"Jira kafin aiki (awanni)","rulesHint":"Kwanaki 180 da awa 48 shawara ce kawai. Bi umarnin mai ƙera kaya.","noCategories":"Babu rukunin ayyuka tukuna.",
+"backupHealth":"Fayilolin ajiya da na fitarwa suna ɗauke da bayanan lafiyar abokan ciniki. A ajiye su lafiya."
+}

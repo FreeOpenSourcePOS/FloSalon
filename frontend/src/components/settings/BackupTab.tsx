@@ -17,11 +17,15 @@ import { SwitchRow } from '@/components/ui/switch';
 
 export default function BackupTab() {
   const t = useTranslations('settings.tabs');
+  const tcl = useTranslations('clients');
   // The settings page is never prerendered with a signed-in owner, so `window` is there.
   const desktop = typeof window !== 'undefined' && !!window.electronAPI?.backup;
   return (
     <Section icon={DatabaseBackup} color="accent" title={t('backup')}>
-      <div className="space-y-4 p-5">{desktop ? <DesktopBackup /> : <BrowserBackup />}</div>
+      <div className="space-y-4 p-5">
+        <p className="text-sm text-muted-foreground">{tcl('backupHealth')}</p>
+        {desktop ? <DesktopBackup /> : <BrowserBackup />}
+      </div>
     </Section>
   );
 }

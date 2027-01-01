@@ -3,6 +3,7 @@
 /** The calendar: which view and date, and what is open beside it. */
 import { CalendarDays } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { addDays, commandFor, dayOfLocal, localOf, weekDates } from '@shared/calendar';
 import { BookingForm, type Request, type Slot } from '@/components/appointments/BookingForm';
@@ -24,7 +25,9 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
+import api from '@/lib/api';
 import { formatDateForTenant } from '@/lib/countries';
 import type { Visit } from '@/lib/types';
 import { useAuthStore, useCan } from '@/store/auth';
@@ -127,6 +130,21 @@ export default function AppointmentsPage() {
   }
 
   const newBooking = (day = shownDate) => book({}, { date: day, time: usualTime(day) });
+
+  // The client card's Book button: opens a booking with that client chosen, once the day has loaded.
+  const apiError = useApiError();
+  const loaded = !!data && !!choices;
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('book');
+    if (!id || !loaded || !canManage) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    api.get(`/customers/${encodeURIComponent(id)}`).then(({ data: { customer } }) => {
+      const client = { id: customer.id, name: customer.name, phone: customer.phone ?? '', notes: customer.notes ?? null };
+      book({ client }, { date: data!.today, time: usualTime(data!.today) });
+    }).catch((err) => toast.error(apiError(err, tc('loadFailed'))));
+    // Runs once: the address no longer asks afterwards.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, canManage]);
   const bookAt = (visit: Visit) => dayOfLocal(visit.local_start, data!.schedule.business_day_start);
 
   function pickSlot(column: number, min: number) {

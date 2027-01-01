@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
+import type { PatchTestRefusal } from '@shared/client-types';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
@@ -15,8 +16,9 @@ import { sendPrintJob } from '@/lib/printing';
 import type { Product, StaffMember } from '@/lib/types';
 import { CardDialog, type DialogKind } from '@/components/board/CardDialog';
 import { ProblemDialog } from '@/components/board/ProblemDialog';
-import type { Act, Board, BoardVisit, Problem } from '@/components/board/types';
+import type { Act, Board, BoardVisit, Problem, Request } from '@/components/board/types';
 import { VisitCard, type CardActions } from '@/components/board/VisitCard';
+import { PatchTestDialog } from '@/components/clients/PatchTestDialog';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { LiveNote } from '@/components/ui/live-note';
@@ -46,6 +48,7 @@ export default function BoardPage() {
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<{ kind: DialogKind; id: string } | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [patch, setPatch] = useState<{ request: Request; refusal: PatchTestRefusal } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -90,6 +93,8 @@ export default function BoardPage() {
       const body = axios.isAxiosError(err) ? err.response?.data : undefined;
       if (body?.code === 'clash' || body?.code === 'needs_person') {
         setProblem({ ...request, ...body });
+      } else if (body?.code === 'patch_test') {
+        setPatch({ request, refusal: body });
       } else if (body?.code === 'stale') {
         toast.error(tst('staleAgain'));
         await load();
@@ -156,6 +161,7 @@ export default function BoardPage() {
       else void act({ method: 'post', url: `/appointments/${visit.id}/checkout`, body: {}, done: ({ order }) => show(order.id) });
     },
     slip: (visit) => void printSlip(visit.id),
+    changed: () => void load(),
     open: (kind, visit) => setDialog({ kind, id: visit.id }),
   };
 
@@ -228,6 +234,18 @@ export default function BoardPage() {
 
       {dialog && open && (
         <CardDialog key={`${dialog.kind}-${open.id}`} kind={dialog.kind} visit={open} staff={staff} products={products} busy={busy} act={act} onClose={() => setDialog(null)} />
+      )}
+      {patch && (
+        <PatchTestDialog
+          refusal={patch.refusal}
+          send={async (skip) => {
+            const { method, url, body, done } = patch.request;
+            const { data } = await api[method](url, { ...body, patch_test: skip });
+            await load();
+            done?.(data);
+          }}
+          onClose={() => { setPatch(null); void load(); }}
+        />
       )}
       {problem && (
         <ProblemDialog problem={problem} staff={staff} products={products} rooms={board?.resources ?? []} busy={busy} act={act} onClose={() => setProblem(null)} />

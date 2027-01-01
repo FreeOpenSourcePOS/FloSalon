@@ -1,0 +1,22 @@
+{
+"openCard":"Kartu klien","hasAlert":"Alergi atau catatan kesehatan","notFound":"Klien tidak ditemukan","more":"Tindakan lain","since":"Klien sejak","wasErased":"Data klien ini sudah dihapus.",
+"coming":"Akan datang","health":"Kesehatan","formulas":"Formula","noVisits":"Belum ada kunjungan","noComing":"Tidak ada janji temu mendatang","noFormulas":"Belum ada formula","olderVisits":"Tampilkan kunjungan lama","bought":"Dibeli: {items}",
+"spent":"Belanja","prepaidUsed":"Dipakai dari prabayar","sessionsUsed":"Sesi terpakai","allergy":"Alergi: {text}","healthNote":"Catatan kesehatan: {text}","alertsFailed":"Alergi dan uji tempel tidak bisa diperiksa.",
+"allergies":"Alergi","healthNotes":"Catatan kesehatan","guardian":"Orang tua atau wali","guardianHint":"Hanya untuk anak.",
+"consent":"Klien setuju kami menyimpan ini","consentFirst":"Centang untuk menyimpan.","agreedOn":"Disetujui {date}, dicatat oleh {name}","withdrawnOn":"Persetujuan dicabut {date}",
+"withdraw":"Cabut persetujuan","withdrawText":"Ini menghapus alergi, catatan kesehatan, dan uji tempel. Formula warna tetap ada.",
+"patchTests":"Uji tempel","recordTest":"Catat uji","noTests":"Belum ada uji tempel","testNeedsConsent":"Simpan dulu persetujuan klien, lalu catat uji.",
+"testedAt":"Diuji pada","badTime":"Waktu ini tidak ada. Pilih yang lain.","result":"Hasil","validTo":"Berlaku sampai {date}","chooseCategory":"Pilih kategori","noRules":"Tidak ada kategori yang perlu uji tempel. Atur di Layanan.",
+"results.pending":"Menunggu","results.passed":"Lolos","results.reaction":"Reaksi","passedUntil":"Uji tempel ({category}): lolos, berlaku sampai {date}",
+"warning.none":"{category}: belum ada uji tempel","warning.expired":"{category}: uji tempel kedaluwarsa {date}","warning.too_soon":"{category}: uji tempel terlalu baru. Tunggu {hours} jam setelahnya.","warning.pending":"{category}: hasil uji tempel belum dicatat","warning.reaction":"{category}: klien bereaksi terhadap uji tempel",
+"patchNeeded":"Periksa uji tempel","noCard":"Tidak ada kartu klien, jadi uji tempel tidak bisa diperiksa.","reactionApproval":"Setelah ada reaksi, manajer atau pemilik harus menyetujui.","startReason":"Mengapa tetap dimulai?","startAnyway":"Tetap mulai",
+"formula":"Formula","newFormula":"Formula baru","chooseService":"Pilih layanan","formulaHint":"Warna, developer, waktu.","copy":"Salin","formulaCopied":"Disalin untuk hari ini",
+"merge":"Gabungkan kartu","findOther":"Cari kartu lain lewat nama, telepon, atau email","noMatch":"Kartu lain tidak ditemukan","keepWhich":"Kartu mana yang disimpan","kept":"Kartu ini disimpan","removed":"Kartu ini dihapus",
+"mergeText":"Ini tidak bisa dibatalkan. Kunjungan, tagihan, poin, dan data kesehatan pindah ke kartu yang disimpan, dan kartu lain dihapus.","mergeConfirm":"Gabungkan","merged":"Kartu digabungkan",
+"erase":"Hapus klien","eraseTitle":"Hapus {name}?","eraseGoesTitle":"Yang dihapus","eraseGoes":"Nama, telepon, email, alamat, catatan, data kesehatan, uji tempel, formula, poin, dan nama pada janji temu.",
+"eraseStaysTitle":"Yang tetap ada","eraseStays":"Tagihan dan jumlahnya. Klien dengan nomor pajak tetap tercantum nama dan nomornya pada faktur lunas.","eraseBackups":"File cadangan lama masih menyimpan data ini.","cannotUndo":"Ini tidak bisa dibatalkan.",
+"refused.unpaid_ticket":"Ada tiket yang belum dibayar. Terima pembayaran atau batalkan dulu.","refused.coming_appointment":"Masih ada janji temu mendatang. Batalkan dulu.","refused.has_balance":"Masih ada sisa bayar di muka. Kembalikan dulu, atau batalkan sisanya.",
+"cancelLeft":"Batalkan sisanya tanpa uang kembali","askOwner":"Hanya pemilik yang bisa membatalkan sisanya.","erasedDone":"Klien dihapus",
+"needsTest":"Perlu uji tempel","validDays":"Berlaku (hari)","waitHours":"Tunggu sebelum layanan (jam)","rulesHint":"180 hari dan 48 jam hanya saran. Ikuti petunjuk produsen.","noCategories":"Belum ada kategori layanan.",
+"backupHealth":"Cadangan dan ekspor berisi catatan kesehatan klien. Simpan dengan aman."
+}

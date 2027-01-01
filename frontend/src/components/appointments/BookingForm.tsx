@@ -8,6 +8,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { dayOfLocal, instantOf, localOf, localOnDay } from '@shared/calendar';
+import { ClientAlerts } from '@/components/clients/ClientAlerts';
+import { useClientByPhone } from '@/components/clients/useClientByPhone';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -41,6 +43,8 @@ export interface Request {
   copy?: Visit;
   /** A visit whose group the new one joins. */
   groupWith?: Visit;
+  /** A client to start a new booking with. */
+  client?: FormState['client'];
 }
 
 export function BookingForm({ request, slot, schedule, choices, reload, onSaved }: {
@@ -60,7 +64,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
   const [base, setBase] = useState(request.editing);
   const [state, setState] = useState<FormState>(() => (request.editing ? stateOf(request.editing, dayStart)
     : request.copy ? stateOf(request.copy, dayStart, { date: slot.date, time: slot.time })
-      : emptyState(slot.date, slot.time)));
+      : { ...emptyState(slot.date, slot.time), ...(request.client ? { client: request.client } : {}) }));
   const [person, setPerson] = useState(slot.staffId);
   const [seen, setSeen] = useState(slot.at);
   const [oneTicket, setOneTicket] = useState(!!request.groupWith?.one_ticket);
@@ -80,6 +84,8 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
     }));
   }, [slot, seen]);
 
+  // A number typed in full finds the card, as starting the visit will.
+  const known = useClientByPhone(state.client.id ? '' : state.client.phone);
   const grouped = !!request.groupWith;
   const ticketMade = !!request.groupWith?.order_id;
   const ready = isReady(state) && state.lines.length > 0;
@@ -166,6 +172,11 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
       )}
 
       <ClientFields client={state.client} record={check.result?.client_record ?? base?.client_record ?? null} onChange={(client) => set({ client })} />
+      <ClientAlerts
+        customerId={state.client.id ?? known}
+        serviceIds={state.lines.filter((line) => !line.saved?.started).map((line) => line.service_id)}
+        date={state.date}
+      />
 
       <div className="grid grid-cols-2 gap-3">
         <Field label={t('date')} htmlFor="booking_date">

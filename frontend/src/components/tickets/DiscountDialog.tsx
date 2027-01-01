@@ -65,7 +65,8 @@ export function ApprovalFields({ state }: { state: ReturnType<typeof useApproval
 
   return (
     <div className="space-y-3 rounded-xl border border-border p-3">
-      <p role="status" className="text-sm">{t('needs', { percent: number(need.percent), limit: number(need.limit) })}</p>
+      {/* An approval for a permission has no percentage; its form says why it is needed. */}
+      {need.percent !== undefined && <p role="status" className="text-sm">{t('needs', { percent: number(need.percent), limit: number(need.limit) })}</p>}
       {able ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t('approver')} htmlFor="approver">

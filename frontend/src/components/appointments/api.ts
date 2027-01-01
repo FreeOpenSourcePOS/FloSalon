@@ -2,6 +2,7 @@
 import axios from 'axios';
 import { useCallback } from 'react';
 import { useTranslations } from 'use-intl';
+import type { PatchTestRefusal, PatchTestSkip } from '@shared/client-types';
 import type { Clash } from '@shared/scheduling-types';
 import { useApiError } from '@/hooks/useApiError';
 import type { Visit } from '@/lib/types';
@@ -13,13 +14,16 @@ export type PlacedClash = Clash & { index: number };
 export interface Accept {
   book_anyway?: true;
   override?: { reason: string };
+  /** Starts a service without a patch test that holds. */
+  patch_test?: PatchTestSkip;
 }
 
 export type Problem =
   | { code: 'clash'; clashes: PlacedClash[] }
   | { code: 'stale'; current: Visit }
   | { code: 'needs_person'; free_people: { id: string; name: string }[] }
-  | { code: 'nobody_free' };
+  | { code: 'nobody_free' }
+  | PatchTestRefusal;
 
 /** A refusal the screen can answer, or null for any other failure. */
 export function problemOf(error: unknown): Problem | null {

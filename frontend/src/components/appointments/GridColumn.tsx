@@ -5,6 +5,7 @@
  * mode. Columns and blocks are memoised: neither the cursor nor a drag draws the other blocks again.
  */
 import { memo, useEffect, useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { Span } from '@shared/calendar';
 import { Avatar } from '@/components/ui/avatar';
@@ -26,6 +27,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
   const th = useTranslations('schedule');
   const time = useWallTime();
   const { visit, line, colour } = item;
+  const tcl = useTranslations('clients');
   const Icon = STATUS_ICONS[visit.visit_status];
   const status = t(stageKey(visit.visit_status, visit.stage));
   const scale = (min: number) => min * PX;
@@ -34,6 +36,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
   const label = [
     from, visit.customer_name, line.name, person, status,
     line.requested ? t('requested') : '', visit.needs_attention ? t('needsAttention') : '',
+    visit.client_alert ? tcl('hasAlert') : '',
   ].filter(Boolean).join(', ');
 
   return (
@@ -77,6 +80,7 @@ const Block = memo(function Block({ item, selected, staffName }: { item: Item; s
         <div className="relative mx-1.5 flex h-full flex-col flex-wrap content-start overflow-hidden py-0.5">
           <span className="flex w-full items-center gap-1">
             <Icon aria-hidden="true" className="size-3 shrink-0" />
+            {visit.client_alert && <TriangleAlert aria-hidden="true" className="size-3 shrink-0 text-amber-700 dark:text-amber-300" />}
             <span className="truncate font-semibold">{visit.customer_name}</span>
             {line.requested && <span aria-hidden="true" className="shrink-0 font-bold">R</span>}
           </span>

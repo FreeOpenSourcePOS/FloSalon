@@ -1,0 +1,22 @@
+{
+"openCard":"Kertu klien","hasAlert":"Alergi utawa cathetan kesehatan","notFound":"Klien ora ketemu","more":"Tumindak liyane","since":"Dadi klien wiwit","wasErased":"Data klien iki wis dibusak.",
+"coming":"Bakal teka","health":"Kesehatan","formulas":"Formula","noVisits":"Durung ana kunjungan","noComing":"Ora ana janji sing bakal teka","noFormulas":"Durung ana formula","olderVisits":"Tuduhna kunjungan lawas","bought":"Dituku: {items}",
+"spent":"Wis dibayar","prepaidUsed":"Dienggo saka bayar dhisik","sessionsUsed":"Sesi sing dienggo","allergy":"Alergi: {text}","healthNote":"Cathetan kesehatan: {text}","alertsFailed":"Alergi lan tes tempel ora bisa dipriksa.",
+"allergies":"Alergi","healthNotes":"Cathetan kesehatan","guardian":"Wong tuwa utawa wali","guardianHint":"Mung kanggo bocah.",
+"consent":"Klien setuju awake dhewe nyimpen iki","consentFirst":"Centhang kanggo nyimpen.","agreedOn":"Disetujoni {date}, dicathet dening {name}","withdrawnOn":"Persetujuan dicabut {date}",
+"withdraw":"Cabut persetujuan","withdrawText":"Iki mbusak alergi, cathetan kesehatan, lan tes tempel. Formula werna tetep ana.",
+"patchTests":"Tes tempel","recordTest":"Cathet tes","noTests":"Durung ana tes tempel","testNeedsConsent":"Simpen dhisik persetujuane klien, banjur cathet tes.",
+"testedAt":"Dites tanggal","badTime":"Wektu iki ora ana. Pilih liyane.","result":"Asil","validTo":"Lumaku nganti {date}","chooseCategory":"Pilih kategori","noRules":"Ora ana kategori sing butuh tes tempel. Atur ing Layanan.",
+"results.pending":"Ngenteni","results.passed":"Lulus","results.reaction":"Reaksi","passedUntil":"Tes tempel ({category}): lulus, lumaku nganti {date}",
+"warning.none":"{category}: durung ana tes tempel","warning.expired":"{category}: tes tempel wis entek {date}","warning.too_soon":"{category}: tes tempel isih anyar banget. Enteni {hours} jam sawise.","warning.pending":"{category}: asil tes tempel durung dicathet","warning.reaction":"{category}: klien kena reaksi saka tes tempel",
+"patchNeeded":"Priksa tes tempel","noCard":"Ora ana kertu klien, dadi tes tempel ora bisa dipriksa.","reactionApproval":"Sawise ana reaksi, manajer utawa sing duwe kudu nyetujoni.","startReason":"Kenapa tetep diwiwiti?","startAnyway":"Tetep wiwiti",
+"formula":"Formula","newFormula":"Formula anyar","chooseService":"Pilih layanan","formulaHint":"Werna, developer, wektu.","copy":"Salin","formulaCopied":"Disalin kanggo dina iki",
+"merge":"Gabung kertu","findOther":"Golek kertu liyane nganggo jeneng, telpon, utawa email","noMatch":"Ora ana kertu liyane","keepWhich":"Kertu endi sing disimpen","kept":"Kertu iki disimpen","removed":"Kertu iki dibusak",
+"mergeText":"Iki ora bisa dibalekake. Kunjungan, tagihan, poin, lan data kesehatan pindhah menyang kertu sing disimpen, kertu liyane dibusak.","mergeConfirm":"Gabung","merged":"Kertu wis digabung",
+"erase":"Busak klien","eraseTitle":"Busak {name}?","eraseGoesTitle":"Sing dibusak","eraseGoes":"Jeneng, telpon, email, alamat, cathetan, data kesehatan, tes tempel, formula, poin, lan jeneng ing janji temu.",
+"eraseStaysTitle":"Sing tetep ana","eraseStays":"Tagihan lan jumlahe. Klien sing duwe nomer pajak jeneng lan nomere tetep ana ing faktur sing wis lunas.","eraseBackups":"File cadhangan lawas isih nyimpen data iki.","cannotUndo":"Iki ora bisa dibalekake.",
+"refused.unpaid_ticket":"Ana tiket sing durung dibayar. Tampa bayaran utawa batalake dhisik.","refused.coming_appointment":"Isih ana janji sing bakal teka. Batalake dhisik.","refused.has_balance":"Isih ana sisa bayar dhisik. Balekake dhisik, utawa batalake sisane.",
+"cancelLeft":"Batalake sisane tanpa dhuwit bali","askOwner":"Mung sing duwe sing bisa mbatalake sisane.","erasedDone":"Klien wis dibusak",
+"needsTest":"Butuh tes tempel","validDays":"Lumaku (dina)","waitHours":"Ngenteni sadurunge layanan (jam)","rulesHint":"180 dina lan 48 jam mung saran. Tindakake pituduh pabrik.","noCategories":"Durung ana kategori layanan.",
+"backupHealth":"Cadhangan lan ekspor isine cathetan kesehatan klien. Simpen sing aman."
+}

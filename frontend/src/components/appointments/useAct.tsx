@@ -7,6 +7,8 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
+import type { PatchTestRefusal, PatchTestSkip } from '@shared/client-types';
+import { PatchTestDialog } from '@/components/clients/PatchTestDialog';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
@@ -18,6 +20,7 @@ export type Extra = Accept & { staff_id?: string };
 type Pending = { retry: (more: Extra) => void } & (
   | { clashes: PlacedClash[] }
   | { people: { id: string; name: string }[] }
+  | { patch: PatchTestRefusal; send: (skip: PatchTestSkip) => Promise<void> }
 );
 
 export function useAct(reload: () => Promise<void> | void) {
@@ -30,22 +33,28 @@ export function useAct(reload: () => Promise<void> | void) {
     setBusy(true);
     setPending(null);
     const retry = (more: Extra) => void run(request, done, { ...extra, ...more });
-    try {
-      const data = await request(extra);
+    const send = async (all: Extra) => {
+      const data = await request(all);
       await reload();
       done?.(data);
+    };
+    try {
+      await send(extra);
     } catch (error) {
       const problem = problemOf(error);
       if (problem?.code === 'clash') setPending({ retry, clashes: problem.clashes });
       else if (problem?.code === 'needs_person') setPending({ retry, people: problem.free_people });
+      else if (problem?.code === 'patch_test') setPending({ retry, patch: problem, send: (skip) => send({ ...extra, patch_test: skip }) });
       else toast.error(failure(error));
       await reload();
     }
     setBusy(false);
   }
 
-  const dialog = (
-    <Modal open={!!pending} onClose={() => setPending(null)} title={pending && 'people' in pending ? t('choosePerson') : t('clashTitle')}>
+  const dialog = pending && 'patch' in pending ? (
+    <PatchTestDialog refusal={pending.patch} send={pending.send} onClose={() => { setPending(null); void reload(); }} />
+  ) : (
+    <Modal open={!!pending}onClose={() => setPending(null)} title={pending && 'people' in pending ? t('choosePerson') : t('clashTitle')}>
       {pending && 'clashes' in pending && (
         <div className="space-y-4">
           <ClashList clashes={pending.clashes} />

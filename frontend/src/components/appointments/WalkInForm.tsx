@@ -5,6 +5,8 @@ import { Trash2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
+import { ClientAlerts } from '@/components/clients/ClientAlerts';
+import { useClientByPhone } from '@/components/clients/useClientByPhone';
 import { PhoneInput } from '@/components/PhoneInput';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
@@ -38,6 +40,7 @@ export function WalkInForm({ schedule, choices, onSaved }: {
   const [phone, setPhone] = useState('');
   const [lines, setLines] = useState<FormLine[]>([]);
   const [saving, setSaving] = useState(false);
+  const known = useClientByPhone(phone);
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -72,6 +75,7 @@ export function WalkInForm({ schedule, choices, onSaved }: {
       <Field label={tp('customerPhone')} htmlFor="walkin_phone">
         <PhoneInput id="walkin_phone" value={phone} onChange={setPhone} defaultCountry={country} />
       </Field>
+      <ClientAlerts customerId={known} serviceIds={lines.map((line) => line.service_id)} />
       {lines.length > 0 && (
         <ul className="space-y-2">
           {lines.map((line) => (

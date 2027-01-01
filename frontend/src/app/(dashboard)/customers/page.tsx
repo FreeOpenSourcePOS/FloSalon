@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Gift, Pencil, Plus, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -98,7 +99,11 @@ export default function CustomersPage() {
       >
         {customers?.map((c) => (
           <tr key={c.id}>
-            <td><Person name={c.name} note={c.email && <bdi dir="ltr">{c.email}</bdi>} /></td>
+            <td>
+              <Link href={`/customers/card?id=${c.id}`} className="block rounded-lg outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <Person name={c.name} note={c.email && <bdi dir="ltr">{c.email}</bdi>} />
+              </Link>
+            </td>
             <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{c.phone || '—'}</bdi></td>
             <td className="text-end tabular-nums">{number(c.visits_count ?? 0)}</td>
             <td className="text-end tabular-nums">{number(c.loyalty_points)}</td>

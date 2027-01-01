@@ -1,3 +1,4 @@
+import type { VisitClientExtras } from '@shared/client-types';
 import type { PermissionId, Role } from '@shared/permissions';
 import type { CancelReason, ClashType, LineStatus, VisitSource, VisitStage, VisitStatus } from '@shared/scheduling-types';
 
@@ -261,7 +262,7 @@ export interface VisitLine {
 }
 
 /** A visit as the API answers it. The optional fields are only for those who manage appointments. */
-export interface Visit {
+export interface Visit extends Partial<VisitClientExtras> {
   id: string;
   customer_id?: string | null;
   customer_name: string;

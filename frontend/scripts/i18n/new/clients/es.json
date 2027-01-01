@@ -1,0 +1,22 @@
+{
+"openCard":"Ficha del cliente","hasAlert":"Alergia o nota de salud","notFound":"Cliente no encontrado","more":"Más acciones","since":"Cliente desde","wasErased":"Los datos de este cliente se han borrado.",
+"coming":"Próximas","health":"Salud","formulas":"Fórmulas","noVisits":"Aún no hay visitas","noComing":"No hay citas próximas","noFormulas":"Aún no hay fórmulas","olderVisits":"Ver visitas anteriores","bought":"Compró: {items}",
+"spent":"Gastado","prepaidUsed":"Usado de prepago","sessionsUsed":"Sesiones usadas","allergy":"Alergia: {text}","healthNote":"Nota de salud: {text}","alertsFailed":"No se pudieron comprobar las alergias ni las pruebas de parche.",
+"allergies":"Alergias","healthNotes":"Notas de salud","guardian":"Padre, madre o tutor","guardianHint":"Solo para un menor.",
+"consent":"El cliente aceptó que guardemos esto","consentFirst":"Marque esto para guardar.","agreedOn":"Aceptado el {date}, registrado por {name}","withdrawnOn":"Consentimiento retirado el {date}",
+"withdraw":"Retirar consentimiento","withdrawText":"Esto borra las alergias, las notas de salud y las pruebas de parche. Las fórmulas de color se conservan.",
+"patchTests":"Pruebas de parche","recordTest":"Registrar prueba","noTests":"No hay pruebas de parche registradas","testNeedsConsent":"Guarde primero el consentimiento del cliente y luego registre una prueba.",
+"testedAt":"Probado el","badTime":"Esa hora no existe. Elija otra.","result":"Resultado","validTo":"Válida hasta {date}","chooseCategory":"Elija una categoría","noRules":"Ninguna categoría necesita prueba de parche. Configúrelo en Servicios.",
+"results.pending":"Pendiente","results.passed":"Superada","results.reaction":"Reacción","passedUntil":"Prueba de parche ({category}): superada, válida hasta {date}",
+"warning.none":"{category}: no hay prueba de parche","warning.expired":"{category}: la prueba de parche venció el {date}","warning.too_soon":"{category}: la prueba de parche es muy reciente. Espere {hours} horas.","warning.pending":"{category}: el resultado de la prueba aún no está registrado","warning.reaction":"{category}: el cliente reaccionó a la prueba de parche",
+"patchNeeded":"Revise la prueba de parche","noCard":"No hay ficha de cliente, así que no se puede comprobar la prueba de parche.","reactionApproval":"Tras una reacción, debe aprobarlo un gerente o el propietario.","startReason":"¿Por qué empezar igualmente?","startAnyway":"Empezar igualmente",
+"formula":"Fórmula","newFormula":"Nueva fórmula","chooseService":"Elija un servicio","formulaHint":"Tonos, revelador, tiempo.","copy":"Copiar","formulaCopied":"Copiada para hoy",
+"merge":"Unir fichas","findOther":"Busque la otra ficha por nombre, teléfono o correo","noMatch":"No se encontró otra ficha","keepWhich":"Qué ficha conservar","kept":"Esta ficha se conserva","removed":"Esta ficha se elimina",
+"mergeText":"Esto no se puede deshacer. Las visitas, facturas, puntos y datos de salud pasan a la ficha que conserva, y la otra se borra.","mergeConfirm":"Unir","merged":"Fichas unidas",
+"erase":"Borrar cliente","eraseTitle":"¿Borrar a {name}?","eraseGoesTitle":"Qué se borra","eraseGoes":"Nombre, teléfono, correo, dirección, notas, datos de salud, pruebas de parche, fórmulas, puntos y nombres en las citas.",
+"eraseStaysTitle":"Qué se conserva","eraseStays":"Las facturas y sus importes. Un cliente con número fiscal conserva nombre y número en las facturas pagadas.","eraseBackups":"Las copias de seguridad anteriores aún contienen estos datos.","cannotUndo":"Esto no se puede deshacer.",
+"refused.unpaid_ticket":"Hay un ticket sin pagar. Cobre o cancele el ticket primero.","refused.coming_appointment":"Queda una cita pendiente. Cancélela primero.","refused.has_balance":"Queda saldo pagado por adelantado. Reembólselo primero o anule lo que queda.",
+"cancelLeft":"Anular lo que queda, sin devolver dinero","askOwner":"Solo un propietario puede anular lo que queda.","erasedDone":"Cliente borrado",
+"needsTest":"Necesita prueba de parche","validDays":"Válida durante (días)","waitHours":"Espera antes del servicio (horas)","rulesHint":"180 días y 48 horas son solo sugerencias. Siga las instrucciones del fabricante.","noCategories":"Aún no hay categorías de servicios.",
+"backupHealth":"Las copias y exportaciones contienen notas de salud de los clientes. Guárdelas en un lugar seguro."
+}

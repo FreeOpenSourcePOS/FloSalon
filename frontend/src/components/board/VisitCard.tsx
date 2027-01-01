@@ -1,8 +1,12 @@
 'use client';
 
-import { Check, EllipsisVertical, FileText, NotebookPen, Plus, Printer, UserRound, UserX, XCircle } from 'lucide-react';
+import { Check, Contact, EllipsisVertical, FileText, NotebookPen, Plus, Printer, UserRound, UserX, XCircle } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
+import { useCan } from '@/store/auth';
+import { AlertNote } from '@/components/clients/ClientAlerts';
+import { FormulaItem } from '@/components/clients/FormulaItem';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -19,6 +23,8 @@ export interface CardActions {
   pay: (visit: BoardVisit) => void;
   slip: (visit: BoardVisit) => void;
   open: (kind: DialogKind, visit: BoardVisit) => void;
+  /** Something was written beside the visit; reads the board again. */
+  changed: () => void;
 }
 
 /** One client. `now` is the server's clock. */
@@ -34,6 +40,8 @@ export function VisitCard({ visit, column, today, now, busy, actions }: {
   const tc = useTranslations('common');
   const tpr = useTranslations('products');
   const to = useTranslations('orders');
+  const tcl = useTranslations('clients');
+  const hasCard = useCan('customers.use') && !!visit.customer_id;
   const { money, number, time } = useFormat();
   const due = visit.visit_status === 'booked' || visit.visit_status === 'confirmed';
   const minutes = (ms: number) => number(Math.max(1, Math.ceil(ms / MINUTE)));
@@ -76,6 +84,7 @@ export function VisitCard({ visit, column, today, now, busy, actions }: {
               </Button>
             </MenuTrigger>
             <MenuContent align="end">
+              {hasCard && <MenuItem asChild><Link href={`/customers/card?id=${visit.customer_id}`}><Contact /> {tcl('openCard')}</Link></MenuItem>}
               {visit.lines.length > 0 && <MenuItem onSelect={() => actions.open('staff', visit)}><UserRound /> {t('changeStaff')}</MenuItem>}
               <MenuItem onSelect={() => actions.open('add', visit)}><Plus /> {tpr('add')}</MenuItem>
               <MenuItem onSelect={() => actions.slip(visit)}><Printer /> {t('printSlip')}</MenuItem>
@@ -90,6 +99,13 @@ export function VisitCard({ visit, column, today, now, busy, actions }: {
             </MenuContent>
           </Menu>
         </div>
+
+        {visit.client_alert && <div className="mt-2"><AlertNote alert={visit.client_alert} /></div>}
+        {visit.last_formula && column !== 'ready' && (
+          <div className="mt-2">
+            <FormulaItem formula={visit.last_formula} appointmentId={visit.id} onChanged={actions.changed} />
+          </div>
+        )}
 
         {(visit.notes || visit.customer_notes) && (
           <div className="mt-2 space-y-0.5 text-xs">
