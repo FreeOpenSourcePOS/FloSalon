@@ -194,6 +194,10 @@ export interface PrepaidEntry {
 export interface PrepaidEntryView extends PrepaidEntry {
   created_by_name: string | null;
   bill_number: string | null;
+  /** Of the order line: the service a use was for. */
+  service_name: string | null;
+  /** The money a refund gave back. */
+  refund_total: number | null;
 }
 
 /** `GET /prepaid?kind=&customer_id=&q=`. By client: held, shared with them, or bought for another. */
@@ -301,6 +305,8 @@ export interface PrintHoldingRequest {
 export interface ShareAnswer {
   text: string;
   phone: string | null;
+  /** With the whole code of a voucher, as the text has. */
+  holding: PrepaidHolding;
 }
 
 // ── Tickets and payment ─────────────────────────────────────────────────────

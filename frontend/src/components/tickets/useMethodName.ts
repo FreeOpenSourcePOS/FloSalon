@@ -12,6 +12,6 @@ export function useMethodName() {
     if (method === 'upi') return 'UPI';
     if (method === VOUCHER_METHOD) return ts('voucher');
     if (method === PACKAGE_METHOD) return ts('package');
-    return method === 'unknown' ? tp('other') : method;
+    return method === 'other' || method === 'unknown' ? tp('other') : method;
   }, [t, tp, ts]);
 }

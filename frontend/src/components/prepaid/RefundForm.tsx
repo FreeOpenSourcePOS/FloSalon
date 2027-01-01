@@ -6,6 +6,7 @@ import { refundTotal, type Refundable } from '@shared/refund-math';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
 import { REASON_KEYS } from '@/components/refunds/RefundDialog';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -22,8 +23,7 @@ import { ActionForm, useAction, type ActionProps } from './ActionForm';
 export function RefundForm(props: ActionProps) {
   const t = useTranslations('prepaid');
   const tr = useTranslations('refunds');
-  const tm = useTranslations('payment');
-  const trc = useTranslations('receipt');
+  const methodName = useMethodName();
   const tp = useTranslations('payments');
   const tc = useTranslations('common');
   const { held } = props;
@@ -91,13 +91,6 @@ export function RefundForm(props: ActionProps) {
   const back = typedBack ?? automatic;
   const unbalanced = due > 0 && methods.reduce((sum, method) => sum + units(back[method] || 0), 0) !== due;
   const notMoney = (method: string) => method === 'wallet' || method === 'prepaid_voucher' || method === 'prepaid_package';
-  const methodName = (method: string) => {
-    if (method === 'cash' || method === 'card' || method === 'wallet') return tm(method);
-    if (method === 'prepaid_voucher') return trc('giftVoucher');
-    if (method === 'prepaid_package') return trc('dayPackage');
-    if (method === 'upi') return 'UPI';
-    return method === 'unknown' ? tp('other') : method;
-  };
 
   const submit = () => void send('refund', {
     fee: kept / factor,

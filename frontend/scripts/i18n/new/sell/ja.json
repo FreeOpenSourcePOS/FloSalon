@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "商品券の利用後の支払い残額：{amount}",
   "shelf": "回数券とギフト券",
   "membership": "会員プラン",
   "voucher": "ギフト券",

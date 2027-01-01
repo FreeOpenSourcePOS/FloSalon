@@ -1,4 +1,5 @@
 {
+"newTicket":"Nieuwe bon",
 "openCard":"Klantkaart","hasAlert":"Allergie of gezondheidsnotitie","notFound":"Klant niet gevonden","more":"Meer acties","since":"Klant sinds","wasErased":"De gegevens van deze klant zijn gewist.",
 "coming":"Gepland","health":"Gezondheid","formulas":"Kleurrecepten","noVisits":"Nog geen bezoeken","noComing":"Geen komende afspraken","noFormulas":"Nog geen recepten","olderVisits":"Oudere bezoeken tonen","bought":"Gekocht: {items}",
 "spent":"Besteed","prepaidUsed":"Gebruikt uit tegoed","sessionsUsed":"Gebruikte sessies","allergy":"Allergie: {text}","healthNote":"Gezondheidsnotitie: {text}","alertsFailed":"Allergieën en plakproeven konden niet worden gecontroleerd.",

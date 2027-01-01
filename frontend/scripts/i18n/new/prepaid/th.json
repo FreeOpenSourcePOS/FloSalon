@@ -1,4 +1,5 @@
 {
+"printVoucher":"พิมพ์บัตรกำนัล",
 "packages":"แพ็กเกจ","memberships":"สมาชิก","vouchers":"บัตรของขวัญ","renewals":"การต่ออายุ","search":"ค้นหาด้วยลูกค้าหรือรหัส","client":"ลูกค้า","noClient":"ไม่มีบัตรลูกค้า","left":"คงเหลือ","validTo":"ใช้ได้ถึง","empty":"ยังไม่มีข้อมูล","expired":"หมดอายุ","pending":"ยังไม่ชำระ","cancelled":"ยกเลิกแล้ว","replaced":"ถูกแทนที่","usedUp":"ใช้หมดแล้ว",
 "sessionsLeft":"เหลือ {left} จาก {total} ครั้ง","price":"ราคา","boughtBy":"ผู้ซื้อ","sharedWith":"ใช้ร่วมกับ","code":"รหัส","history":"ประวัติ","entryBought":"ซื้อ","entryUsed":"ใช้","entryGivenBack":"คืนให้","entryRefund":"คืนเงิน","entryClosed":"ปิด","entryAdjust":"แก้ด้วยมือ","entryTransfer":"ย้ายไปรหัสอื่น",
 "sessionsChange":"จำนวนครั้ง: {count}","bill":"บิล {number}","extend":"ขยายเวลา","share":"แชร์","giveBack":"คืนให้","adjust":"ปรับ","refund":"คืนเงินส่วนที่ไม่ได้ใช้","cancel":"ยกเลิก","reissue":"รหัสใหม่","check":"ตรวจสอบ","printCopy":"พิมพ์สำเนา","newEnd":"วันสุดท้ายใหม่",

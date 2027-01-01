@@ -1,5 +1,6 @@
 {
-  "shelf": "Packages and vouchers",
+  "leftAfterVoucher": "{amount} left to pay after the voucher",
+  "shelf":"Packages and vouchers",
   "package": "Package",
   "membership": "Membership",
   "voucher": "Gift voucher",

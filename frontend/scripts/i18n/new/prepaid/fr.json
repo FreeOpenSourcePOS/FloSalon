@@ -1,4 +1,5 @@
 {
+"printVoucher":"Imprimer le bon",
 "packages":"Forfaits","memberships":"Abonnements","vouchers":"Bons cadeaux","renewals":"Renouvellements","search":"Rechercher par client ou code","client":"Client","noClient":"Sans fiche client","left":"Reste","validTo":"Valable jusqu’au","empty":"Rien pour l’instant.","expired":"Expiré","pending":"Pas encore payé","cancelled":"Annulé","replaced":"Remplacé","usedUp":"Épuisé",
 "sessionsLeft":"{left} séances restantes sur {total}","price":"Prix","boughtBy":"Acheté par","sharedWith":"Partagé avec","code":"Code","history":"Historique","entryBought":"Acheté","entryUsed":"Utilisé","entryGivenBack":"Rendu","entryRefund":"Argent rendu","entryClosed":"Clôturé","entryAdjust":"Modifié à la main","entryTransfer":"Transféré sur un autre code",
 "sessionsChange":"Séances : {count}","bill":"Note {number}","extend":"Prolonger","share":"Partager","giveBack":"Rendre","adjust":"Ajuster","refund":"Rembourser le non-utilisé","cancel":"Annuler","reissue":"Nouveau code","check":"Vérifier","printCopy":"Imprimer une copie","newEnd":"Nouveau dernier jour",

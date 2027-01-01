@@ -1,4 +1,5 @@
 {
+"printVoucher":"چاپ کارت هدیه",
 "packages":"بسته‌ها","memberships":"عضویت‌ها","vouchers":"کارت‌های هدیه","renewals":"تمدیدها","search":"جستجو با مشتری یا کد","client":"مشتری","noClient":"بدون کارت مشتری","left":"مانده","validTo":"معتبر تا","empty":"هنوز چیزی اینجا نیست.","expired":"منقضی","pending":"هنوز پرداخت نشده","cancelled":"لغو شده","replaced":"جایگزین شده","usedUp":"تمام شده",
 "sessionsLeft":"{left} از {total} جلسه مانده","price":"قیمت","boughtBy":"خریدار","sharedWith":"مشترک با","code":"کد","history":"سابقه","entryBought":"خرید","entryUsed":"استفاده","entryGivenBack":"برگشت داده شد","entryRefund":"پول برگشت داده شد","entryClosed":"بسته شد","entryAdjust":"تغییر دستی","entryTransfer":"منتقل به کد دیگر",
 "sessionsChange":"جلسه‌ها: {count}","bill":"صورتحساب {number}","extend":"تمدید","share":"اشتراک","giveBack":"برگرداندن","adjust":"اصلاح","refund":"بازپرداخت استفاده‌نشده","cancel":"لغو","reissue":"کد جدید","check":"بررسی","printCopy":"چاپ رونوشت","newEnd":"آخرین روز جدید",

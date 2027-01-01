@@ -1,4 +1,5 @@
 {
+"newTicket":"نیا ٹکٹ",
 "openCard":"گاہک کا کارڈ","hasAlert":"الرجی یا صحت کا نوٹ","notFound":"گاہک نہیں ملا","more":"مزید کام","since":"گاہک کب سے","wasErased":"اس گاہک کا ڈیٹا مٹا دیا گیا ہے۔",
 "coming":"آنے والے","health":"صحت","formulas":"رنگ کے فارمولے","noVisits":"ابھی کوئی وزٹ نہیں","noComing":"کوئی آنے والی اپائنٹمنٹ نہیں","noFormulas":"ابھی کوئی فارمولا نہیں","olderVisits":"پرانے وزٹ دکھائیں","bought":"خریدا: {items}",
 "spent":"خرچ","prepaidUsed":"پیشگی رقم سے استعمال","sessionsUsed":"استعمال شدہ سیشن","allergy":"الرجی: {text}","healthNote":"صحت کا نوٹ: {text}","alertsFailed":"الرجی اور پیچ ٹیسٹ چیک نہیں ہو سکے۔",

@@ -1,4 +1,5 @@
 {
+"printVoucher":"I-print ang voucher",
 "packages":"Mga package","memberships":"Mga membership","vouchers":"Mga voucher","renewals":"Mga pag-renew","search":"Maghanap ayon sa kliyente o code","client":"Kliyente","noClient":"Walang client card","left":"Natitira","validTo":"Balido hanggang","empty":"Wala pang laman dito.","expired":"Paso na","pending":"Hindi pa bayad","cancelled":"Kinansela","replaced":"Pinalitan","usedUp":"Ubos na",
 "sessionsLeft":"{left} sa {total} session ang natitira","price":"Presyo","boughtBy":"Binili ni","sharedWith":"Ibinahagi kay","code":"Code","history":"Kasaysayan","entryBought":"Binili","entryUsed":"Nagamit","entryGivenBack":"Ibinalik","entryRefund":"Ibinalik na pera","entryClosed":"Isinara","entryAdjust":"Manwal na binago","entryTransfer":"Inilipat sa ibang code",
 "sessionsChange":"Mga session: {count}","bill":"Bill {number}","extend":"Palawigin","share":"Ibahagi","giveBack":"Ibalik","adjust":"Ayusin","refund":"I-refund ang hindi nagamit","cancel":"Kanselahin","reissue":"Bagong code","check":"Suriin","printCopy":"I-print ang kopya","newEnd":"Bagong huling araw",

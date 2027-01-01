@@ -1,4 +1,5 @@
 {
+"newTicket":"Tiket baru",
 "openCard":"Kartu klien","hasAlert":"Alergi atau catatan kesehatan","notFound":"Klien tidak ditemukan","more":"Tindakan lain","since":"Klien sejak","wasErased":"Data klien ini sudah dihapus.",
 "coming":"Akan datang","health":"Kesehatan","formulas":"Formula","noVisits":"Belum ada kunjungan","noComing":"Tidak ada janji temu mendatang","noFormulas":"Belum ada formula","olderVisits":"Tampilkan kunjungan lama","bought":"Dibeli: {items}",
 "spent":"Belanja","prepaidUsed":"Dipakai dari prabayar","sessionsUsed":"Sesi terpakai","allergy":"Alergi: {text}","healthNote":"Catatan kesehatan: {text}","alertsFailed":"Alergi dan uji tempel tidak bisa diperiksa.",

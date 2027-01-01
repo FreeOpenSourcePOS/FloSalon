@@ -1,4 +1,5 @@
 {
+"printVoucher":"వోచర్ ప్రింట్ చేయండి",
 "packages":"ప్యాకేజీలు","memberships":"సభ్యత్వాలు","vouchers":"వోచర్లు","renewals":"పునరుద్ధరణలు","search":"క్లయింట్ లేదా కోడ్‌తో వెతకండి","client":"క్లయింట్","noClient":"క్లయింట్ కార్డ్ లేదు","left":"మిగిలింది","validTo":"చెల్లుబాటు వరకు","empty":"ఇక్కడ ఇంకా ఏమీ లేదు.","expired":"గడువు ముగిసింది","pending":"ఇంకా చెల్లించలేదు","cancelled":"రద్దయింది","replaced":"మార్చబడింది","usedUp":"అయిపోయింది",
 "sessionsLeft":"{total} సెషన్లలో {left} మిగిలాయి","price":"ధర","boughtBy":"కొన్నవారు","sharedWith":"పంచుకున్నవారు","code":"కోడ్","history":"చరిత్ర","entryBought":"కొనుగోలు","entryUsed":"వాడకం","entryGivenBack":"తిరిగి ఇచ్చారు","entryRefund":"డబ్బు తిరిగి ఇచ్చారు","entryClosed":"మూసారు","entryAdjust":"చేతితో మార్చారు","entryTransfer":"మరో కోడ్‌కు మార్చారు",
 "sessionsChange":"సెషన్లు: {count}","bill":"బిల్లు {number}","extend":"గడువు పెంచండి","share":"పంచుకోండి","giveBack":"తిరిగి ఇవ్వండి","adjust":"సవరించండి","refund":"వాడని దాని రీఫండ్","cancel":"రద్దు చేయండి","reissue":"కొత్త కోడ్","check":"తనిఖీ","printCopy":"కాపీ ప్రింట్","newEnd":"కొత్త చివరి రోజు",

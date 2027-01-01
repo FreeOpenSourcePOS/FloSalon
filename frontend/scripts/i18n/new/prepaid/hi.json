@@ -1,4 +1,5 @@
 {
+"printVoucher":"वाउचर प्रिंट करें",
 "packages":"पैकेज","memberships":"मेंबरशिप","vouchers":"वाउचर","renewals":"नवीनीकरण","search":"क्लाइंट या कोड से खोजें","client":"क्लाइंट","noClient":"कोई क्लाइंट कार्ड नहीं","left":"बाकी","validTo":"कब तक मान्य","empty":"यहाँ अभी कुछ नहीं है।","expired":"समाप्त","pending":"अभी भुगतान नहीं हुआ","cancelled":"रद्द","replaced":"बदला गया","usedUp":"पूरा उपयोग हो गया",
 "sessionsLeft":"{total} में से {left} सेशन बाकी","price":"कीमत","boughtBy":"किसने खरीदा","sharedWith":"किसके साथ साझा","code":"कोड","history":"इतिहास","entryBought":"खरीदा","entryUsed":"उपयोग","entryGivenBack":"लौटाया","entryRefund":"पैसे लौटाए","entryClosed":"बंद","entryAdjust":"हाथ से बदला","entryTransfer":"दूसरे कोड पर भेजा",
 "sessionsChange":"सेशन: {count}","bill":"बिल {number}","extend":"अवधि बढ़ाएँ","share":"साझा करें","giveBack":"लौटाएँ","adjust":"समायोजन","refund":"बचे हुए का रिफंड","cancel":"रद्द करें","reissue":"नया कोड","check":"जाँचें","printCopy":"कॉपी प्रिंट करें","newEnd":"नया आखिरी दिन",

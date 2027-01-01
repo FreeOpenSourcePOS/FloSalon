@@ -1,4 +1,5 @@
 {
+"printVoucher":"வவுச்சரை அச்சிடு",
 "packages":"தொகுப்புகள்","memberships":"உறுப்பினர் திட்டங்கள்","vouchers":"வவுச்சர்கள்","renewals":"புதுப்பிப்புகள்","search":"வாடிக்கையாளர் அல்லது குறியீட்டால் தேடுங்கள்","client":"வாடிக்கையாளர்","noClient":"வாடிக்கையாளர் அட்டை இல்லை","left":"மீதி","validTo":"செல்லுபடி வரை","empty":"இங்கே இன்னும் எதுவும் இல்லை.","expired":"காலாவதி","pending":"இன்னும் செலுத்தப்படவில்லை","cancelled":"ரத்து","replaced":"மாற்றப்பட்டது","usedUp":"தீர்ந்தது",
 "sessionsLeft":"{total} அமர்வுகளில் {left} மீதி","price":"விலை","boughtBy":"வாங்கியவர்","sharedWith":"பகிரப்பட்டவர்கள்","code":"குறியீடு","history":"வரலாறு","entryBought":"வாங்கியது","entryUsed":"பயன்படுத்தியது","entryGivenBack":"திருப்பித் தந்தது","entryRefund":"பணம் திருப்பியது","entryClosed":"மூடப்பட்டது","entryAdjust":"கையால் மாற்றியது","entryTransfer":"வேறு குறியீட்டுக்கு மாற்றியது",
 "sessionsChange":"அமர்வுகள்: {count}","bill":"பில் {number}","extend":"காலம் நீட்டு","share":"பகிர்","giveBack":"திருப்பிக் கொடு","adjust":"சரிசெய்","refund":"பயன்படாததைத் திருப்பு","cancel":"ரத்து செய்","reissue":"புதிய குறியீடு","check":"சரிபார்","printCopy":"நகல் அச்சிடு","newEnd":"புதிய கடைசி நாள்",

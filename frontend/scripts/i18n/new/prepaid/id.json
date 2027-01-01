@@ -1,4 +1,5 @@
 {
+"printVoucher":"Cetak voucher",
 "packages":"Paket","memberships":"Keanggotaan","vouchers":"Voucher","renewals":"Perpanjangan","search":"Cari klien atau kode","client":"Klien","noClient":"Tanpa kartu klien","left":"Sisa","validTo":"Berlaku sampai","empty":"Belum ada apa pun.","expired":"Kedaluwarsa","pending":"Belum dibayar","cancelled":"Dibatalkan","replaced":"Diganti","usedUp":"Habis terpakai",
 "sessionsLeft":"Sisa {left} dari {total} sesi","price":"Harga","boughtBy":"Dibeli oleh","sharedWith":"Dibagikan dengan","code":"Kode","history":"Riwayat","entryBought":"Dibeli","entryUsed":"Dipakai","entryGivenBack":"Dikembalikan","entryRefund":"Uang dikembalikan","entryClosed":"Ditutup","entryAdjust":"Diubah manual","entryTransfer":"Dipindah ke kode lain",
 "sessionsChange":"Sesi: {count}","bill":"Tagihan {number}","extend":"Perpanjang","share":"Bagikan","giveBack":"Kembalikan","adjust":"Sesuaikan","refund":"Refund sisa","cancel":"Batalkan","reissue":"Kode baru","check":"Periksa","printCopy":"Cetak salinan","newEnd":"Hari terakhir baru",

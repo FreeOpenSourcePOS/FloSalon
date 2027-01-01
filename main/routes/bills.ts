@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
+import { prepaidOnBill } from '../printers/prepaid-lines';
 import {
   discountReason, fromMinorUnits, orderTaxBreakdown, recalculateOrder, recordDiscount, reductionPercent, sendOrderError, toMinorUnits,
 } from '../services/order-totals';
@@ -44,6 +45,19 @@ router.get('/:id', (req: Request, res: Response) => {
     const order = db.prepare('SELECT * FROM orders WHERE id = ?').get((bill as any).order_id);
     const customer = (bill as any).customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get((bill as any).customer_id) : null;
     res.json({ bill: { ...billFor(userId, bill), order, customer: customerFor(userId, customer) } });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/** What packages and vouchers covered, for the message that says what the receipt says. */
+router.get('/:id/prepaid', (req: Request, res: Response) => {
+  try {
+    const db = getDatabase();
+    const bill = db.prepare('SELECT id, order_id FROM bills WHERE id = ?').get(req.params.id) as { id: number; order_id: number } | undefined;
+    if (!bill || !canSeeOrder((req as AuthedRequest).user!.userId, bill.order_id)) return res.status(404).json({ error: 'Bill not found' });
+    const items = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status IS NOT 'cancelled'").all(bill.order_id);
+    res.json(prepaidOnBill(bill.id, bill.order_id, items));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

@@ -12,7 +12,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { isUncounted, useMethodName } from './Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { isUncounted } from './Report';
 
 /** The count. A difference shows only once something is typed, and needs a reason. */
 export function CloseDay({ day, onDone, onChanged }: {

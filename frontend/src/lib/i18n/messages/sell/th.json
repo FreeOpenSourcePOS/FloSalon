@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "เหลือต้องชำระ {amount} หลังใช้บัตรกำนัล",
   "shelf": "แพ็กเกจและบัตรกำนัล",
   "package": "แพ็กเกจ",
   "membership": "สมาชิก",

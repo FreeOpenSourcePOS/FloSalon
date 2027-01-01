@@ -1,25 +1,21 @@
 'use client';
 
 /** One package, membership or voucher at the side of the screen: what is left, its history and what may be done. */
-import type { HoldingEntriesAnswer, PrepaidEntryReason, ShareAnswer } from '@shared/prepaid-types';
-import { MessageCircle, Printer, X } from 'lucide-react';
+import type { HoldingEntriesAnswer, PrepaidEntryReason } from '@shared/prepaid-types';
+import { X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
-import { toE164 } from '@/lib/phone';
-import { sendPrintJob } from '@/lib/printing';
-import { shareBillViaWhatsApp } from '@/lib/whatsapp-share';
-import { useAuthStore, useCan } from '@/store/auth';
+import { useCan } from '@/store/auth';
 import type { ActionProps } from './ActionForm';
 import { AdjustForm, CheckPanel, ExtendForm, GiveBackForm, ReasonForm, ShareForm } from './actions';
 import { StatusBadge, useHolderName, useLeftText } from './holding';
 import { RefundForm } from './RefundForm';
+import { Send, useShare } from './Send';
 
 type Action = 'extend' | 'share' | 'giveBack' | 'adjust' | 'refund' | 'cancel' | 'reissue' | 'check';
 
@@ -148,7 +144,7 @@ function Body({ data, reload, onDone }: { data: HoldingEntriesAnswer; reload: ()
       </div>
 
       {held.replaced_by && <Button variant="outline" onClick={() => onDone(held.replaced_by!)}>{t('reissue')}</Button>}
-      {active && may.use && <Send id={held.id} version={held.version} voucher={voucher} />}
+      {active && may.use && <HoldingSend id={held.id} version={held.version} voucher={voucher} />}
       {actions.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {actions.map(([name]) => (
@@ -171,58 +167,19 @@ function Body({ data, reload, onDone }: { data: HoldingEntriesAnswer; reload: ()
   );
 }
 
-/** Print and WhatsApp. The message is read ahead, so that the window opens straight from the click. */
-function Send({ id, version, voucher }: { id: string; version: number; voucher: boolean }) {
-  const t = useTranslations('prepaid');
-  const tb = useTranslations('bill');
-  const tc = useTranslations('common');
-  const apiError = useApiError();
-  const tenant = useAuthStore((state) => state.tenant);
-  const canPrint = useCan('printers.print');
-  const [message, setMessage] = useState<ShareAnswer | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let current = true;
-    api.get<ShareAnswer>(`/prepaid/${id}/share`)
-      .then(({ data }) => { if (current) setMessage(data); })
-      .catch(() => { if (current) setMessage(null); });
-    return () => { current = false; };
-  }, [id, version]);
-
-  async function print(reprint: boolean) {
-    setBusy(true);
-    try {
-      const { warnings } = await sendPrintJob(`/prepaid/${id}/print`, { reprint });
-      toast.success(tc('done'));
-      warnings.forEach((warning) => toast(warning));
-    } catch (err) {
-      toast.error(apiError(err, tb('printFailed')));
-    }
-    setBusy(false);
-  }
-
-  async function send() {
-    const phone = toE164(message!.phone || '', tenant?.country || '') ?? '';
-    const opened = await shareBillViaWhatsApp({ businessName: tenant?.business_name || 'FloSalon', lines: message!.text.split('\n') }, phone)
-      .catch(() => false);
-    if (!opened) toast.error(tb('whatsappFailed'));
-  }
-
-  return (
-    <div className="flex flex-wrap gap-2">
-      {canPrint && <Button variant="outline" disabled={busy} onClick={() => void print(false)}><Printer className="size-4" /> {tb('print')}</Button>}
-      {canPrint && voucher && <Button variant="outline" disabled={busy} onClick={() => void print(true)}><Printer className="size-4" /> {t('printCopy')}</Button>}
-      <Button variant="outline" disabled={!message} onClick={() => void send()}><MessageCircle className="size-4" /> {tb('openWhatsApp')}</Button>
-    </div>
-  );
+function HoldingSend({ id, version, voucher }: { id: string; version: number; voucher: boolean }) {
+  const { answer } = useShare(id, version);
+  return <Send id={id} answer={answer} printCopy={voucher} />;
 }
 
 function History({ data: { holding: held, entries } }: { data: HoldingEntriesAnswer }) {
   const t = useTranslations('prepaid');
   const { money, date, number } = useFormat();
   // A closing line that closed nothing says nothing.
-  const rows = entries.filter((entry) => entry.reason !== 'cancel' || entry.sessions || entry.amount).reverse();
+  // A refund has an entry for each group of sessions; the money went back once.
+  const rows = entries.filter((entry, index) => (entry.reason !== 'cancel' || entry.sessions || entry.amount)
+    && (entry.reason !== 'refund' || entries.findIndex((other) => other.reason === 'refund' && other.refund_id === entry.refund_id) === index))
+    .reverse();
   if (!rows.length) return null;
   const signed = (value: number, text: string) => `\u200E${value > 0 ? '+' : '−'}${text}`;
   return (
@@ -234,13 +191,17 @@ function History({ data: { holding: held, entries } }: { data: HoldingEntriesAns
             <div className="flex justify-between gap-3">
               <span className="font-medium">{t(ENTRY_KEYS[entry.reason])}</span>
               <span className="whitespace-nowrap tabular-nums">
-                {entry.sessions !== 0 ? t('sessionsChange', { count: signed(entry.sessions, number(Math.abs(entry.sessions))) })
+                {entry.reason === 'refund' ? <bdi>{money(entry.refund_total ?? Math.abs(entry.amount))}</bdi>
+                  : entry.sessions !== 0 ? t('sessionsChange', { count: signed(entry.sessions, number(Math.abs(entry.sessions))) })
                   : held.kind === 'voucher' && entry.amount !== 0 ? <bdi>{signed(entry.amount, money(Math.abs(entry.amount)))}</bdi> : null}
               </span>
             </div>
             <p className="break-words text-xs text-muted-foreground">
               {[
-                date(entry.business_date), entry.group_index !== null && held.groups[entry.group_index]?.service_names.join(', '),
+                date(entry.business_date),
+                // A use names the service done, not every service it could have been.
+                entry.reason === 'used' || entry.reason === 'give_back' ? entry.service_name
+                  : entry.reason !== 'refund' && entry.group_index !== null && held.groups[entry.group_index]?.service_names.join(', '),
                 entry.bill_number && t('bill', { number: entry.bill_number }), entry.created_by_name, entry.note,
               ].filter(Boolean).join(' · ')}
             </p>

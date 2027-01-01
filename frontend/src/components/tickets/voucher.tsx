@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
 import type { PrepaidHolding } from '@shared/prepaid-types';
 import { useFormat } from '@/hooks/useFormat';
@@ -56,6 +56,7 @@ export function useVoucher(due: number) {
   return {
     code, found, typed, setTyped, problem, busy, refusal, max, amount, check,
     ready: amount > 0 && amount <= max,
+    left: amount > 0 && amount <= max ? roundMoney(due - amount) : 0,
     setCode: clear,
     reset: () => clear(''),
     /** What is left on it may have changed. */
@@ -68,8 +69,11 @@ export function VoucherField({ id, state }: { id: string; state: ReturnType<type
   const { money, date, moneyStep } = useFormat();
   const { found, refusal } = state;
   const wrong = state.problem || (refusal ? t(`errors.${refusal}`) : '');
+  // Where the panel is short, what was found would open below the fold.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (found) box.current?.scrollIntoView({ block: 'nearest' }); }, [found]);
   return (
-    <div className="space-y-2 rounded-xl border border-border p-3">
+    <div ref={box} className="scroll-mb-20 space-y-2 rounded-xl border border-border p-3">
       <Field label={t('voucherCode')} htmlFor={`${id}_code`}>
         <div className="flex gap-2">
           <Input
@@ -96,6 +100,7 @@ export function VoucherField({ id, state }: { id: string; state: ReturnType<type
               onChange={(e) => state.setTyped(e.target.value)}
             />
           </Field>
+          {state.left > 0 && <p role="status" className="text-sm font-semibold tabular-nums">{t('leftAfterVoucher', { amount: money(state.left) })}</p>}
         </>
       )}
     </div>

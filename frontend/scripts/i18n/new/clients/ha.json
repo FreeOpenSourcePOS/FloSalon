@@ -1,4 +1,5 @@
 {
+"newTicket":"Sabon tikiti",
 "openCard":"Katin abokin ciniki","hasAlert":"Rashin lafiyar jiki ko bayanin lafiya","notFound":"Ba a sami abokin ciniki ba","more":"Karin ayyuka","since":"Abokin ciniki tun","wasErased":"An goge bayanan wannan abokin ciniki.",
 "coming":"Masu zuwa","health":"Lafiya","formulas":"Hadin launi","noVisits":"Babu ziyara tukuna","noComing":"Babu alƙawari mai zuwa","noFormulas":"Babu hadi tukuna","olderVisits":"Nuna tsofaffin ziyara","bought":"An saya: {items}",
 "spent":"Kudin da aka kashe","prepaidUsed":"An yi amfani daga biyan gaba","sessionsUsed":"Zaman da aka yi amfani","allergy":"Rashin lafiyar jiki: {text}","healthNote":"Bayanin lafiya: {text}","alertsFailed":"Ba a iya duba rashin lafiyar jiki da gwajin fata ba.",

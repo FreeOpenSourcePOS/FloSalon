@@ -1,4 +1,5 @@
 {
+"printVoucher":"Cithak voucher",
 "packages":"Paket","memberships":"Keanggotaan","vouchers":"Voucher","renewals":"Nganyari","search":"Goleki klien utawa kode","client":"Klien","noClient":"Tanpa kertu klien","left":"Turahan","validTo":"Lumaku nganti","empty":"Durung ana apa-apa.","expired":"Kadaluwarsa","pending":"Durung dibayar","cancelled":"Dibatalake","replaced":"Diganti","usedUp":"Wis entek",
 "sessionsLeft":"Turah {left} saka {total} sesi","price":"Rega","boughtBy":"Dituku dening","sharedWith":"Dienggo bareng karo","code":"Kode","history":"Riwayat","entryBought":"Dituku","entryUsed":"Dienggo","entryGivenBack":"Dibalekake","entryRefund":"Dhuwit dibalekake","entryClosed":"Ditutup","entryAdjust":"Diowahi nganggo tangan","entryTransfer":"Dipindhah menyang kode liya",
 "sessionsChange":"Sesi: {count}","bill":"Tagihan {number}","extend":"Dawakake","share":"Bagekake","giveBack":"Balekake","adjust":"Setel","refund":"Balekake sing durung dienggo","cancel":"Batalake","reissue":"Kode anyar","check":"Priksa","printCopy":"Cithak salinan","newEnd":"Dina pungkasan anyar",

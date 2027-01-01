@@ -5,7 +5,7 @@ import { ROLE_KEYS } from '@shared/permissions';
 import { useTranslations } from 'use-intl';
 import { REASON_KEYS } from '@/components/refunds/RefundDialog';
 import { useFormat } from '@/hooks/useFormat';
-import { useMethodName } from '../cash/Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
 
 type Values = Record<string, unknown>;
 export type LogEntry = Omit<AuditEntry, 'before' | 'after'> & {

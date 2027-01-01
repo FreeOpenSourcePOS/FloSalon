@@ -1,4 +1,5 @@
 {
+"printVoucher":"Chapisha vocha",
 "packages":"Vifurushi","memberships":"Uanachama","vouchers":"Vocha","renewals":"Usasishaji","search":"Tafuta kwa mteja au msimbo","client":"Mteja","noClient":"Hakuna kadi ya mteja","left":"Imebaki","validTo":"Halali hadi","empty":"Hakuna kitu bado.","expired":"Imeisha muda","pending":"Haijalipwa bado","cancelled":"Imefutwa","replaced":"Imebadilishwa","usedUp":"Imetumika yote",
 "sessionsLeft":"Vimebaki vipindi {left} kati ya {total}","price":"Bei","boughtBy":"Imenunuliwa na","sharedWith":"Imeshirikiwa na","code":"Msimbo","history":"Historia","entryBought":"Imenunuliwa","entryUsed":"Imetumika","entryGivenBack":"Imerudishwa","entryRefund":"Pesa zimerudishwa","entryClosed":"Imefungwa","entryAdjust":"Imebadilishwa kwa mkono","entryTransfer":"Imehamishiwa msimbo mwingine",
 "sessionsChange":"Vipindi: {count}","bill":"Bili {number}","extend":"Ongeza muda","share":"Shiriki","giveBack":"Rudisha","adjust":"Rekebisha","refund":"Rejesha isiyotumika","cancel":"Futa","reissue":"Msimbo mpya","check":"Kagua","printCopy":"Chapisha nakala","newEnd":"Siku mpya ya mwisho",

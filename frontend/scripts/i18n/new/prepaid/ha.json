@@ -1,4 +1,5 @@
 {
+"printVoucher":"Buga takardar kyauta",
 "packages":"Fakitoci","memberships":"Mambobi","vouchers":"Takardun kyauta","renewals":"Sabuntawa","search":"Nema da abokin ciniki ko lambar sirri","client":"Abokin ciniki","noClient":"Babu katin abokin ciniki","left":"Saura","validTo":"Yana aiki har","empty":"Babu komai tukuna.","expired":"Ya ƙare","pending":"Ba a biya ba tukuna","cancelled":"An soke","replaced":"An maye gurbinsa","usedUp":"An gama amfani",
 "sessionsLeft":"Saura zama {left} cikin {total}","price":"Farashi","boughtBy":"Wanda ya saya","sharedWith":"An raba da","code":"Lambar sirri","history":"Tarihi","entryBought":"An saya","entryUsed":"An yi amfani","entryGivenBack":"An mayar","entryRefund":"An mayar da kuɗi","entryClosed":"An rufe","entryAdjust":"An gyara da hannu","entryTransfer":"An matsar zuwa wata lamba",
 "sessionsChange":"Zama: {count}","bill":"Lissafi {number}","extend":"Ƙara lokaci","share":"Raba","giveBack":"Mayar","adjust":"Gyara","refund":"Mayar da kuɗin da ba a yi amfani ba","cancel":"Soke","reissue":"Sabuwar lamba","check":"Bincika","printCopy":"Buga kwafi","newEnd":"Sabuwar ranar ƙarshe",

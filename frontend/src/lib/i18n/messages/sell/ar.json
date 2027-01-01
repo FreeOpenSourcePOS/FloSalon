@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "يتبقى {amount} للدفع بعد القسيمة",
   "shelf": "الباقات والقسائم",
   "package": "باقة",
   "membership": "عضوية",

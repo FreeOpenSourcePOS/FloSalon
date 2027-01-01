@@ -1,4 +1,5 @@
 {
+"printVoucher":"Напечатать сертификат",
 "packages":"Абонементы","memberships":"Членства","vouchers":"Сертификаты","renewals":"Продления","search":"Поиск по клиенту или коду","client":"Клиент","noClient":"Без карточки клиента","left":"Остаток","validTo":"Действует до","empty":"Пока ничего нет.","expired":"Истёк","pending":"Ещё не оплачен","cancelled":"Отменён","replaced":"Заменён","usedUp":"Израсходован",
 "sessionsLeft":"Осталось {left} из {total} сеансов","price":"Цена","boughtBy":"Купил","sharedWith":"Доступно также","code":"Код","history":"История","entryBought":"Покупка","entryUsed":"Использование","entryGivenBack":"Возвращено","entryRefund":"Возврат денег","entryClosed":"Закрыто","entryAdjust":"Изменено вручную","entryTransfer":"Перенесено на другой код",
 "sessionsChange":"Сеансы: {count}","bill":"Счёт {number}","extend":"Продлить","share":"Поделиться","giveBack":"Вернуть","adjust":"Исправить","refund":"Вернуть за неиспользованное","cancel":"Отменить","reissue":"Новый код","check":"Проверить","printCopy":"Печать копии","newEnd":"Новый последний день",

@@ -1,4 +1,5 @@
 {
+"printVoucher":"商品券を印刷",
 "packages":"回数券","memberships":"会員","vouchers":"ギフト券","renewals":"更新","search":"顧客名またはコードで検索","client":"顧客","noClient":"顧客カードなし","left":"残り","validTo":"有効期限","empty":"まだ何もありません。","expired":"期限切れ","pending":"未払い","cancelled":"取消済み","replaced":"差し替え済み","usedUp":"使い切り",
 "sessionsLeft":"残り {left}/{total} 回","price":"価格","boughtBy":"購入者","sharedWith":"共有相手","code":"コード","history":"履歴","entryBought":"購入","entryUsed":"利用","entryGivenBack":"戻し","entryRefund":"返金","entryClosed":"終了","entryAdjust":"手動変更","entryTransfer":"別のコードへ移行",
 "sessionsChange":"回数：{count}","bill":"会計 {number}","extend":"期限延長","share":"共有","giveBack":"戻す","adjust":"調整","refund":"未使用分を返金","cancel":"取り消す","reissue":"新しいコード","check":"確認","printCopy":"控えを印刷","newEnd":"新しい最終日",

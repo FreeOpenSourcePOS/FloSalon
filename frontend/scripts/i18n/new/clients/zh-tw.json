@@ -1,4 +1,5 @@
 {
+"newTicket":"新單據",
 "openCard":"客戶檔案","hasAlert":"過敏或健康備註","notFound":"找不到客戶","more":"更多操作","since":"建檔日期","wasErased":"此客戶的資料已清除。",
 "coming":"即將到來","health":"健康","formulas":"染髮配方","noVisits":"尚無到店紀錄","noComing":"沒有即將到來的預約","noFormulas":"尚無配方","olderVisits":"查看更早的紀錄","bought":"購買：{items}",
 "spent":"消費金額","prepaidUsed":"已用預付金額","sessionsUsed":"已用次數","allergy":"過敏：{text}","healthNote":"健康備註：{text}","alertsFailed":"無法檢查過敏和皮膚測試。",

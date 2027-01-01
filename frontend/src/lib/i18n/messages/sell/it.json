@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "Restano {amount} da pagare dopo il buono",
   "shelf": "Pacchetti e buoni",
   "package": "Pacchetto",
   "membership": "Abbonamento",

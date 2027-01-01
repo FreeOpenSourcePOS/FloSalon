@@ -1,4 +1,5 @@
 {
+"newTicket":"Neuer Beleg",
 "openCard":"Kundenkarte","hasAlert":"Allergie oder Gesundheitshinweis","notFound":"Kunde nicht gefunden","more":"Weitere Aktionen","since":"Kunde seit","wasErased":"Die Daten dieses Kunden wurden gelöscht.",
 "coming":"Anstehend","health":"Gesundheit","formulas":"Farbrezepte","noVisits":"Noch keine Besuche","noComing":"Keine anstehenden Termine","noFormulas":"Noch keine Rezepte","olderVisits":"Ältere Besuche anzeigen","bought":"Gekauft: {items}",
 "spent":"Ausgegeben","prepaidUsed":"Aus Guthaben genutzt","sessionsUsed":"Genutzte Sitzungen","allergy":"Allergie: {text}","healthNote":"Gesundheitshinweis: {text}","alertsFailed":"Allergien und Patch-Tests konnten nicht geprüft werden.",

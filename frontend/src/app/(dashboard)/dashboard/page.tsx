@@ -17,7 +17,7 @@ import { Register } from '@/components/dashboard/Register';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
 import { HeldForClients } from '@/components/prepaid/HeldForClients';
-import { useMethodName } from '../cash/Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';

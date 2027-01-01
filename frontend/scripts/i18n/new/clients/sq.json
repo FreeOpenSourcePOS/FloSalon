@@ -1,4 +1,5 @@
 {
+"newTicket":"Biletë e re",
 "openCard":"Kartela e klientit","hasAlert":"Alergji ose shënim shëndetësor","notFound":"Klienti nuk u gjet","more":"Më shumë veprime","since":"Klient që nga","wasErased":"Të dhënat e këtij klienti janë fshirë.",
 "coming":"Të ardhshme","health":"Shëndeti","formulas":"Formulat","noVisits":"Ende pa vizita","noComing":"Nuk ka takime të ardhshme","noFormulas":"Ende pa formula","olderVisits":"Shfaq vizitat më të vjetra","bought":"Bleu: {items}",
 "spent":"Shpenzuar","prepaidUsed":"Përdorur nga parapagesa","sessionsUsed":"Seanca të përdorura","allergy":"Alergji: {text}","healthNote":"Shënim shëndetësor: {text}","alertsFailed":"Alergjitë dhe testet e lëkurës nuk mund të kontrolloheshin.",

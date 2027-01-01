@@ -34,7 +34,7 @@ const ROUTES = {
   'signed-in': `
     POST /auth/tenants/select | POST /auth/refresh | GET /auth/me | POST /auth/password/change | GET /auth/recovery-pin
     GET /categories | GET /categories/:id | GET /products | GET /products/:id | GET /addon-groups | GET /addon-groups/:id
-    GET /bills | GET /bills/:id | GET /customers/:id | GET /discounts/limits | POST /tax/preview
+    GET /bills | GET /bills/:id | GET /bills/:id/prepaid | GET /customers/:id | GET /discounts/limits | POST /tax/preview
     GET /staff | GET /users
     GET /settings/regional
   `,

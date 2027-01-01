@@ -1,4 +1,5 @@
 {
+"newTicket":"ਨਵੀਂ ਟਿਕਟ",
 "openCard":"ਗਾਹਕ ਕਾਰਡ","hasAlert":"ਐਲਰਜੀ ਜਾਂ ਸਿਹਤ ਨੋਟ","notFound":"ਗਾਹਕ ਨਹੀਂ ਲੱਭਿਆ","more":"ਹੋਰ ਕੰਮ","since":"ਗਾਹਕ ਕਦੋਂ ਤੋਂ","wasErased":"ਇਸ ਗਾਹਕ ਦਾ ਡਾਟਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।",
 "coming":"ਆਉਣ ਵਾਲੀਆਂ","health":"ਸਿਹਤ","formulas":"ਰੰਗ ਫਾਰਮੂਲੇ","noVisits":"ਹਾਲੇ ਕੋਈ ਫੇਰੀ ਨਹੀਂ","noComing":"ਕੋਈ ਆਉਣ ਵਾਲੀ ਅਪਾਇੰਟਮੈਂਟ ਨਹੀਂ","noFormulas":"ਹਾਲੇ ਕੋਈ ਫਾਰਮੂਲਾ ਨਹੀਂ","olderVisits":"ਪੁਰਾਣੀਆਂ ਫੇਰੀਆਂ ਵਿਖਾਓ","bought":"ਖਰੀਦਿਆ: {items}",
 "spent":"ਖਰਚ","prepaidUsed":"ਪ੍ਰੀਪੇਡ ਵਿੱਚੋਂ ਵਰਤਿਆ","sessionsUsed":"ਵਰਤੇ ਸੈਸ਼ਨ","allergy":"ਐਲਰਜੀ: {text}","healthNote":"ਸਿਹਤ ਨੋਟ: {text}","alertsFailed":"ਐਲਰਜੀਆਂ ਅਤੇ ਪੈਚ ਟੈਸਟ ਜਾਂਚੇ ਨਹੀਂ ਜਾ ਸਕੇ।",
