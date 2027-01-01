@@ -108,7 +108,7 @@ test('each new route admits who may use it', async () => {
     ['GET', '/cash/days', 'cash.view'], ['GET', '/cash/days/1', 'cash.view'], ['POST', '/cash/days/1/print', 'cash.view'],
     ['POST', '/cash/1/reopen', 'cash.reopen'],
     ['GET', '/pay', 'pay.view-all'], ['GET', '/pay/x', 'pay.view-all'], ['GET', '/pay/mine', 'pay.own'], ['GET', '/pay/rules', 'pay.manage'],
-    ['POST', '/pay/payouts', 'tips.payout'], ['PUT', '/discounts/limits', 'settings.manage'],
+    ['POST', '/pay/payouts', 'tips.payout'], ['PUT', '/discounts/limits', 'settings.manage', 400],
     ['GET', '/audit', 'audit.view'], ['GET', '/audit/export', 'audit.view'], ['GET', '/reports/register', 'reports.view'],
     ['POST', '/bills/1/tip', 'bills.manage', 400], ['POST', '/bills/1/payments/1/correct', 'payments.correct', 400],
     ['POST', '/customers/x/points', 'payments.correct'],

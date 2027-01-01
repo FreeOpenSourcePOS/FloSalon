@@ -6,7 +6,7 @@ export const SHOWN: Record<'cash' | 'pay' | 'audit' | 'discounts' | 'commission'
   cash: false, // day close
   pay: false, // commission and tips
   audit: false, // activity log
-  discounts: false, // settings tab
+  discounts: true, // settings tab
   commission: false, // settings tab
   newRoles: false, // Assistant and Accountant in the sign-in form
 };

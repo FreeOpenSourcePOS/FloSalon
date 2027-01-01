@@ -63,7 +63,7 @@ export function registerRoutes(app: Express): void {
 
   app.post('/api/tax/preview', (req, res) => {
     try {
-      res.json(previewOrder(req.body));
+      res.json(previewOrder(req.body, (req as AuthedRequest).user!.userId));
     } catch (error: any) {
       sendOrderError(res, error);
     }

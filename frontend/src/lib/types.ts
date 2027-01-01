@@ -89,6 +89,8 @@ export interface OrderItem {
   product_name: string;
   product_sku?: string;
   unit_price: number;
+  /** The price before it was changed on the ticket. */
+  list_price?: number | null;
   quantity: number;
   subtotal: number;
   tax_amount: number;

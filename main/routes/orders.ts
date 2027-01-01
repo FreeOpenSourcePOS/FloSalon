@@ -1,9 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
-import { notBuilt } from './not-built';
-import { recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
-import { cancelTicket, createOrder, hasPayments, isPaid } from '../services/orders';
+import { sendOrderError } from '../services/order-totals';
+import { addItems, cancelTicket, changePrice, createOrder, hasPayments, isPaid } from '../services/orders';
 import { followAdded, releaseTicket } from '../services/visit-ticket';
 import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
@@ -78,10 +77,11 @@ router.get('/:id', (req: Request, res: Response) => {
 
 router.post('/', (req: Request, res: Response) => {
   try {
-    const { customer_id, stylist_id, special_instructions, items } = req.body;
+    const { customer_id, stylist_id, special_instructions, items, discount_reason, approval } = req.body;
     const order = createOrder({
       userId: (req as AuthedRequest).user!.userId,
       customerId: customer_id, stylistId: stylist_id, specialInstructions: special_instructions, items,
+      discountReason: discount_reason, approval,
     });
     res.status(201).json({ order: withItems(order) });
   } catch (error: any) {
@@ -97,11 +97,9 @@ router.post('/:id/items', (req: Request, res: Response) => {
     if (['completed', 'cancelled'].includes(order.status)) {
       return res.status(400).json({ error: 'Cannot add items to a completed or cancelled order' });
     }
-    const { items, stylist_id } = req.body;
     const updated = withTxn(() => {
       const { last } = db.prepare('SELECT COALESCE(MAX(id), 0) AS last FROM order_items').get() as { last: number };
-      insertOrderItems(order.id, items, { customerId: order.customer_id, stylistId: stylist_id, isNewOrder: false });
-      const totalled = recalculateOrder(order.id);
+      const totalled = addItems(order, userOf(req), req.body);
       followAdded(order.id, last, userOf(req));
       return totalled;
     });
@@ -111,7 +109,13 @@ router.post('/:id/items', (req: Request, res: Response) => {
   }
 });
 
-router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), notBuilt);
+router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), (req: Request, res: Response) => {
+  try {
+    res.json({ order: withItems(changePrice(String(req.params.id), String(req.params.itemId), userOf(req), req.body ?? {})) });
+  } catch (error: any) {
+    sendOrderError(res, error);
+  }
+});
 
 router.patch('/:id/status', (req: Request, res: Response) => {
   try {
