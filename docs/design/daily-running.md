@@ -80,7 +80,7 @@ For a client who wants a time that is taken. Opened with a **Waitlist** button w
 | Entry | Client (card, or name and phone), 1 to 10 services in order, a person or any, dates from and to (to at most 180 days ahead), optional time from and to, note |
 | Status | `waiting`, `booked`, `closed`. `waiting` with its last date past is shown under "Date passed", and can be extended |
 | Order | Oldest first. There is no automatic priority and nothing is booked by itself |
-| Find a time | First 6 starts in the wanted dates and times at which nothing clashes and somebody is free, on 15 minute steps, today from now. Looks at most 31 days ahead of the later of today and the first date |
+| Find a time | First 6 starts in the wanted dates and times at which nothing clashes and somebody is free, on 15 minute steps, today from now. At most 3 a day, an hour or more apart. Looks at most 31 days ahead of the later of today and the first date |
 | Book | A start, or "Choose a time", opens the booking form filled in. Saving with `waitlist_id` sets the entry to `booked` in the same transaction |
 | Offer | Opens WhatsApp with the waitlist text for a chosen start. Recorded, and shown on the entry. It holds no time |
 | A time comes free | After a cancel, no-show or move to another time, `GET /waitlist/matches` with that time answers who fits. The calendar shows "2 people are waiting for this time" with "Show" |

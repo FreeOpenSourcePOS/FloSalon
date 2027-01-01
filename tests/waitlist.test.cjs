@@ -122,8 +122,7 @@ test('openings keep to the dates, times, person and leave', async () => {
   const first = await entry({ staff_id: mina, time_from: '10:00', time_to: '11:30' });
   const found = await openings(first.id);
   assert.deepEqual(found.map((open) => open.local_start), [
-    `${day(10)}T11:00`, `${day(10)}T11:15`, `${day(10)}T11:30`,
-    `${day(11)}T10:00`, `${day(11)}T10:15`, `${day(11)}T10:30`,
+    `${day(10)}T11:00`, `${day(11)}T10:00`, `${day(11)}T11:00`, `${day(12)}T10:00`, `${day(12)}T11:00`,
   ]);
   assert.deepEqual([found[0].starts_at, found[0].business_date, found[0].staff_names], [at(day(10), '11:00'), day(10), ['mina']]);
 
@@ -217,4 +216,21 @@ test('a full month is answered quickly', async () => {
   assert.equal((await timed({ staff_id: mina }, 'one person, nothing fits')).length, 0);
   sql("UPDATE products SET service_duration_minutes = 15 WHERE id = 'prod-1'").run();
   assert.equal((await timed({}, 'anyone, short gaps fit')).length, 6);
+});
+
+test('a repeated booking from the waitlist is tied to the first visit, and a refused one leaves the entry waiting', async () => {
+  const wanted = await entry({ date_to: day(60) });
+  ok(await book({ starts_at: `${day(27)}T15:00` }));
+  const repeated = { waitlist_id: wanted.id, starts_at: `${day(20)}T15:00`, repeat: { every_weeks: 1, count: 3 } };
+  const count = () => sql('SELECT COUNT(*) AS n FROM appointments').get().n;
+  const before = count();
+  const refused = await book(repeated);
+  assert.deepEqual([refused.status, refused.body.code], [409, 'series_clash'], JSON.stringify(refused.body));
+  assert.equal(count(), before);
+  assert.equal((await list()).find((row) => row.id === wanted.id).status, 'waiting');
+
+  const { appointment, series } = ok(await book({ ...repeated, repeat: { ...repeated.repeat, skip: [day(27)] } }));
+  assert.equal(series.changed, 1);
+  const booked = (await list()).find((row) => row.id === wanted.id);
+  assert.deepEqual([booked.status, booked.appointment_id], ['booked', appointment.id]);
 });

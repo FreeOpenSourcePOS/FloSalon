@@ -1,4 +1,5 @@
 import type { VisitClientExtras } from '@shared/client-types';
+import type { SeriesPlace } from '@shared/daily-types';
 import type { PermissionId, Role } from '@shared/permissions';
 import type { CancelReason, ClashType, LineStatus, VisitSource, VisitStage, VisitStatus } from '@shared/scheduling-types';
 
@@ -288,6 +289,8 @@ export interface Visit extends Partial<VisitClientExtras> {
   arrived_at: string | null;
   cancel_reason?: CancelReason | null;
   group_id?: string | null;
+  /** Null for a single visit and in a stylist's own view. */
+  series?: SeriesPlace | null;
   one_ticket?: boolean;
   order_id?: number | null;
   order_ids: number[];

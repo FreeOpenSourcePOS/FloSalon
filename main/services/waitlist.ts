@@ -21,6 +21,8 @@ import { localTime, minutesOf, type LineInput, type PlanRequest } from './visit-
 const STEP_MS = 15 * 60_000;
 const MINUTE_MS = 60_000;
 const OPENINGS_A_DAY = 3;
+/** Times offered for one day are at least this far apart, so that they are a real choice. */
+const APART_MS = 60 * MINUTE_MS;
 const DONE_LIST_DAYS = 14;
 const MAX_NOTE = 500;
 
@@ -279,13 +281,15 @@ export function openingsFor(id: string): { openings: Opening[] } {
     const day = dayData(data, spans, date);
     const hopeless = allBusy(day, entry.staff_id);
     let found = 0;
+    let next = 0;
     for (const at of starts) {
       if (found === OPENINGS_A_DAY || openings.length === WAITLIST_LIMITS.openings) break;
-      if (hopeless(at)) continue;
+      if (at < next || hopeless(at)) continue;
       const startsAt = new Date(at).toISOString();
       const plan = clearPlan({ visit, inputs, saved: [], startsAt, data: day, now });
       if (!plan) continue;
       found++;
+      next = at + APART_MS;
       openings.push({
         starts_at: startsAt,
         local_start: localTime(startsAt, data.timezone),
