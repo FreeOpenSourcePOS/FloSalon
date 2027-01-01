@@ -73,7 +73,7 @@ export function MyVisitCard({ visit, step, label, large, busy, onStep }: {
             <bdi>{time(visit.starts_at)} – {time(visit.ends_at)}</bdi>
             {visit.token !== null && <bdi className="ms-2">#{number(visit.token)}</bdi>}
           </span>
-          <bdi className={cn('block break-words font-semibold', large ? 'text-2xl' : 'text-lg')}>{visit.customer_name}</bdi>
+          <span className={cn('block break-words font-semibold', large ? 'text-2xl' : 'text-lg')}><bdi>{visit.customer_name}</bdi></span>
         </span>
         <Badge tone={STATUS_TONES[status]}><StatusIcon aria-hidden="true" className="size-3" /> {t(stageKey(status))}</Badge>
         <ChevronDown aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0 text-muted-foreground', open && 'rotate-180')} />
@@ -83,7 +83,7 @@ export function MyVisitCard({ visit, step, label, large, busy, onStep }: {
       <ul className="space-y-1 text-base">
         {visit.lines.map((line) => (
           <li key={line.id} className="flex items-start gap-2">
-            <span className="min-w-0 flex-1 break-words">{line.name} · <span className="text-muted-foreground">{tc('minutes', { count: number(line.duration + line.processing + line.finishing) })}</span></span>
+            <span className="min-w-0 flex-1 break-words"><bdi>{line.name}</bdi> · <bdi className="text-muted-foreground">{tc('minutes', { count: number(line.duration + line.processing + line.finishing) })}</bdi></span>
             {line.status === 'done' && <span className="inline-flex items-center gap-1 text-sm text-muted-foreground"><Check aria-hidden="true" className="size-4" />{tc('done')}</span>}
             {line.status === 'in_progress' && <Badge tone="success">{t('line.in_progress')}</Badge>}
           </li>
