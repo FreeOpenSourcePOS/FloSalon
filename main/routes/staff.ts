@@ -296,7 +296,10 @@ router.delete('/:id', manage, handle((req, res) => {
       OR EXISTS (SELECT 1 FROM orders WHERE stylist_id = @id OR user_id = @id)
       OR EXISTS (SELECT 1 FROM appointments WHERE created_by = @id)
       OR EXISTS (SELECT 1 FROM visit_events WHERE user_id = @id)
-      OR EXISTS (SELECT 1 FROM time_blocks WHERE created_by = @id)`).get({ id: member.id });
+      OR EXISTS (SELECT 1 FROM time_blocks WHERE created_by = @id)
+      OR EXISTS (SELECT 1 FROM order_item_staff WHERE staff_id = @id)
+      OR EXISTS (SELECT 1 FROM commission_entries WHERE staff_id = @id)
+      OR EXISTS (SELECT 1 FROM tip_entries WHERE staff_id = @id)`).get({ id: member.id });
     if (used) throw new StaffError(409, 'This person has history. Mark them as left instead.', { code: 'history' });
     for (const table of ['staff_services', 'shift_patterns', 'shift_changes', 'time_blocks']) {
       db.prepare(`DELETE FROM ${table} WHERE staff_id = ?`).run(member.id);

@@ -18,6 +18,8 @@ import { useAuthStore, useCan } from '@/store/auth';
 import { PhoneInput } from '@/components/PhoneInput';
 import { categoryTint, ProductTile } from '@/components/pos/ProductTile';
 import { TicketLine } from '@/components/pos/TicketLine';
+import { TipActions } from '@/components/pay/TipActions';
+import { TipField } from '@/components/pay/TipField';
 import { BillActions } from '@/components/tickets/BillActions';
 import { CashFields } from '@/components/tickets/CashFields';
 import { ApprovalFields, useApproval } from '@/components/tickets/DiscountDialog';
@@ -78,6 +80,7 @@ export default function PosPage() {
   const [customerName, setCustomerName] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('cash');
   const [cash, setCash] = useState('');
+  const [tip, setTip] = useState('');
   const [tax, setTax] = useState<TaxSummary | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
   const [finished, setFinished] = useState<{ order: Order; bill: Bill; phone: string | null; change: number } | null>(null);
@@ -205,7 +208,9 @@ export default function PosPage() {
   const discountAmount = items.reduce((sum, item) => sum + item.discount_amount, 0);
   const total = tax?.total ?? subtotal - discountAmount;
   const payingCash = canBill && paymentMethod === 'cash';
-  const cashShort = payingCash && cash !== '' && Number(cash) < total;
+  // Points pay the bill only, never a tip.
+  const tipped = canBill && paymentMethod !== 'wallet' ? Number(tip) || 0 : 0;
+  const cashShort = payingCash && cash !== '' && Number(cash) < total + tipped;
   // A service nobody on the staff does can still be sold.
   const missingStylist = cart.some((l) => l.product.kind === 'service' && !l.stylist_id && stylistsFor(l.product).length > 0);
 
@@ -218,6 +223,7 @@ export default function PosPage() {
     setCustomerName('');
     setPaymentMethod('cash');
     setCash('');
+    setTip('');
     loadData();
   }
 
@@ -270,7 +276,8 @@ export default function PosPage() {
         const { data: billRes } = await api.post('/bills/generate', { order_id: order.id });
         const { data: paidRes } = await api.post(`/bills/${billRes.bill.id}/payment`, {
           // The API records at most the balance and says how much change to give back.
-          method: paymentMethod, amount: payingCash && cash !== '' ? Number(cash) : billRes.bill.balance,
+          method: paymentMethod, amount: !payingCash ? billRes.bill.balance : cash !== '' ? Number(cash) : billRes.bill.balance + tipped,
+          ...(tipped > 0 ? { tip: tipped } : {}),
         });
         if (paidRes.bill.payment_status === 'paid') {
           autoPrint(billRes.bill.id);
@@ -440,10 +447,11 @@ export default function PosPage() {
           {!!tax?.inclusive_tax_amount && <p className="text-xs text-muted-foreground">{t('taxIncluded')} ({money(tax.inclusive_tax_amount)})</p>}
 
           {canBill && <PaymentMethodSelect value={paymentMethod} onChange={setPaymentMethod} allowWallet={!!customer} />}
-          {payingCash && cart.length > 0 && <CashFields id="pos_cash" due={total} value={cash} onChange={setCash} />}
+          {canBill && paymentMethod !== 'wallet' && cart.length > 0 && <TipField id="pos_tip" value={tip} onChange={setTip} />}
+          {payingCash && cart.length > 0 && <CashFields id="pos_cash" due={total + tipped} value={cash} onChange={setCash} />}
         </div>
         <div className="sticky bottom-0 shrink-0 bg-card px-4 pb-4">
-          <Button className="w-full tabular-nums" size="xl" disabled={cart.length === 0 || checkingOut || cashShort || (canBill && !tax)} onClick={submit}>
+          <Button className="w-full tabular-nums" size="xl" disabled={cart.length === 0 || checkingOut || cashShort || tipped < 0 || (canBill && !tax)} onClick={submit}>
             {checkingOut ? t('processing') : canBill ? t('checkout') : t('saveTicket')}
           </Button>
         </div>
@@ -468,6 +476,7 @@ export default function PosPage() {
               <p className="rounded-xl bg-accent p-3 text-center text-lg font-semibold tabular-nums text-accent-foreground">{tp('change', { amount: money(finished.change) })}</p>
             )}
             <BillActions order={finished.order} bill={finished.bill} customerPhone={finished.phone} />
+            <TipActions bill={finished.bill} />
             <Button className="w-full" size="xl" onClick={() => setFinished(null)}>{tc('done')}</Button>
           </div>
         )}
