@@ -83,6 +83,7 @@ const ROUTES = {
     POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check
     GET /appointments/:id/events | POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
     POST /appointments/:id/lines | DELETE /appointments/:id/lines/:lineId | POST /appointments/:id/products | GET /board
+    POST /appointments/series/check | POST /appointments/:id/repeat | POST /appointments/:id/series/cancel
   `,
   'schedule.manage': `
     PUT /schedule/hours | PUT /schedule/staff/:id/week | PUT /schedule/staff/:id/days/:date | DELETE /schedule/staff/:id/days/:date

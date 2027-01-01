@@ -9,7 +9,7 @@ export type Snapshot = ReturnType<typeof snapshot>;
 export function snapshot(visitId: string) {
   const db = getDatabase();
   const visit = db.prepare(`SELECT customer_id, customer_name, customer_phone, status, starts_at, duration_minutes, notes,
-    cancel_reason, order_id, group_id FROM appointments WHERE id = ?`).get(visitId) as Record<string, unknown> | undefined;
+    cancel_reason, order_id, group_id, series_id FROM appointments WHERE id = ?`).get(visitId) as Record<string, unknown> | undefined;
   if (!visit) return null;
   const lines = db.prepare(`SELECT id, product_id AS service_id, name, price, staff_id, requested, resource_id, starts_at,
     duration, processing, finishing, cleanup, status FROM appointment_services WHERE appointment_id = ? ORDER BY sort_order`)

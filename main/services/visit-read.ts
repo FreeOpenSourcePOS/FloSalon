@@ -5,6 +5,7 @@
 import { getDatabase } from '../db';
 import { dayBoundsInTimezone } from '../../shared/business-date';
 import type { VisitClientExtras } from '../../shared/client-types';
+import type { SeriesPlace } from '../../shared/daily-types';
 import { checkVisit, visitStage } from '../../shared/scheduling';
 import {
   VISIT_STATUSES, type BillFacts, type ClashType, type Visit, type VisitStatus,
@@ -31,7 +32,7 @@ const OPEN: VisitStatus[] = ['booked', 'confirmed', 'arrived', 'in_service'];
 const SELECT = `
   SELECT a.id, c.id AS customer_id, COALESCE(c.name, a.customer_name) AS customer_name,
     CASE WHEN c.id IS NULL THEN a.customer_phone ELSE c.phone END AS customer_phone, c.notes AS customer_notes,
-    a.starts_at, a.duration_minutes, a.business_date, a.status, a.source, a.token, a.group_id, g.one_ticket,
+    a.starts_at, a.duration_minutes, a.business_date, a.status, a.source, a.token, a.group_id, a.series_id, g.one_ticket,
     g.payer_customer_id, a.arrived_at, a.cancel_reason, a.notes, a.order_id, o.order_number,
     a.version, a.created_by, a.created_at, a.updated_at
   FROM appointments a
@@ -52,6 +53,7 @@ export interface VisitRow {
   source: Visit['source'];
   token: number | null;
   group_id: string | null;
+  series_id: string | null;
   one_ticket: number | null;
   payer_customer_id: string | null;
   arrived_at: string | null;
@@ -92,12 +94,10 @@ export function clientRecords(customerIds: string[]): Map<string, ClientRecord> 
 }
 
 /**
- * The tickets of each visit, oldest first: the first one, those its lines are on, and those its products
+ * The tickets of each visit in `wanted`: the first one, those its lines are on, and those its products
  * went on (kept in the history, as nothing else links a product to a visit).
  */
-export function ticketsOf(ids: string[]): Map<string, number[]> {
-  const rows = getDatabase().prepare(`
-    WITH wanted AS (SELECT value AS id FROM json_each(?))
+const TICKETS = `
     SELECT DISTINCT t.visit_id, t.order_id FROM (
       SELECT id AS visit_id, order_id FROM appointments WHERE id IN wanted
       UNION ALL
@@ -107,11 +107,52 @@ export function ticketsOf(ids: string[]): Map<string, number[]> {
       SELECT e.appointment_id, i.order_id FROM visit_events e JOIN json_each(e.data, '$.items') added
         JOIN order_items i ON i.id = added.value
         WHERE e.type = 'changed' AND i.status != 'cancelled' AND e.appointment_id IN wanted
-    ) t JOIN orders o ON o.id = t.order_id AND o.status != 'cancelled' ORDER BY t.order_id`)
+    ) t JOIN orders o ON o.id = t.order_id AND o.status != 'cancelled'`;
+
+/** Oldest first. */
+export function ticketsOf(ids: string[]): Map<string, number[]> {
+  const rows = getDatabase().prepare(`WITH wanted AS (SELECT value AS id FROM json_each(?)) ${TICKETS} ORDER BY t.order_id`)
     .all(JSON.stringify(ids)) as { visit_id: string; order_id: number }[];
   const byVisit = new Map<string, number[]>(ids.map((id) => [id, []]));
   for (const { visit_id, order_id } of rows) byVisit.get(visit_id)!.push(order_id);
   return byVisit;
+}
+
+export interface SeriesVisit {
+  id: string;
+  series_id: string;
+  starts_at: string;
+  status: VisitStatus;
+  /** Booked or confirmed, with nothing started and no ticket. */
+  open: number;
+}
+
+/** All visits of these series, by start. */
+export const readSeries = (seriesIds: string[]) => getDatabase().prepare(`
+    WITH wanted AS (SELECT id FROM appointments WHERE series_id ${inList})
+    SELECT a.id, a.series_id, a.starts_at, a.status, a.status IN ('booked', 'confirmed')
+        AND NOT EXISTS (SELECT 1 FROM appointment_services l WHERE l.appointment_id = a.id AND l.status IN ('in_progress', 'done'))
+        AND a.id NOT IN (SELECT visit_id FROM (${TICKETS})) AS open
+      FROM appointments a WHERE a.id IN wanted ORDER BY a.starts_at, a.id`)
+  .all(JSON.stringify(seriesIds)) as SeriesVisit[];
+
+/** Whether "this and later ones" of a visit that starts at `startsAt` includes this one. */
+export const isLater = (visit: SeriesVisit, startsAt: string) => !!visit.open && visit.starts_at > startsAt;
+
+function seriesPlaces(rows: VisitRow[]): Map<string, SeriesPlace> {
+  const inSeries = rows.filter((row) => row.series_id);
+  const bySeries = new Map<string, SeriesVisit[]>(inSeries.map((row) => [row.series_id!, []]));
+  for (const visit of readSeries([...bySeries.keys()])) bySeries.get(visit.series_id)!.push(visit);
+  return new Map(inSeries.map((row) => {
+    const all = bySeries.get(row.series_id!)!;
+    const kept = all.filter((visit) => visit.status !== 'cancelled');
+    return [row.id, {
+      id: row.series_id!,
+      position: kept.findIndex((visit) => visit.id === row.id) + 1,
+      total: kept.length,
+      later: all.filter((visit) => isLater(visit, row.starts_at)).length,
+    }];
+  }));
 }
 
 /** A ticket with no bill yet is all still to pay. */
@@ -169,6 +210,7 @@ export function presentVisits(rows: VisitRow[]) {
   const needs = attention(rows, lines);
   const tickets = ticketsOf(rows.map((row) => row.id));
   const bills = billFacts([...tickets.values()].flat());
+  const series = seriesPlaces(rows);
   const records = clientRecords(rows.flatMap((row) => row.customer_id ?? []));
   const alerts = alertsOf(rows.flatMap((row) => row.customer_id ?? []));
   const formulas = lastFormulas(rows.map((row) => ({ ...row, lines: lines.get(row.id)! })));
@@ -231,6 +273,7 @@ export function presentVisits(rows: VisitRow[]) {
       arrived_at: row.arrived_at,
       cancel_reason: row.cancel_reason,
       group_id: row.group_id,
+      series: series.get(row.id) ?? null,
       one_ticket: !!row.one_ticket,
       payer_customer_id: row.payer_customer_id,
       order_id: row.order_id,
