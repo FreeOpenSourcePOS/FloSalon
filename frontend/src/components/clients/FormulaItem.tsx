@@ -5,7 +5,7 @@ import { Copy, Pencil } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
-import { MAX_FORMULA_LENGTH, type ColourFormula, type FormulaAnswer } from '@shared/client-types';
+import { MAX_FORMULA_LENGTH, type FormulaAnswer, type VisitClientExtras } from '@shared/client-types';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Modal } from '@/components/ui/modal';
@@ -17,8 +17,11 @@ import api from '@/lib/api';
 import type { Product } from '@/lib/types';
 import { useCan } from '@/store/auth';
 
+/** From a calendar entry it may not say whose it is. */
+type Formula = NonNullable<VisitClientExtras['last_formula']>;
+
 export function FormulaItem({ formula, appointmentId, onChanged }: {
-  formula: ColourFormula;
+  formula: Formula;
   /** The visit a copy is written for. */
   appointmentId?: string;
   onChanged: () => void;
@@ -28,7 +31,7 @@ export function FormulaItem({ formula, appointmentId, onChanged }: {
   const apiError = useApiError();
   const { date } = useFormat();
   const canWrite = useCan('appointments.use');
-  const [editing, setEditing] = useState<ColourFormula | null>(null);
+  const [editing, setEditing] = useState<Formula | null>(null);
   const [busy, setBusy] = useState(false);
   // Today's own formula is changed, not copied.
   const current = formula.editable && (!appointmentId || formula.appointment_id === appointmentId);
@@ -36,10 +39,7 @@ export function FormulaItem({ formula, appointmentId, onChanged }: {
   async function copy() {
     setBusy(true);
     try {
-      const { data } = await api.post<FormulaAnswer>(`/clients/${formula.customer_id}/formulas`, {
-        service_name: formula.service_name, formula: formula.formula, category_id: formula.category_id,
-        appointment_id: appointmentId ?? null,
-      });
+      const { data } = await api.post<FormulaAnswer>(`/clients/formulas/${formula.id}/copy`, { appointment_id: appointmentId ?? null });
       toast.success(t('formulaCopied'));
       setEditing(data.formula);
       onChanged();
@@ -67,7 +67,7 @@ export function FormulaItem({ formula, appointmentId, onChanged }: {
         </Button>
       ))}
       {editing && (
-        <FormulaDialog customerId={editing.customer_id} formula={editing} onClose={() => setEditing(null)} onSaved={onChanged} />
+        <FormulaDialog formula={editing} onClose={() => setEditing(null)} onSaved={onChanged} />
       )}
     </div>
   );
@@ -75,8 +75,9 @@ export function FormulaItem({ formula, appointmentId, onChanged }: {
 
 /** Writes a new formula, or changes one written today. */
 export function FormulaDialog({ customerId, formula, onClose, onSaved }: {
-  customerId: string;
-  formula: ColourFormula | null;
+  /** For a new formula. */
+  customerId?: string;
+  formula: Formula | null;
   onClose: () => void;
   onSaved: () => void;
 }) {

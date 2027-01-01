@@ -1,0 +1,3 @@
+{
+"title":"Kategori","add":"Tambah kategori","edit":"Ubah kategori","exists":"Kategori ini sudah ada.","onHint":"Kategori yang tidak aktif tidak ditawarkan di kasir atau untuk layanan baru.","up":"Naikkan","down":"Turunkan","services":"Layanan: {count}","products":"Produk: {count}","deleteTitle":"Hapus {name}?","inUse":"Pindahkan isinya ke kategori lain, lalu kategori ini bisa dihapus.","moveTo":"Pindahkan ke","moveDelete":"Pindahkan dan hapus","noOther":"Tambahkan dulu kategori lain sebagai tujuan pemindahan."
+}

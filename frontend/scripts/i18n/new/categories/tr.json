@@ -1,0 +1,3 @@
+{
+"title":"Kategoriler","add":"Kategori ekle","edit":"Kategoriyi düzenle","exists":"Bu kategori zaten var.","onHint":"Etkin olmayan kategori kasada ve yeni hizmet için gösterilmez.","up":"Yukarı taşı","down":"Aşağı taşı","services":"Hizmetler: {count}","products":"Ürünler: {count}","deleteTitle":"{name} silinsin mi?","inUse":"İçindekileri başka bir kategoriye taşıyın, ardından silinebilir.","moveTo":"Taşınacak yer","moveDelete":"Taşı ve sil","noOther":"Bunları taşımak için önce başka bir kategori ekleyin."
+}

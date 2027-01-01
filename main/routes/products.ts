@@ -159,7 +159,7 @@ router.put('/:id', (req: Request, res: Response) => {
     withTxn(() => {
     db.prepare(`
       UPDATE products SET
-        category_id = COALESCE(?, category_id), name = COALESCE(?, name),
+        category_id = CASE WHEN ? THEN ? ELSE category_id END, name = COALESCE(?, name),
         sku = COALESCE(?, sku), description = COALESCE(?, description), price = COALESCE(?, price),
         cost = COALESCE(?, cost), tax_type = COALESCE(?, tax_type), tax_rate = COALESCE(?, tax_rate),
         track_inventory = COALESCE(?, track_inventory),
@@ -175,7 +175,7 @@ router.put('/:id', (req: Request, res: Response) => {
         updated_at = ?
       WHERE id = ?
     `).run(
-      category_id, name, sku, description, price, cost_price,
+      category_id !== undefined ? 1 : 0, category_id || null, name, sku, description, price, cost_price,
       tax_type, tax_rate,
       track_inventory ? 1 : track_inventory === 0 ? 0 : null,
       stock_quantity, low_stock_threshold,

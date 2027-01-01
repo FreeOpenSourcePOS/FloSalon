@@ -97,7 +97,8 @@ function present(rows: Row[], customerId: string, staff: string | null): CardVis
       })),
       formulas: visit ? formulas.filter((formula) => formula.appointment_id === row.ref) : [],
       products: mine.filter((item) => item.kind === 'retail').map((item) => ({ name: item.product_name, quantity: item.quantity })),
-      ...(staff ? {} : { amount: Math.round(amount * 1000) / 1000 }),
+      // Nothing is owed for a visit until it has a ticket.
+      ...(staff || !orderIds.length ? {} : { amount: Math.round(amount * 1000) / 1000 }),
     };
   });
 }

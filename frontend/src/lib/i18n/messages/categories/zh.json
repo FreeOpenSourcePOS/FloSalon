@@ -1,0 +1,16 @@
+{
+  "title": "类别",
+  "add": "添加类别",
+  "edit": "编辑类别",
+  "exists": "该类别已存在。",
+  "onHint": "未启用的类别不会在收银台或新服务中提供。",
+  "up": "上移",
+  "down": "下移",
+  "services": "服务：{count}",
+  "products": "商品：{count}",
+  "deleteTitle": "删除{name}？",
+  "inUse": "请先将其中内容移到其他类别，然后才能删除。",
+  "moveTo": "移至",
+  "moveDelete": "移动并删除",
+  "noOther": "请先添加另一个类别，以便将这些内容移过去。"
+}

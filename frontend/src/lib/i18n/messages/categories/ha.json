@@ -1,0 +1,16 @@
+{
+  "title": "Rukunoni",
+  "add": "Ƙara rukuni",
+  "edit": "Gyara rukuni",
+  "exists": "Wannan rukuni yana nan.",
+  "onHint": "Rukunin da ba ya aiki ba a nuna shi a POS ko ga sabon aiki.",
+  "up": "Matsar sama",
+  "down": "Matsar ƙasa",
+  "services": "Ayyuka: {count}",
+  "products": "Kayayyaki: {count}",
+  "deleteTitle": "Share {name}?",
+  "inUse": "Matsar da abin da ke ciki zuwa wani rukuni, sannan a iya share shi.",
+  "moveTo": "Matsar zuwa",
+  "moveDelete": "Matsar kuma share",
+  "noOther": "Fara ƙara wani rukuni da za a matsar da waɗannan ciki."
+}

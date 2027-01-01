@@ -78,6 +78,15 @@ export function addFormula(customerId: string, input: unknown, userId: string) {
   return { formula: readFormula(id)! };
 }
 
+/** The same formula written anew for today, for a screen that does not know whose it is. */
+export function copyFormula(id: string, input: unknown, userId: string) {
+  const source = readFormula(id) ?? fail('Formula not found', 404);
+  return addFormula(source.customer_id, {
+    service_name: source.service_name, formula: source.formula, category_id: source.category_id,
+    appointment_id: object(input).appointment_id,
+  }, userId);
+}
+
 export function editFormula(id: string, input: unknown) {
   const body = object(input);
   withTxn(() => {

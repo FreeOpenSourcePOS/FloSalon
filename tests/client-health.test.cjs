@@ -86,7 +86,14 @@ test('a formula shows on later visits of its category, and can be changed on its
   assert.deepEqual([written.editable, written.staff_name], [true, 'mina']);
   const seen = async () => (await get('/appointments', asMina)).appointments.find((row) => row.id === visit.id).last_formula;
   assert.equal((await seen()).formula, '6.3 + 20 vol');
-  assert.equal(ok(await app.call('PUT', `/clients/formulas/${written.id}`, { formula: '6.4' }, asMina)).formula.formula, '6.4');
+  // A stylist's entry does not say which card it is; it is copied without knowing.
+  assert.equal('customer_id' in await seen(), false);
+  const changed = ok(await app.call('PUT', `/clients/formulas/${written.id}`, { formula: '6.4' }, asMina)).formula;
+  assert.deepEqual([changed.formula, 'customer_id' in changed], ['6.4', false]);
+  const copy = ok(await app.call('POST', `/clients/formulas/${written.id}/copy`, { appointment_id: visit.id }, asMina)).formula;
+  assert.deepEqual([copy.formula, copy.appointment_id, copy.editable, 'customer_id' in copy], ['6.4', visit.id, true, false]);
+  assert.equal((await app.call('POST', `/clients/formulas/${written.id}/copy`, {}, asRavi)).status, 404);
+  sql('DELETE FROM colour_formulas WHERE id = ?').run(copy.id);
   sql("UPDATE colour_formulas SET business_date = '2000-01-01' WHERE id = ?").run(written.id);
   const locked = await app.call('PUT', `/clients/formulas/${written.id}`, { formula: '7' });
   assert.deepEqual([locked.status, locked.body.code], [409, 'formula_locked']);
@@ -113,6 +120,8 @@ test('the card is trimmed by role', async () => {
   assert.equal(full.spending.spent, bill.total);
   assert.equal(full.health.allergies, SECRET);
   assert.equal(full.coming.length, 1);
+  // No ticket yet, so no amount.
+  assert.equal('amount' in full.coming[0], false);
   const { visits } = await get(`/clients/${tara}/visits`, asCashier);
   assert.deepEqual(visits.map((row) => row.order_id).sort(), [order.id, ticket.id].sort());
   assert.equal(visits.find((row) => row.order_id === order.id).amount, bill.total);

@@ -11,6 +11,7 @@ import {
 } from '../../shared/scheduling-types';
 import { alertsOf } from './client-health';
 import { lastFormulas } from './formulas';
+import { patchWarningsOf } from './patch-tests';
 import { scheduleData } from './schedule';
 import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
@@ -171,7 +172,16 @@ export function presentVisits(rows: VisitRow[]) {
   const records = clientRecords(rows.flatMap((row) => row.customer_id ?? []));
   const alerts = alertsOf(rows.flatMap((row) => row.customer_id ?? []));
   const formulas = lastFormulas(rows.map((row) => ({ ...row, lines: lines.get(row.id)! })));
+  // Only a service still to be done needs the warning.
+  const checked = rows.filter((row) => row.customer_id && OPEN.includes(row.status));
+  const found = patchWarningsOf(checked.map((row) => ({
+    customerId: row.customer_id!,
+    serviceIds: lines.get(row.id)!.filter((line) => line.status === 'pending').map((line) => line.service_id),
+    date: row.business_date,
+  })));
+  const warnings = new Map(checked.map((row, index) => [row.id, found[index]]));
   const extras = (row: VisitRow): VisitClientExtras => ({
+    patch_warnings: warnings.get(row.id) ?? [],
     client_alert: (row.customer_id && alerts.get(row.customer_id)) || null,
     last_formula: formulas.get(row.id) ?? null,
   });

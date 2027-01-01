@@ -8,7 +8,7 @@ import axios from 'axios';
 import { TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
-import type { ClientAlert, ClientAlertsAnswer, PatchTestWarningState } from '@shared/client-types';
+import type { ClientAlert, ClientAlertsAnswer, PatchTestWarning, PatchTestWarningState } from '@shared/client-types';
 import { TONES } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useFormat } from '@/hooks/useFormat';
@@ -46,11 +46,6 @@ export function AlertLines({ alert }: { alert: ClientAlert }) {
   );
 }
 
-/** What a calendar entry or board card already carries; no request. */
-export function AlertNote({ alert }: { alert: ClientAlert }) {
-  return <WarningBox compact><AlertLines alert={alert} /></WarningBox>;
-}
-
 /** One patch test warning in words. */
 export function usePatchText() {
   const t = useTranslations('clients');
@@ -59,10 +54,26 @@ export function usePatchText() {
     t(`warning.${row.state}`, { category: row.category_name, date: date(row.valid_until), hours: row.wait_hours ?? 0 }), [t, date]);
 }
 
+/** One line for each category, however many of its services are chosen. */
+function PatchLines({ warnings }: { warnings: PatchTestWarning[] }) {
+  const patchText = usePatchText();
+  return [...new Map(warnings.map((row) => [row.category_id, row])).values()].map((row) => <p key={row.category_id}>{patchText(row)}</p>);
+}
+
+/** What a calendar entry or board card already carries; no request. Nothing when there is nothing to say. */
+export function AlertNote({ alert, patchTests, compact }: { alert: ClientAlert | null; patchTests: PatchTestWarning[]; compact?: boolean }) {
+  if (!alert && !patchTests.length) return null;
+  return (
+    <WarningBox compact={compact}>
+      {alert && <AlertLines alert={alert} />}
+      <PatchLines warnings={patchTests} />
+    </WarningBox>
+  );
+}
+
 export function ClientAlerts({ customerId, serviceIds, date, compact }: ClientAlertsProps) {
   const t = useTranslations('clients');
   const ts = useTranslations('schedule');
-  const patchText = usePatchText();
   const canView = useCan('health.view');
   const services = [...new Set(serviceIds)].sort().join();
   const day = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
@@ -97,13 +108,11 @@ export function ClientAlerts({ customerId, serviceIds, date, compact }: ClientAl
     );
   }
   const { alert, patch_tests } = answer.data;
-  // One line for each category, however many of its services are chosen.
-  const tests = [...new Map(patch_tests.map((row) => [row.category_id, row])).values()];
-  if (!alert.allergies && !alert.health_notes && !tests.length) return null;
+  if (!alert.allergies && !alert.health_notes && !patch_tests.length) return null;
   return (
     <WarningBox compact={compact}>
       <AlertLines alert={alert} />
-      {tests.map((row) => <p key={row.category_id}>{patchText(row)}</p>)}
+      <PatchLines warnings={patch_tests} />
     </WarningBox>
   );
 }

@@ -1,0 +1,3 @@
+{
+"title":"Danh mục","add":"Thêm danh mục","edit":"Sửa danh mục","exists":"Danh mục này đã có.","onHint":"Danh mục không hoạt động sẽ không hiện ở POS hay cho dịch vụ mới.","up":"Chuyển lên","down":"Chuyển xuống","services":"Dịch vụ: {count}","products":"Sản phẩm: {count}","deleteTitle":"Xóa {name}?","inUse":"Chuyển nội dung sang danh mục khác rồi mới xóa được.","moveTo":"Chuyển đến","moveDelete":"Chuyển và xóa","noOther":"Hãy thêm danh mục khác trước để chuyển sang."
+}

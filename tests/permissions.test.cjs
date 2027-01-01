@@ -77,7 +77,7 @@ const ROUTES = {
   'appointments.use': `
     GET /appointments | PATCH /appointments/:id/status | GET /schedule
     POST /appointments/:id/lines/:lineId/start | POST /appointments/:id/lines/:lineId/done
-    GET /clients/:id/formulas | POST /clients/:id/formulas | PUT /clients/formulas/:id
+    GET /clients/:id/formulas | POST /clients/:id/formulas | PUT /clients/formulas/:id | POST /clients/formulas/:id/copy
   `,
   'appointments.manage': `
     POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check

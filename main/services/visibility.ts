@@ -35,6 +35,9 @@ export function onVisit(staffId: string, visitId: unknown, lineId?: unknown): bo
     .get(visitId, staffId, ...(lineId === undefined ? [] : [lineId]));
 }
 
+/** What is read from a calendar entry does not say which client card it is. */
+export const withoutClient = <T extends { customer_id?: string }>({ customer_id: _id, ...formula }: T) => formula;
+
 /**
  * A visit for someone who reads only their own work: their lines, who the client is and the notes. No
  * prices, bills or history of the client, and nothing about other people's lines. Fields are listed here,
@@ -48,13 +51,15 @@ export function ownVisit(staffId: string, visit: PresentedVisit) {
   const end = ends[ends.length - 1] ?? visit.ends_at;
   const {
     id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
-    client_alert, last_formula,
+    client_alert, last_formula, patch_warnings,
   } = visit;
+  const toDo = new Set(lines.filter((line) => line.status === 'pending').map((line) => line.service_id));
   return {
     id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
     // Only while the client is theirs to serve.
     client_alert: lines.length ? client_alert : null,
-    last_formula: lines.length ? last_formula : null,
+    last_formula: lines.length && last_formula ? withoutClient(last_formula) : null,
+    patch_warnings: patch_warnings.filter((warning) => toDo.has(warning.service_id)),
     starts_at: start,
     ends_at: end,
     local_start: lines.find((line) => line.starts_at === start)?.local_start ?? visit.local_start,
