@@ -86,6 +86,14 @@ export function PurchaseForm({ suppliers, onSupplierAdded, onClose, onSaved }: {
     void addSupplier();
   };
 
+  /** Enter goes to the next number: a purchase half typed in must not be saved by it. */
+  const onLineKey = (event: React.KeyboardEvent<HTMLUListElement>) => {
+    if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    const inputs = [...event.currentTarget.querySelectorAll('input')];
+    inputs[inputs.indexOf(event.target) + 1]?.focus();
+  };
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!lines.length) return;
@@ -168,7 +176,7 @@ export function PurchaseForm({ suppliers, onSupplierAdded, onClose, onSaved }: {
         {lines.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('needLine')}</p>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-border" onKeyDown={onLineKey}>
             {lines.map((line) => (
               <li key={line.id} className="grid grid-cols-[1fr_1fr_auto] items-end gap-2 py-3 sm:grid-cols-[minmax(0,1fr)_6rem_8rem_7rem_auto]">
                 <p className="col-span-full self-center font-medium sm:col-span-1">{line.name}</p>

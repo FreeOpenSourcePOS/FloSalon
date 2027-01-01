@@ -130,7 +130,7 @@ export function CountSheet({ id, onClosed }: { id: string; onClosed: () => Promi
           {counted.length < count.lines.length && (
             <p className="text-sm text-muted-foreground">{t('leftUnchanged', { count: number(count.lines.length - counted.length) })}</p>
           )}
-          <Differences lines={count.lines} value={count.value} />
+          {counted.length > 0 && <Differences lines={count.lines} value={count.value} />}
         </>
       )}
 
