@@ -114,7 +114,7 @@ onDatabaseReplaced(() => closeLive());
  * answers 400 or more and publishes nothing. Writes made outside a request call `publish` themselves.
  */
 const STALE: [RegExp, readonly LiveTopic[]][] = [
-  [/^\/api\/appointments\/check$/, []],
+  [/^\/api\/appointments\/(series\/)?check$/, []],
   [/^\/api\/(bills|refunds|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
   [/^\/api\/cash(\/|$)/, ['cash']],
   // Shown on the calendar and beside it; no money or ticket changes.

@@ -6,7 +6,7 @@
 import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { StaleError } from './schedule';
-import { acceptClashes, dateOf, draftVisit, object, text } from './visit-draft';
+import { acceptClashes, dateOf, draftVisit, object, text, type Others } from './visit-draft';
 import { BookingError, fail } from './visit-errors';
 import { addEvent, snapshot } from './visit-events';
 import { readGroup } from './visit-group';
@@ -78,8 +78,8 @@ function eventType(saved: StoredLine[], lines: StoredLine[]): string {
   return changes('staff_id') ? 'staff_changed' : changes('starts_at') ? 'moved' : 'changed';
 }
 
-/** Creates a visit, or changes what was sent of an existing one. */
-export function saveAppointment(input: unknown, userId: string, id?: string) {
+/** Creates a visit, or changes what was sent of an existing one. `series` is for services/series.ts; its id is for a new visit. */
+export function saveAppointment(input: unknown, userId: string, id?: string, series: { id?: string; others?: Others } = {}) {
   const body = object(input);
   const savedId = withTxn(() => {
     const row = id === undefined ? undefined : readRow(id);
@@ -89,7 +89,7 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
     const customer = readCustomer(body, row);
     const notes = body.notes === undefined ? row?.notes ?? null : text(body.notes, 'Notes', 2000);
     const group = readGroup(body, row, userId);
-    const draft = draftVisit(body, row, customer.customer_id);
+    const draft = draftVisit(body, row, customer.customer_id, series.others);
     if (draft.nobody.length) {
       const line = draft.nobody[0];
       throw new BookingError({ code: 'nobody_free', line }, `Nobody is free for ${draft.lines[line].name} at this time`);
@@ -107,9 +107,9 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
         version = version + 1, updated_at = @now WHERE id = @id`).run(values);
     } else {
       db.prepare(`INSERT INTO appointments (id, customer_id, customer_name, customer_phone, starts_at, duration_minutes, business_date,
-          status, notes, group_id, created_by, created_at, updated_at)
+          status, notes, group_id, series_id, created_by, created_at, updated_at)
         VALUES (@id, @customer_id, @customer_name, @customer_phone, @starts_at, @duration_minutes, @business_date,
-          'booked', @notes, @group_id, @userId, @now, @now)`).run(values);
+          'booked', @notes, @group_id, @series_id, @userId, @now, @now)`).run({ ...values, series_id: series.id ?? null });
     }
     writeLines(visitId, draft.lines, draft.saved);
     // Booked from the waitlist; two people cannot book the same entry.

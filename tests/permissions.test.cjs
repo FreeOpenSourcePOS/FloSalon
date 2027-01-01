@@ -87,6 +87,7 @@ const ROUTES = {
     GET /reminders/settings | PUT /reminders/clients/:id/no-follow-up
     GET /waitlist | GET /waitlist/matches | POST /waitlist | PUT /waitlist/:id | POST /waitlist/:id/close
     POST /waitlist/:id/reopen | GET /waitlist/:id/openings
+    POST /appointments/series/check | POST /appointments/:id/repeat | POST /appointments/:id/series/cancel
   `,
   'schedule.manage': `
     PUT /schedule/hours | PUT /schedule/staff/:id/week | PUT /schedule/staff/:id/days/:date | DELETE /schedule/staff/:id/days/:date
