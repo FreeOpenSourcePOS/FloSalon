@@ -61,7 +61,7 @@ export function setAppointmentStatus(id: string, input: unknown, userId: string,
     const before = snapshot(id);
     const stamp = now();
     // Their services leave the ticket with them.
-    if (to === 'cancelled' || to === 'no_show') dropFromTicket(id);
+    if (to === 'cancelled' || to === 'no_show') dropFromTicket(id, userId);
     db.prepare(`UPDATE appointments SET status = @to,
         arrived_at = CASE @to WHEN 'arrived' THEN COALESCE(arrived_at, @stamp) WHEN 'booked' THEN NULL ELSE arrived_at END,
         cancel_reason = CASE @to WHEN 'cancelled' THEN @reason WHEN 'booked' THEN NULL ELSE cancel_reason END,

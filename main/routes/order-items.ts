@@ -38,7 +38,7 @@ for (const action of ['cancel', 'restore'] as const) {
   router.patch(`/:orderId/items/:itemId/${action}`, requirePermission('orders.item.cancel'), (req: Request, res: Response) => {
     try {
       const userId = (req as AuthedRequest).user!.userId;
-      res.json({ order: setItemCancelled(req.params.orderId, req.params.itemId, action === 'cancel', userId) });
+      res.json({ order: setItemCancelled(req.params.orderId, req.params.itemId, action === 'cancel', userId, req.body?.approval) });
     } catch (error: any) {
       sendOrderError(res, error);
     }

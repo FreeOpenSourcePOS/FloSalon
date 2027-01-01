@@ -1,6 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
-import { orderTaxBreakdown, recalculateOrder, sendOrderError } from '../services/order-totals';
+import {
+  discountReason, fromMinorUnits, orderTaxBreakdown, recalculateOrder, recordDiscount, reductionPercent, sendOrderError, toMinorUnits,
+} from '../services/order-totals';
 import { generateBillNumber, todayBounds } from '../services/store-context';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { addTip, billPayments, correctPayment, payBill } from '../services/payments';
@@ -96,7 +98,7 @@ router.post('/:id/payments/:paymentId/correct', requirePermission('payments.corr
 
 router.post('/:id/applyDiscount', (req: Request, res: Response) => {
   try {
-    const { type, value, reason } = req.body;
+    const { type, value, reason, approval } = req.body;
     if (!type || !['percentage', 'fixed'].includes(type)) return res.status(400).json({ error: 'Valid discount type required (percentage, fixed)' });
     const amount = Number(value);
     if (value === undefined || value === null || value === '' || !Number.isFinite(amount) || amount < 0 || (type === 'percentage' && amount > 100)) {
@@ -108,10 +110,18 @@ router.post('/:id/applyDiscount', (req: Request, res: Response) => {
     if (!bill) return res.status(404).json({ error: 'Bill not found' });
     if (bill.payment_status === 'paid') return res.status(400).json({ error: 'Cannot apply discount to a paid bill' });
 
+    const order = db.prepare('SELECT status FROM orders WHERE id = ?').get(bill.order_id) as { status: string } | undefined;
+    if (order?.status === 'cancelled') return res.status(409).json({ error: 'This order is cancelled' });
+
     const updatedBill = withTxn(() => {
-      db.prepare('UPDATE orders SET discount_type = ?, discount_value = ?, discount_reason = ? WHERE id = ?')
-        .run(type, amount, reason || null, bill.order_id);
+      const userId = userOf(req);
+      // Taking a discount away needs no reason.
+      const why = discountReason(userId, reason, amount > 0);
+      const before = reductionPercent(bill.order_id);
+      db.prepare('UPDATE orders SET discount_type = ?, discount_value = ? WHERE id = ?')
+        .run(type, type === 'fixed' ? fromMinorUnits(toMinorUnits(amount)) : amount, bill.order_id);
       recalculateOrder(bill.order_id);
+      recordDiscount(bill.order_id, userId, before, { reason: why, approval });
       return db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id);
     });
 

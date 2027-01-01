@@ -15,6 +15,7 @@ import { useCan } from '@/store/auth';
 import { BillActions } from '@/components/tickets/BillActions';
 import { BillPayments } from '@/components/tickets/BillPayments';
 import { CashFields } from '@/components/tickets/CashFields';
+import { DiscountButton } from '@/components/tickets/DiscountDialog';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
 import { TICKET_TONES } from '@/components/tickets/status';
 import { Avatar, Person } from '@/components/ui/avatar';
@@ -186,7 +187,7 @@ function Orders() {
 
             {isOpen && !paid && canBill && !cancelling && (
               <div className="space-y-3">
-                {/* The discount button goes here. */}
+                <DiscountButton key={selected.id} order={selected} onSaved={() => load(true)} />
                 <Field label={tp('method')}>
                   <PaymentMethodSelect value={method} onChange={setMethod} allowWallet={!!selected.customer} />
                 </Field>

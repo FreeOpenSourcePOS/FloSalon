@@ -20,6 +20,7 @@ import { categoryTint, ProductTile } from '@/components/pos/ProductTile';
 import { TicketLine } from '@/components/pos/TicketLine';
 import { BillActions } from '@/components/tickets/BillActions';
 import { CashFields } from '@/components/tickets/CashFields';
+import { ApprovalFields, useApproval } from '@/components/tickets/DiscountDialog';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -69,6 +70,9 @@ export default function PosPage() {
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [discountPercent, setDiscountPercent] = useState(0);
+  const [discountReason, setDiscountReason] = useState('');
+  const approval = useApproval();
+  const td = useTranslations('discounts');
   const [phone, setPhone] = useState('');
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [customerName, setCustomerName] = useState('');
@@ -208,6 +212,8 @@ export default function PosPage() {
   function clearTicket() {
     setCart([]);
     setDiscountPercent(0);
+    setDiscountReason('');
+    approval.reset();
     setPhone('');
     setCustomerName('');
     setPaymentMethod('cash');
@@ -244,6 +250,11 @@ export default function PosPage() {
       toast.error(te('invalidPhone'));
       return;
     }
+    if (discountAmount > 0 && !discountReason.trim() && user?.role !== 'owner') {
+      toast.error(td('reasonNeeded'));
+      document.getElementById('pos_discount_reason')?.focus();
+      return;
+    }
     setCheckingOut(true);
     let order: Order | null = null;
     try {
@@ -252,6 +263,7 @@ export default function PosPage() {
         user_id: user?.id,
         stylist_id: cart.find((l) => l.stylist_id)?.stylist_id,
         items,
+        ...(discountAmount > 0 ? { discount_reason: discountReason.trim(), approval: approval.approval } : {}),
       });
       order = orderRes.order as Order;
       if (canBill) {
@@ -273,6 +285,8 @@ export default function PosPage() {
       }
       clearTicket();
     } catch (err) {
+      // No ticket yet: the same checkout goes again with the approval.
+      if (!order && approval.refused(err)) return;
       toast.error(apiError(err, t('checkoutFailed')));
       if (order) {
         // The ticket exists already; trying again here would create a second one.
@@ -400,7 +414,7 @@ export default function PosPage() {
                     max={100}
                     value={discountPercent}
                     onFocus={(e) => e.target.select()}
-                    onChange={(e) => setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value) || 0)))}
+                    onChange={(e) => { setDiscountPercent(Math.min(100, Math.max(0, Number(e.target.value) || 0))); approval.reset(); }}
                     className="h-8 w-18 pe-7 text-end"
                   />
                   <span aria-hidden="true" className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
@@ -408,6 +422,12 @@ export default function PosPage() {
                 {discountAmount > 0 && <span className="text-emerald-700 dark:text-emerald-300">−{money(discountAmount)}</span>}
               </dd>
             </div>
+            {discountAmount > 0 && (
+              <div>
+                <Input id="pos_discount_reason" className="h-8" aria-label={td('reason')} placeholder={td('reason')} maxLength={200}
+                  value={discountReason} onChange={(e) => setDiscountReason(e.target.value)} />
+              </div>
+            )}
             {tax?.tax_breakdown.map((line) => (
               <Row key={`${line.title}_${line.rate}`} muted label={`${line.title} ${number(line.rate)}%`} value={money(line.amount)} />
             ))}
@@ -428,6 +448,13 @@ export default function PosPage() {
           </Button>
         </div>
       </Card>
+
+      <Modal open={!!approval.need} onClose={approval.reset} title={td('approveTitle')} className="max-w-md">
+        <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+          <ApprovalFields state={approval} />
+          <Button type="submit" className="w-full" size="xl" disabled={checkingOut || !approval.approval}>{td('approve')}</Button>
+        </form>
+      </Modal>
 
       <Modal open={!!finished} onClose={() => setFinished(null)} title={t('ticketComplete')} className="max-w-md">
         {finished && (

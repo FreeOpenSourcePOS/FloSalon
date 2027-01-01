@@ -9,6 +9,10 @@ import { ownRateCategory, ownRatesPack } from './own-rates';
 import { ownTerms } from './staff';
 import { followItem } from './visit-ticket';
 import { onBillPaid } from './bill-hooks';
+import { approve, discountLimit } from './approval';
+import { hasPermission } from './authorization';
+import { audit } from './audit';
+import type { Approval } from '../../shared/money-types';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
@@ -122,6 +126,26 @@ function addonsPerUnit(addons: unknown, digits: number): Decimal {
   if (addons === undefined || addons === null) return new Decimal(0);
   if (!Array.isArray(addons)) throw new OrderInputError('addons must be a list');
   return addons.reduce((sum: Decimal, addon) => sum.plus(amount(addon?.price, 'Add-on price', digits)), new Decimal(0));
+}
+
+/**
+ * The items with add-ons at the catalogue's price. One that is not in the catalogue costs what the request says only
+ * when `userId` may set catalogue prices, else nothing.
+ */
+function withCatalogueAddons(items: any[], digits: number, userId?: string): any[] {
+  const mayType = !!userId && hasPermission(userId, 'catalog.manage');
+  const find = getDatabase().prepare('SELECT name, price FROM addons WHERE id = ? AND is_active = 1');
+  return items.map((item) => {
+    if (item?.addons === undefined || item.addons === null) return item;
+    addonsPerUnit(item.addons, digits); // still refuses a list that makes no sense
+    const addons = (item.addons as any[]).map((addon) => {
+      const known = addon?.id ? find.get(addon.id) as { name: string; price: number } | undefined : undefined;
+      if (addon?.id && !known) throw new OrderInputError('Add-on not found');
+      if (known) return { ...addon, name: known.name, price: Number(known.price) };
+      return { ...addon, price: mayType ? amount(addon?.price, 'Add-on price', digits).toNumber() : 0 };
+    });
+    return { ...item, addons };
+  });
 }
 
 function readProduct(item: any): any {
@@ -342,14 +366,14 @@ function requireItems(items: unknown): asserts items is any[] {
 }
 
 /** What an order with these items would come to; `POST /api/tax/preview`. */
-export function previewOrder(body: any) {
+export function previewOrder(body: any, userId?: string) {
   const items = body?.items;
   requireItems(items);
   const store = loadStore();
   const products = items.map((item) => pricedFor(readProduct(item), item.performed_by_user_id || body.stylist_id));
   const totals = computeTotals(
     currentMode(store),
-    items.map((item, index) => requestedLine(item, products[index], index, store)),
+    withCatalogueAddons(items, store.digits, userId).map((item, index) => requestedLine(item, products[index], index, store)),
     loadCustomer(body.customer_id),
     new Decimal(0),
     store,
@@ -381,7 +405,7 @@ export function previewOrder(body: any) {
 }
 
 /** Inserts the items and takes their stock. Call inside a transaction, then recalculateOrder(). */
-export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[] }): void {
+export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[]; userId?: string }): void {
   requireItems(items);
   const db = getDatabase();
   const store = loadStore();
@@ -392,27 +416,29 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
     const agreed = options.agreedPrices?.[index];
     return agreed === undefined ? pricedFor(product, item.performed_by_user_id || options.stylistId) : { ...product, price: agreed };
   });
-  const totals = computeTotals(mode, items.map((item, index) => requestedLine(item, products[index], index, store)), loadCustomer(options.customerId), new Decimal(0), store);
+  const priced = withCatalogueAddons(items, store.digits, options.userId);
+  const totals = computeTotals(mode, priced.map((item, index) => requestedLine(item, products[index], index, store)), loadCustomer(options.customerId), new Decimal(0), store);
   if (options.isNewOrder) db.prepare('UPDATE orders SET tax_snapshot = ? WHERE id = ?').run(totals.tax_snapshot, orderId);
 
   const insert = db.prepare(`
     INSERT INTO order_items (order_id, product_id, product_name, product_sku, unit_price, quantity,
       subtotal, tax_amount, tax_breakdown, tax_type, discount_amount, total, variant_selection,
-      modifier_selection, addons, special_instructions, performed_by_user_id, tax_snapshot, hsn_sac, status, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
+      modifier_selection, addons, special_instructions, performed_by_user_id, tax_snapshot, hsn_sac, list_price, status, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
   `);
-  items.forEach((item, index) => {
+  priced.forEach((item, index) => {
     const product = products[index];
     const line = totals.lines[index];
+    const unitPrice = new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber();
     const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
     // Taken line by line, so two lines of one product cannot together oversell it.
     if (!takeStock(product.id, quantity)) throw new OrderInputError(`Insufficient stock for ${product.name}`);
     insert.run(
       orderId, product.id, product.name, product.sku,
-      new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber(), quantity,
+      unitPrice, quantity,
       line.subtotal, line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type, line.discount_amount, line.total,
       JSON.stringify(item.variant_selection ?? null), JSON.stringify(item.modifier_selection ?? null), JSON.stringify(item.addons ?? null),
-      item.special_instructions || null, item.performed_by_user_id || options.stylistId || null, line.tax_snapshot, product.hsn_sac ?? null, now(), now(),
+      item.special_instructions || null, item.performed_by_user_id || options.stylistId || null, line.tax_snapshot, product.hsn_sac ?? null, unitPrice, now(), now(),
     );
   });
 }
@@ -471,6 +497,106 @@ export function completeOrder(orderId: number | bigint | string): void {
   if (bill) onBillPaid(bill.id);
 }
 
+/** A new unit price for a stored line, taxed as the line was sold. Call recalculateOrder() after it. */
+export function repriceItem(orderId: number | string, itemId: number | string, price: unknown): { before: number; after: number } {
+  const db = getDatabase();
+  const store = loadStore();
+  const order = db.prepare('SELECT tax_snapshot, customer_id FROM orders WHERE id = ?').get(orderId) as { tax_snapshot: string | null; customer_id: string | null };
+  const row = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?').get(itemId, orderId) as any;
+  if (!row) throw new OrderInputError('Item not found in this order', 404);
+  if (row.status === 'cancelled') throw new OrderInputError('This item is cancelled', 409);
+  if (price === undefined || price === null || price === '') throw new OrderInputError('Price must be zero or more');
+  const unitPrice = amount(price, 'Price', store.digits);
+
+  const { legacyTax, ...stored } = storedLine(row, store);
+  const unit = stored.unit.minus(row.unit_price).plus(unitPrice);
+  if (stored.discount.gt(unit.mul(row.quantity))) throw new OrderInputError('The discount on this item is more than the new price');
+  const product = db.prepare('SELECT kind, tax_rate FROM products WHERE id = ?').get(row.product_id) as { kind: string; tax_rate: number } | undefined;
+  // Without a pack, the rate as sold is what the stored tax lines add up to; an untaxed line has none.
+  const soldRate = (legacyTax?.breakdown ?? []).reduce((sum, part) => sum + part.rate, 0);
+  const line = computeTotals(storedMode(order.tax_snapshot), [{
+    ...stored, unit, kind: product?.kind === 'retail' ? 'retail' : 'service', taxRate: soldRate || Number(product?.tax_rate) || 0,
+  }], loadCustomer(order.customer_id), new Decimal(0), store).lines[0];
+
+  db.prepare(`UPDATE order_items SET unit_price = ?, list_price = COALESCE(list_price, unit_price), subtotal = ?, tax_amount = ?,
+      tax_breakdown = ?, tax_type = ?, total = ?, updated_at = ? WHERE id = ?`)
+    .run(unitPrice.toNumber(), line.subtotal, line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type, line.total, now(), row.id);
+  return { before: row.unit_price, after: unitPrice.toNumber() };
+}
+
+/** Everything taken off a ticket: line discounts, the bill discount and lowered prices. */
+function reduction(orderId: number | bigint | string): { off: number; percent: number } {
+  const db = getDatabase();
+  const store = loadStore();
+  const { discount_amount } = db.prepare('SELECT discount_amount FROM orders WHERE id = ?').get(orderId) as { discount_amount: number | null };
+  const rows = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status != 'cancelled'").all(orderId) as any[];
+  let list = new Decimal(0);
+  let off = new Decimal(discount_amount || 0);
+  // Each discount was rounded to a minor unit, so half a unit each is not held against the limit.
+  let rounded = discount_amount ? 1 : 0;
+  for (const row of rows) {
+    const listPrice = new Decimal(row.list_price ?? row.unit_price);
+    const addons = addonsPerUnit(parseItemJson(row).addons, store.digits);
+    // A price raised above the list price counts as the list value, so that it is not taken for a discount.
+    list = list.plus(Decimal.max(listPrice, row.unit_price).plus(addons).mul(row.quantity));
+    off = off.plus(Decimal.max(0, listPrice.minus(row.unit_price)).mul(row.quantity)).plus(row.discount_amount || 0);
+    if (row.discount_amount) rounded += 1;
+  }
+  if (list.isZero()) return { off: off.toNumber(), percent: 0 };
+  const slack = new Decimal(rounded).mul(0.5).div(10 ** store.digits);
+  const percent = Decimal.min(100, Decimal.max(0, off.minus(slack)).mul(100).div(list)).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  return { off: off.toNumber(), percent: percent.toNumber() };
+}
+
+/** In percent of the list value. */
+export const reductionPercent = (orderId: number | bigint | string): number => reduction(orderId).percent;
+
+/** Null when the reduction did not grow past what `userId` may give, else who approved. Throws otherwise. */
+export function allowReduction(orderId: number | bigint | string, userId: string, before: number, approval?: Approval): string | null {
+  const percent = reductionPercent(orderId);
+  return percent > before ? approve(userId, { percent }, approval) : null;
+}
+
+/** Whether someone who already gave or approved a discount or price on this ticket may give this much. */
+function alreadyAllowed(orderId: number | string, percent: number): boolean {
+  const roles = getDatabase().prepare(`SELECT role FROM users WHERE id IN (
+      SELECT discount_by FROM orders WHERE id = @orderId UNION SELECT discount_approved_by FROM orders WHERE id = @orderId
+      UNION SELECT price_changed_by FROM order_items WHERE order_id = @orderId
+      UNION SELECT price_approved_by FROM order_items WHERE order_id = @orderId)`).all({ orderId }) as { role: string }[];
+  return roles.some(({ role }) => {
+    const limit = discountLimit(role);
+    return limit === null || percent <= limit;
+  });
+}
+
+/** The reason as stored. Only the owner, who answers to nobody, may leave it out. */
+export function discountReason(userId: string, value: unknown, needed = true): string | null {
+  const reason = typeof value === 'string' ? value.trim().slice(0, 200) : '';
+  if (reason) return reason;
+  const user = getDatabase().prepare('SELECT role FROM users WHERE id = ?').get(userId) as { role: string } | undefined;
+  if (needed && user?.role !== 'owner') throw new OrderInputError('A reason is required');
+  return null;
+}
+
+/**
+ * After a discount was written and totalled, in the same transaction: the limit, then who and why.
+ * `before` is reductionPercent() from before the change.
+ */
+export function recordDiscount(orderId: number | bigint | string, userId: string, before: number, input: { reason: string | null; approval?: Approval }): void {
+  const db = getDatabase();
+  const approvedBy = allowReduction(orderId, userId, before, input.approval);
+  const { off, percent } = reduction(orderId);
+  const order = db.prepare('SELECT discount_type, discount_value, discount_approved_by FROM orders WHERE id = ?').get(orderId) as any;
+  // An approval still covers a discount that stays as it was.
+  const approver = approvedBy ?? (percent === before ? order.discount_approved_by : null);
+  db.prepare('UPDATE orders SET discount_reason = ?, discount_by = ?, discount_approved_by = ? WHERE id = ?').run(input.reason, userId, approver, orderId);
+  db.prepare('UPDATE bills SET discount_reason = ? WHERE order_id = ?').run(input.reason, orderId);
+  audit({
+    userId, action: 'discount.set', entity: 'order', entityId: Number(orderId), reason: input.reason, approvedBy,
+    amount: off, after: { type: order.discount_type, value: order.discount_value, percent },
+  });
+}
+
 /** Whole minor units (paise, fils, yen) of the store currency, so amounts compare exactly. */
 export function toMinorUnits(value: number): number {
   return new Decimal(value).mul(10 ** loadStore().digits).toDecimalPlaces(0, Decimal.ROUND_HALF_UP).toNumber();
@@ -503,16 +629,19 @@ export function returnStock(productId: unknown, quantity: number): void {
 }
 
 /** From the Tickets screen: the visit follows. Returns the order as the routes send it. */
-export function setItemCancelled(orderId: string, itemId: string, cancelled: boolean, userId: string): any {
+export function setItemCancelled(orderId: string, itemId: string, cancelled: boolean, userId: string, approval?: Approval): any {
   return withTxn(() => {
-    const updated = markItem(orderId, itemId, cancelled);
+    const updated = markItem(orderId, itemId, cancelled, userId, approval);
     followItem(Number(itemId), cancelled, userId);
     return { ...updated, items: getDatabase().prepare('SELECT * FROM order_items WHERE order_id = ?').all(orderId).map(parseItemJson) };
   });
 }
 
-/** Cancels or restores one item: its stock, then the totals. Call inside a transaction. */
-export function markItem(orderId: number | string, itemId: number | string, cancelled: boolean): any {
+/**
+ * Cancels or restores one item: its stock, then the totals. A fixed discount grows in percent as lines go, so the
+ * limit is checked again. Call inside a transaction.
+ */
+export function markItem(orderId: number | string, itemId: number | string, cancelled: boolean, userId: string, approval?: Approval): any {
   const db = getDatabase();
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId) as any;
   if (!order) throw new OrderInputError('Order not found', 404);
@@ -523,8 +652,12 @@ export function markItem(orderId: number | string, itemId: number | string, canc
     if (cancelled) returnStock(item.product_id, item.quantity);
     else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
   }
+  const before = reductionPercent(orderId);
   db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
-  return recalculateOrder(orderId);
+  const updated = recalculateOrder(orderId);
+  const percent = reductionPercent(orderId);
+  if (percent > before && !alreadyAllowed(orderId, percent)) approve(userId, { percent }, approval);
+  return updated;
 }
 
 export function sendOrderError(res: any, error: any): void {
