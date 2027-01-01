@@ -131,7 +131,7 @@ export function payRules(): PayRules {
     base: commissionBase(),
     people: people(),
     categories: db.prepare('SELECT id, name FROM categories WHERE deleted_at IS NULL ORDER BY name').all() as PayRules['categories'],
-    products: db.prepare('SELECT id, name FROM products WHERE deleted_at IS NULL ORDER BY name').all() as PayRules['products'],
+    products: db.prepare('SELECT id, name FROM products WHERE deleted_at IS NULL AND sells IS NULL ORDER BY name').all() as PayRules['products'],
   };
 }
 

@@ -16,8 +16,9 @@ import type { Approval } from '../../shared/money-types';
 import { findHolding, itemUse, sessionsLeft, sessionValue, termsOf } from './prepaid';
 import {
   applyUse, cancelLine, checkUse, coverOf, createHolding, memberOff, memberPercents, needsIncludedTax, packagePaid, readSale,
-  releaseLine, restoreSale, saleHolding, syncPrepaid, type Sale,
+  refuseBuying, releaseLine, restoreSale, saleHolding, syncPrepaid, type Sale,
 } from './prepaid-ticket';
+import { VOUCHER_METHOD } from '../../shared/prepaid-types';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
@@ -568,6 +569,8 @@ export function recalculateOrder(orderId: number | bigint | string): any {
     db.prepare(`UPDATE bills SET subtotal = ?, tax_amount = ?, tax_breakdown = ?, discount_amount = ?, round_off = ?, total = ?, tax_snapshot = ?,
         discount_type = ?, discount_value = ?, discount_reason = ?, balance = ?, updated_at = ? WHERE id = ?`)
       .run(...values, order.discount_type, order.discount_value, order.discount_reason, balance.toNumber(), now(), bill.id);
+    // What points or a voucher paid must not end up paying for something prepaid.
+    for (const method of ['wallet', VOUCHER_METHOD]) refuseBuying({ ...bill, total: totals.total }, method, 0);
     if (paid > 0 && balance.isZero()) {
       db.prepare("UPDATE bills SET payment_status = 'paid', paid_at = ? WHERE id = ?").run(now(), bill.id);
       completeOrder(orderId);

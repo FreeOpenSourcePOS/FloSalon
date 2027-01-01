@@ -204,8 +204,26 @@ export function lastDay(start: string, count: number | null, unit: ValidUnit | n
   if (unit === 'day') return addDays(start, count - 1);
   const [y, m, d] = start.split('-').map(Number);
   const days = new Date(Date.UTC(y, m - 1 + count + 1, 0)).getUTCDate();
-  return addDays(new Date(Date.UTC(y, m - 1 + count, Math.min(d, days))).toISOString().slice(0, 10), -1);
+  const same = new Date(Date.UTC(y, m - 1 + count, Math.min(d, days))).toISOString().slice(0, 10);
+  // The day before the same date that many months on; where that month has no such date, its last day.
+  return d > days ? same : addDays(same, -1);
 }
+
+/** The last day of the membership of a plan that a client has now, which a renewal follows. */
+export function membershipEnd(planId: string | null, customerId: string | null): string | null {
+  return (getDatabase().prepare(`SELECT MAX(ends_on) AS last FROM prepaid
+    WHERE kind = 'membership' AND plan_id = ? AND customer_id = ? AND status = 'active'`).get(planId, customerId) as { last: string | null }).last;
+}
+
+/** What each group's sessions would cost at list price. */
+const listValues = (terms: StoredTerms) => terms.groups.map((group, index) => group.sessions * units(terms.prices[index]));
+
+/**
+ * What of the price of a sale line is held for the client. A membership's sessions are never worth more than their
+ * list price; the rest of the fee is the membership itself, earned on the day it is paid.
+ */
+export const heldValue = (row: Pick<HoldingRow, 'kind' | 'terms'>, net: number): number =>
+  (row.kind === 'membership' ? Math.min(net, sum(listValues(JSON.parse(row.terms)))) : net);
 
 /** Writes what was bought, now that it is paid for. */
 function activate(row: HoldingRow, bill: { id: number; customer_id: string | null }, line: { net: number; base: number }): void {
@@ -215,8 +233,7 @@ function activate(row: HoldingRow, bill: { id: number; customer_id: string | nul
   const customerId = row.kind === 'voucher' ? row.customer_id : bill.customer_id ?? row.customer_id;
 
   // A renewal starts the day after the old one ends.
-  const prior = row.kind === 'membership' ? (db.prepare(`SELECT MAX(ends_on) AS last FROM prepaid
-    WHERE kind = 'membership' AND plan_id = ? AND customer_id = ? AND status = 'active'`).get(row.plan_id, customerId) as { last: string | null }).last : null;
+  const prior = row.kind === 'membership' ? membershipEnd(row.plan_id, customerId) : null;
   const startsOn = prior && prior >= today ? addDays(prior, 1) : today;
   db.prepare(`UPDATE prepaid SET status = 'active', starts_on = ?, ends_on = ?, sale_bill_id = ?, customer_id = ?, updated_at = ? WHERE id = ?`)
     .run(startsOn, lastDay(startsOn, terms.valid_count, terms.valid_unit), bill.id, customerId, now(), row.id);
@@ -230,11 +247,10 @@ function activate(row: HoldingRow, bill: { id: number; customer_id: string | nul
     addEntry({ ...sold, amount, base: row.tax_at === 'use' || !net ? amount : Math.round((amount * base) / net) });
     return;
   }
-  const list = terms.groups.map((group, index) => group.sessions * units(terms.prices[index]));
+  const list = listValues(terms);
   // Without prices, by sessions.
   const weights = sum(list) ? list : terms.groups.map((group) => group.sessions);
-  // A membership's sessions are never worth more than their list price; the rest of the fee is the membership itself.
-  const value = row.kind === 'membership' ? Math.min(net, sum(list)) : net;
+  const value = heldValue(row, net);
   const amounts = split(value, weights);
   const bases = split(net ? Math.round((base * value) / net) : 0, amounts);
   terms.groups.forEach((group, index) => addEntry({ ...sold, group: index, sessions: group.sessions, amount: amounts[index], base: bases[index] }));
@@ -433,7 +449,7 @@ export function renewals(full: boolean): RenewalsAnswer {
   const until = addDays(today, prepaidSettings().renewal_reminder_days);
   // A client who has renewed already is not asked again.
   const rows = getDatabase().prepare(`SELECT p.*, c.phone FROM prepaid p LEFT JOIN customers c ON c.id = p.customer_id
-    WHERE p.kind = 'membership' AND p.status = 'active' AND p.ends_on BETWEEN ? AND ?
+    WHERE p.kind = 'membership' AND p.status = 'active' AND p.ends_on BETWEEN ? AND ? AND c.erased_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM prepaid n WHERE n.kind = 'membership' AND n.status = 'active' AND n.plan_id = p.plan_id
         AND n.customer_id = p.customer_id AND n.ends_on > p.ends_on)
     ORDER BY p.ends_on, p.rowid`).all(addDays(today, -30), until) as (HoldingRow & { phone: string | null })[];
@@ -679,9 +695,12 @@ export function check(userId: string, id: unknown, full: boolean): CheckAnswer {
     const row = holding(id);
     const problems: CheckAnswer['problems'] = [];
     const running = new Map<number | null, { sessions: number; amount: number }>();
-    for (const entry of answer.entries as PrepaidEntry[]) {
+    // A session used on the day of the sale is written before the sale is, so the sale is counted first.
+    const soldFirst = [...answer.entries].sort((a, b) => Number(b.reason === 'sold') - Number(a.reason === 'sold'));
+    for (const entry of soldFirst as PrepaidEntry[]) {
       const so = running.get(entry.group_index) ?? {
-        sessions: row.status === 'pending' && entry.group_index !== null ? termsOf(row).groups[entry.group_index].sessions : 0, amount: 0,
+        // A sale not paid for, or cancelled before it was, has no `sold` entry to start from.
+        sessions: entry.group_index !== null && soldFirst[0].reason !== 'sold' ? termsOf(row).groups[entry.group_index].sessions : 0, amount: 0,
       };
       const next = { sessions: so.sessions + entry.sessions, amount: so.amount + units(entry.amount) };
       running.set(entry.group_index, next);

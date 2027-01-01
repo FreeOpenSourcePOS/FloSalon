@@ -9,11 +9,12 @@ import Decimal from 'decimal.js';
 import { businessDateForInstant, dayBoundsInTimezone } from '../../shared/business-date';
 import type { Payment } from '../../shared/money-types';
 import {
-  PACKAGE_METHOD, VOUCHER_METHOD, type MoneyFigures, type PrepaidEntry, type PrepaidReport, type TaxTiming,
+  PACKAGE_METHOD, VOUCHER_METHOD, type MoneyFigures, type PrepaidEntry, type PrepaidKind, type PrepaidReport, type TaxTiming,
 } from '../../shared/prepaid-types';
 import { getDatabase, parseDbTimestamp } from '../db';
 import { itemStaff, split } from './commission';
 import { lineMoney } from './line-money';
+import { heldValue } from './prepaid';
 
 export type SalesWindowContext = {
   timezone: string;
@@ -110,14 +111,18 @@ function saleBills(ctx: SalesWindowContext): { ids: Set<number>; events: LedgerE
     FROM payments p JOIN bills b ON b.id = p.bill_id
     WHERE p.kind IN ('payment', 'correction') AND b.order_id IN (SELECT i.order_id FROM order_items i WHERE ${saleLine('i')})
     ORDER BY p.id`).all() as (Payment & { order_id: number; total: number })[];
-  const saleItems = db.prepare(`SELECT i.id FROM order_items i WHERE i.order_id = ? AND ${saleLine('i')}`);
+  const saleItems = db.prepare(`SELECT i.id, p.kind, p.terms FROM order_items i
+    LEFT JOIN prepaid p ON p.sale_order_item_id = i.id AND p.replaced_by IS NULL WHERE i.order_id = ? AND ${saleLine('i')}`);
   const bills = new Map<number, { value: number; paid: number }>();
   const events: LedgerEvent[] = [];
   for (const row of rows) {
     let bill = bills.get(row.bill_id);
     if (!bill) {
-      const ids = new Set((saleItems.all(row.order_id) as { id: number }[]).map((item) => item.id));
-      const value = lineMoney(row.order_id).reduce((sum, line) => sum + (ids.has(line.order_item_id) ? units(line.net) : 0), 0);
+      const sold = new Map((saleItems.all(row.order_id) as { id: number; kind: PrepaidKind | null; terms: string }[]).map((item) => [item.id, item]));
+      const value = lineMoney(row.order_id).reduce((sum, line) => {
+        const item = sold.get(line.order_item_id);
+        return sum + (item ? (item.kind ? heldValue({ kind: item.kind, terms: item.terms }, units(line.net)) : units(line.net)) : 0);
+      }, 0);
       bills.set(row.bill_id, bill = { value, paid: 0 });
     }
     const total = units(row.total);

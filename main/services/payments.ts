@@ -9,8 +9,8 @@ import { audit } from './audit';
 import { writeTips } from './commission';
 import { earningBase, pointsEarned, redeemPoints, reearnPoints, undoRedeem } from './loyalty';
 import { completeOrder, fromMinorUnits, OrderInputError, recalculateOrder, toMinorUnits } from './order-totals';
-import { addEntry, balance, prepaidPaid, spendable,undoVoucherPayment, voucherBase, voucherByCode, type HoldingRow } from './prepaid';
-import { coverWithVoucher, orderPackagePaid } from './prepaid-ticket';
+import { addEntry, balance, prepaidPaid, spendable, undoVoucherPayment, voucherBase, voucherByCode, type HoldingRow } from './prepaid';
+import { coverWithVoucher, orderPackagePaid, paidBy, refuseBuying } from './prepaid-ticket';
 import { storeContext } from './store-context';
 
 export interface NewPayment {
@@ -84,28 +84,6 @@ const isMethod = (value: unknown): value is string => typeof value === 'string' 
 /** A salon's own method cannot take these names, and the package row is only ever written by payBill itself. */
 function refuseKept(method: string): void {
   if (method !== VOUCHER_METHOD && /^\s*prepaid_/i.test(method)) throw new OrderInputError('This payment method name is kept for packages and vouchers');
-}
-
-/** What of a bill has been paid by a method, less corrections and not counting refunds. Minor units. */
-const paidBy = (billId: number, method: string): number => toMinorUnits((getDatabase()
-  .prepare("SELECT COALESCE(SUM(amount), 0) AS n FROM payments WHERE bill_id = ? AND method = ? AND kind != 'refund'")
-  .get(billId, method) as { n: number }).n);
-
-/** What the lines of a bill that sell something prepaid come to; with `kind`, only those. Minor units. */
-const prepaidSales = (orderId: number, kind: string | null = null): number => toMinorUnits((getDatabase()
-  .prepare(`SELECT COALESCE(SUM(i.total), 0) AS n FROM order_items i JOIN products p ON p.id = i.product_id
-    WHERE i.order_id = ? AND i.status != 'cancelled' AND p.sells IS NOT NULL AND p.sells = COALESCE(?, p.sells)`)
-  .get(orderId, kind) as { n: number }).n);
-
-/** Points buy nothing prepaid, and a voucher buys no voucher. `amount` would be on top of what was paid so. */
-function refuseBuying(bill: any, method: string, amount: number): void {
-  if (method !== 'wallet' && method !== VOUCHER_METHOD) return;
-  const sales = prepaidSales(bill.order_id, method === 'wallet' ? null : 'voucher');
-  const allowed = Math.max(0, toMinorUnits(bill.total) - sales - paidBy(bill.id, method));
-  if (sales && amount > allowed) {
-    throw new OrderInputError(method === 'wallet' ? 'Points cannot buy a package, membership or voucher' : 'A voucher cannot buy a voucher',
-      400, { balance: fromMinorUnits(allowed) });
-  }
 }
 
 /** Writes that a voucher paid `amount` with the payment row `paymentId`. */
@@ -287,7 +265,7 @@ export function correctPayment(billId: unknown, paymentId: unknown, userId: stri
     }
 
     // The voucher paid instead is checked first, as the one it replaces may be the same.
-    if (method) refuseBuying(bill, method, toMinorUnits(row.amount));
+    if (method) refuseBuying(bill, method, toMinorUnits(row.amount), { method: row.method, amount: toMinorUnits(row.amount) });
     const points = row.method === 'wallet' || method === 'wallet';
     const earnedOn = points ? earningBase(bill.id) : 0;
     if (row.method === 'wallet') undoRedeem(bill.id, row.amount);
@@ -296,6 +274,10 @@ export function correctPayment(billId: unknown, paymentId: unknown, userId: stri
     const shared = { billId: bill.id, kind: 'correction' as const, userId, note: reason, day: row };
     addPayment({ ...shared, method: row.method, amount: -row.amount, tip: -row.tip, clientRequestId: `correct:${row.id}` });
     const instead = method ? addPayment({ ...shared, method, amount: row.amount, tip: row.tip, clientRequestId: `instead:${row.id}` }) : 0;
+    // Money may have gone back by another method than this one, so the money methods are checked together too.
+    const { money } = getDatabase().prepare(`SELECT COALESCE(SUM(amount), 0) AS money FROM payments
+      WHERE bill_id = ? AND method NOT IN ('wallet', '${VOUCHER_METHOD}', '${PACKAGE_METHOD}')`).get(bill.id) as { money: number };
+    if (toMinorUnits(money) < 0) throw new OrderInputError('This payment has been refunded', 409);
     if (method === VOUCHER_METHOD) {
       const { row: voucher } = voucherFor(userId, body.code, toMinorUnits(row.amount));
       if (voucher.tax_at === 'sale') throw new OrderInputError('This voucher has to be used before the bill is paid', 409);

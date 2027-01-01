@@ -6,11 +6,11 @@
 import { randomUUID } from 'node:crypto';
 import Decimal from 'decimal.js';
 import { businessDateForInstant } from '../../shared/business-date';
-import type { ItemSaleRequest, ItemUseRequest, TaxTiming } from '../../shared/prepaid-types';
+import { VOUCHER_METHOD, type ItemSaleRequest, type ItemUseRequest, type TaxTiming } from '../../shared/prepaid-types';
 import { getDatabase, now, parseDbTimestamp, parseItemJson } from '../db';
 import {
-  addEntry, balance, findHolding, giveBackItem, holding, isExpired, itemUse, newCode, sessionsLeft, sessionValue, termsOf,
-  writePeople, type HoldingRow, type StoredTerms,
+  addEntry, balance, findHolding, giveBackItem, holding, isExpired, itemUse, membershipEnd, newCode, sessionsLeft, sessionValue,
+  termsOf, writePeople, type HoldingRow, type StoredTerms,
 } from './prepaid';
 import { getPlan, mixedTax, prepaidSettings, saleTaxFields, saleTiming, serviceRows, voucherProductId } from './prepaid-plans';
 import { fromMinorUnits as money, OrderInputError, retaxItem, shareDiscount, toMinorUnits as units } from './order-totals';
@@ -140,6 +140,10 @@ export function checkUse(row: HoldingRow, ticket: TicketContext, productId: stri
   const usable = row.status === 'active' || (row.status === 'pending' && row.tax_at === 'sale' && soldHere(row, ticket.orderId));
   if (row.kind === 'voucher' || !usable) refuse('This is not active', 'not_active');
   if (isExpired(row)) refuse('This has expired', 'expired');
+  // A renewal gives nothing while the membership before it still runs, also on the ticket that sells it.
+  const before = row.status === 'pending' && row.kind === 'membership' ? membershipEnd(row.plan_id, row.customer_id) : null;
+  const { today } = storeContext();
+  if ((row.starts_on && row.starts_on > today) || (before && before >= today)) refuse('This has not started yet', 'not_active');
   if (!mayUse(row, ticket)) refuse('This belongs to another client', 'not_holder');
   if (!termsOf(row).groups[group]?.service_ids.includes(productId)) refuse('This does not cover the service', 'not_covered');
   if (left < quantity) refuse('Not enough sessions are left', 'not_enough');
@@ -271,6 +275,37 @@ export function syncPrepaid(orderId: number | string): void {
     const next = Math.max(hand, off);
     if (next !== given) retaxItem(item.id, { discount: money(next) });
     db.prepare('UPDATE order_items SET member_discount = ? WHERE id = ?').run(off > hand ? money(next) : 0, item.id);
+  }
+}
+
+// ── What may pay for what ───────────────────────────────────────────────────
+
+/** What of a bill has been paid by a method, less corrections and not counting refunds. */
+export const paidBy = (billId: number, method: string): number => units((getDatabase()
+  .prepare("SELECT COALESCE(SUM(amount), 0) AS n FROM payments WHERE bill_id = ? AND method = ? AND kind != 'refund'")
+  .get(billId, method) as { n: number }).n);
+
+/** What the lines of an order that sell something prepaid come to; with `kind`, only those. */
+const prepaidSales = (orderId: number, kind: string | null): number => units((getDatabase()
+  .prepare(`SELECT COALESCE(SUM(i.total), 0) AS n FROM order_items i JOIN products p ON p.id = i.product_id
+    WHERE i.order_id = ? AND i.status != 'cancelled' AND p.sells IS NOT NULL AND p.sells = COALESCE(?, p.sells)`)
+  .get(orderId, kind) as { n: number }).n);
+
+/**
+ * Points buy nothing prepaid, and neither they nor a voucher buy a voucher. `amount` would be on top of what was
+ * paid so, less `leaving`, the payment it corrects. With no amount it checks a bill whose lines have changed.
+ */
+export function refuseBuying(
+  bill: { id: number; order_id: number; total: number }, method: string, amount: number, leaving?: { method: string; amount: number },
+): void {
+  if (method !== 'wallet' && method !== VOUCHER_METHOD) return;
+  const sales = prepaidSales(bill.order_id, method === 'wallet' ? null : 'voucher');
+  const counted = method === 'wallet' ? ['wallet'] : ['wallet', VOUCHER_METHOD];
+  const paid = sum(counted.map((one) => paidBy(bill.id, one) - (leaving?.method === one ? leaving.amount : 0)));
+  const allowed = units(bill.total) - sales - paid;
+  if (sales && amount + paid > 0 && amount > allowed) {
+    throw new OrderInputError(method === 'wallet' ? 'Points cannot buy a package, membership or voucher' : 'A voucher cannot buy a voucher',
+      amount ? 400 : 409, { balance: money(Math.max(0, allowed)) });
   }
 }
 
