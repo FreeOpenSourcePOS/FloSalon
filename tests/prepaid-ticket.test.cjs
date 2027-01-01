@@ -154,6 +154,8 @@ test('the sale line is refunded from the package only, and that closes it with w
   const refundable = await s.call('GET', `/refunds/refundable/${held.bill.id}`);
   assert.equal(refundable.lines[0].prepaid, true);
   assert.equal(refundable.lines[0].left, 0);
+  // The package's own refund form reads this one.
+  assert.equal(refundable.lines[0].prepaid_left, held.bill.total);
   const direct = await s.app.call('POST', '/refunds', refundBody(held.bill, held.item, 5400, [{ method: 'cash', amount: 5400 }]));
   assert.equal(direct.status, 409);
   assert.equal(direct.body.code, 'use_package_refund');

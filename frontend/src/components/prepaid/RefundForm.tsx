@@ -69,13 +69,14 @@ export function RefundForm(props: ActionProps) {
   const factor = Math.round(1 / Number(moneyStep));
   const units = (value: number | string) => Math.round(Number(value) * factor);
   const line = data.lines.find((one) => one.order_item_id === held.sale_order_item_id);
+  const leftOf = (one: Refundable['lines'][number]) => one.prepaid_left ?? one.left;
   const unused = units(held.balance.amount);
   const kept = units(fee || 0);
   const mayRaise = owner && held.kind === 'membership';
   const amount = mayRaise && typedAmount !== '' ? units(typedAmount) : Math.max(0, unused - kept);
   const due = line && amount > 0 ? refundTotal({
-    sum: Math.min(amount, units(line.left)), billLeft: units(data.left),
-    empties: data.lines.every((one) => units(one.left) === (one === line ? amount : 0)), step: data.whole_units ? factor : 1,
+    sum: Math.min(amount, units(leftOf(line))), billLeft: units(data.left),
+    empties: data.lines.every((one) => units(leftOf(one)) === (one === line ? amount : 0)), step: data.whole_units ? factor : 1,
   }) : 0;
 
   const methods = [...new Set([...data.methods.map((row) => row.method), 'cash', 'card', ...(country === 'IN' ? ['upi'] : [])])];
@@ -136,7 +137,7 @@ export function RefundForm(props: ActionProps) {
       {mayRaise && line && (
         <Field label={t('refundAmount')} htmlFor="prepaid_refund_amount">
           <Input
-            id="prepaid_refund_amount" type="number" inputMode="decimal" min={0} max={line.left} step={moneyStep} className="text-end tabular-nums"
+            id="prepaid_refund_amount" type="number" inputMode="decimal" min={0} max={leftOf(line)} step={moneyStep} className="text-end tabular-nums"
             placeholder={String(Math.max(0, unused - kept) / factor)} value={typedAmount}
             onChange={(e) => { setTypedAmount(e.target.value); setTypedBack(null); }}
           />

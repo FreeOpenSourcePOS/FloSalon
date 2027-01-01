@@ -137,7 +137,7 @@ export function refundable(billId: unknown): Refundable {
       left_quantity: line.item.sells ? 0 : line.leftQuantity,
       net: money(line.net),
       left: money(line.item.sells ? 0 : line.left),
-      ...(line.item.sells ? { prepaid: true } : {}),
+      ...(line.item.sells ? { prepaid: true, prepaid_left: money(line.left) } : {}),
       ...(line.item.prepaid_group === null ? {} : { session_used: true }),
       // The screen has to send exactly this back to the package, so it has to be told.
       ...(packagePaid(line.item) ? { package_paid: money(packagePaid(line.item)) } : {}),

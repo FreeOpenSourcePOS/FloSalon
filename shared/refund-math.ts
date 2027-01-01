@@ -32,6 +32,8 @@ export interface Refundable {
     left: number;
     /** Sells a package, membership or voucher: refunded from there, not here. */
     prepaid?: boolean;
+    /** What of such a line can still be refunded from its own page. */
+    prepaid_left?: number;
     /** A session of a package or membership was used on it. */
     session_used?: boolean;
     /** What of `net` the package paid; refunding into it goes back to the package with the session. */
