@@ -273,6 +273,18 @@
     "pages": "Pagine",
     "pageOf": "Pagina {page} di {pages}",
     "did": {
+      "health": {
+        "saved": "Dati sulla salute salvati",
+        "withdrawn": "Consenso ai dati sulla salute revocato"
+      },
+      "patch_test": {
+        "recorded": "Patch test registrato",
+        "skipped": "Iniziato senza patch test"
+      },
+      "client": {
+        "merged": "Due clienti uniti",
+        "erased": "Dati di un cliente cancellati"
+      },
       "discount": {
         "set": "Applicato uno sconto"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Categoria",
+      "merged_id": "Scheda rimossa",
       "name": "Nome",
       "phone": "Telefono",
       "email": "Email",

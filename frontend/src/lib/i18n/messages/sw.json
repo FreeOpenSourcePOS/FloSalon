@@ -273,6 +273,18 @@
     "pages": "Kurasa",
     "pageOf": "Ukurasa {page} kati ya {pages}",
     "did": {
+      "health": {
+        "saved": "Alihifadhi taarifa za afya",
+        "withdrawn": "Aliondoa idhini ya taarifa za afya"
+      },
+      "patch_test": {
+        "recorded": "Alirekodi jaribio la ngozi",
+        "skipped": "Alianza bila jaribio la ngozi"
+      },
+      "client": {
+        "merged": "Aliunganisha wateja wawili",
+        "erased": "Alifuta data ya mteja"
+      },
       "discount": {
         "set": "Alitoa punguzo"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Aina",
+      "merged_id": "Kadi iliyoondolewa",
       "name": "Jina",
       "phone": "Simu",
       "email": "Barua pepe",

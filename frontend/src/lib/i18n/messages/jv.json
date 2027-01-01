@@ -273,6 +273,18 @@
     "pages": "Kaca",
     "pageOf": "Kaca {page} saka {pages}",
     "did": {
+      "health": {
+        "saved": "Nyimpen data kesehatan",
+        "withdrawn": "Nyabut idin data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Nyathet tes tempel",
+        "skipped": "Miwiti tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Nggabung loro pelanggan",
+        "erased": "Mbusak data pelanggan"
+      },
       "discount": {
         "set": "Menehi diskon"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategori",
+      "merged_id": "Kertu sing dibusak",
       "name": "Jeneng",
       "phone": "Telpon",
       "email": "Email",

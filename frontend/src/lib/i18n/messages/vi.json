@@ -273,6 +273,18 @@
     "pages": "Trang",
     "pageOf": "Trang {page}/{pages}",
     "did": {
+      "health": {
+        "saved": "Đã lưu thông tin sức khỏe",
+        "withdrawn": "Đã rút lại đồng ý về thông tin sức khỏe"
+      },
+      "patch_test": {
+        "recorded": "Đã ghi thử dị ứng",
+        "skipped": "Đã bắt đầu khi chưa thử dị ứng"
+      },
+      "client": {
+        "merged": "Đã gộp hai khách hàng",
+        "erased": "Đã xóa dữ liệu khách hàng"
+      },
       "discount": {
         "set": "Giảm giá"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Danh mục",
+      "merged_id": "Thẻ đã xóa",
       "name": "Tên",
       "phone": "Điện thoại",
       "email": "Email",

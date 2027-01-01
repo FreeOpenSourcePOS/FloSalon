@@ -273,6 +273,18 @@
     "pages": "Halaman",
     "pageOf": "Halaman {page} dari {pages}",
     "did": {
+      "health": {
+        "saved": "Menyimpan data kesehatan",
+        "withdrawn": "Mencabut persetujuan data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Mencatat tes tempel",
+        "skipped": "Memulai tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Menggabungkan dua klien",
+        "erased": "Menghapus data klien"
+      },
       "discount": {
         "set": "Memberi diskon"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategori",
+      "merged_id": "Kartu yang dihapus",
       "name": "Nama",
       "phone": "Telepon",
       "email": "Email",

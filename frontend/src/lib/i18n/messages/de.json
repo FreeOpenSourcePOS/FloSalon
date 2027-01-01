@@ -273,6 +273,18 @@
     "pages": "Seiten",
     "pageOf": "Seite {page} von {pages}",
     "did": {
+      "health": {
+        "saved": "Gesundheitsangaben gespeichert",
+        "withdrawn": "Einwilligung zu Gesundheitsangaben widerrufen"
+      },
+      "patch_test": {
+        "recorded": "Patch-Test erfasst",
+        "skipped": "Ohne Patch-Test begonnen"
+      },
+      "client": {
+        "merged": "Zwei Kunden zusammengeführt",
+        "erased": "Kundendaten gelöscht"
+      },
       "discount": {
         "set": "Rabatt gewährt"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategorie",
+      "merged_id": "Entfernte Karte",
       "name": "Name",
       "phone": "Telefon",
       "email": "E-Mail",

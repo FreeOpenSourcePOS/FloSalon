@@ -273,6 +273,18 @@
     "pages": "Pages",
     "pageOf": "Page {page} sur {pages}",
     "did": {
+      "health": {
+        "saved": "Informations de santé enregistrées",
+        "withdrawn": "Consentement aux informations de santé retiré"
+      },
+      "patch_test": {
+        "recorded": "Test cutané enregistré",
+        "skipped": "Commencé sans test cutané"
+      },
+      "client": {
+        "merged": "Deux clients fusionnés",
+        "erased": "Données d’un client effacées"
+      },
       "discount": {
         "set": "Remise appliquée"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Catégorie",
+      "merged_id": "Fiche supprimée",
       "name": "Nom",
       "phone": "Téléphone",
       "email": "E-mail",

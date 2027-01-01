@@ -85,14 +85,15 @@ test('input is checked, phones are E.164 and service details are kept as booked'
   assert.equal(changed.lines[1].price, price);
   assert.equal(changed.duration_minutes, 50);
 
-  // A linked customer supplies the current name, and the booked copy once the customer is deleted.
+  // A linked customer supplies the current name; erasing them takes it out of the booking too.
   const { customer } = ok(await app.call('POST', '/customers', { name: 'Nia', phone: '98765 22222' }));
   assert.equal(ok(await put(made.id, { customer_id: customer.id })).appointment.customer_name, 'Nia');
   ok(await app.call('PUT', `/customers/${customer.id}`, { name: 'Nia K' }));
   const seen = async () => (await list('start_date=2027-03-02')).find((a) => a.id === made.id);
   assert.equal((await seen()).customer_name, 'Nia K');
+  ok(await app.call('PATCH', `/appointments/${made.id}/status`, { status: 'cancelled', reason: 'client_left', version: (await seen()).version }));
   ok(await app.call('DELETE', `/customers/${customer.id}`));
-  assert.deepEqual([(await seen()).customer_id, (await seen()).customer_name, (await seen()).customer_phone], [null, 'Nia', '+919876522222']);
+  assert.deepEqual([(await seen()).customer_id, (await seen()).customer_name, (await seen()).customer_phone], [customer.id, 'Erased client', null]);
 });
 
 test('stylists only reach their own appointments', async () => {

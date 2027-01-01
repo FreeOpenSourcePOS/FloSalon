@@ -275,7 +275,10 @@ test('the routes for repeat visits check the permission, and who the client is, 
   const call = (method, route, role) => app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
   for (const [index, role] of ROLE_KEYS.entries()) {
     for (const [method, route, permission] of routes) {
-      assert.equal((await call(method, route, role)).status, TABLE[permission][index] === 'Y' ? 501 : 403, `${role} ${method} ${route}`);
+      const { status } = await call(method, route, role);
+      // The client routes are built; an empty body gets them refused for what it lacks, not for who asks.
+      if (route.startsWith('/clients') && TABLE[permission][index] === 'Y') assert.ok(![401, 403, 500, 501].includes(status), `${role} ${method} ${route}`);
+      else assert.equal(status, TABLE[permission][index] === 'Y' ? 501 : 403, `${role} ${method} ${route}`);
     }
   }
   for (const role of ['stylist', 'assistant']) {

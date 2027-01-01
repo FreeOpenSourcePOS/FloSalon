@@ -4,6 +4,9 @@ import { normalizeOptionalPhone } from '../lib/phone';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor, seesAll } from '../services/visibility';
 import { adjustPoints, checkPoints, pointsWallet } from '../services/loyalty';
+import { eraseClient } from '../services/client-erase';
+import { liveClient } from '../services/client-health';
+import { handle } from './appointments';
 
 const router = Router();
 /** The customer list, its search, wallets and edits. */
@@ -33,7 +36,7 @@ router.delete('/admin/cleanup', requirePermission('customers.delete'), (req: Req
 router.get('/', everyone, (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    let query = 'SELECT c.*, COALESCE((SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id), 0) as visits_count, COALESCE((SELECT SUM(total) FROM orders o WHERE o.customer_id = c.id), 0) as total_spent FROM customers c WHERE 1=1';
+    let query = 'SELECT c.*, COALESCE((SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id), 0) as visits_count, COALESCE((SELECT SUM(total) FROM orders o WHERE o.customer_id = c.id), 0) as total_spent FROM customers c WHERE c.erased_at IS NULL';
     const params: any[] = [];
 
     if (req.query.search) {
@@ -67,7 +70,7 @@ router.get('/search', everyone, (req: Request, res: Response) => {
 
     const customers = db.prepare(`
       SELECT * FROM customers
-      WHERE phone LIKE ? OR name LIKE ? OR email LIKE ?
+      WHERE erased_at IS NULL AND (phone LIKE ? OR name LIKE ? OR email LIKE ?)
       ORDER BY name LIMIT 20
     `).all(searchTerm, searchTerm, searchTerm);
 
@@ -151,12 +154,13 @@ router.post('/', requirePermission('customers.use'), (req: Request, res: Respons
   }
 });
 
-router.post('/:id/points', requirePermission('payments.correct'), (req: Request, res: Response) => {
-  answer(res, () => {
-    adjustPoints(req.params.id as string, userOf(req), req.body);
-    return pointsWallet(req.params.id as string);
-  });
-});
+router.post('/:id/points', requirePermission('payments.correct'), handle((req) => {
+  const id = String(req.params.id);
+  // An unknown client is left to adjustPoints, which checks the request first.
+  if (getDatabase().prepare('SELECT 1 FROM customers WHERE id = ? AND erased_at IS NOT NULL').get(id)) liveClient(id);
+  adjustPoints(id, userOf(req), req.body);
+  return pointsWallet(id);
+}));
 
 router.post('/:id/points/check', requirePermission('payments.correct'), (req: Request, res: Response) => {
   answer(res, () => checkPoints(req.params.id as string, userOf(req)));
@@ -173,6 +177,7 @@ router.put('/:id', everyone, (req: Request, res: Response) => {
     if (!customer) {
       return res.status(404).json({ error: 'Customer not found' });
     }
+    if ((customer as any).erased_at) return res.status(409).json({ code: 'erased', error: 'This client has been erased' });
 
     // Numbers saved before v2 may not be in international form; keep one that was not edited.
     const unchanged = String(req.body.phone ?? '').trim() === String((customer as any).phone ?? '');
@@ -211,26 +216,7 @@ router.put('/:id', everyone, (req: Request, res: Response) => {
   }
 });
 
-router.delete('/:id', requirePermission('customers.delete'), (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(req.params.id);
-    if (!customer) {
-      return res.status(404).json({ error: 'Customer not found' });
-    }
-
-    const recentOrders = db.prepare(`
-      SELECT * FROM orders WHERE customer_id = ? AND date(created_at) > date('now', '-30 days')
-    `).get(req.params.id);
-    if (recentOrders) {
-      return res.status(400).json({ error: 'Cannot delete customer with recent orders' });
-    }
-
-    db.prepare('DELETE FROM customers WHERE id = ?').run(req.params.id);
-    res.json({ message: 'Customer deleted' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+/** Erases rather than deletes, so that bills and bookings keep their links. */
+router.delete('/:id', requirePermission('customers.delete'), handle((req) => eraseClient(String(req.params.id), req.body, userOf(req))));
 
 export const customerRoutes = router;

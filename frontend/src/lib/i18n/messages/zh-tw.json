@@ -273,6 +273,18 @@
     "pages": "分頁",
     "pageOf": "第 {page} 頁，共 {pages} 頁",
     "did": {
+      "health": {
+        "saved": "儲存了健康資料",
+        "withdrawn": "撤回了健康資料同意"
+      },
+      "patch_test": {
+        "recorded": "記錄了貼膚測試",
+        "skipped": "未做貼膚測試即開始"
+      },
+      "client": {
+        "merged": "合併了兩位顧客",
+        "erased": "清除了顧客資料"
+      },
       "discount": {
         "set": "給予折扣"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "類別",
+      "merged_id": "已移除的資料卡",
       "name": "姓名",
       "phone": "電話",
       "email": "電子郵件",

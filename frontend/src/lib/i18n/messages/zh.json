@@ -273,6 +273,18 @@
     "pages": "分页",
     "pageOf": "第 {page} 页，共 {pages} 页",
     "did": {
+      "health": {
+        "saved": "保存了健康信息",
+        "withdrawn": "撤回了健康信息同意"
+      },
+      "patch_test": {
+        "recorded": "记录了斑贴测试",
+        "skipped": "未做斑贴测试即开始"
+      },
+      "client": {
+        "merged": "合并了两位客户",
+        "erased": "清除了客户数据"
+      },
       "discount": {
         "set": "给予折扣"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "类别",
+      "merged_id": "已移除的档案",
       "name": "姓名",
       "phone": "电话",
       "email": "邮箱",

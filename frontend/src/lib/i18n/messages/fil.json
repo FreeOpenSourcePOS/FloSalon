@@ -273,6 +273,18 @@
     "pages": "Mga pahina",
     "pageOf": "Pahina {page} ng {pages}",
     "did": {
+      "health": {
+        "saved": "Nag-save ng detalye sa kalusugan",
+        "withdrawn": "Binawi ang pahintulot sa detalye sa kalusugan"
+      },
+      "patch_test": {
+        "recorded": "Nagtala ng patch test",
+        "skipped": "Nagsimula nang walang patch test"
+      },
+      "client": {
+        "merged": "Pinagsama ang dalawang kliyente",
+        "erased": "Binura ang datos ng kliyente"
+      },
       "discount": {
         "set": "Nagbigay ng diskuwento"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategorya",
+      "merged_id": "Inalis na card",
       "name": "Pangalan",
       "phone": "Telepono",
       "email": "Email",

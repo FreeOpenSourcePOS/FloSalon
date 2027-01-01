@@ -273,6 +273,18 @@
     "pages": "페이지",
     "pageOf": "{pages}페이지 중 {page}페이지",
     "did": {
+      "health": {
+        "saved": "건강 정보를 저장함",
+        "withdrawn": "건강 정보 동의를 철회함"
+      },
+      "patch_test": {
+        "recorded": "패치 테스트를 기록함",
+        "skipped": "패치 테스트 없이 시작함"
+      },
+      "client": {
+        "merged": "고객 두 명을 합침",
+        "erased": "고객 정보를 삭제함"
+      },
       "discount": {
         "set": "할인 적용"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "카테고리",
+      "merged_id": "삭제된 카드",
       "name": "이름",
       "phone": "전화",
       "email": "이메일",

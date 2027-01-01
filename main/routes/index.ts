@@ -79,7 +79,7 @@ export function registerRoutes(app: Express): void {
       if (!q || String(q).length < 2) return res.json([]);
       const db = getDatabase();
       const searchTerm = `%${q}%`;
-      const customers = db.prepare(`SELECT * FROM customers WHERE phone LIKE ? OR name LIKE ? OR email LIKE ? ORDER BY name LIMIT 20`).all(searchTerm, searchTerm, searchTerm);
+      const customers = db.prepare(`SELECT * FROM customers WHERE erased_at IS NULL AND (phone LIKE ? OR name LIKE ? OR email LIKE ?) ORDER BY name LIMIT 20`).all(searchTerm, searchTerm, searchTerm);
       res.json(customers);
     } catch (error: any) {
       res.status(500).json({ error: error.message });

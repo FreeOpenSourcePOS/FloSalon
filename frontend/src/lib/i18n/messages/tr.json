@@ -273,6 +273,18 @@
     "pages": "Sayfalar",
     "pageOf": "Sayfa {page} / {pages}",
     "did": {
+      "health": {
+        "saved": "Sağlık bilgilerini kaydetti",
+        "withdrawn": "Sağlık bilgileri onayını geri çekti"
+      },
+      "patch_test": {
+        "recorded": "Yama testi kaydetti",
+        "skipped": "Yama testi olmadan başlattı"
+      },
+      "client": {
+        "merged": "İki müşteriyi birleştirdi",
+        "erased": "Bir müşterinin verilerini sildi"
+      },
       "discount": {
         "set": "İndirim uygulandı"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategori",
+      "merged_id": "Kaldırılan kart",
       "name": "Ad",
       "phone": "Telefon",
       "email": "E-posta",

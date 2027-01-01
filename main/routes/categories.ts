@@ -4,6 +4,26 @@ import { getDatabase, now } from '../db';
 
 const router = Router();
 
+const PATCH_TEST_LIMITS = { patch_test_valid_days: [1, 3650], patch_test_wait_hours: [0, 720] } as const;
+
+/** The patch test fields that were sent, checked; null clears one. */
+function patchTestFields(body: any): { sent: Record<string, number | null> } | { error: string } {
+  const sent: Record<string, number | null> = {};
+  for (const [field, [least, most]] of Object.entries(PATCH_TEST_LIMITS)) {
+    const value = body[field];
+    if (value === undefined) continue;
+    if (value !== null && !(Number.isInteger(value) && value >= least && value <= most)) {
+      return { error: `Enter a whole number from ${least} to ${most}` };
+    }
+    sent[field] = value;
+  }
+  return { sent };
+}
+
+function savePatchTestFields(id: string, sent: Record<string, number | null>): void {
+  for (const [field, value] of Object.entries(sent)) getDatabase().prepare(`UPDATE categories SET ${field} = ? WHERE id = ?`).run(value, id);
+}
+
 router.get('/', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
@@ -62,6 +82,9 @@ router.post('/', (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Name is required' });
     }
 
+    const patchTest = patchTestFields(req.body);
+    if ('error' in patchTest) return res.status(400).json(patchTest);
+
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
     const db = getDatabase();
@@ -70,6 +93,7 @@ router.post('/', (req: Request, res: Response) => {
       INSERT INTO categories (id, name, slug, description, parent_id, sort_order, is_active, color, icon, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(id, name, slug, description || null, parent_id || null, sort_order || 0, is_active !== false ? 1 : 0, color || null, icon || null, now(), now());
+    savePatchTestFields(id, patchTest.sent);
 
     const category = db.prepare('SELECT * FROM categories WHERE id = ?').get(id);
     res.status(201).json({ category });
@@ -88,6 +112,9 @@ router.put('/:id', (req: Request, res: Response) => {
       return res.status(404).json({ error: 'Category not found' });
     }
 
+    const patchTest = patchTestFields(req.body);
+    if ('error' in patchTest) return res.status(400).json(patchTest);
+
     const slug = name ? name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : (category as any).slug;
 
     db.prepare(`
@@ -97,6 +124,7 @@ router.put('/:id', (req: Request, res: Response) => {
       updated_at = ?
       WHERE id = ?
     `).run(name, slug, description, parent_id, sort_order, is_active, color, icon, now(), req.params.id);
+    savePatchTestFields(String(req.params.id), patchTest.sent);
 
     const updated = db.prepare('SELECT * FROM categories WHERE id = ?').get(req.params.id);
     res.json({ category: updated });

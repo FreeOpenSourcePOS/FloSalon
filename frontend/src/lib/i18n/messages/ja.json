@@ -273,6 +273,18 @@
     "pages": "ページ",
     "pageOf": "{page} / {pages} ページ",
     "did": {
+      "health": {
+        "saved": "健康情報を保存",
+        "withdrawn": "健康情報の同意を撤回"
+      },
+      "patch_test": {
+        "recorded": "パッチテストを記録",
+        "skipped": "パッチテストなしで開始"
+      },
+      "client": {
+        "merged": "2人の顧客を統合",
+        "erased": "顧客の情報を消去"
+      },
       "discount": {
         "set": "割引を適用"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "カテゴリー",
+      "merged_id": "削除したカード",
       "name": "名前",
       "phone": "電話",
       "email": "メール",

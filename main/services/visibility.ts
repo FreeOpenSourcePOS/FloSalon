@@ -48,9 +48,13 @@ export function ownVisit(staffId: string, visit: PresentedVisit) {
   const end = ends[ends.length - 1] ?? visit.ends_at;
   const {
     id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
+    client_alert, last_formula,
   } = visit;
   return {
     id, customer_name, customer_phone, customer_notes, notes, business_date, visit_status, source, token, arrived_at, version,
+    // Only while the client is theirs to serve.
+    client_alert: lines.length ? client_alert : null,
+    last_formula: lines.length ? last_formula : null,
     starts_at: start,
     ends_at: end,
     local_start: lines.find((line) => line.starts_at === start)?.local_start ?? visit.local_start,

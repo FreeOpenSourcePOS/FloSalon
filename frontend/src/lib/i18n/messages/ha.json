@@ -273,6 +273,18 @@
     "pages": "Shafuka",
     "pageOf": "Shafi {page} cikin {pages}",
     "did": {
+      "health": {
+        "saved": "An adana bayanan lafiya",
+        "withdrawn": "An janye izinin bayanan lafiya"
+      },
+      "patch_test": {
+        "recorded": "An rubuta gwajin fata",
+        "skipped": "An fara ba tare da gwajin fata ba"
+      },
+      "client": {
+        "merged": "An haɗa abokan ciniki biyu",
+        "erased": "An goge bayanan abokin ciniki"
+      },
       "discount": {
         "set": "An ba da ragi"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Rukuni",
+      "merged_id": "Katin da aka cire",
       "name": "Suna",
       "phone": "Waya",
       "email": "Imel",

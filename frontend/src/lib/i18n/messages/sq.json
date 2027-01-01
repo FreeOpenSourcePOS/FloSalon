@@ -273,6 +273,18 @@
     "pages": "Faqet",
     "pageOf": "Faqja {page} nga {pages}",
     "did": {
+      "health": {
+        "saved": "Ruajti të dhëna shëndetësore",
+        "withdrawn": "Tërhoqi pëlqimin për të dhënat shëndetësore"
+      },
+      "patch_test": {
+        "recorded": "Regjistroi një test lëkure",
+        "skipped": "Filloi pa test lëkure"
+      },
+      "client": {
+        "merged": "Bashkoi dy klientë",
+        "erased": "Fshiu të dhënat e një klienti"
+      },
       "discount": {
         "set": "Vendosi një zbritje"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Kategoria",
+      "merged_id": "Karta e hequr",
       "name": "Emri",
       "phone": "Telefoni",
       "email": "Email",

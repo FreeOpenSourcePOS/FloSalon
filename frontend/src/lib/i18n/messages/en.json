@@ -273,6 +273,18 @@
     "pages": "Pages",
     "pageOf": "Page {page} of {pages}",
     "did": {
+      "health": {
+        "saved": "Saved health details",
+        "withdrawn": "Withdrew consent for health details"
+      },
+      "patch_test": {
+        "recorded": "Recorded a patch test",
+        "skipped": "Started without a patch test"
+      },
+      "client": {
+        "merged": "Merged two clients",
+        "erased": "Erased a client"
+      },
       "discount": {
         "set": "Set a discount"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Category",
+      "merged_id": "Removed card",
       "name": "Name",
       "phone": "Phone",
       "email": "Email",

@@ -273,6 +273,18 @@
     "pages": "Pagina’s",
     "pageOf": "Pagina {page} van {pages}",
     "did": {
+      "health": {
+        "saved": "Gezondheidsgegevens opgeslagen",
+        "withdrawn": "Toestemming voor gezondheidsgegevens ingetrokken"
+      },
+      "patch_test": {
+        "recorded": "Plaktest vastgelegd",
+        "skipped": "Gestart zonder plaktest"
+      },
+      "client": {
+        "merged": "Twee klanten samengevoegd",
+        "erased": "Gegevens van een klant gewist"
+      },
       "discount": {
         "set": "Korting gegeven"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Categorie",
+      "merged_id": "Verwijderde kaart",
       "name": "Naam",
       "phone": "Telefoon",
       "email": "E-mail",

@@ -273,6 +273,18 @@
     "pages": "Páginas",
     "pageOf": "Página {page} de {pages}",
     "did": {
+      "health": {
+        "saved": "Guardó datos de salud",
+        "withdrawn": "Retiró el consentimiento de datos de salud"
+      },
+      "patch_test": {
+        "recorded": "Registró una prueba de parche",
+        "skipped": "Empezó sin prueba de parche"
+      },
+      "client": {
+        "merged": "Unió dos clientes",
+        "erased": "Borró los datos de un cliente"
+      },
       "discount": {
         "set": "Puso un descuento"
       },
@@ -372,6 +384,8 @@
       }
     },
     "field": {
+      "category": "Categoría",
+      "merged_id": "Ficha eliminada",
       "name": "Nombre",
       "phone": "Teléfono",
       "email": "Correo",
