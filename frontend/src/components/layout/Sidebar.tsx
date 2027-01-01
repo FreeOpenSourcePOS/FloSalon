@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   BellRing,
+  Boxes,
   CalendarDays,
   LayoutDashboard,
   ShoppingCart,
@@ -45,6 +46,7 @@ const NAV_ITEMS = [
   { href: '/reports', label: 'reports', icon: FileChartColumn },
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },
+  { href: '/stock', label: 'stock', icon: Boxes },
   { href: '/customers', label: 'customers', icon: Users },
   { href: '/prepaid', label: 'prepaid', icon: Ticket },
   { href: '/staff', label: 'staff', icon: UserCog },
@@ -58,6 +60,7 @@ export default function Sidebar() {
   const t = useTranslations('nav');
   const td = useTranslations('daily');
   const tr = useTranslations('reports');
+  const ts = useTranslations('stock');
   const pathname = cleanPath(usePathname());
   const { user, tenant, logout } = useAuthStore();
   const [collapsed, setCollapsed] = useState(false);
@@ -80,7 +83,7 @@ export default function Sidebar() {
   const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? [])).map((item) =>
     item.href === '/settings' && !can('settings.manage')
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
-      : { ...item, label: item.label === 'reminders' ? td('title') : item.label === 'reports' ? tr('title') : t(item.label) });
+      : { ...item, label: item.label === 'reminders' ? td('title') : item.label === 'reports' ? tr('title') : item.label === 'stock' ? ts('title') : t(item.label) });
 
   const rtl = getLanguageDirection(usePrefsStore((state) => state.language)) === 'rtl';
   const beside = rtl ? 'left' : 'right';

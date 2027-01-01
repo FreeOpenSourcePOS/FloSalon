@@ -13,6 +13,7 @@ export const PAGE_PERMISSIONS: Record<string, PermissionId | readonly Permission
   '/reports': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',
+  '/stock': 'stock.view',
   '/customers': 'records.view-all',
   '/staff': 'staff.manage',
   '/customers/card': 'customers.use',
