@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Mga refund: {amount}",
+  "dashboard.register": "Mga bill at credit note",
+  "dashboard.showList": "Ipakita ang listahan",
+  "dashboard.hideList": "Itago ang listahan",
+  "dashboard.noBills": "Walang bill o credit note sa panahong ito",
+  "dashboard.taxKept": "Hindi ibinaba ang buwis",
   "discounts.title": "Diskwento o presyo",
   "discounts.discount": "Diskwento",
   "discounts.itemPrice": "Presyo ng item",

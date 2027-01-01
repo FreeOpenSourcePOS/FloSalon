@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "ریفنڈز: {amount}",
+  "dashboard.register": "بل اور کریڈٹ نوٹ",
+  "dashboard.showList": "فہرست دکھائیں",
+  "dashboard.hideList": "فہرست چھپائیں",
+  "dashboard.noBills": "اس مدت میں کوئی بل یا کریڈٹ نوٹ نہیں",
+  "dashboard.taxKept": "ٹیکس کم نہیں ہوا",
   "discounts.title": "رعایت یا قیمت",
   "discounts.discount": "رعایت",
   "discounts.itemPrice": "آئٹم کی قیمت",

@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "بازپرداخت‌ها: {amount}",
+  "dashboard.register": "صورتحساب‌ها و برگه‌های بستانکار",
+  "dashboard.showList": "نمایش فهرست",
+  "dashboard.hideList": "پنهان کردن فهرست",
+  "dashboard.noBills": "در این دوره صورتحساب یا برگه بستانکاری نیست",
+  "dashboard.taxKept": "مالیات کم نشد",
   "discounts.title": "تخفیف یا قیمت",
   "discounts.discount": "تخفیف",
   "discounts.itemPrice": "قیمت قلم",

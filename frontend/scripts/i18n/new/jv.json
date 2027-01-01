@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Dhuwit dibalekake: {amount}",
+  "dashboard.register": "Tagihan lan nota kredit",
+  "dashboard.showList": "Tuduhna daftar",
+  "dashboard.hideList": "Dhelikna daftar",
+  "dashboard.noBills": "Ora ana tagihan utawa nota kredit ing wektu iki",
+  "dashboard.taxKept": "Pajak ora dikurangi",
   "discounts.title": "Diskon utawa rega",
   "discounts.discount": "Diskon",
   "discounts.itemPrice": "Rega item",

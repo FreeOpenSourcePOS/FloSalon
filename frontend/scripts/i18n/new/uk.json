@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Повернення: {amount}",
+  "dashboard.register": "Рахунки та кредит-ноти",
+  "dashboard.showList": "Показати список",
+  "dashboard.hideList": "Сховати список",
+  "dashboard.noBills": "За цей період немає рахунків чи кредит-нот",
+  "dashboard.taxKept": "Податок не зменшено",
   "discounts.title": "Знижка або ціна",
   "discounts.discount": "Знижка",
   "discounts.itemPrice": "Ціна позиції",

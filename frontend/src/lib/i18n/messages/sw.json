@@ -335,7 +335,13 @@
     "noData": "Hakuna data ya kutosha bado",
     "changeVsLastWeek": "{percent}% dhidi ya siku kama hii wiki iliyopita",
     "newVsLastWeek": "Mpya dhidi ya siku kama hii wiki iliyopita",
-    "sameAsLastWeek": "Hakuna mabadiliko dhidi ya siku kama hii wiki iliyopita"
+    "sameAsLastWeek": "Hakuna mabadiliko dhidi ya siku kama hii wiki iliyopita",
+    "refunds": "Pesa zilizorejeshwa: {amount}",
+    "register": "Bili na hati za mkopo",
+    "showList": "Onyesha orodha",
+    "hideList": "Ficha orodha",
+    "noBills": "Hakuna bili wala hati za mkopo katika kipindi hiki",
+    "taxKept": "Kodi haikupunguzwa"
   },
   "customers": {
     "title": "Wateja",

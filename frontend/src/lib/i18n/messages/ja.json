@@ -335,7 +335,13 @@
     "noData": "まだデータが不足しています",
     "changeVsLastWeek": "先週の同じ曜日と比べて{percent}%",
     "newVsLastWeek": "先週の同じ曜日と比べて新規",
-    "sameAsLastWeek": "先週の同じ曜日と比べて変化なし"
+    "sameAsLastWeek": "先週の同じ曜日と比べて変化なし",
+    "refunds": "返金：{amount}",
+    "register": "会計伝票と返金伝票",
+    "showList": "一覧を表示",
+    "hideList": "一覧を隠す",
+    "noBills": "この期間の会計伝票・返金伝票はありません",
+    "taxKept": "税額は減額されません"
   },
   "customers": {
     "title": "顧客",

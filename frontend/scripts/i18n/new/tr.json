@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "İadeler: {amount}",
+  "dashboard.register": "Adisyonlar ve iade faturaları",
+  "dashboard.showList": "Listeyi göster",
+  "dashboard.hideList": "Listeyi gizle",
+  "dashboard.noBills": "Bu dönemde adisyon veya iade faturası yok",
+  "dashboard.taxKept": "Vergi düşülmedi",
   "discounts.title": "İndirim veya fiyat",
   "discounts.discount": "İndirim",
   "discounts.itemPrice": "Kalem fiyatı",

@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Rimborsi: {amount}",
+  "dashboard.register": "Fatture e note di credito",
+  "dashboard.showList": "Mostra elenco",
+  "dashboard.hideList": "Nascondi elenco",
+  "dashboard.noBills": "Nessuna fattura o nota di credito in questo periodo",
+  "dashboard.taxKept": "Imposta non ridotta",
   "discounts.title": "Sconto o prezzo",
   "discounts.discount": "Sconto",
   "discounts.itemPrice": "Prezzo dell’articolo",

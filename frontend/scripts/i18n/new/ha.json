@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Kuɗin da aka mayar: {amount}",
+  "dashboard.register": "Bil da takardun rage kuɗi",
+  "dashboard.showList": "Nuna jeri",
+  "dashboard.hideList": "Ɓoye jeri",
+  "dashboard.noBills": "Babu bil ko takardar rage kuɗi a wannan lokaci",
+  "dashboard.taxKept": "Ba a rage haraji ba",
   "discounts.title": "Ragi ko farashi",
   "discounts.discount": "Ragi",
   "discounts.itemPrice": "Farashin kaya",

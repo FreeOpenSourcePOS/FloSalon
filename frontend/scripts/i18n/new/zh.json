@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "退款：{amount}",
+  "dashboard.register": "账单和贷项通知单",
+  "dashboard.showList": "显示列表",
+  "dashboard.hideList": "隐藏列表",
+  "dashboard.noBills": "此期间没有账单或贷项通知单",
+  "dashboard.taxKept": "税额未扣减",
   "discounts.title": "折扣或价格",
   "discounts.discount": "折扣",
   "discounts.itemPrice": "项目价格",

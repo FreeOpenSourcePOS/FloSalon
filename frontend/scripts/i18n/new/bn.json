@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "ফেরত: {amount}",
+  "dashboard.register": "বিল ও ক্রেডিট নোট",
+  "dashboard.showList": "তালিকা দেখান",
+  "dashboard.hideList": "তালিকা লুকান",
+  "dashboard.noBills": "এই সময়ে কোনো বিল বা ক্রেডিট নোট নেই",
+  "dashboard.taxKept": "কর কমানো হয়নি",
   "discounts.title": "ছাড় বা দাম",
   "discounts.discount": "ছাড়",
   "discounts.itemPrice": "আইটেমের দাম",

@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "المبالغ المستردة: {amount}",
+  "dashboard.register": "الفواتير وإشعارات الدائن",
+  "dashboard.showList": "عرض القائمة",
+  "dashboard.hideList": "إخفاء القائمة",
+  "dashboard.noBills": "لا توجد فواتير أو إشعارات دائن في هذه الفترة",
+  "dashboard.taxKept": "لم تُخفَّض الضريبة",
   "discounts.title": "خصم أو سعر",
   "discounts.discount": "خصم",
   "discounts.itemPrice": "سعر البند",

@@ -335,7 +335,13 @@
     "noData": "Dati insufficienti",
     "changeVsLastWeek": "{percent}% rispetto allo stesso giorno della settimana scorsa",
     "newVsLastWeek": "Nuovo rispetto allo stesso giorno della settimana scorsa",
-    "sameAsLastWeek": "Nessuna variazione rispetto allo stesso giorno della settimana scorsa"
+    "sameAsLastWeek": "Nessuna variazione rispetto allo stesso giorno della settimana scorsa",
+    "refunds": "Rimborsi: {amount}",
+    "register": "Fatture e note di credito",
+    "showList": "Mostra elenco",
+    "hideList": "Nascondi elenco",
+    "noBills": "Nessuna fattura o nota di credito in questo periodo",
+    "taxKept": "Imposta non ridotta"
   },
   "customers": {
     "title": "Clienti",

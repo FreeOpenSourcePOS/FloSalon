@@ -335,7 +335,13 @@
     "noData": "数据不足",
     "changeVsLastWeek": "较上周同日 {percent}%",
     "newVsLastWeek": "较上周同日新增",
-    "sameAsLastWeek": "较上周同日无变化"
+    "sameAsLastWeek": "较上周同日无变化",
+    "refunds": "退款：{amount}",
+    "register": "账单和贷项通知单",
+    "showList": "显示列表",
+    "hideList": "隐藏列表",
+    "noBills": "此期间没有账单或贷项通知单",
+    "taxKept": "税额未扣减"
   },
   "customers": {
     "title": "顾客",

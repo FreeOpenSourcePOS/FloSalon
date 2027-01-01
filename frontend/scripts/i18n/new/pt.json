@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Reembolsos: {amount}",
+  "dashboard.register": "Contas e notas de crédito",
+  "dashboard.showList": "Mostrar lista",
+  "dashboard.hideList": "Ocultar lista",
+  "dashboard.noBills": "Não há contas nem notas de crédito neste período",
+  "dashboard.taxKept": "Imposto não reduzido",
   "discounts.title": "Desconto ou preço",
   "discounts.discount": "Desconto",
   "discounts.itemPrice": "Preço do item",

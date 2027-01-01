@@ -335,7 +335,13 @@
     "noData": "Dados insuficientes ainda",
     "changeVsLastWeek": "{percent}% vs. mesmo dia da semana passada",
     "newVsLastWeek": "Novo vs. mesmo dia da semana passada",
-    "sameAsLastWeek": "Sem alteração vs. mesmo dia da semana passada"
+    "sameAsLastWeek": "Sem alteração vs. mesmo dia da semana passada",
+    "refunds": "Reembolsos: {amount}",
+    "register": "Contas e notas de crédito",
+    "showList": "Mostrar lista",
+    "hideList": "Ocultar lista",
+    "noBills": "Não há contas nem notas de crédito neste período",
+    "taxKept": "Imposto não reduzido"
   },
   "customers": {
     "title": "Clientes",

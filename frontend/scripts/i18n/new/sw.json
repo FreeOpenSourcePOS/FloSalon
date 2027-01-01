@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Pesa zilizorejeshwa: {amount}",
+  "dashboard.register": "Bili na hati za mkopo",
+  "dashboard.showList": "Onyesha orodha",
+  "dashboard.hideList": "Ficha orodha",
+  "dashboard.noBills": "Hakuna bili wala hati za mkopo katika kipindi hiki",
+  "dashboard.taxKept": "Kodi haikupunguzwa",
   "discounts.title": "Punguzo au bei",
   "discounts.discount": "Punguzo",
   "discounts.itemPrice": "Bei ya bidhaa",

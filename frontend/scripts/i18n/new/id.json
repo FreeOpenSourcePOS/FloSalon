@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Pengembalian dana: {amount}",
+  "dashboard.register": "Tagihan dan nota kredit",
+  "dashboard.showList": "Tampilkan daftar",
+  "dashboard.hideList": "Sembunyikan daftar",
+  "dashboard.noBills": "Tidak ada tagihan atau nota kredit pada periode ini",
+  "dashboard.taxKept": "Pajak tidak dikurangi",
   "discounts.title": "Diskon atau harga",
   "discounts.discount": "Diskon",
   "discounts.itemPrice": "Harga item",

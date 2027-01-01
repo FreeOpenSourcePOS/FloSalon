@@ -335,7 +335,13 @@
     "noData": "資料不足",
     "changeVsLastWeek": "較上週同日 {percent}%",
     "newVsLastWeek": "較上週同日新增",
-    "sameAsLastWeek": "較上週同日無變化"
+    "sameAsLastWeek": "較上週同日無變化",
+    "refunds": "退款：{amount}",
+    "register": "帳單與折讓單",
+    "showList": "顯示清單",
+    "hideList": "隱藏清單",
+    "noBills": "此期間沒有帳單或折讓單",
+    "taxKept": "稅額未扣減"
   },
   "customers": {
     "title": "顧客",

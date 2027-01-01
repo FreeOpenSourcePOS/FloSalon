@@ -2,7 +2,7 @@ import Decimal from 'decimal.js';
 import { businessDateForInstant, dayBoundsInTimezone } from '../../shared/business-date';
 import { resolveRegionalSnapshot } from '../countries';
 import { getAllSettings, parseDbTimestamp, tenantBusinessDayStartTime } from '../db';
-import { buildSalesDataset, collectedBills, type SalesItemRow } from './sales-dataset';
+import { buildSalesDataset, collectedBills, paymentRows, staffCollections, type SalesItemRow } from './sales-dataset';
 
 const LIVE_REPORT_CONTRACT_VERSION = 1;
 const LIVE_REPORT_BASIS = 'daily-sales-export' as const;
@@ -16,7 +16,7 @@ const LIVE_REPORT_DAY_MS = 86_400_000;
 const LIVE_REPORT_MAX_RANGE_DAYS = 370;
 
 type LiveReportSingleDayView = 'dashboard' | 'hourly';
-type LiveReportRangeView = 'sales' | 'items' | 'payments';
+type LiveReportRangeView = 'sales' | 'items' | 'payments' | 'staff';
 type LiveReportView = LiveReportSingleDayView | LiveReportRangeView;
 type LiveSalesGroupBy = 'day' | 'week' | 'month';
 type LiveItemsSortBy = 'revenue' | 'qty';
@@ -501,13 +501,13 @@ export function hourlyReport(payload?: Record<string, unknown>, nowInstant: Date
   const slotSales = Array.from({ length: 24 }, () => new Decimal(0));
   const slotBills = Array.from({ length: 24 }, () => 0);
 
-  for (const row of billRows) {
-    const hour = localHourOf(row.paid_at);
+  for (const row of paymentRows(meta.from, meta.to, ctx)) {
+    const hour = localHourOf(row.at);
     slotSales[hour] = slotSales[hour].plus(
-      new Decimal(row.paid_amount || 0).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP),
+      new Decimal(row.amount).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP),
     );
-    slotBills[hour] += 1;
   }
+  for (const row of billRows) slotBills[localHourOf(row.paid_at)] += 1;
 
   return {
     meta,
@@ -591,7 +591,22 @@ export function paymentsReport(payload?: Record<string, unknown>, nowInstant: Da
   };
 }
 
-export const LIVE_REPORT_VIEWS = ['dashboard', 'hourly', 'sales', 'items', 'payments'] as const;
+/** Money by who collected it (docs/design/money.md 10). */
+export function staffReport(payload?: Record<string, unknown>, nowInstant: Date = new Date()) {
+  const ctx = resolveLiveReportContext(getAllSettings(), nowInstant);
+  const opts = assertReportPayloadObject('staff', payload);
+  if (
+    !isOmittedParam(opts.group_by) ||
+    !isOmittedParam(opts.sort_by) ||
+    !isOmittedParam(opts.limit)
+  ) {
+    throw new Error('Parameters group_by, sort_by, and limit are not allowed on staff report');
+  }
+  const { from, to } = resolveRangeReportBounds('staff', opts, ctx);
+  return { meta: buildLiveReportBaseMeta('staff', from, to, ctx), ...staffCollections(from, to, ctx) };
+}
+
+export const LIVE_REPORT_VIEWS = ['dashboard', 'hourly', 'sales', 'items', 'payments', 'staff'] as const;
 
 /** Runs one live report by view name. Anything outside the allow-list throws. */
 export function runLiveReport(query: Record<string, unknown>, nowInstant: Date = new Date()) {
@@ -606,6 +621,8 @@ export function runLiveReport(query: Record<string, unknown>, nowInstant: Date =
       return itemsReport(query, nowInstant);
     case 'payments':
       return paymentsReport(query, nowInstant);
+    case 'staff':
+      return staffReport(query, nowInstant);
     default:
       throw new Error(`Unsupported report view: ${String(query.view)}`);
   }

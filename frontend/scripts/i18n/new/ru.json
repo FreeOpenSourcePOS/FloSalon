@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Возвраты: {amount}",
+  "dashboard.register": "Счета и кредит-ноты",
+  "dashboard.showList": "Показать список",
+  "dashboard.hideList": "Скрыть список",
+  "dashboard.noBills": "За этот период нет счетов и кредит-нот",
+  "dashboard.taxKept": "Налог не уменьшен",
   "discounts.title": "Скидка или цена",
   "discounts.discount": "Скидка",
   "discounts.itemPrice": "Цена позиции",
