@@ -1,5 +1,6 @@
 /** The day report on the receipt printer (docs/design/money.md 3). */
 import type { DayReport, PaymentChange } from '../../shared/cash-day';
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '../../shared/prepaid-types';
 import { getAllSettings } from '../db';
 import { buildEscPos, type Line } from './escpos';
 import type { PrinterRow } from './profiles';
@@ -20,6 +21,7 @@ export function renderDayReport({ report, changes, settings, latin, image }: {
   const rule = () => lines.push({ text: '', rule: '-' });
   const method = (name: string) => (name === 'cash' || name === 'card' || name === 'wallet'
     ? label(name)
+    : name === VOUCHER_METHOD ? label('dayVoucher') : name === PACKAGE_METHOD ? label('dayPackage')
     : print(name === 'upi' ? 'UPI' : name.charAt(0).toUpperCase() + name.slice(1), 'payment method', 'Payment'));
 
   add(print(report.salon, 'business name', 'Report'), undefined, { center: true, bold: true, tall: true });
@@ -51,11 +53,17 @@ export function renderDayReport({ report, changes, settings, latin, image }: {
   for (const row of report.methods) {
     add(method(row.method), undefined, { bold: true });
     add(`  ${label('dayExpected')}`, number(row.expected));
-    if (row.method === 'wallet') continue;
+    if (['wallet', VOUCHER_METHOD, PACKAGE_METHOD].includes(row.method)) continue;
     add(`  ${label('dayCounted')}`, row.counted === null ? label('dayNotChecked') : number(row.counted));
     if (row.difference !== null) add(`  ${label('dayDifference')}`, number(row.difference));
   }
   if (report.difference_reason) add(`${label('dayReason')}: ${print(report.difference_reason, 'notes')}`);
+  if (report.advance) {
+    rule();
+    add(label('dayAdvance'), number(report.advance.paid_in_advance));
+    add(label('dayUsed'), number(report.advance.used));
+    add(label('dayEarned'), number(report.advance.earned), { bold: true });
+  }
   if (report.left_in_drawer !== null) {
     rule();
     add(label('dayLeft'), number(report.left_in_drawer));

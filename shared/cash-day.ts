@@ -1,5 +1,6 @@
 /** The day report (docs/design/money.md 3): what closing stores and what the screen and the printer show. */
 import type { CashDayStatus, CashMovementKind, ExpenseCategory } from './money-types';
+import type { MoneyFigures } from './prepaid-types';
 
 export interface DayMethod {
   method: string;
@@ -41,6 +42,8 @@ export interface DayReport {
   refunds: number;
   /** Money taken less refunds, without tips. */
   net: number;
+  /** `received` is `net`. Left out while nothing prepaid exists, and in reports stored before. */
+  advance?: MoneyFigures;
   /** A null name is money nobody has been given yet. */
   tips: { name: string | null; amount: number }[];
   methods: DayMethod[];

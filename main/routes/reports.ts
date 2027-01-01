@@ -5,10 +5,9 @@
 import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
 import { getDatabase, parseDbTimestamp } from '../db';
-import { buildSalesDataset, salesRegister, staffWork, windowOf } from '../services/sales-dataset';
+import { buildSalesDataset, prepaidReport, salesRegister, staffWork, windowOf } from '../services/sales-dataset';
 import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
-import { notBuilt } from './not-built';
 
 const router = Router();
 const MAX_DAYS = 1096;
@@ -61,8 +60,10 @@ router.get('/daily-stats', handle(() => {
   const ctx = storeContext();
   const count = (statuses: string) =>
     (getDatabase().prepare(`SELECT COUNT(*) AS n FROM orders WHERE status IN (${statuses})`).get() as { n: number }).n;
+  const { net_collected, advance } = buildSalesDataset(ctx.today, ctx.today, ctx).summary;
   return {
-    sales: buildSalesDataset(ctx.today, ctx.today, ctx).summary.net_collected,
+    sales: net_collected,
+    ...(advance ? { advance } : {}),
     runningOrders: count(`'pending', 'in-service'`),
     pendingOrders: count(`'pending'`),
   };
@@ -93,6 +94,7 @@ router.get('/summary', handle((req) => {
         SELECT status, COUNT(*) AS count FROM orders WHERE ${during('created_at')} GROUP BY status
       `).all(period),
       topPaymentMethods: sales.payment_methods,
+      ...(sales.advance ? { advance: sales.advance } : {}),
     },
   };
 }));
@@ -117,6 +119,7 @@ router.get('/sales', handle((req) => {
       new_customers: count(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`),
       start_date: from,
       end_date: to,
+      ...(sales.summary.advance ? { advance: sales.summary.advance } : {}),
     },
   };
 }));
@@ -157,6 +160,10 @@ router.get('/register', handle((req) => {
   return { ...salesRegister(from, to, ctx), from, to };
 }));
 
-router.get('/prepaid', notBuilt);
+router.get('/prepaid', handle((req) => {
+  const ctx = storeContext();
+  const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
+  return prepaidReport(from, to, ctx);
+}));
 
 export const reportRoutes = router;

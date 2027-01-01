@@ -1,10 +1,11 @@
 /** The cash drawer (docs/design/money.md 3). */
 import type { CurrentDay, DayMethod, DayReport, PastDay, PastDayView, PaymentChange } from '../../shared/cash-day';
 import type { CashDay, CashDayReport, CashMovement, CashMovementKind, ExpenseCategory, Payment } from '../../shared/money-types';
-import { getDatabase, getSettingValue, now, withTxn } from '../db';
+import { getDatabase, getSettingValue, now, parseDbTimestamp, withTxn } from '../db';
 import { audit } from './audit';
 import { hasPermission } from './authorization';
 import { fromMinorUnits, OrderInputError, toMinorUnits } from './order-totals';
+import { hasPrepaid, isPrepaidMethod, ledger, moneyFigures, moneyOnly, type LedgerEvent } from './sales-dataset';
 import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
 
@@ -101,8 +102,29 @@ function expected(day: CashDay): Map<string, number> {
   return totals;
 }
 
+/** Points, vouchers and packages are listed, but there is nothing to count. */
+const uncounted = (method: string) => method === 'wallet' || isPrepaidMethod(method);
+
 const ORDER = ['cash', 'card', 'upi'];
-const rank = (method: string) => (method === 'wallet' ? ORDER.length + 1 : ORDER.includes(method) ? ORDER.indexOf(method) : ORDER.length);
+const rank = (method: string) => (uncounted(method) ? ORDER.length + 1 : ORDER.includes(method) ? ORDER.indexOf(method) : ORDER.length);
+
+/**
+ * Whether a ledger event belongs to the open day: where the bill's or the refund's money went, else by its time,
+ * as `pickUp` does for money.
+ */
+function onOpenDay(day: CashDay): (event: LedgerEvent) => boolean {
+  const db = getDatabase();
+  const billRow = db.prepare("SELECT cash_day_id FROM payments WHERE bill_id = ? AND kind = 'payment' ORDER BY id DESC LIMIT 1");
+  const refundRow = db.prepare('SELECT cash_day_id FROM payments WHERE refund_id = ? LIMIT 1');
+  const since = (db.prepare("SELECT closed_at FROM cash_days WHERE drawer_id = 'main' AND number < ? ORDER BY number DESC LIMIT 1")
+    .get(day.number) as { closed_at: string } | undefined)?.closed_at;
+  return (event) => {
+    const row = (event.bill_id !== null ? billRow.get(event.bill_id)
+      : event.refund_id !== null ? refundRow.get(event.refund_id) : undefined) as { cash_day_id: number | null } | undefined;
+    if (row) return row.cash_day_id === day.id;
+    return since ? parseDbTimestamp(event.at) >= parseDbTimestamp(since) : event.date >= day.business_date;
+  };
+}
 
 type EntryRow = CashMovement & { category_key: ExpenseCategory['key']; category_name: string | null; by_name: string | null };
 
@@ -128,6 +150,10 @@ function liveReport(day: CashDay): DayReport {
       LEFT JOIN expense_categories c ON c.id = m.category_id LEFT JOIN users u ON u.id = m.user_id
       WHERE m.cash_day_id = ? ORDER BY m.id`).all(day.id) as EntryRow[];
 
+  const net = sum(`SELECT SUM(amount) AS total FROM payments WHERE cash_day_id = ? AND ${moneyOnly('method')}`);
+  const ctx = storeContext();
+  const advance = hasPrepaid() ? moneyFigures(net, ledger(ctx).filter(onOpenDay(day)), ctx) : null;
+
   return {
     salon: getSettingValue('business_name') || 'FloSalon',
     number: day.number,
@@ -143,8 +169,10 @@ function liveReport(day: CashDay): DayReport {
     gross: fromMinorUnits(sum(`SELECT SUM(subtotal) AS total FROM bills b WHERE ${paidOnDay}`) + lineDiscounts),
     discounts: fromMinorUnits(sum(`SELECT SUM(discount_amount) AS total FROM bills b WHERE ${paidOnDay}`) + lineDiscounts),
     tax: fromMinorUnits(sum(`SELECT SUM(tax_amount) AS total FROM bills b WHERE ${paidOnDay}`)),
-    refunds: fromMinorUnits(-sum("SELECT SUM(amount) AS total FROM payments WHERE cash_day_id = ? AND kind = 'refund'")),
-    net: fromMinorUnits(sum('SELECT SUM(amount) AS total FROM payments WHERE cash_day_id = ?')),
+    refunds: fromMinorUnits(-sum(`SELECT SUM(amount) AS total FROM payments
+      WHERE cash_day_id = ? AND kind = 'refund' AND ${moneyOnly('method')}`)),
+    net: fromMinorUnits(net),
+    ...(advance ? { advance } : {}),
     tips: [...given, ...(unassigned ? [{ name: null, amount: fromMinorUnits(unassigned) }] : [])],
     methods: [...expected(day)].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
       .map(([method, total]) => ({ method, expected: fromMinorUnits(total), counted: null, difference: null })),
@@ -268,7 +296,7 @@ export function closeDay(id: unknown, userId: string, body: any): PastDayView {
     if (day.status !== 'open') throw stale('The day is already closed', day);
 
     const report = liveReport(day);
-    if (Object.keys(counted).some((method) => method === 'wallet' || !report.methods.some((row) => row.method === method))) {
+    if (Object.keys(counted).some((method) => uncounted(method) || !report.methods.some((row) => row.method === method))) {
       throw new OrderInputError('The payments of the day have changed. Check the count again.', 409);
     }
     const methods: DayMethod[] = report.methods.map((row) => {
