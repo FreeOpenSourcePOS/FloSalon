@@ -102,8 +102,8 @@ test('an assistant marks only their own work, and an accountant reads no client 
 test('each new route admits who may use it', async () => {
   const roles = (letters) => ROLE_KEYS.filter((_, index) => letters[index] === 'Y');
   const routes = [
-    ['GET', '/refunds', 'refunds.view'], ['GET', '/refunds/refundable/1', 'refunds.view'], ['GET', '/refunds/1', 'refunds.view'],
-    ['POST', '/refunds/1/print', 'refunds.view'], ['POST', '/refunds', 'bills.manage'],
+    ['GET', '/refunds', 'refunds.view', 200], ['GET', '/refunds/refundable/1', 'refunds.view', 404], ['GET', '/refunds/1', 'refunds.view', 404],
+    ['POST', '/refunds/1/print', 'refunds.view', 404], ['POST', '/refunds', 'bills.manage', 400],
     ['GET', '/cash/current', 'cash.day'], ['POST', '/cash/open', 'cash.day'], ['GET', '/cash/categories', 'cash.day'],
     ['GET', '/cash/days', 'cash.view'], ['GET', '/cash/days/1', 'cash.view'], ['POST', '/cash/days/1/print', 'cash.view'],
     ['POST', '/cash/1/reopen', 'cash.reopen'],

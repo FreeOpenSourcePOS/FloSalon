@@ -128,7 +128,7 @@ function taxLines(bill: any, items: any[], tolerance: number, unnamed: string): 
 }
 
 /** Words the CGST Rules require on a composition dealer's bill of supply (rule 5(1)(f)), in English as written there. */
-const COMPOSITION_DECLARATION = 'Composition taxable person, not eligible to collect tax on supplies';
+export const COMPOSITION_DECLARATION = 'Composition taxable person, not eligible to collect tax on supplies';
 
 function parseObject(value: unknown): any {
   try {
