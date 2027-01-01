@@ -119,7 +119,7 @@ test('printer management, bills and permissions', async (t) => {
       line('Paid', 'INR 1,000.00');
       line('Balance due', 'INR 2,151.00');
       line('Haircut', '700.00');
-      for (const part of ['Glow Studio', '12 Lake Road', 'Pune', 'Phone: +91 98765 43210', 'GSTIN: 27ABCDE1234F1Z5', 'Stylist: Ravi', '2 x 350.00', 'Date: 2026-02-01 01:30', bill.bill_number]) {
+      for (const part of ['Glow Studio', '12 Lake Road', 'Pune', 'Phone: +91 98765 43210', 'GSTIN: 27ABCDE1234F1Z5', 'Served by: Ravi', '2 x 350.00', 'Date: 2026-02-01 01:30', bill.bill_number]) {
         assert.ok(text.includes(part), `${part}\n${text}`);
       }
       assert.doesNotMatch(text, /KOT|KITCHEN/i);

@@ -1,12 +1,12 @@
 /**
  * In-app reports. Money comes from the same dataset as the RevFlo reports, so both show the same
- * figure: a bill counts on the store's business day on which it was paid in full.
+ * figure: money counts on the store's business day on which it moved, and a refund on the day it was made.
  */
-import Decimal from 'decimal.js';
 import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
 import { getDatabase, parseDbTimestamp } from '../db';
-import { buildSalesDataset, windowOf } from '../services/sales-dataset';
+import { buildSalesDataset, prepaidReport, salesRegister, staffWork, windowOf } from '../services/sales-dataset';
+import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
 
 const router = Router();
@@ -24,10 +24,10 @@ function dateParam(value: unknown, fallback: string): string {
   return value as string;
 }
 
-function rangeParams(req: Request, today: string): [string, string] {
-  const to = dateParam(req.query.end_date, today);
-  const from = dateParam(req.query.start_date, to < today ? to : today);
-  if (from > to) throw new BadRequest('start_date must not be after end_date');
+function rangeParams(req: Request, today: string, [start, end] = ['start_date', 'end_date']): [string, string] {
+  const to = dateParam(req.query[end], today);
+  const from = dateParam(req.query[start], to < today ? to : today);
+  if (from > to) throw new BadRequest(`${start} must not be after ${end}`);
   if ((Date.parse(to) - Date.parse(from)) / DAY_MS >= MAX_DAYS) throw new BadRequest('The date range is too long');
   return [from, to];
 }
@@ -60,8 +60,10 @@ router.get('/daily-stats', handle(() => {
   const ctx = storeContext();
   const count = (statuses: string) =>
     (getDatabase().prepare(`SELECT COUNT(*) AS n FROM orders WHERE status IN (${statuses})`).get() as { n: number }).n;
+  const { net_collected, advance } = buildSalesDataset(ctx.today, ctx.today, ctx).summary;
   return {
-    sales: buildSalesDataset(ctx.today, ctx.today, ctx).summary.net_collected,
+    sales: net_collected,
+    ...(advance ? { advance } : {}),
     runningOrders: count(`'pending', 'in-service'`),
     pendingOrders: count(`'pending'`),
   };
@@ -84,7 +86,7 @@ router.get('/summary', handle((req) => {
         SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS total
         FROM orders WHERE status != 'cancelled' AND ${during('created_at')}
       `).get(period),
-      bills: { count: sales.paid_bill_count, total: sales.gross_collected, collected: sales.net_collected },
+      bills: { count: sales.paid_bill_count, total: sales.gross_collected, refunded: sales.refunds_issued, collected: sales.net_collected },
       customers: {
         new: (db.prepare(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`).get(period) as { n: number }).n,
       },
@@ -92,6 +94,7 @@ router.get('/summary', handle((req) => {
         SELECT status, COUNT(*) AS count FROM orders WHERE ${during('created_at')} GROUP BY status
       `).all(period),
       topPaymentMethods: sales.payment_methods,
+      ...(sales.advance ? { advance: sales.advance } : {}),
     },
   };
 }));
@@ -116,35 +119,22 @@ router.get('/sales', handle((req) => {
       new_customers: count(`SELECT COUNT(*) AS n FROM customers WHERE ${during('created_at')}`),
       start_date: from,
       end_date: to,
+      ...(sales.summary.advance ? { advance: sales.summary.advance } : {}),
     },
   };
 }));
 
-/** Work done by each person on paid bills, before order discounts. Lines without a person go to the ticket's stylist. */
+/** Work done by each person on paid bills, as the client paid for it, less refunds of the period. */
 router.get('/staff-performance', handle((req) => {
   const ctx = storeContext();
   const [from, to] = periodParams(req, ctx.today);
-  const rows = getDatabase().prepare(`
-    WITH work AS (
-      SELECT COALESCE(oi.performed_by_user_id, o.stylist_id) AS user_id, oi.quantity, oi.subtotal
-      FROM bills b
-      JOIN orders o ON o.id = b.order_id
-      JOIN order_items oi ON oi.order_id = o.id
-      WHERE ${during('b.paid_at')} AND COALESCE(oi.status, '') != 'cancelled'
-    )
-    SELECT u.id, u.name, u.role,
-      COALESCE(SUM(w.quantity), 0) AS services_performed,
-      COALESCE(SUM(w.subtotal), 0) AS total_sales
-    FROM users u LEFT JOIN work w ON w.user_id = u.id
-    WHERE (u.role = 'stylist' AND u.is_active = 1) OR w.user_id IS NOT NULL
-    GROUP BY u.id, u.name, u.role
-    ORDER BY total_sales DESC, u.name
-  `).all(windowOf(from, to, ctx)) as { total_sales: number }[];
+  const work = staffWork(from, to, ctx);
+  const people = getDatabase().prepare(`SELECT id, name, role, does_services, is_active FROM ${PEOPLE} people`).all() as any[];
   return {
-    performance: rows.map((row) => ({
-      ...row,
-      total_sales: new Decimal(row.total_sales).toDecimalPlaces(ctx.fractionDigits, Decimal.ROUND_HALF_UP).toNumber(),
-    })),
+    performance: people
+      .filter((person) => (person.does_services && person.is_active) || work.has(person.id))
+      .map(({ id, name, role }) => ({ id, name, role, services_performed: work.get(id)?.quantity ?? 0, total_sales: work.get(id)?.sales ?? 0 }))
+      .sort((a, b) => b.total_sales - a.total_sales || a.name.localeCompare(b.name)),
     start_date: from,
     end_date: to,
   };
@@ -161,6 +151,19 @@ router.get('/top-services', handle((req) => {
     start_date: from,
     end_date: to,
   };
+}));
+
+/** Bills and credit notes with tax: `from` to `to`. */
+router.get('/register', handle((req) => {
+  const ctx = storeContext();
+  const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
+  return { ...salesRegister(from, to, ctx), from, to };
+}));
+
+router.get('/prepaid', handle((req) => {
+  const ctx = storeContext();
+  const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
+  return prepaidReport(from, to, ctx);
 }));
 
 export const reportRoutes = router;

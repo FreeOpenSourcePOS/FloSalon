@@ -1,11 +1,12 @@
 import type { NextFunction, Request, Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
-import * as net from 'node:net';
+import { createHash, randomUUID } from 'node:crypto';
 import { getDatabase, parseDbTimestamp } from '../db';
 import { getJWTSecret } from '../security/jwt-secret';
+import { isAllowedOrigin } from '../security/local-network';
 
-export type SessionUser = { userId: string; role: string; iat?: number };
+export type SessionUser = { userId: string; role: string; iat?: number; sid?: string };
 
 const PUBLIC_ROUTES = new Set([
   'GET /api/health',
@@ -14,10 +15,37 @@ const PUBLIC_ROUTES = new Set([
   'POST /api/auth/logout',
   'GET /api/auth/setup/status',
   'POST /api/auth/setup/initialize',
+  // These two answer only this computer (security/loopback).
+  'POST /api/auth/setup/restore',
+  'POST /api/auth/recover-password',
 ]);
 
-export function signSession(userId: string, role: string): string {
-  return jwt.sign({ userId, role }, getJWTSecret(), { expiresIn: '24h' });
+const SESSION_SECONDS = 86_400;
+
+/** A renewed token keeps its `sid`, so logging out ends every token of that sign-in. */
+export function signSession(userId: string, role: string, sid: string = randomUUID()): string {
+  return jwt.sign({ userId, role, sid }, getJWTSecret(), { expiresIn: SESSION_SECONDS });
+}
+
+/** Tokens from before v5 have no `sid`, so they are known by their own hash. */
+const sessionKey = (token: string, sid?: string) => sid ?? createHash('sha256').update(token).digest('hex');
+
+/** Ends the session of a validly signed token; anything else is ignored. */
+export function revokeSession(authorization: string | undefined): void {
+  if (!authorization?.startsWith('Bearer ')) return;
+  const token = authorization.slice(7);
+  let sid: string | undefined;
+  try {
+    sid = (jwt.verify(token, getJWTSecret(), { algorithms: ['HS256'] }) as SessionUser).sid;
+  } catch {
+    return;
+  }
+  const db = getDatabase();
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  db.prepare('DELETE FROM revoked_sessions WHERE expires_at < ?').run(nowSeconds);
+  // No token of this session, renewed ones included, lives longer than this.
+  db.prepare('INSERT OR REPLACE INTO revoked_sessions (session_key, expires_at) VALUES (?, ?)')
+    .run(sessionKey(token, sid), nowSeconds + SESSION_SECONDS);
 }
 
 /** Resolves a bearer token to an active user, with the role as it is now in the database. */
@@ -25,6 +53,8 @@ export function verifySession(authorization: string | undefined): SessionUser | 
   if (!authorization?.startsWith('Bearer ')) return null;
   try {
     const decoded = jwt.verify(authorization.slice(7), getJWTSecret(), { algorithms: ['HS256'] }) as SessionUser;
+    const key = sessionKey(authorization.slice(7), decoded.sid);
+    if (getDatabase().prepare('SELECT 1 FROM revoked_sessions WHERE session_key = ?').get(key)) return null;
     const user = getDatabase()
       .prepare('SELECT role, is_active, tokens_valid_after FROM users WHERE id = ?')
       .get(decoded.userId) as { role: string; is_active: number; tokens_valid_after: string | null } | undefined;
@@ -34,7 +64,7 @@ export function verifySession(authorization: string | undefined): SessionUser | 
       const validAfter = Math.floor(parseDbTimestamp(user.tokens_valid_after).getTime() / 1000);
       if ((decoded.iat ?? 0) < validAfter) return null;
     }
-    return { userId: decoded.userId, role: user.role, iat: decoded.iat };
+    return { userId: decoded.userId, role: user.role, iat: decoded.iat, sid: decoded.sid };
   } catch {
     return null;
   }
@@ -67,25 +97,6 @@ export function authRateLimit(limit = 10) {
   });
 }
 
-function isLanAddress(ip: string): boolean {
-  if (net.isIP(ip) === 6) return ip === '::1';
-  if (net.isIP(ip) !== 4) return false;
-  const [a, b] = ip.split('.').map(Number);
-  return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+export function corsOptions(req: { headers: { origin?: string; host?: string } }, callback: (err: Error | null, options: { origin: boolean }) => void): void {
+  callback(null, { origin: isAllowedOrigin(req.headers.origin, req.headers.host) });
 }
-
-/** Browsers may call the API from this machine, `.local` names and private addresses only. */
-export function isAllowedOrigin(origin: string | undefined): boolean {
-  if (!origin) return true;
-  try {
-    const host = new URL(origin).hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    return host === 'localhost' || host.endsWith('.local') || isLanAddress(host);
-  } catch {
-    return false;
-  }
-}
-
-export const corsOptions = {
-  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) =>
-    callback(null, isAllowedOrigin(origin)),
-};

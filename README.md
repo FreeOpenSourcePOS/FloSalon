@@ -6,6 +6,10 @@ Next.js interface, and shares much of its code with FloCafe.
 
 The original feature checklist is in [docs/planning.md](docs/planning.md).
 
+## Download
+
+Installers for Windows, macOS and Linux are on the [releases page](https://github.com/FreeOpenSourcePOS/FloSalon/releases).
+
 ## What it does
 
 - **Tickets and bills:** services and retail products, a person per service, discounts, part payments, cash change, loyalty wallet.
@@ -32,7 +36,11 @@ npm run build:mac # also build:win and build:linux
 
 The API listens on port 3001, or the next free port when another app such as FloCafe is using it.
 Set `PORT` to choose another. For `npm run dev:frontend`, set `NEXT_PUBLIC_API_URL` to the API address,
-such as `http://localhost:3001/api`.
+such as `http://localhost:3001/api`, and open the interface at `http://localhost:3000`, the only other
+origin the API accepts.
+
+Only this computer can reach FloSalon until the owner turns on **Allow other devices on this network**
+in Settings, under Business. It then also answers as `flosalon.local`. The connection is plain HTTP.
 
 | Folder | Contents |
 | --- | --- |
@@ -41,7 +49,7 @@ such as `http://localhost:3001/api`.
 | `frontend/` | Next.js interface; texts are in `src/lib/i18n/messages` |
 | `tests/` | Tests against the compiled API with a temporary database |
 
-App icons are missing: add `assets/icon.icns`, `icon.ico` and `icon.png` before making a release.
+Releases and store listings are described in [docs/releasing.md](docs/releasing.md).
 
 ## License
 

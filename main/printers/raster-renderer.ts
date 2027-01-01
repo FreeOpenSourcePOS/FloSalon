@@ -3,6 +3,8 @@ import type { Bitmap } from './raster';
 import { drawReceipt, type DrawJob } from './raster-page';
 
 const TIMEOUT_MS = 5000;
+/** For the first drawing of a window: starting Chromium and its fonts takes seconds on a slow or busy computer. */
+const FIRST_TIMEOUT_MS = 15_000;
 const IDLE_MS = 5 * 60_000;
 
 let surface: Promise<BrowserWindow> | null = null;
@@ -48,9 +50,11 @@ async function draw(job: DrawJob): Promise<Bitmap> {
   clearTimeout(idle);
   let timer: NodeJS.Timeout | undefined;
   try {
+    if (surface && (await surface).isDestroyed()) surface = null;
+    const limit = surface ? TIMEOUT_MS : FIRST_TIMEOUT_MS;
     const drawn = await Promise.race([
       (async () => {
-        if (!surface || (await surface).isDestroyed()) surface = openSurface();
+        surface ??= openSurface();
         const window = await surface;
         // Electron hides the reason of an error thrown in the page, so it comes back as a result.
         return window.webContents.executeJavaScript(
@@ -58,7 +62,7 @@ async function draw(job: DrawJob): Promise<Bitmap> {
         );
       })(),
       new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => reject(new Error('Drawing the receipt took too long')), TIMEOUT_MS);
+        timer = setTimeout(() => reject(new Error('Drawing the receipt took too long')), limit);
       }),
     ]);
     if (drawn?.error) throw new Error(drawn.error);

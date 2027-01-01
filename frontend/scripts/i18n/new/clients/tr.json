@@ -1,0 +1,23 @@
+{
+"newTicket":"Yeni fiş",
+"openCard":"Müşteri kartı","hasAlert":"Alerji veya sağlık notu","notFound":"Müşteri bulunamadı","more":"Diğer işlemler","since":"Müşteri olduğu tarih","wasErased":"Bu müşterinin bilgileri silindi.",
+"coming":"Yaklaşan","health":"Sağlık","formulas":"Formüller","noVisits":"Henüz ziyaret yok","noComing":"Yaklaşan randevu yok","noFormulas":"Henüz formül yok","olderVisits":"Eski ziyaretleri göster","bought":"Aldıkları: {items}",
+"spent":"Harcama","prepaidUsed":"Ön ödemeden kullanılan","sessionsUsed":"Kullanılan seans","allergy":"Alerji: {text}","healthNote":"Sağlık notu: {text}","alertsFailed":"Alerjiler ve cilt testleri kontrol edilemedi.",
+"allergies":"Alerjiler","healthNotes":"Sağlık notları","guardian":"Ebeveyn veya vasi","guardianHint":"Yalnızca çocuklar için.",
+"consent":"Müşteri bunu saklamamızı kabul etti","consentFirst":"Kaydetmek için işaretleyin.","agreedOn":"{date} tarihinde onaylandı, kaydeden: {name}","withdrawnOn":"Onay {date} tarihinde geri çekildi",
+"withdraw":"Onayı geri çek","withdrawText":"Alerjiler, sağlık notları ve cilt testleri silinir. Boya formülleri kalır.",
+"patchTests":"Cilt testleri","recordTest":"Test kaydet","noTests":"Kayıtlı cilt testi yok","testNeedsConsent":"Önce müşterinin onayını kaydedin, sonra testi girin.",
+"testedAt":"Test tarihi","badTime":"Bu saat mevcut değil. Başka bir saat seçin.","result":"Sonuç","validTo":"{date} tarihine kadar geçerli","chooseCategory":"Kategori seçin","noRules":"Hiçbir kategori cilt testi gerektirmiyor. Bunu Hizmetler bölümünden ayarlayın.",
+"results.pending":"Bekliyor","results.passed":"Geçti","results.reaction":"Reaksiyon","passedUntil":"Cilt testi ({category}): geçti, {date} tarihine kadar geçerli",
+"warning.none":"{category}: kayıtlı cilt testi yok","warning.expired":"{category}: cilt testinin süresi {date} tarihinde doldu","warning.too_soon":"{category}: cilt testi çok yeni. Testten sonra {hours} saat bekleyin.","warning.pending":"{category}: cilt testi sonucu henüz girilmedi","warning.reaction":"{category}: müşteri cilt testine reaksiyon gösterdi",
+"patchNeeded":"Cilt testini kontrol edin","noCard":"Müşteri kartı olmadığı için cilt testi kontrol edilemiyor.","reactionApproval":"Reaksiyondan sonra bir yöneticinin veya işletme sahibinin onayı gerekir.","startReason":"Neden yine de başlanıyor?","startAnyway":"Yine de başla",
+"formula":"Formül","newFormula":"Yeni formül","chooseService":"Hizmet seçin","formulaHint":"Tonlar, oksidan, süre.","copy":"Kopyala","formulaCopied":"Bugün için kopyalandı",
+"merge":"Kartları birleştir","findOther":"Diğer kartı ad, telefon veya e-posta ile bulun","noMatch":"Başka kart bulunamadı","keepWhich":"Hangi kart kalsın","kept":"Bu kart kalacak","removed":"Bu kart kaldırılacak",
+"mergeText":"Bu geri alınamaz. Ziyaretler, hesaplar, puanlar ve sağlık bilgileri kalan karta taşınır, diğer kart silinir.","mergeConfirm":"Birleştir","merged":"Kartlar birleştirildi",
+"erase":"Müşteriyi sil","eraseTitle":"{name} silinsin mi?","eraseGoesTitle":"Silinenler","eraseGoes":"Ad, telefon, e-posta, adres, notlar, sağlık bilgileri, cilt testleri, formüller, puanlar ve randevulardaki adlar.",
+"eraseStaysTitle":"Kalanlar","eraseStays":"Faturalar ve tutarları. Vergi numarası olan müşterinin adı ve numarası ödenmiş faturalarda kalır.","eraseBackups":"Daha önce alınan yedekler bu verileri hâlâ içerir.","cannotUndo":"Bu geri alınamaz.",
+"refused.unpaid_ticket":"Ödenmemiş bir adisyon var. Önce ödemeyi alın veya adisyonu iptal edin.","refused.coming_appointment":"Gelecek bir randevu var. Önce onu iptal edin.","refused.has_balance":"Ön ödemeden kalan var. Önce iade edin veya kalanı iptal edin.",
+"cancelLeft":"Kalanı para iadesi olmadan iptal et","askOwner":"Kalanı yalnızca işletme sahibi iptal edebilir.","erasedDone":"Müşteri silindi",
+"needsTest":"Cilt testi gerekir","validDays":"Geçerlilik (gün)","waitHours":"Hizmetten önce bekleme (saat)","rulesHint":"180 gün ve 48 saat yalnızca öneridir. Üreticinin talimatlarına uyun.","noCategories":"Henüz hizmet kategorisi yok.",
+"backupHealth":"Yedekler ve dışa aktarımlar müşterilerin sağlık notlarını içerir. Güvenli yerde saklayın."
+}

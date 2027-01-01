@@ -1,0 +1,11 @@
+{
+"printVoucher":"打印礼券",
+"packages":"套餐","memberships":"会员","vouchers":"礼品券","renewals":"续费","search":"按顾客或代码搜索","client":"顾客","noClient":"无顾客档案","left":"剩余","validTo":"有效期至","empty":"这里还没有内容。","expired":"已过期","pending":"尚未付款","cancelled":"已取消","replaced":"已更换","usedUp":"已用完",
+"sessionsLeft":"剩 {left}/{total} 次","price":"价格","boughtBy":"购买人","sharedWith":"共享对象","code":"代码","history":"记录","entryBought":"购买","entryUsed":"使用","entryGivenBack":"退回","entryRefund":"退款","entryClosed":"关闭","entryAdjust":"手动修改","entryTransfer":"转到其他代码",
+"sessionsChange":"次数：{count}","bill":"账单 {number}","extend":"延期","share":"共享","giveBack":"退回","adjust":"调整","refund":"退还未使用部分","cancel":"取消","reissue":"新代码","check":"核对","printCopy":"打印副本","newEnd":"新的最后一天",
+"extendEffect":"可使用到新日期。其他不变。","shareEffect":"此列表中的人都可以使用次数。","addPerson":"添加顾客","nobody":"没有其他人","giveBackEffect":"该次使用的部分退回给顾客。账单保持不变。","giveBackWhich":"哪一次使用","giveBackNone":"已付款账单中没有使用记录。",
+"adjustWhich":"哪些服务","adjustSessions":"要增减的次数","adjustAmount":"要增减的金额","adjustHint":"要扣减请以减号开头。","adjustEffect":"调整后剩余 {left}。不涉及金钱往来。","tooMuch":"超过剩余数量。","unused":"未使用金额","fee":"您保留的手续费","feeTooHigh":"手续费超过未使用金额。","refundAmount":"退款金额",
+"refundEffect":"{amount} 将退给顾客，并开具贷记单。之后此项永久关闭。","nothingToRefund":"没有可退款的部分。","cancelEffect":"{left} 将关闭且不退款。此操作无法撤销。","reissueEffect":"旧代码停用。剩余部分转到新代码。","checkEffect":"重新汇总所有记录，列出异常之处。","checkOk":"所有记录相符。","checkCancelled":"已取消的项目仍占有其中一部分。","checkBelow":"余额低于零。",
+"stale":"这期间数据已变更。请再次查看后确认。","message":"发消息","ending":"即将到期","ended":"已结束","noPhone":"没有电话号码","renewSoon":"{name} 您好，您的 {plan} 会员将于 {date} 到期。欢迎到店续费。","renewEnded":"{name} 您好，您的 {plan} 会员已于 {date} 到期。欢迎到店续费。",
+"holds":"套餐和礼品券","noHoldings":"没有套餐、会员或礼品券。","heldTitle":"顾客预付余额","heldHint":"已付款但尚未使用。分期款项在账单付清后才计入。","heldValid":"仍有效","heldExpired":"已过截止日期","received":"实收","receivedHint":"收到的款项减去退款。","advanceHint":"尚未提供服务的款项。","usedHint":"此前已付款、现在完成的服务。","earnedHint":"您提供的服务和商品价值。"
+}

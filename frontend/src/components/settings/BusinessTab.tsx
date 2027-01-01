@@ -7,11 +7,12 @@ import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
 import api from '@/lib/api';
 import { getCountryByCode } from '@/lib/countries';
-import { useAuthStore } from '@/store/auth';
+import { useAuthStore, useCan } from '@/store/auth';
 import { usePrefsStore } from '@/store/prefs';
 import { CountryPicker } from '@/components/CountryPicker';
 import { CurrencySelect } from '@/components/CurrencySelect';
 import { PhoneInput } from '@/components/PhoneInput';
+import RecoveryPinCard from '@/components/settings/RecoveryPinCard';
 import { LanguageSelect } from '@/components/RegionSelects';
 import { TimeZoneSelect } from '@/components/TimeZoneSelect';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ export default function BusinessTab() {
   const apiError = useApiError();
   const language = usePrefsStore((state) => state.language);
   const refreshTenant = useAuthStore((state) => state.refreshTenant);
+  const isOwner = useAuthStore((state) => state.user?.role === 'owner');
   const [form, setForm] = useState<Business | null>(null);
   const [saved, setSaved] = useState<Business | null>(null);
   const set = (values: Partial<Business>) => setForm((current) => current && { ...current, ...values });
@@ -109,8 +111,50 @@ export default function BusinessTab() {
           <div className="sm:col-span-2"><Button type="submit">{tc('save')}</Button></div>
         </form>
       </Section>
+      {isOwner && <RecoveryPinCard />}
+      <NetworkAccessCard />
       <OfflineModeCard />
     </div>
+  );
+}
+
+/** Off by default; only the owner sees the switch. */
+function NetworkAccessCard() {
+  const t = useTranslations('business');
+  const tc = useTranslations('common');
+  const apiError = useApiError();
+  const allowed = useCan('network.manage');
+  const [access, setAccess] = useState<{ enabled: boolean; addresses: string[] } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (allowed) api.get('/settings/network-access').then((res) => setAccess(res.data)).catch(() => {});
+  }, [allowed]);
+
+  async function change(enabled: boolean) {
+    setBusy(true);
+    try {
+      const { data } = await api.put('/settings/network-access', { enabled });
+      setAccess(data);
+      toast.success(tc('saved'));
+    } catch (err) {
+      toast.error(apiError(err, tc('saveFailed')));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!allowed) return null;
+  return (
+    <Card className="space-y-3 p-5">
+      <SwitchRow id="network_access" label={t('networkAccess')} hint={t('networkAccessHint')} checked={access?.enabled === true} disabled={!access || busy} onChange={(next) => void change(next)} />
+      {access?.enabled && (
+        <div className="text-sm">
+          <p className="text-muted-foreground">{t('networkAddresses')}</p>
+          <ul>{access.addresses.map((address) => <li key={address}><bdi dir="ltr" className="select-all font-medium">{address}</bdi></li>)}</ul>
+        </div>
+      )}
+    </Card>
   );
 }
 

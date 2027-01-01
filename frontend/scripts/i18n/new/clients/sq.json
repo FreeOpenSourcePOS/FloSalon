@@ -1,0 +1,23 @@
+{
+"newTicket":"Biletë e re",
+"openCard":"Kartela e klientit","hasAlert":"Alergji ose shënim shëndetësor","notFound":"Klienti nuk u gjet","more":"Më shumë veprime","since":"Klient që nga","wasErased":"Të dhënat e këtij klienti janë fshirë.",
+"coming":"Të ardhshme","health":"Shëndeti","formulas":"Formulat","noVisits":"Ende pa vizita","noComing":"Nuk ka takime të ardhshme","noFormulas":"Ende pa formula","olderVisits":"Shfaq vizitat më të vjetra","bought":"Bleu: {items}",
+"spent":"Shpenzuar","prepaidUsed":"Përdorur nga parapagesa","sessionsUsed":"Seanca të përdorura","allergy":"Alergji: {text}","healthNote":"Shënim shëndetësor: {text}","alertsFailed":"Alergjitë dhe testet e lëkurës nuk mund të kontrolloheshin.",
+"allergies":"Alergjitë","healthNotes":"Shënime shëndetësore","guardian":"Prindi ose kujdestari","guardianHint":"Vetëm për fëmijë.",
+"consent":"Klienti pranoi që t’i ruajmë këto","consentFirst":"Shënojeni për të ruajtur.","agreedOn":"Pranuar më {date}, regjistruar nga {name}","withdrawnOn":"Pëlqimi u tërhoq më {date}",
+"withdraw":"Tërhiq pëlqimin","withdrawText":"Kjo fshin alergjitë, shënimet shëndetësore dhe testet e lëkurës. Formulat e ngjyrës mbeten.",
+"patchTests":"Testet e lëkurës","recordTest":"Regjistro test","noTests":"Nuk ka teste të regjistruara","testNeedsConsent":"Ruani së pari pëlqimin e klientit, pastaj regjistroni testin.",
+"testedAt":"Testuar më","badTime":"Kjo orë nuk ekziston. Zgjidhni një tjetër.","result":"Rezultati","validTo":"I vlefshëm deri më {date}","chooseCategory":"Zgjidhni një kategori","noRules":"Asnjë kategori nuk kërkon test lëkure. Caktojeni te Shërbimet.",
+"results.pending":"Në pritje","results.passed":"Kaloi","results.reaction":"Reaksion","passedUntil":"Testi i lëkurës ({category}): kaloi, i vlefshëm deri më {date}",
+"warning.none":"{category}: nuk ka test lëkure","warning.expired":"{category}: testi i lëkurës skadoi më {date}","warning.too_soon":"{category}: testi është shumë i ri. Prisni {hours} orë pas tij.","warning.pending":"{category}: rezultati i testit nuk është regjistruar ende","warning.reaction":"{category}: klienti pati reaksion ndaj testit",
+"patchNeeded":"Kontrolloni testin e lëkurës","noCard":"Nuk ka kartelë klienti, ndaj testi nuk mund të kontrollohet.","reactionApproval":"Pas një reaksioni, duhet ta miratojë një menaxher ose pronari.","startReason":"Pse të fillohet gjithsesi?","startAnyway":"Fillo gjithsesi",
+"formula":"Formula","newFormula":"Formulë e re","chooseService":"Zgjidhni një shërbim","formulaHint":"Nuancat, oksidanti, koha.","copy":"Kopjo","formulaCopied":"U kopjua për sot",
+"merge":"Bashko kartelat","findOther":"Gjeni kartelën tjetër me emër, telefon ose email","noMatch":"Nuk u gjet kartelë tjetër","keepWhich":"Cilën kartelë të mbani","kept":"Kjo kartelë mbahet","removed":"Kjo kartelë hiqet",
+"mergeText":"Kjo nuk mund të zhbëhet. Vizitat, faturat, pikët dhe të dhënat shëndetësore kalojnë te kartela që mbani, dhe tjetra fshihet.","mergeConfirm":"Bashko","merged":"Kartelat u bashkuan",
+"erase":"Fshi klientin","eraseTitle":"Të fshihet {name}?","eraseGoesTitle":"Çfarë fshihet","eraseGoes":"Emri, telefoni, email-i, adresa, shënimet, të dhënat shëndetësore, testet, formulat, pikët dhe emrat në takime.",
+"eraseStaysTitle":"Çfarë mbetet","eraseStays":"Faturat dhe shumat e tyre. Klienti me numër tatimor e mban emrin dhe numrin në faturat e paguara.","eraseBackups":"Kopjet rezervë të mëparshme ende i përmbajnë këto të dhëna.","cannotUndo":"Kjo nuk mund të zhbëhet.",
+"refused.unpaid_ticket":"Ka një llogari të papaguar. Merrni pagesën ose anulojeni së pari.","refused.coming_appointment":"Ka ende një takim të ardhshëm. Anulojeni së pari.","refused.has_balance":"Ka mbetur diçka e parapaguar. Ktheni paratë së pari ose anuloni atë që mbetet.",
+"cancelLeft":"Anulo atë që mbetet, pa kthim parash","askOwner":"Vetëm pronari mund të anulojë atë që mbetet.","erasedDone":"Klienti u fshi",
+"needsTest":"Kërkon test lëkure","validDays":"I vlefshëm për (ditë)","waitHours":"Pritje para shërbimit (orë)","rulesHint":"180 ditë dhe 48 orë janë vetëm sugjerime. Ndiqni udhëzimet e prodhuesit.","noCategories":"Ende nuk ka kategori shërbimesh.",
+"backupHealth":"Kopjet rezervë dhe eksportet përmbajnë shënime shëndetësore të klientëve. Ruajini të sigurta."
+}

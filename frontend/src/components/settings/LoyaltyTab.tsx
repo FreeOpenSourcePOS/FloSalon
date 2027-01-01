@@ -26,7 +26,7 @@ export default function LoyaltyTab() {
   const tc = useTranslations('common');
   const ts = useTranslations('settings');
   const apiError = useApiError();
-  const { money } = useFormat();
+  const { money, number } = useFormat();
   const [form, setForm] = useState<Loyalty | null>(null);
 
   useEffect(() => {
@@ -45,11 +45,16 @@ export default function LoyaltyTab() {
   }
 
   if (!form) return <Skeleton className="h-72 rounded-2xl" />;
-  const numberField = (key: 'loyalty_points_per_rs' | 'loyalty_redeem_value' | 'loyalty_expiry_days', label: string, step: string) => (
-    <Field label={label} htmlFor={key}>
-      <Input id={key} type="number" min={step === '1' ? 1 : 0} step={step} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} required />
+  const numberField = (key: 'loyalty_points_per_rs' | 'loyalty_redeem_value' | 'loyalty_expiry_days', label: string, step: string, hint?: string) => (
+    <Field label={label} htmlFor={key} hint={hint}>
+      <Input id={key} type="number" min={0} max={key === 'loyalty_expiry_days' ? 36500 : undefined} step={step} value={form[key]}
+        onChange={(e) => setForm({ ...form, [key]: e.target.value })} required
+        problem={key === 'loyalty_redeem_value' && form[key] !== '' && Number(form[key]) === 0 ? t('valueZero') : undefined} />
     </Field>
   );
+  // What the two numbers come to, on a sum anyone can picture.
+  const earned = Math.floor(1000 * Number(form.loyalty_points_per_rs));
+  const worth = earned * Number(form.loyalty_redeem_value);
 
   return (
     <Section icon={Gift} color="violet" title={ts('tabs.loyalty')}>
@@ -58,8 +63,13 @@ export default function LoyaltyTab() {
         <div className="grid gap-4 sm:grid-cols-2">
           {numberField('loyalty_points_per_rs', t('pointsPer', { amount: money(1) }), 'any')}
           {numberField('loyalty_redeem_value', t('redeemValue'), 'any')}
-          {numberField('loyalty_expiry_days', t('expiryDays'), '1')}
+          {numberField('loyalty_expiry_days', t('expiryDays'), '1', t('neverHint'))}
         </div>
+        {earned >= 0 && worth >= 0 && (
+          <p className="rounded-xl bg-accent px-4 py-3 text-sm tabular-nums text-accent-foreground">
+            {t('example', { spent: money(1000), points: number(earned), worth: money(worth), percent: number(Math.round(worth * 10) / 100) })}
+          </p>
+        )}
         <Button type="submit">{tc('save')}</Button>
       </form>
     </Section>

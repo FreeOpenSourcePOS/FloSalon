@@ -1,24 +1,26 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, getSettingValue, now } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
-import { requirePermission } from '../services/authorization';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { canSeeCustomer, customerFor, seesAll } from '../services/visibility';
+import { adjustPoints, checkPoints, pointsWallet } from '../services/loyalty';
+import { eraseClient } from '../services/client-erase';
+import { liveClient } from '../services/client-health';
+import { handle } from './appointments';
 
 const router = Router();
+/** The customer list, its search, wallets and edits. */
+const everyone = requirePermission('records.view-all');
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
 
-function getWalletBalance(customerId: string | number): number {
-  const db = getDatabase();
-  const credits = db.prepare(`
-    SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger
-    WHERE customer_id = ? AND type = 'credit' AND (expires_at IS NULL OR expires_at > datetime('now'))
-  `).get(customerId) as { total: number };
-
-  const debits = db.prepare(`
-    SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger
-    WHERE customer_id = ? AND type = 'debit'
-  `).get(customerId) as { total: number };
-
-  return Math.max(0, credits.total - debits.total);
-}
+/** Answers with what `work` returns; a refused change gives its own status and message. */
+const answer = (res: Response, work: () => object) => {
+  try {
+    res.json(work());
+  } catch (error: any) {
+    res.status(error.status || 500).json({ error: error.message });
+  }
+};
 
 // Cleanup endpoint: delete all customers with null IDs - must be before /:id
 router.delete('/admin/cleanup', requirePermission('customers.delete'), (req: Request, res: Response) => {
@@ -31,10 +33,10 @@ router.delete('/admin/cleanup', requirePermission('customers.delete'), (req: Req
   }
 });
 
-router.get('/', (req: Request, res: Response) => {
+router.get('/', everyone, (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    let query = 'SELECT c.*, COALESCE((SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id), 0) as visits_count, COALESCE((SELECT SUM(total) FROM orders o WHERE o.customer_id = c.id), 0) as total_spent FROM customers c WHERE 1=1';
+    let query = 'SELECT c.*, COALESCE((SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id), 0) as visits_count, COALESCE((SELECT SUM(total) FROM orders o WHERE o.customer_id = c.id), 0) as total_spent FROM customers c WHERE c.erased_at IS NULL';
     const params: any[] = [];
 
     if (req.query.search) {
@@ -56,7 +58,7 @@ router.get('/', (req: Request, res: Response) => {
   }
 });
 
-router.get('/search', (req: Request, res: Response) => {
+router.get('/search', everyone, (req: Request, res: Response) => {
   try {
     const { q } = req.query;
     if (!q || String(q).length < 2) {
@@ -68,7 +70,7 @@ router.get('/search', (req: Request, res: Response) => {
 
     const customers = db.prepare(`
       SELECT * FROM customers
-      WHERE phone LIKE ? OR name LIKE ? OR email LIKE ?
+      WHERE erased_at IS NULL AND (phone LIKE ? OR name LIKE ? OR email LIKE ?)
       ORDER BY name LIMIT 20
     `).all(searchTerm, searchTerm, searchTerm);
 
@@ -82,46 +84,31 @@ router.get('/:id', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(req.params.id);
-    if (!customer) {
+    if (!customer || !canSeeCustomer(userOf(req), req.params.id)) {
       return res.status(404).json({ error: 'Customer not found' });
     }
+    if (!seesAll(userOf(req))) return res.json({ customer: customerFor(userOf(req), customer) });
 
-    const walletBalance = getWalletBalance(req.params.id);
-    const loyaltyHistory = db.prepare(`
-      SELECT * FROM loyalty_ledger WHERE customer_id = ? ORDER BY created_at DESC LIMIT 50
-    `).all(req.params.id);
+    const { balance: walletBalance, transactions: loyaltyHistory } = pointsWallet(req.params.id as string);
 
     const recentOrders = db.prepare(`
       SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC LIMIT 10
     `).all(req.params.id);
 
-    res.json({ customer: { ...customer, walletBalance, loyaltyHistory, recentOrders } });
+    res.json({ customer: { ...customer, loyalty_points: walletBalance, walletBalance, loyaltyHistory, recentOrders } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
 
-router.get('/:id/wallet', (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const customerId = req.params.id;
-    const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(customerId);
-    if (!customer) {
-      return res.status(404).json({ error: 'Customer not found' });
-    }
-
-    const balance = getWalletBalance(customerId);
-    const transactions = db.prepare(`
-      SELECT * FROM loyalty_ledger WHERE customer_id = ? ORDER BY created_at DESC LIMIT 50
-    `).all(req.params.id);
-
-    res.json({ balance, transactions });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+router.get('/:id/wallet', everyone, (req: Request, res: Response) => {
+  if (!getDatabase().prepare('SELECT 1 FROM customers WHERE id = ?').get(req.params.id)) {
+    return res.status(404).json({ error: 'Customer not found' });
   }
+  answer(res, () => pointsWallet(req.params.id as string));
 });
 
-router.post('/', (req: Request, res: Response) => {
+router.post('/', requirePermission('customers.use'), (req: Request, res: Response) => {
   try {
     const { name, email, address, notes, gstin, customer_state_code } = req.body;
     const parsedPhone = normalizeOptionalPhone(req.body.phone, getSettingValue('country') || '');
@@ -160,14 +147,26 @@ router.post('/', (req: Request, res: Response) => {
     );
 
     const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(id);
-    res.status(201).json({ customer });
+    res.status(201).json({ customer: customerFor(userOf(req), customer) });
   } catch (error: any) {
     console.error('[Customer POST error]', error);
     res.status(500).json({ message: 'Failed to create customer: ' + error.message });
   }
 });
 
-router.put('/:id', (req: Request, res: Response) => {
+router.post('/:id/points', requirePermission('payments.correct'), handle((req) => {
+  const id = String(req.params.id);
+  // An unknown client is left to adjustPoints, which checks the request first.
+  if (getDatabase().prepare('SELECT 1 FROM customers WHERE id = ? AND erased_at IS NOT NULL').get(id)) liveClient(id);
+  adjustPoints(id, userOf(req), req.body);
+  return pointsWallet(id);
+}));
+
+router.post('/:id/points/check', requirePermission('payments.correct'), (req: Request, res: Response) => {
+  answer(res, () => checkPoints(req.params.id as string, userOf(req)));
+});
+
+router.put('/:id', everyone, (req: Request, res: Response) => {
   try {
     const {
       name, email, address, notes, gstin, customer_state_code
@@ -178,6 +177,7 @@ router.put('/:id', (req: Request, res: Response) => {
     if (!customer) {
       return res.status(404).json({ error: 'Customer not found' });
     }
+    if ((customer as any).erased_at) return res.status(409).json({ code: 'erased', error: 'This client has been erased' });
 
     // Numbers saved before v2 may not be in international form; keep one that was not edited.
     const unchanged = String(req.body.phone ?? '').trim() === String((customer as any).phone ?? '');
@@ -216,26 +216,7 @@ router.put('/:id', (req: Request, res: Response) => {
   }
 });
 
-router.delete('/:id', requirePermission('customers.delete'), (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(req.params.id);
-    if (!customer) {
-      return res.status(404).json({ error: 'Customer not found' });
-    }
-
-    const recentOrders = db.prepare(`
-      SELECT * FROM orders WHERE customer_id = ? AND date(created_at) > date('now', '-30 days')
-    `).get(req.params.id);
-    if (recentOrders) {
-      return res.status(400).json({ error: 'Cannot delete customer with recent orders' });
-    }
-
-    db.prepare('DELETE FROM customers WHERE id = ?').run(req.params.id);
-    res.json({ message: 'Customer deleted' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+/** Erases rather than deletes, so that bills and bookings keep their links. */
+router.delete('/:id', requirePermission('customers.delete'), handle((req) => eraseClient(String(req.params.id), req.body, userOf(req))));
 
 export const customerRoutes = router;

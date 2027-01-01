@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { Pencil, Plus, Users } from 'lucide-react';
+import { Gift, Pencil, Plus, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -10,6 +11,7 @@ import api from '@/lib/api';
 import { isPhoneOk } from '@/lib/phone';
 import type { Customer } from '@/lib/types';
 import { useAuthStore } from '@/store/auth';
+import { PointsDialog } from '@/components/loyalty/PointsDialog';
 import { PhoneInput } from '@/components/PhoneInput';
 import { Person } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -35,6 +37,7 @@ export default function CustomersPage() {
   const [editing, setEditing] = useState<Customer | null>(null);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [pointsOf, setPointsOf] = useState<Customer | null>(null);
   const set = (values: Partial<typeof form>) => setForm((current) => ({ ...current, ...values }));
 
   const load = useCallback(async () => {
@@ -96,15 +99,24 @@ export default function CustomersPage() {
       >
         {customers?.map((c) => (
           <tr key={c.id}>
-            <td><Person name={c.name} note={c.email && <bdi dir="ltr">{c.email}</bdi>} /></td>
+            <td>
+              <Link href={`/customers/card?id=${c.id}`} className="block rounded-lg outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <Person name={c.name} note={c.email && <bdi dir="ltr">{c.email}</bdi>} />
+              </Link>
+            </td>
             <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{c.phone || '—'}</bdi></td>
             <td className="text-end tabular-nums">{number(c.visits_count ?? 0)}</td>
             <td className="text-end tabular-nums">{number(c.loyalty_points)}</td>
             <td className="whitespace-nowrap text-end font-semibold tabular-nums">{money(c.total_spent || 0)}</td>
-            <td className="text-end"><IconButton icon={Pencil} label={tc('edit')} name={c.name} onClick={() => openForm(c)} /></td>
+            <td className="whitespace-nowrap text-end">
+              <IconButton icon={Gift} label={t('points')} name={c.name} onClick={() => setPointsOf(c)} />
+              <IconButton icon={Pencil} label={tc('edit')} name={c.name} onClick={() => openForm(c)} />
+            </td>
           </tr>
         ))}
       </DataTable>
+
+      <PointsDialog customer={pointsOf} onClose={() => setPointsOf(null)} onChanged={load} />
 
       <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
         <form onSubmit={handleSubmit} className="space-y-4">

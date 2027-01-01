@@ -1,14 +1,16 @@
 'use client';
 
-import { Banknote, CreditCard, Smartphone, Wallet } from 'lucide-react';
+import { Banknote, CreditCard, Gift, Smartphone, Wallet } from 'lucide-react';
 import { useTranslations } from 'use-intl';
+import { VOUCHER_METHOD } from '@shared/prepaid-types';
 import { useAuthStore } from '@/store/auth';
 import { Segmented } from '@/components/ui/segmented';
 
-export function PaymentMethodSelect({ value, onChange, allowWallet }: {
-  value: string; onChange: (value: string) => void; allowWallet: boolean;
+export function PaymentMethodSelect({ value, onChange, allowWallet, allowVoucher }: {
+  value: string; onChange: (value: string) => void; allowWallet: boolean; allowVoucher?: boolean;
 }) {
   const t = useTranslations('payment');
+  const ts = useTranslations('sell');
   const country = useAuthStore((state) => state.tenant?.country);
   return (
     <Segmented
@@ -21,6 +23,7 @@ export function PaymentMethodSelect({ value, onChange, allowWallet }: {
         { value: 'card', label: t('card'), icon: CreditCard },
         ...(country === 'IN' ? [{ value: 'upi', label: 'UPI', icon: Smartphone }] : []),
         ...(allowWallet ? [{ value: 'wallet', label: t('wallet'), icon: Wallet }] : []),
+        ...(allowVoucher ? [{ value: VOUCHER_METHOD, label: ts('voucher'), icon: Gift }] : []),
       ]}
     />
   );

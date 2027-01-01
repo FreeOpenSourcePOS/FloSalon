@@ -2,7 +2,9 @@ import { parseDbTimestamp } from '../db';
 import { getCountryByCode, getCurrencyFractionDigits, getCurrencySymbol } from '../countries';
 import { formatStoreLocalDateTime } from '../../shared/business-date';
 import { toPrintable } from '../../shared/print/text';
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '../../shared/prepaid-types';
 import type { Line } from './escpos';
+import type { PrepaidOnBill } from './prepaid-lines';
 import { receiptLabels, textLabels, type ReceiptLabels } from './receipt-labels';
 
 export interface Rendered {
@@ -17,12 +19,14 @@ export interface ReceiptInput {
   order: any;
   /** Order items that were not cancelled. */
   items: any[];
+  customer?: any;
   /** Staff names by user id. */
   staff: Record<string, string>;
   settings: Record<string, string>;
   latin: boolean;
   /** Compose for an image: every character is kept. */
   image?: boolean;
+  prepaid?: PrepaidOnBill;
 }
 
 function parseList(value: unknown): any[] {
@@ -50,7 +54,7 @@ const cleanText = (value: unknown): string => String(value ?? '').normalize('NFC
   .trim();
 
 /** Writes labels and values, and collects what could not be printed, so the caller can tell the user. */
-function createWriter({ settings, latin, image = false }: Pick<ReceiptInput, 'settings' | 'latin' | 'image'>) {
+export function createWriter({ settings, latin, image = false }: Pick<ReceiptInput, 'settings' | 'latin' | 'image'>) {
   const missing = new Map<string, Set<string>>();
   const wanted = receiptLabels(settings.language);
   const labels = image ? wanted : textLabels(settings.language, latin);
@@ -100,7 +104,7 @@ export function createMoneyFormatter(settings: Record<string, string>, latin: bo
   return { currency, digits, number, money: (amount: unknown) => `${label} ${number(amount)}`.trim() };
 }
 
-function storeTime(value: string | null | undefined, timezone: string): string {
+export function storeTime(value: string | null | undefined, timezone: string): string {
   const instant = parseDbTimestamp(value);
   if (Number.isNaN(instant.getTime())) return '';
   try {
@@ -126,7 +130,66 @@ function taxLines(bill: any, items: any[], tolerance: number, unnamed: string): 
   return lines.length && Math.abs(sum - bill.tax_amount) <= tolerance ? lines : null;
 }
 
-export function renderReceipt({ bill, order, items, staff, settings, latin, image }: ReceiptInput): Rendered {
+/** Words the CGST Rules require on a composition dealer's bill of supply (rule 5(1)(f)), in English as written there. */
+export const COMPOSITION_DECLARATION = 'Composition taxable person, not eligible to collect tax on supplies';
+
+function parseObject(value: unknown): any {
+  try {
+    return typeof value === 'string' ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+interface SoldLine {
+  /** The whole GST rate, such as 18; zero for a line without tax. */
+  rate: number;
+  /** Null when the item holds no snapshot of its tax. */
+  taxableBase: number | null;
+  components: any[];
+}
+
+function soldLine(item: any): SoldLine {
+  const line = parseObject(item.tax_snapshot)?.line;
+  const components: any[] = line?.components ?? [];
+  const rate = components.reduce((sum, component) => sum + (Number(component.rate) || 0), 0);
+  return { rate, components, taxableBase: line ? Number(line.taxableBase) : null };
+}
+
+type Title = 'taxInvoice' | 'billOfSupply' | 'invoiceBillOfSupply' | null;
+
+/**
+ * What an Indian bill is called, from how its sale was taxed. Null is a plain bill: an unregistered store, a sale
+ * from before this was recorded, or a registered store without a pack whose items carry no rate, where nothing says
+ * that they are exempt.
+ */
+function documentTitle(mode: string | undefined, sold: SoldLine[]): Title {
+  if (mode === 'composition') return 'billOfSupply';
+  if (mode !== 'pack' && mode !== 'own') return null;
+  const taxed = sold.filter((line) => line.rate > 0).length;
+  if (taxed === sold.length) return taxed ? 'taxInvoice' : null;
+  if (taxed) return 'invoiceBillOfSupply';
+  return mode === 'pack' ? 'billOfSupply' : null;
+}
+
+/** Taxable value and tax at each rate, then the value that carries none. With the round off they make the total. */
+function taxSummary(sold: SoldLine[]) {
+  const rates = new Map<number, { base: number; taxes: Map<string, { label: string; rate: number; amount: number }> }>();
+  for (const line of sold) {
+    const group = rates.get(line.rate) ?? { base: 0, taxes: new Map() };
+    group.base += line.taxableBase ?? 0;
+    for (const component of line.components) {
+      const key = `${component.label} ${component.rate}`;
+      const tax = group.taxes.get(key) ?? { label: component.label, rate: Number(component.rate), amount: 0 };
+      tax.amount += Number(component.amount);
+      group.taxes.set(key, tax);
+    }
+    rates.set(line.rate, group);
+  }
+  return [...rates].sort(([a], [b]) => b - a).map(([rate, group]) => ({ rate, base: group.base, taxes: [...group.taxes.values()] }));
+}
+
+export function renderReceipt({ bill, order, items, customer, staff, settings, latin, image, prepaid }: ReceiptInput): Rendered {
   const { print, label, plain, result } = createWriter({ settings, latin, image });
   const format = createMoneyFormatter(settings, latin);
   const { currency, digits } = format;
@@ -136,6 +199,20 @@ export function renderReceipt({ bill, order, items, staff, settings, latin, imag
   const lines: Line[] = [];
   const add = (text: string, right?: string, style: Partial<Line> = {}) => lines.push({ text, right, ...style });
   const rule = (kind: '-' | '=' = '-') => lines.push({ text: '', rule: kind });
+
+  const india = settings.country === 'IN';
+  const mode: string | undefined = india ? parseObject(bill.tax_snapshot)?.mode : undefined;
+  const sold = items.map(soldLine);
+  const title = documentTitle(mode, sold);
+  // A registered store's GSTIN is on every bill that charges tax and on every bill of supply.
+  const registered = india && (mode === 'pack' || mode === 'own' || mode === 'composition'
+    || (!mode && settings.tax_registered === 'true'));
+  const needsGstin = registered && (title !== null || Number(bill.tax_amount) > 0);
+
+  if (title) {
+    add(label(title), undefined, { center: true, bold: true });
+    if (mode === 'composition') add(plain(COMPOSITION_DECLARATION), undefined, { center: true });
+  }
 
   if (settings.bill_show_name !== 'false' && settings.business_name) {
     add(print(settings.business_name, 'business name', 'Receipt'), undefined, { center: true, bold: true, tall: true });
@@ -148,7 +225,7 @@ export function renderReceipt({ bill, order, items, staff, settings, latin, imag
   if (settings.bill_show_phone !== 'false' && settings.business_phone) {
     add(`${label('phone')}: ${print(settings.business_phone, 'phone')}`, undefined, { center: true });
   }
-  if (settings.bill_show_gstn === 'true' && settings.gstin) {
+  if ((needsGstin || settings.bill_show_gstn === 'true') && settings.gstin) {
     const own = getCountryByCode(settings.country)?.taxIdLabel;
     add(`${own ? print(own, 'tax ID label') : label('taxId')}: ${print(settings.gstin, 'tax ID')}`, undefined, { center: true });
   }
@@ -161,20 +238,37 @@ export function renderReceipt({ bill, order, items, staff, settings, latin, imag
   const performers = new Set(items.map(performerOf));
   const shared = performers.size === 1 ? [...performers][0] : '';
   if (shared) add(`${label('stylist')}: ${print(shared, 'stylist name')}`);
+  if (india && customer) {
+    add(`${label('customer')}: ${print(customer.name, 'customer name', 'Customer')}`);
+    if (customer.phone) add(`${label('phone')}: ${print(customer.phone, 'customer phone')}`);
+    if (customer.gstin) add(`GSTIN: ${print(customer.gstin, 'customer GSTIN')}`);
+  }
   rule();
   add(label('item'), currency ? `${label('amount')} (${currency})` : label('amount'), { bold: true });
   rule();
 
   items.forEach((item, index) => {
     add(print(item.product_name, 'item names', `Item ${index + 1}`), number(item.subtotal));
-    const discount = Number(item.discount_amount) || 0;
-    if (item.quantity !== 1 || discount > 0) {
+    // A member's discount has its own line below.
+    const member = Number(item.member_discount) || 0;
+    const discount = member > 0 ? 0 : Number(item.discount_amount) || 0;
+    // A tax invoice states the quantity of every line.
+    if (item.quantity !== 1 || discount > 0 || title) {
       const less = discount > 0 ? `, ${label('less', { amount: number(discount) })}` : '';
       add(`  ${plain(`${item.quantity} x ${format.number(item.unit_price)}`)}${less}`);
     }
     for (const addon of parseList(item.addons)) {
       const price = Number(addon?.price) || 0;
       add(`  + ${print(addon?.name, 'add-on names', 'Add-on')}${price ? ` (${number(price)})` : ''}`);
+    }
+    if (member > 0) add(`  ${label('memberDiscount')}`, number(-member));
+    const cover = prepaid?.covers[item.id];
+    if (cover?.session) add(`  ${label(cover.kind === 'membership' ? 'fromMembership' : 'fromPackage')}`, number(-cover.session));
+    if (cover?.voucher) add(`  ${label('fromVoucher')}`, number(-cover.voucher));
+    if (india && mode !== 'unregistered') {
+      const rate = title && title !== 'billOfSupply' ? sold[index].rate : 0;
+      const codes = [item.hsn_sac ? `HSN/SAC ${item.hsn_sac}` : '', rate ? `GST ${rate}%` : ''].filter(Boolean).join(', ');
+      if (codes) add(`  ${plain(codes)}`);
     }
     const performer = shared ? '' : performerOf(item);
     if (performer) add(`  ${label('stylist')}: ${print(performer, 'stylist name')}`);
@@ -187,7 +281,17 @@ export function renderReceipt({ bill, order, items, staff, settings, latin, imag
   const roundOff = Number(bill.round_off) || 0;
   add(label('subtotal'), number(bill.subtotal));
   if (discount > 0) add(label('discount'), number(-discount));
-  if (tax) {
+  const summary = (title === 'taxInvoice' || title === 'invoiceBillOfSupply') && sold.every((line) => line.taxableBase !== null);
+  if (summary) {
+    for (const group of taxSummary(sold)) {
+      if (!group.rate) {
+        add(label('untaxedValue'), number(group.base));
+        continue;
+      }
+      add(label('taxableValue', { rate: plain(`${group.rate}%`) }), number(group.base));
+      for (const entry of group.taxes) add(`${print(entry.label, 'tax names', 'Tax')} ${plain(`${entry.rate}%`)}`, number(entry.amount));
+    }
+  } else if (tax) {
     const beforeTax = bill.subtotal - discount + roundOff;
     // The total tells whether prices already contained the tax.
     const included = Math.abs(bill.total - beforeTax) < Math.abs(bill.total - beforeTax - tax);
@@ -201,15 +305,22 @@ export function renderReceipt({ bill, order, items, staff, settings, latin, imag
   add(label('total'), money(bill.total), { bold: true, tall: true });
   rule('=');
 
+  const vouchers = prepaid?.vouchers ?? [];
+  const voucherCode = (last4: string) => plain(`...${last4}`);
   for (const payment of parseList(bill.payment_details)) {
     const known = (['cash', 'card', 'wallet'] as const).find((method) => method === payment?.method);
-    const method = known ? label(known) : print(payment?.method && capitalize(String(payment.method).trim()), 'payment method', 'Payment');
+    const method = known ? label(known)
+      : payment?.method === PACKAGE_METHOD ? label('dayPackage')
+      : payment?.method === VOUCHER_METHOD
+        ? (vouchers.length === 1 ? label('voucherName', { code: voucherCode(vouchers[0].last4) }) : label('giftVoucher'))
+        : print(payment?.method && capitalize(String(payment.method).trim()), 'payment method', 'Payment');
     if (method) add(method, number(payment.amount));
   }
   const paid = Number(bill.paid_amount) || 0;
   add(label('paid'), money(paid));
   if (paid - bill.total >= smallest / 2) add(label('change'), money(paid - bill.total));
   else add(label('balanceDue'), money(bill.balance), { bold: bill.balance > 0 });
+  for (const voucher of vouchers) add(label('voucherLeft', { code: voucherCode(voucher.last4) }), money(voucher.left));
   add('');
   add(label('thanks'), undefined, { center: true });
   return result(lines);

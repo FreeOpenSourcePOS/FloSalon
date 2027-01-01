@@ -1,0 +1,16 @@
+{
+  "title": "Kategori",
+  "add": "Tambah kategori",
+  "edit": "Owahi kategori",
+  "exists": "Kategori iki wis ana.",
+  "onHint": "Kategori sing ora aktif ora ditawakake ing kasir utawa kanggo layanan anyar.",
+  "up": "Unggahake",
+  "down": "Udhunake",
+  "services": "Layanan: {count}",
+  "products": "Produk: {count}",
+  "deleteTitle": "Busak {name}?",
+  "inUse": "Pindhahen isine menyang kategori liya, banjur bisa dibusak.",
+  "moveTo": "Pindhah menyang",
+  "moveDelete": "Pindhah lan busak",
+  "noOther": "Tambahen kategori liya dhisik kanggo panggonan mindhah."
+}

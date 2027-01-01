@@ -1,47 +1,48 @@
 'use client';
 
+import axios from 'axios';
 import { useCallback, useEffect, useState } from 'react';
-import { Pencil, Plus, UserRoundCheck, UserRoundX, UsersRound } from 'lucide-react';
+import { KeyRound, Pencil, Plus, Trash2, UserRoundCheck, UserRoundX, UsersRound } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
-import { PASSWORD_MIN_LENGTH } from '@shared/password-policy';
-import { ROLE_KEYS } from '@shared/permissions';
 import { useApiError } from '@/hooks/useApiError';
+import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
-import { isPhoneOk } from '@/lib/phone';
-import type { Category, Role, StaffMember } from '@/lib/types';
-import { useAuthStore, useCan } from '@/store/auth';
-import { PhoneInput } from '@/components/PhoneInput';
+import type { Category, Product, StaffMember } from '@/lib/types';
+import { useCan } from '@/store/auth';
+import { LeaveForm } from '@/components/staff/LeaveForm';
+import { PersonForm } from '@/components/staff/PersonForm';
+import { SignInForm } from '@/components/staff/SignInForm';
 import { Person } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
-import { Check, Field } from '@/components/ui/field';
 import { IconButton } from '@/components/ui/icon-button';
-import { Input } from '@/components/ui/input';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
 import { SearchInput } from '@/components/ui/search-input';
-import { Select } from '@/components/ui/select';
+import { Segmented } from '@/components/ui/segmented';
 
-const EMPTY_FORM = { name: '', email: '', phone: '', password: '', role: 'stylist' as Role, pin: '', category_ids: [] as string[] };
+/** What the dialog shows, and about whom. */
+type Dialog =
+  | { view: 'add' }
+  | { view: 'details' | 'signIn' | 'leave' | 'delete'; member: StaffMember };
 
 export default function StaffPage() {
   const t = useTranslations('staff');
   const tc = useTranslations('common');
-  const te = useTranslations('errors');
   const tr = useTranslations('roles');
+  const tp = useTranslations('products');
+  const tb = useTranslations('backup');
   const apiError = useApiError();
-  const country = useAuthStore((state) => state.tenant?.country) || '';
+  const { date } = useFormat();
   const canManageOwners = useCan('staff.privileged.manage');
   const [staff, setStaff] = useState<StaffMember[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [search, setSearch] = useState('');
-  const [editing, setEditing] = useState<StaffMember | null>(null);
-  const [open, setOpen] = useState(false);
-  const [clearPin, setClearPin] = useState(false);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const set = (values: Partial<typeof form>) => setForm((current) => ({ ...current, ...values }));
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const close = () => setDialog(null);
 
   const load = useCallback(async () => {
     try {
@@ -59,58 +60,43 @@ export default function StaffPage() {
   }, [load, search]);
 
   useEffect(() => {
-    api.get('/categories').then((res) => setCategories(res.data.categories)).catch(() => {});
-  }, []);
+    Promise.all([api.get('/categories'), api.get('/products', { params: { active: 'true', kind: 'service' } })])
+      .then(([categoryRes, productRes]) => {
+        setCategories(categoryRes.data.categories);
+        setProducts(productRes.data.products);
+      })
+      .catch((err) => toast.error(apiError(err, tc('loadFailed'))));
+  }, [apiError, tc]);
 
-  function openForm(member: StaffMember | null) {
-    setEditing(member);
-    setClearPin(false);
-    setForm(member ? {
-      name: member.name, email: member.email || '', phone: member.phone || '', password: '', role: member.role, pin: '',
-      category_ids: member.category_ids || [],
-    } : EMPTY_FORM);
-    setOpen(true);
-  }
+  const saved = () => { close(); void load(); };
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!form.email.trim() && !form.phone) {
-      toast.error(te('emailOrPhone'));
-      return;
-    }
-    if (!isPhoneOk(form.phone, country)) {
-      toast.error(te('invalidPhone'));
-      return;
-    }
-    const { password, pin, ...basic } = form;
-    const payload = { ...basic, ...(password ? { password } : {}), ...(clearPin ? { pin: '' } : pin ? { pin } : {}) };
+  async function act(request: () => Promise<unknown>, done: string) {
     try {
-      if (editing) await api.put(`/staff/${editing.id}`, payload);
-      else await api.post('/staff', payload);
-      toast.success(editing ? t('updated') : t('added'));
-      setOpen(false);
-      load();
+      await request();
+      toast.success(done);
+      saved();
     } catch (err) {
-      toast.error(apiError(err, tc('saveFailed')));
+      const history = axios.isAxiosError(err) && err.response?.data?.code === 'history';
+      toast.error(history ? t('hasHistory') : apiError(err, tc('saveFailed')));
+      close();
+      void load();
     }
   }
 
-  async function toggleActive(member: StaffMember) {
-    try {
-      await api.put(`/staff/${member.id}`, { is_active: member.is_active !== 1 });
-      load();
-    } catch (err) {
-      toast.error(apiError(err, tc('saveFailed')));
-    }
-  }
+  const services = (person: StaffMember) => {
+    if (!person.does_services) return t('noServices');
+    const names = categories.filter((category) => person.category_ids?.includes(category.id)).map((category) => category.name);
+    return names.join(', ') || t('allCategories');
+  };
 
-  const categoryNames = (ids: string[] = []) =>
-    categories.filter((category) => ids.includes(category.id)).map((category) => category.name).join(', ');
+  const member = dialog && dialog.view !== 'add' ? dialog.member : null;
+  const title = !dialog ? '' : dialog.view === 'add' ? t('add')
+    : dialog.view === 'leave' ? t('markLeft') : dialog.view === 'delete' ? tc('delete') : member!.name;
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <PageHeader title={t('title')}>
-        <Button onClick={() => openForm(null)}><Plus className="size-4" /> {t('add')}</Button>
+        <Button onClick={() => setDialog({ view: 'add' })}><Plus className="size-4" /> {t('add')}</Button>
       </PageHeader>
       <SearchInput label={t('search')} value={search} onChange={setSearch} className="max-w-md" />
 
@@ -119,78 +105,79 @@ export default function StaffPage() {
         empty={staff?.length === 0}
         icon={UsersRound}
         emptyText={tc('noResults')}
-        columns={[{ label: tc('name') }, { label: tc('phone') }, { label: t('role') }, { label: t('categories') }, { label: tc('status') }, { label: '' }]}
+        columns={[{ label: tc('name') }, { label: tc('phone') }, { label: t('categories') }, { label: t('signIn') }, { label: tc('status') }, { label: '' }]}
       >
-        {staff?.map((s) => (
-          <tr key={s.id}>
-            <td><Person name={s.name} note={s.email && <bdi dir="ltr">{s.email}</bdi>} /></td>
-            <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{s.phone || '—'}</bdi></td>
-            <td className="whitespace-nowrap">{tr(s.role)}{s.has_pin && <Badge className="ms-2">PIN</Badge>}</td>
-            <td className="text-muted-foreground">{categoryNames(s.category_ids) || t('allCategories')}</td>
-            <td><Badge tone={s.is_active === 1 ? 'success' : 'neutral'}>{s.is_active === 1 ? tc('active') : tc('inactive')}</Badge></td>
-            <td className="whitespace-nowrap text-end">
-              {(s.role !== 'owner' || canManageOwners) && (
-                <>
-                  <IconButton icon={Pencil} label={tc('edit')} name={s.name} onClick={() => openForm(s)} />
-                  {s.is_active === 1
-                    ? <IconButton icon={UserRoundX} label={t('deactivate')} name={s.name} destructive onClick={() => toggleActive(s)} />
-                    : <IconButton icon={UserRoundCheck} label={t('reactivate')} name={s.name} onClick={() => toggleActive(s)} />}
-                </>
-              )}
-            </td>
-          </tr>
-        ))}
+        {staff?.map((person) => {
+          const mayChange = person.role !== 'owner' || canManageOwners;
+          return (
+            <tr key={person.id}>
+              <td>
+                <span className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-8 w-1 shrink-0 rounded-full bg-primary" style={person.colour ? { backgroundColor: person.colour } : undefined} />
+                  <Person name={person.name} note={person.job_title} />
+                </span>
+              </td>
+              <td className="whitespace-nowrap tabular-nums"><bdi dir="ltr">{person.phone || '—'}</bdi></td>
+              <td className="text-muted-foreground">{services(person)}</td>
+              <td className="whitespace-nowrap">
+                {person.sign_in ? (
+                  <>
+                    <Badge tone="success">{t('canSignIn')}</Badge>
+                    <span className="ms-2 text-xs text-muted-foreground">{tr(person.role)}{person.has_pin && ' · PIN'}</span>
+                  </>
+                ) : <Badge>{t('cannotSignIn')}</Badge>}
+              </td>
+              <td className="whitespace-nowrap">
+                <Badge tone={person.left_on ? 'neutral' : 'success'}>{person.left_on ? t('left', { date: date(person.left_on) }) : tc('active')}</Badge>
+              </td>
+              <td className="whitespace-nowrap text-end">
+                {mayChange && (
+                  <>
+                    <IconButton icon={Pencil} label={tc('edit')} name={person.name} onClick={() => setDialog({ view: 'details', member: person })} />
+                    <IconButton icon={KeyRound} label={t('signIn')} name={person.name} onClick={() => setDialog({ view: 'signIn', member: person })} />
+                    {person.left_on
+                      ? <IconButton icon={UserRoundCheck} label={t('return')} name={person.name} onClick={() => act(() => api.post(`/staff/${person.id}/return`, { version: person.version }), t('returned', { name: person.name }))} />
+                      : <IconButton icon={UserRoundX} label={t('markLeft')} name={person.name} onClick={() => setDialog({ view: 'leave', member: person })} />}
+                    <IconButton icon={Trash2} label={tc('delete')} name={person.name} destructive onClick={() => setDialog({ view: 'delete', member: person })} />
+                  </>
+                )}
+              </td>
+            </tr>
+          );
+        })}
       </DataTable>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('edit') : t('add')}>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Field label={tc('name')} htmlFor="staff_name">
-            <Input id="staff_name" value={form.name} onChange={(e) => set({ name: e.target.value })} required />
-          </Field>
-          <Field label={tc('phone')} htmlFor="staff_phone">
-            <PhoneInput id="staff_phone" value={form.phone} onChange={(phone) => set({ phone })} defaultCountry={country} />
-          </Field>
-          <Field label={tc('email')} htmlFor="staff_email" hint={t('signInHint')}>
-            <Input id="staff_email" type="email" dir="ltr" value={form.email} onChange={(e) => set({ email: e.target.value })} />
-          </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label={t('role')} htmlFor="staff_role">
-              <Select id="staff_role" value={form.role} onChange={(e) => set({ role: e.target.value as Role })}>
-                {ROLE_KEYS.filter((role) => role !== 'owner' || canManageOwners).map((role) => <option key={role} value={role}>{tr(role)}</option>)}
-              </Select>
-            </Field>
-            <Field label={editing ? t('newPassword') : t('password')} htmlFor="staff_password" hint={editing ? t('keepBlank') : undefined}>
-              <Input id="staff_password" type="password" autoComplete="new-password" value={form.password} onChange={(e) => set({ password: e.target.value })} required={!editing} minLength={PASSWORD_MIN_LENGTH} />
-            </Field>
+      <Modal open={!!dialog} onClose={close} title={title}>
+        {member && (dialog!.view === 'details' || dialog!.view === 'signIn') && (
+          <Segmented
+            label={member.name}
+            value={dialog!.view}
+            onChange={(view) => setDialog({ view, member })}
+            options={[{ value: 'details', label: tp('details') }, { value: 'signIn', label: t('signIn') }]}
+            className="mb-4 w-full"
+          />
+        )}
+        {(dialog?.view === 'add' || dialog?.view === 'details') && (
+          <PersonForm
+            key={member?.id ?? 'new'}
+            member={member}
+            categories={categories}
+            products={products}
+            titles={(staff ?? []).flatMap((person) => (person.job_title ? [person.job_title] : []))}
+            onSaved={saved}
+          />
+        )}
+        {dialog?.view === 'signIn' && <SignInForm key={dialog.member.id} member={dialog.member} onSaved={saved} />}
+        {dialog?.view === 'leave' && <LeaveForm key={dialog.member.id} member={dialog.member} onSaved={saved} />}
+        {dialog?.view === 'delete' && (
+          <div className="space-y-4">
+            <p className="text-sm">{t('deleteText', { name: dialog.member.name })}</p>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={close}>{tb('cancel')}</Button>
+              <Button variant="destructive" onClick={() => act(() => api.delete(`/staff/${dialog.member.id}`), tc('done'))}>{tc('delete')}</Button>
+            </div>
           </div>
-          <Field label={t('pin')} htmlFor="staff_pin" hint={editing?.has_pin ? t('keepBlank') : undefined}>
-            <Input
-              id="staff_pin" type="password" dir="ltr" inputMode="numeric" autoComplete="off" pattern="[0-9]{4,8}" title={t('pin')} maxLength={8}
-              value={form.pin} disabled={clearPin} onChange={(e) => set({ pin: e.target.value.replace(/\D/g, '') })}
-            />
-          </Field>
-          {editing?.has_pin && <Check id="staff_clear_pin" label={t('clearPin')} checked={clearPin} onChange={setClearPin} />}
-          {categories.length > 0 && (
-            <fieldset>
-              <legend className="text-sm font-medium">{t('categories')}</legend>
-              <p className="mb-2 text-xs text-muted-foreground">{t('categoriesHint')}</p>
-              <div className="grid max-h-40 grid-cols-2 gap-2.5 overflow-y-auto rounded-xl border border-border p-3.5">
-                {categories.map((category) => (
-                  <Check
-                    key={category.id}
-                    id={`staff_category_${category.id}`}
-                    label={category.name}
-                    checked={form.category_ids.includes(category.id)}
-                    onChange={(checked) => set({
-                      category_ids: checked ? [...form.category_ids, category.id] : form.category_ids.filter((id) => id !== category.id),
-                    })}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          )}
-          <Button type="submit" size="lg" className="w-full">{tc('save')}</Button>
-        </form>
+        )}
       </Modal>
     </div>
   );

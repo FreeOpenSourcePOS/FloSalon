@@ -1,7 +1,9 @@
 import { getAllSettings, getDatabase } from '../db';
+import { PEOPLE } from '../services/staff';
 import { detectConnectedPrinters } from './detect';
 import { buildEscPos, DRAWER_KICK, type PrintOptions } from './escpos';
 import { probeNetworkPrinterStatus } from './escpos-status';
+import { prepaidOnBill } from './prepaid-lines';
 import { resolveColumns, resolvePrinterProfile, resolveRasterWidth, type CutMode, type PrinterRow } from './profiles';
 import { encodeRaster } from './raster';
 import { drawLines } from './raster-renderer';
@@ -32,7 +34,7 @@ export async function initPrinter(): Promise<void> {
   console.log(printer ? `[Printer] Default printer: ${printer.name} (${printer.connection_type})` : '[Printer] No default printer configured');
 }
 
-function optionsFor(printer: PrinterRow): PrintOptions {
+export function optionsFor(printer: PrinterRow): PrintOptions {
   return {
     columns: resolveColumns(printer),
     latin: resolvePrinterProfile(printer).latin,
@@ -59,7 +61,7 @@ const RIGHT_TO_LEFT_LANGUAGES = ['ar', 'fa', 'ur'];
  * English pages stay text while their letters are Latin; pages in other languages must print exactly.
  * Never rejects: when drawing fails the text page prints, and `failed` holds the warning for it.
  */
-async function drawIfNeeded(
+export async function drawIfNeeded(
   printer: PrinterRow, settings: Record<string, string>, compose: (image: boolean) => Rendered,
 ): Promise<{ image?: Buffer; failed?: string }> {
   const text = compose(false);
@@ -87,11 +89,14 @@ export async function buildBillJob(
   const order = bill && (db.prepare('SELECT * FROM orders WHERE id = ?').get(bill.order_id) as any);
   if (!order) return null;
   const items = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status IS NOT 'cancelled' ORDER BY id").all(order.id) as any[];
-  const staff = Object.fromEntries((db.prepare('SELECT id, name FROM users').all() as any[]).map((user) => [user.id, user.name]));
+  const staff = Object.fromEntries((db.prepare(`SELECT id, name FROM ${PEOPLE} people`).all() as any[]).map((user) => [user.id, user.name]));
+
+  const customer = bill.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(bill.customer_id) : null;
 
   const options = optionsFor(printer);
   const settings = getAllSettings();
-  const compose = (image: boolean) => renderReceipt({ bill, order, items, staff, settings, latin: options.latin, image });
+  const prepaid = prepaidOnBill(bill.id, order.id, items);
+  const compose = (image: boolean) => renderReceipt({ bill, order, items, customer, staff, settings, latin: options.latin, image, prepaid });
   const { image, failed } = await drawIfNeeded(printer, settings, compose);
   const { lines, warnings } = compose(false);
   return {

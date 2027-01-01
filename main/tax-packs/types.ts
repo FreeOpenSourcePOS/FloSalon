@@ -1,3 +1,4 @@
+import type { PrepaidKind, TaxTiming } from '../../shared/prepaid-types';
 import type { TaxIdFormat } from '../countries';
 
 export type TaxBehavior = 'country_default' | 'inclusive' | 'exclusive' | 'exempt';
@@ -70,6 +71,8 @@ export interface CountryPack {
   defaultCategoriesByProductKind?: Partial<Record<ProductKind, string>>;
   unclassifiedCategoryId: string;
   rules: TaxRule[];
+  /** When prepaid holdings are taxed, unless the owner set it; without either the app's fallback applies. */
+  prepaidTax?: Partial<Record<PrepaidKind, TaxTiming>>;
   taxRounding: TaxRounding;
   payableRounding: PayableRounding;
   reviewedAt?: string;

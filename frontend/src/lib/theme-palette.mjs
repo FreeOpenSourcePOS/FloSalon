@@ -1,19 +1,19 @@
 /** Store-wide accent colours. Every text pairing below is computed to reach WCAG AA (4.5:1). */
-export const DEFAULT_ACCENT = 'rose';
+export const DEFAULT_ACCENT = 'forest';
 
 export const accents = Object.freeze({
+  forest: '#2B7550',
+  teal: '#0B7A75',
   rose: '#B4325F',
   plum: '#8A3FA0',
   coral: '#C2452D',
   amber: '#A65A00',
-  forest: '#2B7550',
-  teal: '#0B7A75',
 });
 
 /** Surfaces accent text sits on. Keep in step with globals.css (checked by contrast-check.mjs). */
 export const surfaces = Object.freeze({
-  light: ['#FFFFFF', '#FDFBFB', '#FAF5F6', '#F6F0F1'],
-  dark: ['#171214', '#1F191B', '#1B1517', '#2B2326'],
+  light: ['#FFFFFF', '#FBFCFB', '#F6F8F7', '#F0F3F1'],
+  dark: ['#121514', '#191D1B', '#151917', '#242A27'],
 });
 
 const AA = 4.5;

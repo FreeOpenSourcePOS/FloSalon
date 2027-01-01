@@ -9,7 +9,7 @@ const { TAX_PACK_CATALOG_URL } = require('../dist/main/tax-packs/catalog');
 const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');
 const signed = (text) => crypto.sign(null, Buffer.from(text), privateKey).toString('base64');
 const bundled = (country, version = '1.0.0') => BUNDLED_COUNTRY_PACKS.find((pack) => pack.country === country && pack.version === version);
-const india = (change = {}) => JSON.stringify({ ...bundled('IN'), version: '1.0.1', ...change });
+const india = (change = {}) => JSON.stringify({ ...bundled('IN'), minFloVersion: '0.2.0', version: '1.0.1', ...change });
 
 let app;
 before(async () => { app = await startApp(); });
@@ -62,12 +62,12 @@ test('activation rules: country, dates, disclaimer, unknown packs and permission
   assert.equal((await app.call('POST', '/tax-packs/deactivate', {}, 'not-a-token')).status, 401);
 });
 
-test('staff without the permission can read packs but not change them, or cancel items', async () => {
+test('staff without the permission cannot read or change packs, or cancel items', async () => {
   store('IN', 'INR');
   ok(await app.call('POST', '/staff', { name: 'Ravi', phone: '9123456780', password: 'ravi-pass', role: 'stylist' }));
   const login = ok(await app.call('POST', '/auth/login', { identifier: '9123456780', login: '9123456780', phone: '9123456780', password: 'ravi-pass' }, 'none'));
   const as = login.access_token;
-  assert.equal((await app.call('GET', '/tax-packs', undefined, as)).status, 200);
+  assert.equal((await app.call('GET', '/tax-packs', undefined, as)).status, 403);
   for (const [method, path] of [['POST', '/activate'], ['POST', '/deactivate'], ['PUT', '/manual'], ['POST', '/check-updates']]) {
     assert.equal((await app.call(method, `/tax-packs${path}`, {}, as)).status, 403, path);
   }
@@ -77,7 +77,8 @@ test('staff without the permission can read packs but not change them, or cancel
   assert.equal((await app.call('PATCH', `/orders/${o.id}/items/${item}/cancel`, {}, as)).status, 403);
   assert.equal((await app.call('PATCH', `/order-items/${o.id}/items/${item}/cancel`, {}, as)).status, 403);
   assert.equal(ok(await app.call('PATCH', `/orders/${o.id}/items/${item}/cancel`)).order.total, 0);
-  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' }, as)).status, 409);
+  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' }, as)).status, 404); // Not their ticket.
+  assert.equal((await app.call('PATCH', `/order-items/${item}/status`, { status: 'pending' })).status, 409);
 });
 
 test('changing country stops the pack, and changing back resumes it', async () => {
@@ -252,18 +253,18 @@ function fakeCatalog(artifact, { digest, signature = signed(artifact), host = 'h
 
 test('check-updates installs a newer signed pack without activating it', async () => {
   store('IN', 'INR');
-  const { fetch } = fakeCatalog(india({ version: '1.0.3' }));
+  const { fetch } = fakeCatalog(india({ version: '1.3.0' }), { version: '1.3.0' });
   const result = await packs.checkForUpdates(fetch, publicKey);
   assert.equal(result.status, 'ok');
-  assert.deepEqual(result.installed.map((pack) => [pack.version, pack.origin, pack.is_active]), [['1.0.3', 'signed', false]]);
+  assert.deepEqual(result.installed.map((pack) => [pack.version, pack.origin, pack.is_active]), [['1.3.0', 'signed', false]]);
   assert.equal(packs.getActivePack(), null);
   assert.deepEqual((await packs.checkForUpdates(fetch, publicKey)).installed, []);
 });
 
 test('check-updates refuses bad downloads and fails softly', async () => {
-  const text = india({ version: '1.0.4' });
+  const text = india({ version: '1.3.1' });
   const status = async (options, artifact = text) => {
-    const { fetch } = fakeCatalog(artifact, { version: '1.0.4', ...options });
+    const { fetch } = fakeCatalog(artifact, { version: '1.3.1', ...options });
     const result = await packs.checkForUpdates(fetch, publicKey);
     assert.deepEqual(result.installed, []);
     return result.status;
@@ -271,7 +272,7 @@ test('check-updates refuses bad downloads and fails softly', async () => {
   assert.equal(await status({ digest: '0'.repeat(64) }), 'unavailable');
   assert.equal(await status({ signature: 'AAAA' }), 'unavailable');
   assert.equal(await status({ host: 'https://example.com/releases' }), 'unavailable');
-  assert.equal(await status({}, india({ version: '1.0.9' })), 'unavailable'); // catalog says 1.0.4
+  assert.equal(await status({}, india({ version: '1.3.9' })), 'unavailable'); // catalog says 1.3.1
   assert.equal((await packs.checkForUpdates(async () => new Response('Not Found', { status: 404 }))).status, 'unavailable');
   assert.equal((await packs.checkForUpdates(async () => { throw new Error('no network'); })).status, 'unavailable');
   set({ offline_mode: 'true' });
@@ -299,4 +300,12 @@ test('a pack that ends hands over to its next version, and open orders keep thei
   assert.deepEqual([active.version, active.expired], ['1.1.0', false]);
   const added = ok(await app.call('POST', `/orders/${open.id}/items`, { items: [{ product_id: p.id }] }, token)).order;
   assert.equal(version(added), '1.0.0');
+});
+
+test('only packs from before the first release may name 1.0.0 on an older app', () => {
+  const check = (pack) => packs.validatePack(pack, pack.country).checks.find(({ id }) => id === 'app-version').passed;
+  assert.equal(check(bundled('IN')), true);
+  assert.equal(check({ ...bundled('IN'), version: '1.0.1' }), false);
+  assert.equal(check({ ...bundled('IN'), version: '1.0.1', minFloVersion: '0.2.0' }), true);
+  assert.equal(check({ ...bundled('IN'), id: 'salon-new' }), false);
 });

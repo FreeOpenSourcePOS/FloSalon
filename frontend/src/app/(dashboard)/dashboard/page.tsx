@@ -1,25 +1,31 @@
 'use client';
 
-import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, ReceiptText, RefreshCw, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
+import type { MoneyFigures } from '@shared/prepaid-types';
+import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, HandCoins, ReceiptText, RefreshCw, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
-import { FREES_THE_SLOT } from '@shared/appointments';
 import { useFormat } from '@/hooks/useFormat';
+import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
-import type { Appointment, Order } from '@/lib/types';
-import { STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
+import { useCan } from '@/store/auth';
+import type { Order, Visit } from '@/lib/types';
+import { isGone, stageKey, STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
 import { RankedList } from '@/components/dashboard/RankedList';
+import { Register } from '@/components/dashboard/Register';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
-import { TICKET_TONES } from '@/components/tickets/status';
+import { HeldForClients } from '@/components/prepaid/HeldForClients';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/card';
 import { DateInput } from '@/components/ui/date-input';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LiveNote } from '@/components/ui/live-note';
 import { Segmented } from '@/components/ui/segmented';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -27,9 +33,11 @@ interface Summary {
   start_date: string;
   end_date: string;
   orders: { count: number };
-  bills: { count: number; collected: number };
+  bills: { count: number; collected: number; refunded: number };
   customers: { new: number };
   topPaymentMethods: { method: string; count: number; total: number }[];
+  /** Left out while nothing prepaid exists. */
+  advance?: MoneyFigures;
 }
 interface TopService { product_name: string; quantity: number; revenue: number }
 interface StaffPerf { id: string; name: string; services_performed: number; total_sales: number }
@@ -44,7 +52,7 @@ interface Report {
   lastWeek: Summary | null;
 }
 /** What is happening now, whatever period is chosen. */
-interface Live { inService: number; tickets: Order[]; appointments: Appointment[] }
+interface Current { inService: number; tickets: Order[]; appointments: Visit[] }
 
 type Mode = 'day' | 'month' | 'range';
 
@@ -62,6 +70,8 @@ export default function DashboardPage() {
   const t = useTranslations('dashboard');
   const tickets = useTranslations('orders');
   const tp = useTranslations('products');
+  const tpre = useTranslations('prepaid');
+  const tr = useTranslations('receipt');
   const ts = useTranslations('support');
   const { money, number, fullDate, date: shortDate } = useFormat();
   // The store's business day, known after the first answer.
@@ -71,9 +81,15 @@ export default function DashboardPage() {
   const [month, setMonth] = useState('');
   const [range, setRange] = useState({ from: '', to: '' });
   const [report, setReport] = useState<Report | null>(null);
-  const [live, setLive] = useState<Live | null>(null);
+  const [current, setCurrent] = useState<Current | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  // Counts live updates, each of which fetches the figures again.
+  const [updates, setUpdates] = useState(0);
+  const live = useLive(['visits', 'tickets', 'staff'], () => setUpdates((count) => count + 1));
+  // An accountant reads figures, not tickets or appointments.
+  const seesTickets = useCan('orders.use');
+  const seesAppointments = useCan('appointments.use');
 
   let [from, to] = [day, day];
   if (mode === 'month') [from, to] = [`${month}-01`, lastOfMonth(month)];
@@ -110,31 +126,35 @@ export default function DashboardPage() {
     load().catch(() => {
       if (!current) return;
       setFailed(true);
-      toast.error(t('loadFailed'));
+      toast.error(t('loadFailed'), { id: 'dashboard' });
     });
     return () => { current = false; };
-  }, [mode, from, to, attempt, t]);
+  }, [mode, from, to, attempt, updates, t]);
 
   useEffect(() => {
     Promise.all([
       api.get('/reports/daily-stats'),
-      api.get('/orders', { params: { per_page: LIST, today: 1 } }),
-      api.get('/appointments'),
-    ]).then(([stats, orders, appointments]) => setLive({
+      seesTickets ? api.get('/orders', { params: { per_page: LIST, today: 1 } }) : null,
+      seesAppointments ? api.get('/appointments') : null,
+    ]).then(([stats, orders, appointments]) => setCurrent({
       inService: stats.data.runningOrders,
-      tickets: orders.data.orders,
-      appointments: appointments.data.appointments,
+      tickets: orders?.data.orders ?? [],
+      appointments: appointments?.data.appointments ?? [],
     })).catch(() => {
       setFailed(true);
-      toast.error(t('loadFailed'));
+      toast.error(t('loadFailed'), { id: 'dashboard' });
     });
-  }, [attempt, t]);
+  }, [attempt, updates, seesTickets, seesAppointments, t]);
 
   const shown = report?.key === key ? report : null;
   const isToday = mode === 'day' && day === today;
   const summary = shown?.summary;
-  const compare = (value: (of: Summary) => number) =>
-    shown?.lastWeek ? { now: value(shown.summary), before: value(shown.lastWeek) } : undefined;
+  // A percentage of or from a figure below zero says nothing.
+  const compare = (value: (of: Summary) => number) => {
+    if (!shown?.lastWeek) return undefined;
+    const [now, before] = [value(shown.summary), value(shown.lastWeek)];
+    return now < 0 || before < 0 ? undefined : { now, before };
+  };
 
   function changeRange(next: { from: string; to: string }, moved: 'from' | 'to') {
     if (!isDate(next.from) || !isDate(next.to)) return;
@@ -159,6 +179,7 @@ export default function DashboardPage() {
               : <><bdi>{shortDate(summary.start_date)}</bdi> – <bdi>{shortDate(summary.end_date)}</bdi></>)}
           </p>
         </div>
+        <LiveNote live={live} />
         {failed && (
           <Button variant="outline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}><RefreshCw className="size-4" /> {ts('retry')}</Button>
         )}
@@ -185,9 +206,16 @@ export default function DashboardPage() {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile icon={Banknote} color="emerald" label={isToday ? t('salesToday') : t('sales')} value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)} />
-        <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && live ? `${t('inService')}: ${number(live.inService)}` : undefined} />
+      <div className={`grid gap-4 sm:grid-cols-2 ${summary?.advance ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+        <StatTile
+          icon={Banknote} color="emerald" label={summary?.advance ? tpre('received') : isToday ? t('salesToday') : t('sales')}
+          value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)}
+          note={[summary?.advance && tpre('receivedHint'), summary?.bills.refunded && t('refunds', { amount: money(summary.bills.refunded) })].filter(Boolean).join(' ') || undefined}
+        />
+        {summary?.advance && (
+          <StatTile icon={HandCoins} color="emerald" label={tr('dayEarned')} value={money(summary.advance.earned)} change={compare((s) => s.advance?.earned ?? s.bills.collected)} note={tpre('earnedHint')} />
+        )}
+        <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && current ? `${t('inService')}: ${number(current.inService)}` : undefined} />
         <StatTile icon={ReceiptText} color="amber" label={t('averageTicket')} value={summary ? money(average(summary)) : null} change={compare(average)} />
         <StatTile icon={UserPlus} color="violet" label={t('newCustomers')} value={summary ? number(summary.customers.new) : null} change={compare((s) => s.customers.new)} />
       </div>
@@ -195,14 +223,14 @@ export default function DashboardPage() {
       {mode !== 'day' && (
         <Section icon={ChartColumn} color="accent" title={t('sales')}>
           {!shown ? <Skeleton className="m-5 h-52" />
-            : shown.days.some((entry) => entry.sales > 0) ? <SalesChart days={shown.days} label={t('sales')} />
+            : shown.days.some((entry) => entry.sales !== 0) ? <SalesChart days={shown.days} label={t('sales')} />
               : <EmptyState icon={ChartColumn} text={t('noData')} className="min-h-52" />}
         </Section>
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {isToday && <Appointments list={live?.appointments ?? null} />}
-        {isToday && <Tickets list={live?.tickets ?? null} />}
+        {isToday && seesAppointments && <Appointments list={current?.appointments ?? null} />}
+        {isToday && seesTickets && <Tickets list={current?.tickets ?? null} />}
         <Section icon={Scissors} color="accent" title={isToday ? t('topServices') : tp('title')}>
           <Rows ready={!!shown} empty={!shown?.services.length} icon={Scissors} text={isToday ? t('noSales') : t('noData')}>
             <RankedList rows={(shown?.services ?? []).slice(0, LIST).map((s) => ({ key: s.product_name, name: s.product_name, note: `× ${number(s.quantity)}`, amount: s.revenue, value: money(s.revenue) }))} />
@@ -214,6 +242,8 @@ export default function DashboardPage() {
           </Rows>
         </Section>
         <PaymentMethods list={shown ? shown.summary.topPaymentMethods : null} />
+        <Register from={summary?.start_date} to={summary?.end_date} updates={updates + attempt} />
+        {summary?.advance && <HeldForClients updates={updates + attempt} />}
       </div>
     </div>
   );
@@ -233,13 +263,12 @@ function ViewAll({ href }: { href: string }) {
 
 function PaymentMethods({ list }: { list: Summary['topPaymentMethods'] | null }) {
   const t = useTranslations('dashboard');
-  const tp = useTranslations('payment');
+  const methodName = useMethodName();
   const { money, number } = useFormat();
-  const names: Record<string, string> = { cash: tp('cash'), card: tp('card'), wallet: tp('wallet'), upi: 'UPI' };
   return (
     <Section icon={CreditCard} color="emerald" title={t('paymentMethods')} className="lg:col-span-2">
       <Rows ready={!!list} empty={!list?.length} icon={CreditCard} text={t('noData')}>
-        <RankedList rows={(list ?? []).map((entry) => ({ key: entry.method, name: names[entry.method] ?? entry.method, note: `× ${number(entry.count)}`, amount: entry.total, value: money(entry.total) }))} />
+        <RankedList rows={(list ?? []).map((entry) => ({ key: entry.method, name: methodName(entry.method), note: `× ${number(entry.count)}`, amount: entry.total, value: money(entry.total) }))} />
       </Rows>
     </Section>
   );
@@ -259,7 +288,9 @@ function Tickets({ list }: { list: Order[] | null }) {
                   <span className="block truncate font-medium">{order.customer?.name || <bdi>{order.order_number}</bdi>}</span>
                   <span className="block truncate text-xs text-muted-foreground"><bdi>{dateTime(order.created_at)}</bdi></span>
                 </span>
-                <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>
+                {order.refund
+                  ? <Badge tone="warning">{t(REFUND_LABELS[order.refund])}</Badge>
+                  : <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>}
                 <span className="font-semibold tabular-nums">{money(order.total)}</span>
               </Link>
             </li>
@@ -270,13 +301,14 @@ function Tickets({ list }: { list: Order[] | null }) {
   );
 }
 
-function Appointments({ list }: { list: Appointment[] | null }) {
-  const t = useTranslations('appointments');
+function Appointments({ list }: { list: Visit[] | null }) {
+  const t = useTranslations('calendar');
+  const ts = useTranslations('staff');
   const { time } = useFormat();
   // Those still to come or in progress first; what is over only fills an otherwise empty list.
   const now = Date.now();
-  const booked = (list ?? []).filter((entry) => !FREES_THE_SLOT.includes(entry.status));
-  const ahead = booked.filter((entry) => entry.status !== 'completed' && Date.parse(entry.ends_at) > now);
+  const booked = (list ?? []).filter((entry) => !isGone(entry.visit_status));
+  const ahead = booked.filter((entry) => entry.visit_status !== 'done' && Date.parse(entry.ends_at) > now);
   const rows = (ahead.length ? ahead : booked.slice(-LIST)).slice(0, LIST);
   return (
     <Section icon={CalendarDays} color="amber" title={t('title')} action={<ViewAll href="/appointments" />}>
@@ -287,9 +319,11 @@ function Appointments({ list }: { list: Appointment[] | null }) {
               <bdi className="w-18 shrink-0 font-semibold tabular-nums">{time(entry.starts_at)}</bdi>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{entry.customer_name}</span>
-                <span className="block truncate text-xs text-muted-foreground">{entry.services.map((service) => service.name).join(', ')} · {entry.staff_name}</span>
+                <span className="block truncate text-xs text-muted-foreground">
+                  {entry.lines.map((line) => line.name).join(', ')} · {[...new Set(entry.lines.map((line) => line.staff_name ?? ts('needsPerson')))].join(', ')}
+                </span>
               </span>
-              <Badge tone={APPOINTMENT_TONES[entry.status]}>{t(`status.${entry.status}`)}</Badge>
+              <Badge tone={APPOINTMENT_TONES[entry.visit_status]}>{t(stageKey(entry.visit_status, entry.stage))}</Badge>
             </li>
           ))}
         </ul>

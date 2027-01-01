@@ -32,6 +32,8 @@ export interface TaxEngineLine {
   productCategoryId?: string;
   parentProductCategoryId?: string;
   inheritParentCategory?: boolean;
+  /** Supplied at the store whatever the customer's state, as a salon service is (IGST Act s.12(4)). */
+  localSupply?: boolean;
 }
 
 export interface TaxEngineInput {
@@ -179,7 +181,7 @@ export function resolveTaxCategory(pack: CountryPack, line: TaxEngineLine): Cate
   return { categoryId: pack.unclassifiedCategoryId, source: 'unclassified' };
 }
 
-function matchesRule(rule: TaxRule, input: TaxEngineInput, categoryId: string): boolean {
+function matchesRule(rule: TaxRule, input: TaxEngineInput, categoryId: string, localSupply?: boolean): boolean {
   if (!rule.categoryIds.includes(categoryId)) return false;
   const conditions = rule.conditions;
   if (!conditions) return true;
@@ -195,6 +197,7 @@ function matchesRule(rule: TaxRule, input: TaxEngineInput, categoryId: string): 
   }
 
   const isInterstate = Boolean(
+    !localSupply &&
     input.customer?.registrationNumber &&
     input.customer.stateCode &&
     input.storeStateCode &&
@@ -288,7 +291,7 @@ function calculateRawLine(input: TaxEngineInput, line: TaxEngineLine): RawLine {
     (rule) =>
       categoryRuleIds.has(rule.id) &&
       resolution.categoryId !== null &&
-      matchesRule(rule, input, resolution.categoryId),
+      matchesRule(rule, input, resolution.categoryId, line.localSupply),
   );
   const ordered = topologicalRules(selected);
   const fixed = ordered.filter((rule) => rule.type === 'fixed');

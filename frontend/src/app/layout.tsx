@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
+import { BackupHost } from "@/components/BackupHost";
 import AuthGuard from "@/components/layout/AuthGuard";
+import { MenuHost } from "@/components/MenuHost";
 import Providers from "@/components/Providers";
 import { BOOT_SCRIPT } from "@/lib/boot-script";
 
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#B4325F",
+  themeColor: "#2B7550",
   width: "device-width",
   initialScale: 1,
 };
@@ -30,6 +32,8 @@ export default function RootLayout({
       <body className="antialiased">
         <Providers>
           <AuthGuard>{children}</AuthGuard>
+          <BackupHost />
+          <MenuHost />
         </Providers>
         <Toaster
           position="top-center"

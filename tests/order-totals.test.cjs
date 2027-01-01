@@ -65,22 +65,24 @@ test('payments: a fully discounted bill can be closed', async () => {
   assert.equal(ok(await pay(bill.id, { method: 'cash' })).bill.payment_status, 'paid');
 });
 
-test('without a pack: v1 tax, one round-off, inclusive tax not added twice', async () => {
+test('outside India without a pack: v1 tax, one round-off, inclusive tax not added twice', async () => {
+  app.db.upsertSettings({ country: 'AE', currency: 'AED' }); // still unregistered, which outside India changes nothing without a pack
   const exclusive = await product({ price: 351, tax_type: 'exclusive', tax_rate: 12 });
   const inclusive = await product({ price: 105, tax_type: 'inclusive', tax_rate: 12 });
   const none = await product({ price: 100 });
   const first = await order([{ product_id: exclusive.id, quantity: 1 }]);
-  assert.equal(first.tax_amount, 17.55); // v1 charges Indian salons a fixed 5%
-  assert.deepEqual([first.round_off, first.total], [0.45, 369]);
-  assert.deepEqual(JSON.parse(first.tax_breakdown).map((line) => line.title), ['CGST', 'SGST']);
+  assert.equal(first.tax_amount, 42.12);
+  assert.deepEqual([first.round_off, first.total], [0, 393.12]);
+  assert.deepEqual(JSON.parse(first.tax_breakdown).map((line) => line.title), ['Tax']);
   assert.equal(first.tax_snapshot, null);
   const second = await order([{ product_id: inclusive.id }, { product_id: none.id }]);
-  assert.deepEqual([second.subtotal, second.tax_amount, second.total], [205, 5, 205]);
+  assert.deepEqual([second.subtotal, second.tax_amount, second.total], [205, 11.25, 205]);
   assert.equal(second.items[0].total, 105);
   const bill = await billFor(first.id);
   assert.equal(bill.tax_breakdown, first.tax_breakdown);
   const discounted = ok(await app.call('POST', `/bills/${bill.id}/applyDiscount`, { type: 'fixed', value: 51 })).bill;
-  assert.deepEqual([discounted.tax_amount, discounted.total, discounted.balance], [17.55, 318, 318]);
+  assert.deepEqual([discounted.tax_amount, discounted.total, discounted.balance], [42.12, 342.12, 342.12]);
+  app.db.upsertSettings({ country: 'IN', currency: 'INR' });
 });
 
 test('create, add, cancel and restore agree with the preview', async () => {

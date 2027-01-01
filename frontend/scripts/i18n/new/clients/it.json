@@ -1,0 +1,23 @@
+{
+"newTicket":"Nuovo scontrino",
+"openCard":"Scheda cliente","hasAlert":"Allergia o nota sulla salute","notFound":"Cliente non trovato","more":"Altre azioni","since":"Cliente dal","wasErased":"I dati di questo cliente sono stati cancellati.",
+"coming":"In arrivo","health":"Salute","formulas":"Formule","noVisits":"Ancora nessuna visita","noComing":"Nessun appuntamento in arrivo","noFormulas":"Ancora nessuna formula","olderVisits":"Mostra visite precedenti","bought":"Acquistato: {items}",
+"spent":"Speso","prepaidUsed":"Usato dal prepagato","sessionsUsed":"Sedute usate","allergy":"Allergia: {text}","healthNote":"Nota sulla salute: {text}","alertsFailed":"Impossibile controllare allergie e patch test.",
+"allergies":"Allergie","healthNotes":"Note sulla salute","guardian":"Genitore o tutore","guardianHint":"Solo per un bambino.",
+"consent":"Il cliente ha accettato che conserviamo questi dati","consentFirst":"Spunta per salvare.","agreedOn":"Accettato il {date}, registrato da {name}","withdrawnOn":"Consenso revocato il {date}",
+"withdraw":"Revoca consenso","withdrawText":"Elimina allergie, note sulla salute e patch test. Le formule colore restano.",
+"patchTests":"Patch test","recordTest":"Registra un test","noTests":"Nessun patch test registrato","testNeedsConsent":"Salva prima il consenso del cliente, poi registra un test.",
+"testedAt":"Eseguito il","badTime":"Quest’ora non esiste. Scegline un’altra.","result":"Esito","validTo":"Valido fino al {date}","chooseCategory":"Scegli una categoria","noRules":"Nessuna categoria richiede un patch test. Impostalo in Servizi.",
+"results.pending":"In attesa","results.passed":"Superato","results.reaction":"Reazione","passedUntil":"Patch test ({category}): superato, valido fino al {date}",
+"warning.none":"{category}: nessun patch test registrato","warning.expired":"{category}: patch test scaduto il {date}","warning.too_soon":"{category}: patch test troppo recente. Attendere {hours} ore.","warning.pending":"{category}: esito del patch test non ancora registrato","warning.reaction":"{category}: il cliente ha reagito al patch test",
+"patchNeeded":"Controlla il patch test","noCard":"Non c’è una scheda cliente, quindi non si può controllare il patch test.","reactionApproval":"Dopo una reazione deve approvare un responsabile o il titolare.","startReason":"Perché iniziare comunque?","startAnyway":"Inizia comunque",
+"formula":"Formula","newFormula":"Nuova formula","chooseService":"Scegli un servizio","formulaHint":"Tonalità, ossidante, tempo.","copy":"Copia","formulaCopied":"Copiata per oggi",
+"merge":"Unisci schede","findOther":"Cerca l’altra scheda per nome, telefono o email","noMatch":"Nessun’altra scheda trovata","keepWhich":"Quale scheda tenere","kept":"Questa scheda resta","removed":"Questa scheda viene rimossa",
+"mergeText":"Non si può annullare. Visite, fatture, punti e dati sulla salute passano alla scheda che tieni e l’altra viene eliminata.","mergeConfirm":"Unisci","merged":"Schede unite",
+"erase":"Cancella cliente","eraseTitle":"Cancellare {name}?","eraseGoesTitle":"Cosa viene cancellato","eraseGoes":"Nome, telefono, email, indirizzo, note, dati sulla salute, patch test, formule, punti e nomi negli appuntamenti.",
+"eraseStaysTitle":"Cosa resta","eraseStays":"Fatture e importi. Un cliente con codice fiscale o partita IVA mantiene nome e numero sulle fatture pagate.","eraseBackups":"I backup precedenti contengono ancora questi dati.","cannotUndo":"Non si può annullare.",
+"refused.unpaid_ticket":"C’è un conto non pagato. Incassa o annulla prima il conto.","refused.coming_appointment":"C’è ancora un appuntamento in programma. Annullalo prima.","refused.has_balance":"Resta un importo prepagato. Rimborsalo prima o annulla il residuo.",
+"cancelLeft":"Annulla il residuo, senza rimborso","askOwner":"Solo un titolare può annullare il residuo.","erasedDone":"Cliente cancellato",
+"needsTest":"Richiede un patch test","validDays":"Valido per (giorni)","waitHours":"Attesa prima del servizio (ore)","rulesHint":"180 giorni e 48 ore sono solo suggerimenti. Segui le istruzioni del produttore.","noCategories":"Non ci sono ancora categorie di servizi.",
+"backupHealth":"Backup ed esportazioni contengono note sulla salute dei clienti. Conservali al sicuro."
+}

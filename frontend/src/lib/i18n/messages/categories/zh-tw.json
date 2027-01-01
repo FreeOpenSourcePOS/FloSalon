@@ -1,0 +1,16 @@
+{
+  "title": "類別",
+  "add": "新增類別",
+  "edit": "編輯類別",
+  "exists": "此類別已存在。",
+  "onHint": "未啟用的類別不會在收銀台或新服務中提供。",
+  "up": "上移",
+  "down": "下移",
+  "services": "服務：{count}",
+  "products": "商品：{count}",
+  "deleteTitle": "刪除{name}？",
+  "inUse": "請先將其中內容移到其他類別，然後才能刪除。",
+  "moveTo": "移至",
+  "moveDelete": "移動並刪除",
+  "noOther": "請先新增另一個類別，以便將這些內容移過去。"
+}

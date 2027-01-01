@@ -1,0 +1,16 @@
+{
+  "title": "Categories",
+  "add": "Add category",
+  "edit": "Edit category",
+  "exists": "This category already exists.",
+  "onHint": "A category that is not active is not offered on the POS or for a new service.",
+  "up": "Move up",
+  "down": "Move down",
+  "services": "Services: {count}",
+  "products": "Products: {count}",
+  "deleteTitle": "Delete {name}?",
+  "inUse": "Move what is in it to another category, then it can be deleted.",
+  "moveTo": "Move to",
+  "moveDelete": "Move and delete",
+  "noOther": "Add another category first, to move these into."
+}

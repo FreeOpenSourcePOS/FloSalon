@@ -1,0 +1,23 @@
+{
+"newTicket":"Novo ticket",
+"openCard":"Ficha do cliente","hasAlert":"Alergia ou nota de saúde","notFound":"Cliente não encontrado","more":"Mais ações","since":"Cliente desde","wasErased":"Os dados deste cliente foram apagados.",
+"coming":"Próximas","health":"Saúde","formulas":"Fórmulas","noVisits":"Ainda não há visitas","noComing":"Nenhum agendamento futuro","noFormulas":"Ainda não há fórmulas","olderVisits":"Mostrar visitas antigas","bought":"Comprou: {items}",
+"spent":"Gasto","prepaidUsed":"Usado do pré-pago","sessionsUsed":"Sessões usadas","allergy":"Alergia: {text}","healthNote":"Nota de saúde: {text}","alertsFailed":"Não foi possível verificar alergias e testes de toque.",
+"allergies":"Alergias","healthNotes":"Notas de saúde","guardian":"Pai, mãe ou responsável","guardianHint":"Apenas para criança.",
+"consent":"O cliente concordou que guardemos isto","consentFirst":"Marque para salvar.","agreedOn":"Aceito em {date}, registrado por {name}","withdrawnOn":"Consentimento retirado em {date}",
+"withdraw":"Retirar consentimento","withdrawText":"Isto apaga as alergias, as notas de saúde e os testes de toque. As fórmulas de cor ficam.",
+"patchTests":"Testes de toque","recordTest":"Registrar teste","noTests":"Nenhum teste de toque registrado","testNeedsConsent":"Salve primeiro o consentimento do cliente e depois registre um teste.",
+"testedAt":"Testado em","badTime":"Esse horário não existe. Escolha outro.","result":"Resultado","validTo":"Válido até {date}","chooseCategory":"Escolha uma categoria","noRules":"Nenhuma categoria precisa de teste de toque. Defina isso em Serviços.",
+"results.pending":"Aguardando","results.passed":"Aprovado","results.reaction":"Reação","passedUntil":"Teste de toque ({category}): aprovado, válido até {date}",
+"warning.none":"{category}: nenhum teste de toque registrado","warning.expired":"{category}: o teste de toque venceu em {date}","warning.too_soon":"{category}: teste de toque muito recente. Aguarde {hours} horas.","warning.pending":"{category}: o resultado do teste ainda não foi registrado","warning.reaction":"{category}: o cliente teve reação ao teste de toque",
+"patchNeeded":"Verifique o teste de toque","noCard":"Não há ficha do cliente, então não é possível verificar o teste de toque.","reactionApproval":"Após uma reação, um gerente ou o proprietário precisa aprovar.","startReason":"Por que começar mesmo assim?","startAnyway":"Começar mesmo assim",
+"formula":"Fórmula","newFormula":"Nova fórmula","chooseService":"Escolha um serviço","formulaHint":"Tons, revelador, tempo.","copy":"Copiar","formulaCopied":"Copiada para hoje",
+"merge":"Unir fichas","findOther":"Procure a outra ficha por nome, telefone ou e-mail","noMatch":"Nenhuma outra ficha encontrada","keepWhich":"Qual ficha manter","kept":"Esta ficha fica","removed":"Esta ficha é removida",
+"mergeText":"Isto não pode ser desfeito. Visitas, contas, pontos e dados de saúde passam para a ficha mantida, e a outra é apagada.","mergeConfirm":"Unir","merged":"Fichas unidas",
+"erase":"Apagar cliente","eraseTitle":"Apagar {name}?","eraseGoesTitle":"O que é apagado","eraseGoes":"Nome, telefone, e-mail, endereço, notas, dados de saúde, testes de toque, fórmulas, pontos e nomes nos agendamentos.",
+"eraseStaysTitle":"O que fica","eraseStays":"Contas e seus valores. Um cliente com número fiscal mantém nome e número nas faturas pagas.","eraseBackups":"Backups feitos antes ainda contêm esses dados.","cannotUndo":"Isto não pode ser desfeito.",
+"refused.unpaid_ticket":"Há uma comanda não paga. Receba o pagamento ou cancele a comanda primeiro.","refused.coming_appointment":"Ainda há um agendamento por vir. Cancele-o primeiro.","refused.has_balance":"Resta um valor pago antecipadamente. Reembolse primeiro ou cancele o restante.",
+"cancelLeft":"Cancelar o restante, sem devolver dinheiro","askOwner":"Só um proprietário pode cancelar o restante.","erasedDone":"Cliente apagado",
+"needsTest":"Precisa de teste de toque","validDays":"Válido por (dias)","waitHours":"Espera antes do serviço (horas)","rulesHint":"180 dias e 48 horas são apenas sugestões. Siga as instruções do fabricante.","noCategories":"Ainda não há categorias de serviços.",
+"backupHealth":"Backups e exportações contêm notas de saúde dos clientes. Guarde-os com segurança."
+}

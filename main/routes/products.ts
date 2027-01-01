@@ -1,22 +1,48 @@
 import { Router, Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
-import { getDatabase, now } from '../db';
+import { getDatabase, now, withTxn } from '../db';
+import { auditChange } from '../services/audit';
+import type { AuthedRequest } from '../services/authorization';
 import { getActivePack } from '../services/tax-packs';
 
 const router = Router();
 
+/** The parts of a service besides the active time, in minutes (docs/design/scheduler.md 3.2). */
+const TIMING = ['processing_minutes', 'finishing_minutes', 'cleanup_minutes'] as const;
+
+/** A group must have a room or some equipment in it. A product may keep the one it has. */
+function timingProblem(body: any, current?: unknown): string | null {
+  const bad = TIMING.some((key) => body[key] != null && !(Number.isInteger(body[key]) && body[key] >= 0 && body[key] <= 1440));
+  if (bad) return 'Processing, finishing and clean-up are whole minutes from 0 to 1440';
+  const group = body.resource_group;
+  if (group === undefined || group === null || group === '' || group === current) return null;
+  return getDatabase().prepare('SELECT 1 FROM resources WHERE group_name = ?').get(String(group)) ? null : 'Unknown room or equipment group';
+}
+
 /** Empty means "use the pack's default for this kind of product". */
-function validTaxCategory(id: unknown): boolean {
-  if (id === undefined || id === null || id === '') return true;
+/** Optional. HSN codes have 4, 6 or 8 digits and SAC codes 6. */
+const validHsnSac = (code: unknown): boolean =>
+  code === undefined || code === null || code === '' || (typeof code === 'string' && /^\d{4,8}$/.test(code));
+const BAD_HSN_SAC = 'An HSN or SAC code has 4 to 8 digits';
+
+function validTaxCategory(id: unknown, current?: unknown): boolean {
+  // A product may keep a category of another pack; it then follows the active pack's default.
+  if (id === undefined || id === null || id === '' || id === current) return true;
   if (typeof id !== 'string') return false;
   const pack = getActivePack();
   return !pack || pack.categories.some((category) => category.id === id);
 }
 
+router.param('id', (_req, res, next, id) => {
+  if (getDatabase().prepare('SELECT 1 FROM products WHERE id = ? AND sells IS NOT NULL').get(id)) res.status(404).json({ error: 'Product not found' });
+  else next();
+});
+
 router.get('/', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    let query = 'SELECT * FROM products WHERE deleted_at IS NULL';
+    // The rows behind packages, memberships and vouchers are sold from those, not from the product lists.
+    let query = 'SELECT * FROM products WHERE deleted_at IS NULL AND sells IS NULL';
     const params: any[] = [];
 
     if (req.query.category_id) { query += ' AND category_id = ?'; params.push(req.query.category_id); }
@@ -72,26 +98,32 @@ router.post('/', (req: Request, res: Response) => {
       category_id, name, sku, description, price, cost_price,
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
-      kind, service_duration_minutes, tax_category_id,
+      kind, service_duration_minutes, tax_category_id, hsn_sac,
+      processing_minutes, finishing_minutes, cleanup_minutes, resource_group,
     } = req.body;
 
     if (!name || price === undefined) return res.status(400).json({ error: 'Name and price are required' });
     if (!validTaxCategory(tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
+    if (!validHsnSac(hsn_sac)) return res.status(400).json({ error: BAD_HSN_SAC });
+    const timing = timingProblem(req.body);
+    if (timing) return res.status(400).json({ error: timing });
 
     const db = getDatabase();
     const id = uuidv4();
     db.prepare(`
       INSERT INTO products (id, category_id, name, sku, description, price, cost,
         tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
-        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, hsn_sac,
+        processing_minutes, finishing_minutes, cleanup_minutes, resource_group, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       id, category_id || null, name, sku || null, description || null, price, cost_price || 0,
       tax_type || 'none', tax_rate || 0,
       track_inventory ? 1 : 0, stock_quantity || 0, low_stock_threshold || 0,
       is_active !== false ? 1 : 0,
       sort_order || 0, cb_percent || 0, JSON.stringify(tags || []),
-      kind || 'service', service_duration_minutes || 0, tax_category_id || null,
+      kind || 'service', service_duration_minutes || 0, tax_category_id || null, hsn_sac || null,
+      processing_minutes || 0, finishing_minutes || 0, cleanup_minutes || 0, resource_group || null,
       now(), now()
     );
 
@@ -116,13 +148,18 @@ router.put('/:id', (req: Request, res: Response) => {
       category_id, name, sku, description, price, cost_price,
       tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
       is_active, sort_order, cb_percent, tags, addon_group_ids,
-      kind, service_duration_minutes, tax_category_id,
+      kind, service_duration_minutes, tax_category_id, hsn_sac,
+      processing_minutes, finishing_minutes, cleanup_minutes, resource_group,
     } = req.body;
-    if (!validTaxCategory(tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
+    if (!validTaxCategory(tax_category_id, (product as any).tax_category_id)) return res.status(400).json({ error: 'Unknown tax category' });
+    if (!validHsnSac(hsn_sac)) return res.status(400).json({ error: BAD_HSN_SAC });
+    const timing = timingProblem(req.body, (product as any).resource_group);
+    if (timing) return res.status(400).json({ error: timing });
 
+    withTxn(() => {
     db.prepare(`
       UPDATE products SET
-        category_id = COALESCE(?, category_id), name = COALESCE(?, name),
+        category_id = CASE WHEN ? THEN ? ELSE category_id END, name = COALESCE(?, name),
         sku = COALESCE(?, sku), description = COALESCE(?, description), price = COALESCE(?, price),
         cost = COALESCE(?, cost), tax_type = COALESCE(?, tax_type), tax_rate = COALESCE(?, tax_rate),
         track_inventory = COALESCE(?, track_inventory),
@@ -131,10 +168,14 @@ router.put('/:id', (req: Request, res: Response) => {
         cb_percent = COALESCE(?, cb_percent), tags = COALESCE(?, tags),
         kind = COALESCE(?, kind), service_duration_minutes = COALESCE(?, service_duration_minutes),
         tax_category_id = CASE WHEN ? THEN ? ELSE tax_category_id END,
+        hsn_sac = CASE WHEN ? THEN ? ELSE hsn_sac END,
+        processing_minutes = COALESCE(?, processing_minutes), finishing_minutes = COALESCE(?, finishing_minutes),
+        cleanup_minutes = COALESCE(?, cleanup_minutes),
+        resource_group = CASE WHEN ? THEN ? ELSE resource_group END,
         updated_at = ?
       WHERE id = ?
     `).run(
-      category_id, name, sku, description, price, cost_price,
+      category_id !== undefined ? 1 : 0, category_id || null, name, sku, description, price, cost_price,
       tax_type, tax_rate,
       track_inventory ? 1 : track_inventory === 0 ? 0 : null,
       stock_quantity, low_stock_threshold,
@@ -143,8 +184,14 @@ router.put('/:id', (req: Request, res: Response) => {
       tags ? JSON.stringify(tags) : null,
       kind, service_duration_minutes,
       tax_category_id !== undefined ? 1 : 0, tax_category_id || null,
+      hsn_sac !== undefined ? 1 : 0, hsn_sac || null,
+      processing_minutes, finishing_minutes, cleanup_minutes,
+      resource_group !== undefined ? 1 : 0, resource_group || null,
       now(), req.params.id
     );
+    const saved = db.prepare('SELECT name, price FROM products WHERE id = ?').get(req.params.id) as { name: string; price: number };
+    auditChange({ userId: (req as AuthedRequest).user!.userId, action: 'price.catalogue', entity: 'product', entityId: String(req.params.id) },
+      { price: (product as any).price }, { price: saved.price }, saved.name);
 
     if (addon_group_ids !== undefined) {
       db.prepare('DELETE FROM addon_group_product WHERE product_id = ?').run(req.params.id);
@@ -153,6 +200,7 @@ router.put('/:id', (req: Request, res: Response) => {
         for (const agId of addon_group_ids) insertAgp.run(agId, req.params.id);
       }
     }
+    });
 
     res.json({ product: db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id) });
   } catch (error: any) {

@@ -16,10 +16,15 @@ import {
   LogOut,
   PanelLeft,
   ChevronsUpDown,
+  Banknote,
+  HandCoins,
+  History,
+  SquareKanban,
+  Ticket,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
-import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
+import { canOpen, cleanPath } from '@/lib/navigation';
 import { getLanguageDirection } from '@/lib/i18n/languages';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
@@ -32,11 +37,16 @@ import { Tooltip } from '@/components/ui/tooltip';
 const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
   { href: '/appointments', label: 'appointments', icon: CalendarDays },
+  { href: '/board', label: 'board', icon: SquareKanban },
   { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },
   { href: '/customers', label: 'customers', icon: Users },
+  { href: '/prepaid', label: 'prepaid', icon: Ticket },
   { href: '/staff', label: 'staff', icon: UserCog },
+  { href: '/cash', label: 'cash', icon: Banknote },
+  { href: '/pay', label: 'pay', icon: HandCoins },
+  { href: '/audit', label: 'audit', icon: History },
   { href: '/settings', label: 'settings', icon: Settings },
 ] as const;
 
@@ -61,7 +71,7 @@ export default function Sidebar() {
 
   const can = (permission: PermissionId) => user?.permissions.includes(permission) ?? false;
   // Staff who cannot change settings only get the Support tab there, so the link says so.
-  const items = NAV_ITEMS.filter((item) => can(PAGE_PERMISSIONS[item.href])).map((item) =>
+  const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? [])).map((item) =>
     item.href === '/settings' && !can('settings.manage')
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
       : { ...item, label: t(item.label) });

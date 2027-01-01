@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown, Minus, Plus, Trash2, UserRound } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
 import type { CartLine, StaffMember } from '@/lib/types';
@@ -10,12 +11,16 @@ import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@
 
 const STEP = 'flex size-8 items-center justify-center rounded-lg outline-none transition-colors hover:bg-card focus-visible:ring-2 focus-visible:ring-ring';
 
-export function TicketLine({ line, stylists, onQuantity, onStylist, onRemove }: {
+export function TicketLine({ line, price, stylists, onQuantity, onStylist, onRemove, children }: {
   line: CartLine;
+  /** For one, with the chosen person. */
+  price: number;
   stylists: StaffMember[];
   onQuantity: (delta: number) => void;
   onStylist: (id: string) => void;
   onRemove: () => void;
+  /** What a package or membership does for the line. */
+  children?: ReactNode;
 }) {
   const t = useTranslations('pos');
   const tc = useTranslations('common');
@@ -27,9 +32,9 @@ export function TicketLine({ line, stylists, onQuantity, onStylist, onRemove }: 
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="line-clamp-2 font-medium leading-snug">{product.name}</div>
-          {quantity > 1 && <div className="text-xs tabular-nums text-muted-foreground">{money(product.price)} × {number(quantity)}</div>}
+          {quantity > 1 && <div className="text-xs tabular-nums text-muted-foreground">{money(price)} × {number(quantity)}</div>}
         </div>
-        <span className="font-semibold tabular-nums">{money(product.price * quantity)}</span>
+        <span className="font-semibold tabular-nums">{money(price * quantity)}</span>
       </div>
       <div className="mt-2 flex items-center gap-1.5">
         {product.kind === 'service' ? (
@@ -38,7 +43,7 @@ export function TicketLine({ line, stylists, onQuantity, onStylist, onRemove }: 
               aria-label={stylist ? `${t('assignStylist')}: ${stylist.name}` : t('assignStylist')}
               className={cn(
                 'flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-lg border px-1.5 text-xs outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring',
-                stylist ? 'border-border' : 'border-destructive text-destructive',
+                stylist || !stylists.length ? 'border-border' : 'border-destructive text-destructive',
               )}
             >
               {stylist ? <Avatar name={stylist.name} className="size-5 text-[0.5625rem]" /> : <UserRound className="size-4 shrink-0" />}
@@ -64,6 +69,7 @@ export function TicketLine({ line, stylists, onQuantity, onStylist, onRemove }: 
           <Trash2 className="size-4" />
         </button>
       </div>
+      <div className="mt-2 space-y-1 empty:hidden">{children}</div>
     </li>
   );
 }

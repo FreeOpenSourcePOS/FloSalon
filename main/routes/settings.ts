@@ -2,18 +2,50 @@ import { Router, Request, Response } from 'express';
 import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
-import { requirePermissionForWrites } from '../services/authorization';
+import { DEFAULT_PREPAID_SETTINGS } from '../../shared/prepaid-types';
+import type { AuditAction } from '../../shared/money-types';
+import { audit, auditChange } from '../services/audit';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { loyaltySettings } from '../services/loyalty';
 import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
+import { isNetworkAccessOn, setNetworkAccess } from '../services/network-access';
+import { MDNS_HOST, lanAddresses } from '../security/local-network';
 
 const router = Router();
-router.use('/tax', requirePermissionForWrites('tax.manage'));
-router.use(requirePermissionForWrites('settings.manage'));
+const manage = requirePermission('settings.manage');
+router.use('/tax', requirePermission('tax.manage'));
+// Only the store's currency, locale and time zone are for everyone; the rest is for who manages it.
+router.use((req, res, next) => {
+  if (req.method === 'GET' && /^\/regional\/?$/i.test(req.path)) next();
+  else manage(req, res, next);
+});
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
 const getAllSettings = (_db?: unknown) => readSettings();
 const upsertSettings = (_db: unknown, entries: Record<string, any>) =>
   writeSettings(Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, value === undefined ? undefined : String(value)])));
+
+/** The settings the activity log follows. */
+const LOGGED = {
+  'settings.tax': ['tax_registered', 'tax_scheme', 'gstin', 'state_code', 'country'],
+  'settings.loyalty': ['loyalty_enabled', 'loyalty_expiry_days', 'loyalty_points_per_rs', 'loyalty_redeem_value'],
+} satisfies Partial<Record<AuditAction, string[]>>;
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+
+/** Runs `write` and records what it changed of them. */
+function logged(req: Request, write: () => unknown): void {
+  withTxn(() => {
+    const before = readSettings();
+    write();
+    const after = readSettings();
+    for (const [action, keys] of Object.entries(LOGGED) as [keyof typeof LOGGED, string[]][]) {
+      // The salon's own tax number is no secret, unlike a client's, so it goes under a name that is not hidden.
+      const values = (s: Record<string, string>) => Object.fromEntries(keys.map((key) => [key === 'gstin' ? 'tax_number' : key, s[key] ?? '']));
+      auditChange({ userId: userOf(req), action, entity: 'settings' }, values(before), values(after));
+    }
+  });
+}
 
 function businessShape(s: Record<string, string>) {
   return {
@@ -22,7 +54,7 @@ function businessShape(s: Record<string, string>) {
     currency:        s.currency        || '',
     country:         s.country         || '',
     language:        s.language        || 'en',
-    theme_accent:    s.theme_accent    || 'rose',
+    theme_accent:    s.theme_accent    || 'forest',
     theme_mode:      s.theme_mode      || 'light',
     business_day_start_time: normalizeBusinessDayStartTime(s.business_day_start_time),
     gstin:           s.gstin           || '',
@@ -42,12 +74,10 @@ function taxShape(s: Record<string, string>) {
     tax_registered:       s.tax_registered === 'true',
     gstin:                s.gstin           || '',
     state_code:           s.state_code      || '',
-    tax_scheme:           s.tax_scheme      || 'regular',
+    // Composition is an Indian scheme, so it is not offered or reported anywhere else.
+    tax_scheme:           (s.country || 'IN') === 'IN' ? s.tax_scheme || 'regular' : 'regular',
     country:              s.country         || 'IN',
-    loyalty_enabled:      s.loyalty_enabled === 'true',
-    loyalty_expiry_days:  parseInt(s.loyalty_expiry_days  || '365'),
-    loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-    loyalty_redeem_value: parseFloat(s.loyalty_redeem_value || '0.25'),
+    ...loyaltySettings(),
   };
 }
 
@@ -76,12 +106,12 @@ router.put('/business', (req: Request, res: Response) => {
     const currency = req.body.currency === undefined
       ? undefined
       : resolveTenantCurrency(req.body.currency, country ?? getAllSettings(db).country);
-    upsertSettings(db, {
+    logged(req, () => upsertSettings(db, {
       business_name, timezone, currency, country, gstin, state_code, email,
       language, theme_accent, theme_mode, business_day_start_time,
       business_address, business_phone,
       bill_show_name, bill_show_address, bill_show_phone, bill_show_gstn,
-    });
+    }));
 
     res.json(businessShape(getAllSettings(db)));
   } catch (error: any) {
@@ -102,39 +132,35 @@ router.put('/tax', (req: Request, res: Response) => {
   try {
     const { tax_registered, gstin, state_code, tax_scheme, country } = req.body;
     const db = getDatabase();
-    upsertSettings(db, { tax_registered, gstin, state_code, tax_scheme, country });
+    if (tax_scheme !== undefined && !['regular', 'composition'].includes(tax_scheme)) {
+      return res.status(400).json({ error: 'Choose the regular or the composition scheme' });
+    }
+    if (tax_scheme === 'composition' && (country ?? (getAllSettings(db).country || 'IN')) !== 'IN') {
+      return res.status(400).json({ error: 'The composition scheme is only for stores in India' });
+    }
+    logged(req, () => upsertSettings(db, { tax_registered, gstin, state_code, tax_scheme, country }));
     res.json(taxShape(getAllSettings(db)));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
 
-router.get('/loyalty', (req: Request, res: Response) => {
-  try {
-    const s = getAllSettings(getDatabase());
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
+router.get('/loyalty', (_req: Request, res: Response) => {
+  res.json(loyaltySettings());
 });
 
 router.put('/loyalty', (req: Request, res: Response) => {
   try {
     const { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value } = req.body;
-    const db = getDatabase();
-    upsertSettings(db, { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value });
-    const s = getAllSettings(db);
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
+    const given = (value: unknown, ok: (number: number) => boolean) =>
+      value === undefined || (value !== '' && value !== null && Number.isFinite(Number(value)) && ok(Number(value)));
+    if (!given(loyalty_points_per_rs, (n) => n >= 0)) return res.status(400).json({ error: 'Points earned must be zero or more' });
+    if (!given(loyalty_redeem_value, (n) => n > 0)) return res.status(400).json({ error: 'The value of a point must be more than zero' });
+    if (!given(loyalty_expiry_days, (n) => Number.isInteger(n) && n >= 0 && n <= 36500)) {
+      return res.status(400).json({ error: 'Enter whole days, or 0 for never' });
+    }
+    logged(req, () => upsertSettings(getDatabase(), { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value }));
+    res.json(loyaltySettings());
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
@@ -158,6 +184,35 @@ router.put('/offline-mode', (req: Request, res: Response) => {
   withTxn(() => writeSettings({ [OFFLINE_MODE_SETTING]: String(req.body.enabled) }));
   notifyOfflineModeChanged(req.body.enabled);
   res.json({ enabled: isOfflineMode() });
+});
+
+const networkOwner = requirePermission('network.manage');
+/** What another device types; `localPort` is the port this request arrived on. */
+const networkAccess = (req: Request) => ({
+  enabled: isNetworkAccessOn(),
+  addresses: [...lanAddresses(), MDNS_HOST].map((host) => `http://${host}:${req.socket.localPort}`),
+});
+
+router.get('/network-access', networkOwner, (req: Request, res: Response) => {
+  res.json(networkAccess(req));
+});
+
+router.put('/network-access', networkOwner, async (req: Request, res: Response) => {
+  if (typeof req.body?.enabled !== 'boolean') return res.status(400).json({ error: 'enabled must be a boolean' });
+  // Read now: turning access off can close the connection this came on.
+  const { addresses } = networkAccess(req);
+  try {
+    const before = isNetworkAccessOn();
+    await setNetworkAccess(req.body.enabled);
+    // Recorded once it has worked: the server rebinds while it is saved, which no transaction can wait for.
+    if (before !== req.body.enabled) {
+      audit({ userId: userOf(req), action: 'network.access', entity: 'settings', before: { enabled: before }, after: { enabled: req.body.enabled } });
+    }
+    res.json({ enabled: isNetworkAccessOn(), addresses });
+  } catch (error: any) {
+    console.error('[Server] Could not change network access:', error);
+    res.status(500).json({ error: error.message });
+  }
 });
 
 // ── Generic key-value routes ───────────────────────────────────────────────
@@ -194,15 +249,18 @@ router.put('/:key', (req: Request, res: Response) => {
     if (['country', 'currency', 'timezone', OFFLINE_MODE_SETTING].includes(req.params.key)) {
       return res.status(400).json({ error: 'Use the business or offline mode settings for this value' });
     }
+    if (req.params.key === 'discount_limits') return res.status(400).json({ error: 'Use the discount settings for this value' });
+    if (req.params.key === 'commission_base') return res.status(400).json({ error: 'Use the commission settings for this value' });
+    if (Object.hasOwn(DEFAULT_PREPAID_SETTINGS, req.params.key)) return res.status(400).json({ error: 'Use the package and voucher settings for this value' });
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });
     }
     const db = getDatabase();
-    db.prepare(`
+    logged(req, () => db.prepare(`
       INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-    `).run(req.params.key, value, now());
+    `).run(req.params.key, value, now()));
 
     const setting = db.prepare('SELECT * FROM settings WHERE key = ?').get(req.params.key);
     res.json({ setting });

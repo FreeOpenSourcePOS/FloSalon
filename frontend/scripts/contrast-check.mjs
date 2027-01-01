@@ -1,6 +1,6 @@
 /** Fails when text falls below WCAG AA (4.5:1), for every preset and a grid of custom accents. */
 import fs from 'node:fs';
-import { accents, accentTokens, contrast, surfaces } from '../src/lib/theme-palette.mjs';
+import { accents, accentTokens, contrast, DEFAULT_ACCENT, surfaces } from '../src/lib/theme-palette.mjs';
 
 const css = fs.readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
 const block = (selector) =>
@@ -24,7 +24,7 @@ const PAIRS = [
 ];
 
 const failures = [];
-const expected = accentTokens('rose');
+const expected = accentTokens(DEFAULT_ACCENT);
 for (const [name, value] of Object.entries(expected)) {
   if (root[name] !== value) failures.push(`globals.css ${name} is ${root[name]}, the palette gives ${value}`);
 }

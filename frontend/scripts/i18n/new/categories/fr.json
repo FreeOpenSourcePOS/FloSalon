@@ -1,0 +1,3 @@
+{
+"title":"Catégories","add":"Ajouter une catégorie","edit":"Modifier la catégorie","exists":"Cette catégorie existe déjà.","onHint":"Une catégorie inactive n’est proposée ni à la caisse ni pour un nouveau service.","up":"Monter","down":"Descendre","services":"Services : {count}","products":"Produits : {count}","deleteTitle":"Supprimer {name} ?","inUse":"Déplacez son contenu dans une autre catégorie, puis supprimez-la.","moveTo":"Déplacer vers","moveDelete":"Déplacer et supprimer","noOther":"Ajoutez d’abord une autre catégorie pour les y déplacer."
+}

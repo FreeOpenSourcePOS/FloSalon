@@ -21,7 +21,7 @@ export default function AppearanceTab() {
   const { accent, mode, apply } = usePrefsStore();
   const [saving, setSaving] = useState(false);
   const pickerId = useId();
-  const color = accentColor(accent) ?? accents.rose;
+  const color = accentColor(accent) ?? accents[DEFAULT_ACCENT];
   const [draft, setDraft] = useState<string | null>(null);
 
   async function save(next: { accent?: string; mode?: ThemeMode }) {

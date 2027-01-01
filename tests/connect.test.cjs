@@ -220,6 +220,9 @@ test('FloConnect', async (t) => {
     db.prepare("INSERT INTO orders (order_number) VALUES ('T-1')").run();
     db.prepare("INSERT INTO bills (bill_number, order_id, paid_amount, payment_status, payment_details, paid_at) VALUES ('B-1', 1, 750, 'paid', ?, ?)")
       .run(JSON.stringify([{ method: 'upi', amount: 750 }]), app.db.now());
+    const { today } = require('../dist/main/services/store-context').storeContext();
+    db.prepare("INSERT INTO payments (bill_id, kind, method, amount, at, business_date) VALUES (1, 'payment', 'upi', 750, ?, ?)")
+      .run(app.db.now(), today);
     for (const query of [
       { view: 'dashboard' }, { view: 'hourly' }, { view: 'sales', range: 'last7', group_by: 'day' },
       { view: 'items', range: 'last7', sort_by: 'qty', limit: 5 }, { view: 'payments', range: 'last30' },
@@ -229,7 +232,7 @@ test('FloConnect', async (t) => {
       if (query.view === 'dashboard') assert.equal(result.total_sales, 750);
       if (query.view === 'payments') await assert.rejects(async () => (await phoneReport(phone, query)).read({ view: 'dashboard' }));
     }
-    assert.equal((await phoneReport(phone, { view: 'staff' })).error, 'bad_request');
+    assert.equal((await phoneReport(phone, { view: 'nonsense' })).error, 'bad_request');
     assert.equal((await phoneReport({ ...phone, deviceId: 'bbbbbbbbbbbbbbbb' }, { view: 'dashboard' })).error, 'not_found');
   });
 

@@ -1,18 +1,24 @@
-import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, Menu, Tray, nativeImage, powerMonitor, session, shell } from 'electron';
 import * as path from 'path';
-import { Bonjour } from 'bonjour-service';
 import { initDatabase, closeDatabase } from './db';
 import { startServer, stopServer, getLocalIP, getServerPort, isServerRunning } from './server';
+import { MDNS_HOST } from './security/local-network';
+import { syncMdns, stopMdns } from './services/mdns';
+import { isNetworkAccessOn, onNetworkAccessChange } from './services/network-access';
 import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
+import { startAutoBackups } from './services/backups';
 import { connectConnector } from './services/connect/connector';
 import { supportTickets } from './services/support-tickets';
+import { registerUsbDevicePermissions } from './usb-device-permissions';
 import log from 'electron-log/main';
 import { autoUpdater } from 'electron-updater';
 
 const isMasBuild =
   process.env.MAS_BUILD === '1' ||
   (process as NodeJS.Process & { mas?: boolean }).mas === true;
+// The Mac App Store and the Microsoft Store install updates themselves.
+const isStoreBuild = isMasBuild || process.windowsStore === true;
 
 log.initialize();
 log.transports.file.level = 'info';
@@ -81,7 +87,7 @@ function setupAutoUpdater(): void {
 }
 
 function checkForUpdates(): void {
-  if (isMasBuild) { mainWindow?.webContents.send('update-status', { status: 'mas' }); return; }
+  if (isStoreBuild) { mainWindow?.webContents.send('update-status', { status: 'store' }); return; }
   if (!isDev) {
     autoUpdater.checkForUpdates().catch((err) => console.error('[Update] Check failed:', err));
   } else {
@@ -91,8 +97,8 @@ function checkForUpdates(): void {
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
-let bonjour: Bonjour | null = null;
 let isQuitting = false;
+let stopAutoBackups: (() => void) | null = null;
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
@@ -182,72 +188,60 @@ function createTray(): void {
   }
 }
 
-function startMdns(): void {
-  try {
-    bonjour = new Bonjour();
-    bonjour.publish({
-      name: 'FloSalon',
-      type: 'http',
-      port: getServerPort(),
-      host: 'flosaloon',
-      txt: { version: app.getVersion() },
-    });
-    const ip = getLocalIP();
-    console.log(`[mDNS] Advertising flosaloon.local:${getServerPort()}  (IP fallback: http://${ip}:${getServerPort()})`);
-  } catch (err) {
-    console.warn('[mDNS] Could not start Bonjour:', err);
-  }
-}
-
-function stopMdns(): void {
-  if (bonjour) {
-    bonjour.unpublishAll(() => bonjour?.destroy());
-    bonjour = null;
-  }
+/** For actions that answer on screen: the window may be hidden in the tray. */
+function sendToShownWindow(channel: string): void {
+  mainWindow?.show();
+  mainWindow?.webContents.send(channel);
 }
 
 function createMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
+    // macOS shows the first menu under the app's name.
+    ...(process.platform === 'darwin' ? [{ role: 'appMenu' as const }] : []),
     {
       label: 'File',
       submenu: [
-        { label: 'New Ticket', accelerator: 'CmdOrCtrl+N', click: () => mainWindow?.webContents.send('new-order') },
-        { label: 'Quick Search', accelerator: 'CmdOrCtrl+K', click: () => mainWindow?.webContents.send('quick-search') },
+        { label: 'New Ticket', accelerator: 'CmdOrCtrl+N', click: () => sendToShownWindow('new-order') },
         { type: 'separator' },
-        { label: 'Backup Database', click: () => mainWindow?.webContents.send('backup-database') },
-        { label: 'Restore Backup', click: () => mainWindow?.webContents.send('restore-backup') },
+        { label: 'Backup Database', click: () => sendToShownWindow('backup-database') },
+        { label: 'Restore Backup', click: () => sendToShownWindow('restore-backup') },
         { type: 'separator' },
         { label: 'Exit', accelerator: 'CmdOrCtrl+Q', click: () => { isQuitting = true; app.quit(); } },
       ],
     },
+    { role: 'editMenu' },
     {
       label: 'Tickets',
       submenu: [
-        { label: 'View All Tickets', accelerator: 'CmdOrCtrl+O', click: () => mainWindow?.webContents.send('view-orders') },
+        { label: 'View All Tickets', accelerator: 'CmdOrCtrl+O', click: () => sendToShownWindow('view-orders') },
+      ],
+    },
+    {
+      label: 'Salon',
+      submenu: [
+        { label: 'Appointments', click: () => sendToShownWindow('view-appointments') },
+        { label: 'Service Board', click: () => sendToShownWindow('view-board') },
       ],
     },
     {
       label: 'Reports',
       submenu: [
-        { label: 'Daily Summary', click: () => mainWindow?.webContents.send('report-daily') },
-        { label: 'Sales Report', click: () => mainWindow?.webContents.send('report-sales') },
-        { label: 'X Report', click: () => mainWindow?.webContents.send('report-x') },
-        { label: 'Z Report', click: () => mainWindow?.webContents.send('report-z') },
+        { label: 'Daily Summary', click: () => sendToShownWindow('report-daily') },
       ],
     },
     {
       label: 'Settings',
       submenu: [
-        { label: 'Business Settings', click: () => mainWindow?.webContents.send('settings-business') },
-        { label: 'Tax Settings', click: () => mainWindow?.webContents.send('settings-tax') },
-        { label: 'Printer Setup', click: () => mainWindow?.webContents.send('settings-printer') },
+        { label: 'Business Settings', click: () => sendToShownWindow('settings-business') },
+        { label: 'Tax Settings', click: () => sendToShownWindow('settings-tax') },
+        { label: 'Printer Setup', click: () => sendToShownWindow('settings-printer') },
       ],
     },
     {
       label: 'Help',
       submenu: [
         { label: 'About FloSalon', click: () => showAbout() },
-        ...(isMasBuild ? [] : [{ label: 'Check for Updates', click: () => checkForUpdates() }]),
+        ...(isStoreBuild ? [] : [{ label: 'Check for Updates', click: () => checkForUpdates() }]),
       ],
     },
   ];
@@ -266,7 +260,10 @@ function createMenu(): void {
 }
 
 function showAbout(): void {
-  const ip = getLocalIP();
+  const port = getServerPort();
+  const addresses = isNetworkAccessOn()
+    ? [`URL: http://${MDNS_HOST}:${port}`, `IP:  http://${getLocalIP()}:${port}`]
+    : [`URL: http://localhost:${port}`];
   dialog.showMessageBox({
     type: 'info',
     title: 'About FloSalon',
@@ -278,8 +275,7 @@ function showAbout(): void {
       '',
       'A self-hosted, offline-first Salon POS system.',
       '',
-      `URL: http://flosaloon.local:${getServerPort()}`,
-      `IP:  http://${ip}:${getServerPort()}`,
+      ...addresses,
     ].join('\n'),
   });
 }
@@ -294,8 +290,10 @@ async function initialize(): Promise<void> {
     console.log('[FloSalon] Starting local server...');
     await startServer();
 
-    console.log('[FloSalon] Starting mDNS advertisement...');
-    startMdns();
+    // Advertised only while other devices are allowed.
+    const advertise = (enabled: boolean) => syncMdns(enabled, getServerPort(), app.getVersion());
+    onNetworkAccessChange(advertise);
+    advertise(isNetworkAccessOn());
 
     console.log('[FloSalon] Initializing printer...');
     await initPrinter();
@@ -318,13 +316,21 @@ async function initialize(): Promise<void> {
     // Both stay silent until the owner turns FloConnect on or somebody submits a ticket.
     connectConnector.start();
     supportTickets.start();
+    stopAutoBackups = startAutoBackups();
     powerMonitor.on('resume', () => connectConnector.resume());
+
+    // The window loads from this origin. Registered once, as the window can be recreated.
+    registerUsbDevicePermissions(session.defaultSession, {
+      origin: `http://localhost:${getServerPort()}`,
+      window: () => mainWindow,
+      approvalsFile: path.join(app.getPath('userData'), 'usb-printer-approvals.json'),
+    });
 
     console.log('[FloSalon] Creating window...');
     createWindow();
     createTray();
     createMenu();
-    if (!isMasBuild) {
+    if (!isStoreBuild) {
       setupAutoUpdater();
       setTimeout(() => checkForUpdates(), 5000);
     }
@@ -355,6 +361,7 @@ app.on('quit', () => {
   stopMdns();
   connectConnector.stop();
   supportTickets.stop();
+  stopAutoBackups?.();
   stopServer();
   closeDatabase();
   console.log('[FloSalon] Goodbye!');

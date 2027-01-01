@@ -1,6 +1,6 @@
 {
   "name": "flo-salon-desktop",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "FloSalon - Self-hosted Point of Sale for Salons",
   "main": "dist/main/index.js",
   "scripts": {
@@ -11,8 +11,9 @@
     "build:all-platforms": "npm run build:frontend && npm run build && electron-builder --win --mac --linux",
     "build:win": "npm run build:frontend && npm run build && electron-builder --win",
     "build:mac": "npm run build:frontend && npm run build && electron-builder --mac",
-    "build:mas": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac mas --universal",
-    "build:mas-dev": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac masDev",
+    "build:mas": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac mas --universal --publish never",
+    "build:mas-dev": "MAS_BUILD=1 npm run build:frontend && MAS_BUILD=1 npm run build && MAS_BUILD=1 electron-builder --mac mas-dev --publish never",
+    "build:appx": "node scripts/build-appx.cjs --check && npm run build:frontend && npm run build && node scripts/build-appx.cjs",
     "build:linux": "npm run build:frontend && npm run build && electron-builder --linux",
     "pack": "electron-builder --dir",
     "icons": "node scripts/build-icons.cjs",
@@ -20,13 +21,14 @@
     "rebuild": "HOME=~/.electron-gyp node-gyp rebuild --target=$(node -p \"require('./node_modules/electron/package.json').version\") --arch=$(node -p \"process.arch\") --dist-url=https://electronjs.org/headers --runtime=electron --directory node_modules/better-sqlite3",
     "test": "npm run build && npm run test:run",
     "postinstall": "install-electron",
-    "test:run": "ELECTRON_RUN_AS_NODE=1 electron tests/run.cjs"
+    "test:run": "ELECTRON_RUN_AS_NODE=1 electron tests/run.cjs",
+    "smoke": "node scripts/smoke-packaged.mjs"
   },
   "author": {
     "name": "FloSalon",
-    "email": "support@flosaloon.local"
+    "email": "FreeOpenSourcePOS@users.noreply.github.com"
   },
-  "homepage": "https://flosalon.local",
+  "homepage": "https://github.com/FreeOpenSourcePOS/FloSalon",
   "license": "MIT",
   "devDependencies": {
     "@electron/rebuild": "^4.2.1",
@@ -62,17 +64,19 @@
     "ws": "^8.23.1"
   },
   "build": {
-    "appId": "com.flosaloon.desktop",
+    "appId": "com.flosalon.desktop",
     "productName": "FloSalon",
     "asar": true,
     "npmRebuild": false,
+    "afterPack": "scripts/afterPack.cjs",
     "asarUnpack": "**/node_modules/better-sqlite3/**/*",
     "directories": {
       "output": "release"
     },
     "files": [
       "dist/**/*",
-      "node_modules/**/*"
+      "node_modules/**/*",
+      "!**/*.{js,cjs,mjs,d.ts,d.cts,d.mts}.map"
     ],
     "publish": {
       "provider": "github",
@@ -98,7 +102,16 @@
           ]
         }
       ],
-      "icon": "assets/icon.ico"
+      "icon": "assets/icon.ico",
+      "artifactName": "flosalon-${version}-win-${arch}.${ext}"
+    },
+    "appx": {
+      "applicationId": "FloSalon",
+      "displayName": "FloSalon",
+      "backgroundColor": "#2B7550",
+      "languages": [
+        "en-US"
+      ]
     },
     "mac": {
       "target": [
@@ -108,12 +121,31 @@
             "x64",
             "arm64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
         }
       ],
       "icon": "assets/icon.icns",
       "category": "public.app-category.business",
       "hardenedRuntime": true,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.plist",
+      "entitlementsInherit": "build/entitlements.plist",
+      "artifactName": "flosalon-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "FloSalon connects to receipt printers and phones on your local network.",
+        "NSBonjourServices": [
+          "_http._tcp",
+          "_pdl-datastream._tcp",
+          "_ipp._tcp",
+          "_printer._tcp"
+        ]
+      }
     },
     "mas": {
       "category": "public.app-category.business",
@@ -124,32 +156,37 @@
       "gatekeeperAssess": false,
       "type": "distribution",
       "extendInfo": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocalNetworkUsageDescription": "FloSalon connects to receipt printers and phones on your local network.",
+        "NSBonjourServices": [
+          "_http._tcp",
+          "_pdl-datastream._tcp",
+          "_ipp._tcp",
+          "_printer._tcp"
+        ]
       },
       "target": [
         {
           "target": "mas",
           "arch": "universal"
         }
-      ]
+      ],
+      "x64ArchFiles": "**/*.node",
+      "provisioningProfile": "build/flosalon.provisionprofile"
+    },
+    "masDev": {
+      "provisioningProfile": "build/flosalon-dev.provisionprofile"
     },
     "linux": {
       "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "deb",
-          "arch": [
-            "x64"
-          ]
-        }
+        "AppImage",
+        "deb"
       ],
       "icon": "assets/icons",
-      "category": "Office"
+      "category": "Office",
+      "executableName": "flosalon",
+      "synopsis": "Self-hosted point of sale for salons",
+      "artifactName": "flosalon-${version}-linux-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -160,5 +197,9 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreeOpenSourcePOS/FloSalon.git"
   }
 }
