@@ -1422,8 +1422,6 @@
     "lateCancels": "Late annuleringen: {count}",
     "call": "Bellen",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp-herinnering sturen",
-    "reminderText": "Herinnering: je afspraak is op {date} om {time}.",
     "openTicket": "Bon openen",
     "action": {
       "arrived": "Markeren als aangekomen",

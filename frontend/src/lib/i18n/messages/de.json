@@ -1422,8 +1422,6 @@
     "lateCancels": "Späte Absagen: {count}",
     "call": "Anrufen",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp-Erinnerung senden",
-    "reminderText": "Erinnerung: Ihr Termin ist am {date} um {time}.",
     "openTicket": "Ticket öffnen",
     "action": {
       "arrived": "Als eingetroffen markieren",

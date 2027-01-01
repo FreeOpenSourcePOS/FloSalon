@@ -14,6 +14,7 @@ import { statusRefusal } from '@shared/scheduling';
 import type { VisitStatus } from '@shared/scheduling-types';
 import { AlertNote } from '@/components/clients/ClientAlerts';
 import { FormulaItem } from '@/components/clients/FormulaItem';
+import { useMessageText, useSendMessage } from '@/components/messages/useMessageText';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Notice } from '@/components/ui/notice';
@@ -36,7 +37,7 @@ const ACTIONS = [
   ['no_show', 'no_show'], ['cancelled', 'cancelled'],
 ] as const;
 
-export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAgain, onAddPerson }: {
+export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAgain, onAddPerson, onFreed }: {
   visit: Visit;
   schedule: Schedule;
   choices: Choices;
@@ -44,11 +45,14 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   onEdit: () => void;
   onBookAgain: () => void;
   onAddPerson: () => void;
+  /** After a cancel or a no-show. */
+  onFreed: (before: Visit, after: Visit) => void;
 }) {
   const t = useTranslations('calendar');
   const tc = useTranslations('common');
   const tb = useTranslations('bill');
   const tp = useTranslations('pos');
+  const td = useTranslations('daily');
   const tcl = useTranslations('clients');
   const hasCard = useCan('customers.use') && !!visit.customer_id;
   const router = useRouter();
@@ -58,6 +62,8 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
   const canManage = useCan('appointments.manage');
   const canCancelItem = useCan('orders.item.cancel');
   const act = useAct(reload);
+  const text = useMessageText();
+  const send = useSendMessage();
   const [asking, setAsking] = useState<Asking | null>(null);
 
   const status = visit.visit_status;
@@ -80,7 +86,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
 
   const setStatus = (to: VisitStatus, answer?: Answer) => act.run((extra) => api.patch(`${path}/status`, {
     status: to, version: visit.version, ...(answer?.reason ? { reason: answer.reason } : {}), ...(answer?.note ? { note: answer.note } : {}), ...extra,
-  }), () => toast.success(tc('saved')));
+  }), ({ data }) => { toast.success(tc('saved')); onFreed(visit, data.appointment); });
 
   const action = (to: VisitStatus) => {
     if (to === 'cancelled') setAsking({ kind: 'cancel' });
@@ -212,11 +218,13 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         {canManage && !gone && visit.stage !== 'paid' && <Button variant="outline" size="sm" onClick={onEdit}>{tc('edit')}</Button>}
         {canManage && !gone && <Button variant="outline" size="sm" onClick={onAddPerson}>{t('addPerson')}</Button>}
         {canManage && phone && (status === 'booked' || status === 'confirmed') && (
-          <Button variant="outline" size="sm" onClick={() => void whatsapp([
-            t('reminderText', { date: fullDate(visit.business_date), time: time(visit.starts_at) }),
-            visit.lines.map((line) => line.name).join(', '),
-          ])}>
-            {t('reminder')}
+          <Button variant="outline" size="sm" disabled={!text} onClick={() => void send(phone, text!('reminder', {
+            client: visit.customer_name,
+            date: fullDate(visit.local_start.slice(0, 10)),
+            time: time(visit.starts_at),
+            services: visit.lines.map((line) => line.name).join(', '),
+          }), { kind: 'reminder', how: 'whatsapp', appointment_id: visit.id })}>
+            {td('remind')}
           </Button>
         )}
       </div>

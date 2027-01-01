@@ -1422,8 +1422,6 @@
     "lateCancels": "देर से रद्द: {count}",
     "call": "कॉल करें",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp रिमाइंडर भेजें",
-    "reminderText": "रिमाइंडर: आपका अपॉइंटमेंट {date} को {time} बजे है।",
     "openTicket": "टिकट खोलें",
     "action": {
       "arrived": "पहुँच गए के रूप में चिह्नित करें",

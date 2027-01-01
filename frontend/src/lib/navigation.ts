@@ -8,6 +8,7 @@ export const PAGE_PERMISSIONS: Record<string, PermissionId | readonly Permission
   '/pos': 'orders.use',
   '/appointments': 'appointments.use',
   '/board': 'appointments.manage',
+  '/reminders': 'appointments.manage',
   '/dashboard': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',

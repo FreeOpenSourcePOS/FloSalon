@@ -1422,8 +1422,6 @@
     "lateCancels": "دیر سے منسوخی: {count}",
     "call": "کال کریں",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp یاد دہانی بھیجیں",
-    "reminderText": "یاد دہانی: آپ کی اپائنٹمنٹ {date} کو {time} بجے ہے۔",
     "openTicket": "ٹکٹ کھولیں",
     "action": {
       "arrived": "پہنچ گئے کا نشان لگائیں",

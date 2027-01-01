@@ -1422,8 +1422,6 @@
     "lateCancels": "لغوهای دیرهنگام: {count}",
     "call": "تماس",
     "whatsapp": "واتساپ",
-    "reminder": "ارسال یادآوری در واتساپ",
-    "reminderText": "یادآوری: نوبت شما {date} ساعت {time} است.",
     "openTicket": "باز کردن قبض",
     "action": {
       "arrived": "ثبت حضور",

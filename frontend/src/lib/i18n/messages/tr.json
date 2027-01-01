@@ -1422,8 +1422,6 @@
     "lateCancels": "Geç iptaller: {count}",
     "call": "Ara (telefon)",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp hatırlatması gönder",
-    "reminderText": "Hatırlatma: randevunuz {date}, saat {time}.",
     "openTicket": "Fişi aç",
     "action": {
       "arrived": "Geldi olarak işaretle",

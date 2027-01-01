@@ -1422,8 +1422,6 @@
     "lateCancels": "临时取消：{count}",
     "call": "打电话",
     "whatsapp": "WhatsApp",
-    "reminder": "发送 WhatsApp 提醒",
-    "reminderText": "提醒您：您的预约时间为 {date} {time}。",
     "openTicket": "打开小票",
     "action": {
       "arrived": "标记为已到店",

@@ -1422,8 +1422,6 @@
     "lateCancels": "தாமத ரத்துகள்: {count}",
     "call": "அழை",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp நினைவூட்டல் அனுப்பு",
-    "reminderText": "நினைவூட்டல்: உங்கள் முன்பதிவு {date} அன்று {time} மணிக்கு.",
     "openTicket": "சீட்டைத் திற",
     "action": {
       "arrived": "வந்துவிட்டதாகக் குறி",
