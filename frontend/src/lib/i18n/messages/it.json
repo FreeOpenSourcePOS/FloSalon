@@ -273,18 +273,6 @@
     "pages": "Pagine",
     "pageOf": "Pagina {page} di {pages}",
     "did": {
-      "health": {
-        "saved": "Dati sulla salute salvati",
-        "withdrawn": "Consenso ai dati sulla salute revocato"
-      },
-      "patch_test": {
-        "recorded": "Patch test registrato",
-        "skipped": "Iniziato senza patch test"
-      },
-      "client": {
-        "merged": "Due clienti uniti",
-        "erased": "Dati di un cliente cancellati"
-      },
       "discount": {
         "set": "Applicato uno sconto"
       },
@@ -381,11 +369,49 @@
         "backup": "Creato un backup",
         "download": "Salvata una copia del database",
         "restore": "Ripristinato un backup"
+      },
+      "plan": {
+        "saved": "Ha salvato un pacchetto o un abbonamento"
+      },
+      "prepaid": {
+        "extended": "Ha cambiato una data di scadenza",
+        "adjusted": "Ha cambiato un saldo a mano",
+        "given_back": "Ha restituito quanto usato",
+        "cancelled": "Ha annullato un pacchetto o un buono",
+        "refunded": "Ha rimborsato un pacchetto o un buono",
+        "reissued": "Ha dato un nuovo codice a un buono",
+        "checked": "Ha controllato un saldo",
+        "tax_changed": "Ha cambiato le impostazioni di pacchetti e buoni"
+      },
+      "health": {
+        "saved": "Dati sulla salute salvati",
+        "withdrawn": "Consenso ai dati sulla salute revocato"
+      },
+      "patch_test": {
+        "recorded": "Patch test registrato",
+        "skipped": "Iniziato senza patch test"
+      },
+      "client": {
+        "merged": "Due clienti uniti",
+        "erased": "Dati di un cliente cancellati"
       }
     },
     "field": {
-      "category": "Categoria",
-      "merged_id": "Scheda rimossa",
+      "valid_days": "Validità (giorni)",
+      "valid_months": "Validità (mesi)",
+      "includes": "Comprende",
+      "services_percent": "Sconto sui servizi (%)",
+      "products_percent": "Sconto sui prodotti (%)",
+      "is_active": "In vendita",
+      "ends_on": "Ultimo giorno",
+      "sessions": "Sedute",
+      "tax_when_package": "Imposta sui pacchetti",
+      "tax_when_membership": "Imposta sugli abbonamenti",
+      "tax_when_voucher": "Imposta sui buoni regalo",
+      "commission_prepaid": "Provvigione sul prepagato",
+      "voucher_valid_months": "Durata dei buoni (mesi)",
+      "voucher_terms": "Condizioni dei buoni",
+      "renewal_reminder_days": "Promemoria prima della fine (giorni)",
       "name": "Nome",
       "phone": "Telefono",
       "email": "Email",
@@ -426,7 +452,9 @@
       "staff": "Chi",
       "target": "Cosa",
       "item": "Nome",
-      "commission": "Provvigioni"
+      "commission": "Provvigioni",
+      "category": "Categoria",
+      "merged_id": "Scheda rimossa"
     },
     "value": {
       "yes": "Sì",
@@ -445,7 +473,12 @@
       "products": "Tutti i prodotti",
       "after_discount": "Prezzo dopo lo sconto",
       "before_discount": "Prezzo prima dello sconto",
-      "each": "{amount} ciascuno"
+      "each": "{amount} ciascuno",
+      "pack": "Secondo il paese",
+      "sale": "Alla vendita",
+      "use": "All’utilizzo",
+      "paid_value": "Quanto pagato",
+      "list_price": "Prezzo di listino"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Pagamento al personale",
     "dayVoided": "Annullato",
     "dayChanged": "Modificato dopo la chiusura",
+    "dayAdvance": "Pagato in anticipo",
+    "dayUsed": "Usato dagli anticipi",
+    "dayEarned": "Maturato",
+    "dayVoucher": "Buono",
+    "dayPackage": "Pacchetto",
     "day_supplies": "Forniture",
     "day_rent": "Affitto",
     "day_utilities": "Utenze",

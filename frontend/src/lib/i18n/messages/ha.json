@@ -273,18 +273,6 @@
     "pages": "Shafuka",
     "pageOf": "Shafi {page} cikin {pages}",
     "did": {
-      "health": {
-        "saved": "An adana bayanan lafiya",
-        "withdrawn": "An janye izinin bayanan lafiya"
-      },
-      "patch_test": {
-        "recorded": "An rubuta gwajin fata",
-        "skipped": "An fara ba tare da gwajin fata ba"
-      },
-      "client": {
-        "merged": "An haɗa abokan ciniki biyu",
-        "erased": "An goge bayanan abokin ciniki"
-      },
       "discount": {
         "set": "An ba da ragi"
       },
@@ -381,11 +369,49 @@
         "backup": "An yi ajiyar baya",
         "download": "An ajiye kwafin rumbun bayanai",
         "restore": "An dawo da ajiyar baya"
+      },
+      "plan": {
+        "saved": "Ya adana tsarin fakiti ko zama memba"
+      },
+      "prepaid": {
+        "extended": "Ya canza ranar ƙarewa",
+        "adjusted": "Ya canza ragowa da hannu",
+        "given_back": "Ya mayar da abin da aka yi amfani da shi",
+        "cancelled": "Ya soke fakiti ko baucha",
+        "refunded": "Ya mayar da kuɗin fakiti ko baucha",
+        "reissued": "Ya ba baucha sabuwar lamba",
+        "checked": "Ya duba ragowa",
+        "tax_changed": "Ya canza saitunan fakiti da baucha"
+      },
+      "health": {
+        "saved": "An adana bayanan lafiya",
+        "withdrawn": "An janye izinin bayanan lafiya"
+      },
+      "patch_test": {
+        "recorded": "An rubuta gwajin fata",
+        "skipped": "An fara ba tare da gwajin fata ba"
+      },
+      "client": {
+        "merged": "An haɗa abokan ciniki biyu",
+        "erased": "An goge bayanan abokin ciniki"
       }
     },
     "field": {
-      "category": "Rukuni",
-      "merged_id": "Katin da aka cire",
+      "valid_days": "Yana aiki (kwanaki)",
+      "valid_months": "Yana aiki (watanni)",
+      "includes": "Ya ƙunshi",
+      "services_percent": "Rangwamen ayyuka (%)",
+      "products_percent": "Rangwamen kaya (%)",
+      "is_active": "Ana sayarwa",
+      "ends_on": "Ranar ƙarshe",
+      "sessions": "Zama",
+      "tax_when_package": "Harajin fakiti",
+      "tax_when_membership": "Harajin zama memba",
+      "tax_when_voucher": "Harajin baucar kyauta",
+      "commission_prepaid": "Kamashon aikin da aka riga aka biya",
+      "voucher_valid_months": "Tsawon baucha (watanni)",
+      "voucher_terms": "Sharuɗɗan baucha",
+      "renewal_reminder_days": "Tuni kafin ƙarewa (kwanaki)",
       "name": "Suna",
       "phone": "Waya",
       "email": "Imel",
@@ -426,7 +452,9 @@
       "staff": "Wa",
       "target": "Me",
       "item": "Suna",
-      "commission": "Kwamisho"
+      "commission": "Kwamisho",
+      "category": "Rukuni",
+      "merged_id": "Katin da aka cire"
     },
     "value": {
       "yes": "Eh",
@@ -445,7 +473,12 @@
       "products": "Duk kayayyaki",
       "after_discount": "Farashi bayan ragi",
       "before_discount": "Farashi kafin ragi",
-      "each": "{amount} kowanne"
+      "each": "{amount} kowanne",
+      "pack": "Bisa ƙasa",
+      "sale": "Lokacin sayarwa",
+      "use": "Lokacin amfani",
+      "paid_value": "Abin da aka biya",
+      "list_price": "Farashin jeri"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Biyan ma’aikata",
     "dayVoided": "An soke",
     "dayChanged": "An canza bayan rufewa",
+    "dayAdvance": "An biya kafin lokaci",
+    "dayUsed": "An yi amfani daga biyan kafin lokaci",
+    "dayEarned": "Abin da aka samu",
+    "dayVoucher": "Bauca",
+    "dayPackage": "Fakiti",
     "day_supplies": "Kayayyaki",
     "day_rent": "Haya",
     "day_utilities": "Ruwa da wuta",

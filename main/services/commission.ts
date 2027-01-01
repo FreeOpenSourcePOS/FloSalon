@@ -9,6 +9,7 @@ import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { audit } from './audit';
 import { lineMoney } from './line-money';
 import { fromMinorUnits, OrderInputError, toMinorUnits } from './order-totals';
+import { prepaidSettings } from './prepaid-plans';
 import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
 import { changeVisit, setPerson } from './visit-ticket';
@@ -111,25 +112,42 @@ interface SoldItem {
   performed_by_user_id: string | null;
   kind: string | null;
   category_id: string | null;
+  sells: string | null;
+  prepaid_group: number | null;
+  prepaid_cover: number;
+}
+
+/**
+ * What of a paid line a session or voucher covered that was taxed when sold: work that the bill no longer shows.
+ * In minor units, as it was used; what is given back later is reversed by reverseCovered().
+ */
+function coveredValue(itemId: number): { amount: number; base: number } {
+  const row = getDatabase().prepare(`SELECT COALESCE(-SUM(e.amount), 0) AS amount, COALESCE(-SUM(e.base), 0) AS base FROM prepaid_entries e
+    JOIN prepaid p ON p.id = e.prepaid_id WHERE e.order_item_id = @itemId AND e.reason = 'used' AND p.tax_at = 'sale'
+      AND (e.bill_id IS NOT NULL OR e.id > COALESCE((SELECT MAX(g.id) FROM prepaid_entries g
+        WHERE g.order_item_id = @itemId AND g.reason = 'give_back'), 0))`)
+    .get({ itemId }) as { amount: number; base: number };
+  return { amount: toMinorUnits(row.amount), base: toMinorUnits(row.base) };
 }
 
 /** The lines of an order with what each came to. */
 function soldLines(orderId: number) {
   const items = new Map((getDatabase().prepare(`SELECT i.id, i.product_id, i.quantity, i.unit_price, i.list_price, i.subtotal,
-      i.discount_amount, i.tax_type, i.tax_breakdown, i.performed_by_user_id, p.kind, p.category_id
+      i.discount_amount, i.tax_type, i.tax_breakdown, i.performed_by_user_id, p.kind, p.category_id, p.sells, i.prepaid_group, i.prepaid_cover
     FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = ?`).all(orderId) as SoldItem[])
     .map((item) => [item.id, item]));
-  return lineMoney(orderId).map((line) => {
+  // Selling a package, membership or voucher earns nothing and takes no tip: that comes when the work is done.
+  return lineMoney(orderId).filter((line) => !items.get(line.order_item_id)!.sells).map((line) => {
     const item = items.get(line.order_item_id)!;
-    return { ...line, item, products: item.kind === 'retail' };
+    return { ...line, item, products: item.kind === 'retail', covered: coveredValue(line.order_item_id) };
   });
 }
 
 type SoldLine = ReturnType<typeof soldLines>[number];
 
 /** The line at list price without tax, in minor units. */
-function listBase({ item, net, base }: SoldLine): number {
-  const gross = new Decimal(item.subtotal).plus(item.discount_amount || 0)
+function listBase({ item, net, base, covered }: SoldLine): number {
+  const gross = new Decimal(item.subtotal).plus(item.discount_amount || 0).plus(item.prepaid_cover || 0)
     .plus(new Decimal(item.list_price ?? item.unit_price).minus(item.unit_price).mul(item.quantity));
   if (item.tax_type !== 'inclusive') return toMinorUnits(gross.toNumber());
   // A line given away has no tax to go by, so its rates are used.
@@ -137,7 +155,7 @@ function listBase({ item, net, base }: SoldLine): number {
     const parts: { rate?: number }[] = JSON.parse(item.tax_breakdown || '[]') || [];
     return 1 / (1 + sum(parts.map((part) => Number(part.rate) || 0)) / 100);
   };
-  return toMinorUnits(gross.mul(net > 0 ? base / net : rates()).toNumber());
+  return toMinorUnits(gross.mul(net > 0 ? base / net : covered.amount ? covered.base / covered.amount : rates()).toNumber());
 }
 
 /** The one rule that applies: own before everyone's, and the item before its category before all. */
@@ -169,13 +187,17 @@ export function writeCommission(billId: number): void {
   const { order_id } = db.prepare('SELECT order_id FROM bills WHERE id = ?').get(billId) as { order_id: number };
   const rules = db.prepare('SELECT * FROM commission_rules').all() as CommissionRule[];
   const beforeDiscount = commissionBase() === 'before_discount';
+  const listForSessions = prepaidSettings().commission_prepaid === 'list_price';
   const { today } = storeContext();
 
   for (const line of soldLines(order_id)) {
     const shares = itemStaff(line.order_item_id, line.item.performed_by_user_id);
     if (!shares.length) continue;
     const weights = shares.map((row) => row.share);
-    const bases = split(beforeDiscount ? listBase(line) : toMinorUnits(line.base), weights);
+    // Work done on a session counts at the session's value, or at list price where the owner chose that.
+    const session = line.item.prepaid_group !== null;
+    const atList = session ? listForSessions : beforeDiscount;
+    const bases = split(atList ? listBase(line) : toMinorUnits(line.base) + line.covered.base, weights);
     shares.forEach(({ staff_id, share }, index) => {
       const rule = ruleFor(rules, staff_id, line);
       const amount = !rule ? 0 : rule.kind === 'percent'
@@ -189,6 +211,34 @@ export function writeCommission(billId: number): void {
   }
 }
 
+/** The part of a line's value that the bill still shows; the rest was covered and comes back with the session. */
+function shownShare(itemId: number, base: number): number {
+  const covered = coveredValue(itemId).base;
+  return covered ? toMinorUnits(base) / (toMinorUnits(base) + covered) : 1;
+}
+
+/** What was used on a paid line is given back: so much of its commission goes, as a negative entry. */
+export function reverseCovered(billId: number, itemId: number, given: number): void {
+  const db = getDatabase();
+  const { order_id } = db.prepare('SELECT order_id FROM bills WHERE id = ?').get(billId) as { order_id: number };
+  const base = toMinorUnits(lineMoney(order_id).find((line) => line.order_item_id === itemId)?.base ?? 0);
+  const total = base + coveredValue(itemId).base;
+  const part = total ? given / total : 1;
+  const written = db.prepare(`SELECT * FROM commission_entries
+    WHERE bill_id = ? AND order_item_id = ? AND refund_id IS NULL AND base >= 0 AND amount >= 0 ORDER BY id`)
+    .all(billId, itemId) as CommissionEntry[];
+  for (const entry of written) {
+    const baseBack = Math.round(toMinorUnits(entry.base) * part);
+    const amount = Math.round(toMinorUnits(entry.amount) * part);
+    if (!baseBack && !amount) continue;
+    insertEntry({
+      staff_id: entry.staff_id, bill_id: billId, order_item_id: itemId, refund_id: null, business_date: storeContext().today, at: now(),
+      share: entry.share, base: fromMinorUnits(-baseBack), rule_kind: entry.rule_kind, rule_value: entry.rule_value,
+      amount: fromMinorUnits(-amount),
+    });
+  }
+}
+
 /**
  * Takes back in proportion to what of each line has been refunded so far, so that several part refunds end at
  * exactly what was written.
@@ -198,18 +248,20 @@ export function reverseCommission(refundId: number): void {
   const refund = db.prepare('SELECT bill_id, order_id, business_date FROM refunds WHERE id = ?').get(refundId) as
     { bill_id: number; order_id: number; business_date: string } | undefined;
   if (!refund) return;
-  const nets = new Map(lineMoney(refund.order_id).map((line) => [line.order_item_id, toMinorUnits(line.net)]));
+  const money = new Map(lineMoney(refund.order_id).map((line) => [line.order_item_id, line]));
   const lines = db.prepare('SELECT order_item_id FROM refund_lines WHERE refund_id = ?').all(refundId) as { order_item_id: number }[];
 
   for (const { order_item_id } of lines) {
     const entries = db.prepare('SELECT * FROM commission_entries WHERE bill_id = ? AND order_item_id = ? ORDER BY id')
       .all(refund.bill_id, order_item_id) as CommissionEntry[];
-    const written = entries.filter((entry) => entry.refund_id === null);
-    const net = nets.get(order_item_id);
+    // A negative entry without a refund is a session given back.
+    const written = entries.filter((entry) => entry.refund_id === null && entry.base >= 0 && entry.amount >= 0);
+    const line = money.get(order_item_id);
+    const net = line && toMinorUnits(line.net);
     if (!written.length || !net) continue;
     const { refunded } = db.prepare(`SELECT SUM(l.amount) AS refunded FROM refund_lines l JOIN refunds r ON r.id = l.refund_id
       WHERE r.bill_id = ? AND l.order_item_id = ?`).get(refund.bill_id, order_item_id) as { refunded: number };
-    const part = toMinorUnits(refunded) / net;
+    const part = (toMinorUnits(refunded) / net) * shownShare(order_item_id, line!.base);
     const bases = written.map((entry) => toMinorUnits(entry.base));
     const baseBack = split(Math.round(sum(bases) * part), bases);
 
@@ -235,7 +287,8 @@ function tipWeights(billId: number): Share[] {
   const services = lines.filter((entry) => !entry.line.products);
   const weights = new Map<string, number>();
   for (const { line, shares } of services.length ? services : lines) {
-    for (const { staff_id, share } of shares) weights.set(staff_id, (weights.get(staff_id) ?? 0) + (line.net * share) / 100);
+    const value = line.net + fromMinorUnits(line.covered.amount);
+    for (const { staff_id, share } of shares) weights.set(staff_id, (weights.get(staff_id) ?? 0) + (value * share) / 100);
   }
   // Everything given away still leaves people to tip.
   const free = !sum([...weights.values()]);

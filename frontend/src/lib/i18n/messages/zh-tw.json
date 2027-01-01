@@ -273,18 +273,6 @@
     "pages": "分頁",
     "pageOf": "第 {page} 頁，共 {pages} 頁",
     "did": {
-      "health": {
-        "saved": "儲存了健康資料",
-        "withdrawn": "撤回了健康資料同意"
-      },
-      "patch_test": {
-        "recorded": "記錄了貼膚測試",
-        "skipped": "未做貼膚測試即開始"
-      },
-      "client": {
-        "merged": "合併了兩位顧客",
-        "erased": "清除了顧客資料"
-      },
       "discount": {
         "set": "給予折扣"
       },
@@ -381,11 +369,49 @@
         "backup": "建立了備份",
         "download": "儲存了資料庫副本",
         "restore": "還原了備份"
+      },
+      "plan": {
+        "saved": "儲存了套票或會員方案"
+      },
+      "prepaid": {
+        "extended": "更改了到期日",
+        "adjusted": "手動更改了餘額",
+        "given_back": "退回了已使用部分",
+        "cancelled": "取消了套票或禮券",
+        "refunded": "退款了套票或禮券",
+        "reissued": "給禮券換了新代碼",
+        "checked": "核對了餘額",
+        "tax_changed": "更改了套票和禮券設定"
+      },
+      "health": {
+        "saved": "儲存了健康資料",
+        "withdrawn": "撤回了健康資料同意"
+      },
+      "patch_test": {
+        "recorded": "記錄了貼膚測試",
+        "skipped": "未做貼膚測試即開始"
+      },
+      "client": {
+        "merged": "合併了兩位顧客",
+        "erased": "清除了顧客資料"
       }
     },
     "field": {
-      "category": "類別",
-      "merged_id": "已移除的資料卡",
+      "valid_days": "有效期（天）",
+      "valid_months": "有效期（月）",
+      "includes": "包含",
+      "services_percent": "服務折扣（%）",
+      "products_percent": "商品折扣（%）",
+      "is_active": "販售中",
+      "ends_on": "最後一天",
+      "sessions": "次數",
+      "tax_when_package": "套票課稅",
+      "tax_when_membership": "會員課稅",
+      "tax_when_voucher": "禮券課稅",
+      "commission_prepaid": "預付服務抽成",
+      "voucher_valid_months": "禮券期限（月）",
+      "voucher_terms": "禮券條款",
+      "renewal_reminder_days": "到期前提醒（天）",
       "name": "姓名",
       "phone": "電話",
       "email": "電子郵件",
@@ -426,7 +452,9 @@
       "staff": "對象",
       "target": "類型",
       "item": "姓名",
-      "commission": "抽成"
+      "commission": "抽成",
+      "category": "類別",
+      "merged_id": "已移除的資料卡"
     },
     "value": {
       "yes": "是",
@@ -445,7 +473,12 @@
       "products": "全部商品",
       "after_discount": "折後價",
       "before_discount": "折前價",
-      "each": "每件 {amount}"
+      "each": "每件 {amount}",
+      "pack": "依國家",
+      "sale": "販售時",
+      "use": "使用時",
+      "paid_value": "實付金額",
+      "list_price": "定價"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "員工付款",
     "dayVoided": "已取消",
     "dayChanged": "結帳後變動",
+    "dayAdvance": "預收款",
+    "dayUsed": "預收款使用",
+    "dayEarned": "已實現收入",
+    "dayVoucher": "禮券",
+    "dayPackage": "套餐",
     "day_supplies": "耗材",
     "day_rent": "租金",
     "day_utilities": "水電費",

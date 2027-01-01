@@ -22,6 +22,8 @@ export const AUDIT_ACTIONS = [
   'signin.given', 'signin.changed', 'signin.removed', 'signin.failed', 'password.changed', 'password.recovered', 'recovery_pin.set',
   'settings.tax', 'settings.loyalty', 'tax.pack', 'network.access', 'phone.paired', 'phone.revoked',
   'database.export', 'database.import', 'database.backup', 'database.download', 'database.restore',
+  'plan.saved', 'prepaid.extended', 'prepaid.adjusted', 'prepaid.given_back', 'prepaid.cancelled', 'prepaid.refunded', 'prepaid.reissued',
+  'prepaid.checked', 'prepaid.tax_changed',
   'health.saved', 'health.withdrawn', 'patch_test.recorded', 'patch_test.skipped', 'client.merged', 'client.erased',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

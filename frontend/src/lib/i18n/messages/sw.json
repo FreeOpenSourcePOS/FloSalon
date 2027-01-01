@@ -273,18 +273,6 @@
     "pages": "Kurasa",
     "pageOf": "Ukurasa {page} kati ya {pages}",
     "did": {
-      "health": {
-        "saved": "Alihifadhi taarifa za afya",
-        "withdrawn": "Aliondoa idhini ya taarifa za afya"
-      },
-      "patch_test": {
-        "recorded": "Alirekodi jaribio la ngozi",
-        "skipped": "Alianza bila jaribio la ngozi"
-      },
-      "client": {
-        "merged": "Aliunganisha wateja wawili",
-        "erased": "Alifuta data ya mteja"
-      },
       "discount": {
         "set": "Alitoa punguzo"
       },
@@ -381,11 +369,49 @@
         "backup": "Alitengeneza nakala rudufu",
         "download": "Alihifadhi nakala ya hifadhidata",
         "restore": "Alirejesha nakala rudufu"
+      },
+      "plan": {
+        "saved": "Alihifadhi mpango wa kifurushi au uanachama"
+      },
+      "prepaid": {
+        "extended": "Alibadilisha tarehe ya mwisho",
+        "adjusted": "Alibadilisha salio kwa mkono",
+        "given_back": "Alirudisha kilichotumika",
+        "cancelled": "Alighairi kifurushi au vocha",
+        "refunded": "Alirejesha pesa za kifurushi au vocha",
+        "reissued": "Aliipa vocha msimbo mpya",
+        "checked": "Alikagua salio",
+        "tax_changed": "Alibadilisha mipangilio ya vifurushi na vocha"
+      },
+      "health": {
+        "saved": "Alihifadhi taarifa za afya",
+        "withdrawn": "Aliondoa idhini ya taarifa za afya"
+      },
+      "patch_test": {
+        "recorded": "Alirekodi jaribio la ngozi",
+        "skipped": "Alianza bila jaribio la ngozi"
+      },
+      "client": {
+        "merged": "Aliunganisha wateja wawili",
+        "erased": "Alifuta data ya mteja"
       }
     },
     "field": {
-      "category": "Aina",
-      "merged_id": "Kadi iliyoondolewa",
+      "valid_days": "Inatumika (siku)",
+      "valid_months": "Inatumika (miezi)",
+      "includes": "Inajumuisha",
+      "services_percent": "Punguzo la huduma (%)",
+      "products_percent": "Punguzo la bidhaa (%)",
+      "is_active": "Inauzwa",
+      "ends_on": "Siku ya mwisho",
+      "sessions": "Vipindi",
+      "tax_when_package": "Kodi ya vifurushi",
+      "tax_when_membership": "Kodi ya uanachama",
+      "tax_when_voucher": "Kodi ya vocha za zawadi",
+      "commission_prepaid": "Kamisheni ya kazi iliyolipiwa mapema",
+      "voucher_valid_months": "Muda wa vocha (miezi)",
+      "voucher_terms": "Masharti ya vocha",
+      "renewal_reminder_days": "Kumbusho kabla ya kuisha (siku)",
       "name": "Jina",
       "phone": "Simu",
       "email": "Barua pepe",
@@ -426,7 +452,9 @@
       "staff": "Nani",
       "target": "Nini",
       "item": "Jina",
-      "commission": "Kamisheni"
+      "commission": "Kamisheni",
+      "category": "Aina",
+      "merged_id": "Kadi iliyoondolewa"
     },
     "value": {
       "yes": "Ndiyo",
@@ -445,7 +473,12 @@
       "products": "Bidhaa zote",
       "after_discount": "Bei baada ya punguzo",
       "before_discount": "Bei kabla ya punguzo",
-      "each": "{amount} kila kimoja"
+      "each": "{amount} kila kimoja",
+      "pack": "Kulingana na nchi",
+      "sale": "Wakati wa kuuza",
+      "use": "Wakati wa kutumia",
+      "paid_value": "Kilicholipwa",
+      "list_price": "Bei ya orodha"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Malipo ya wafanyakazi",
     "dayVoided": "Imeghairiwa",
     "dayChanged": "Imebadilika baada ya kufunga",
+    "dayAdvance": "Imelipwa mapema",
+    "dayUsed": "Imetumika kutoka malipo ya awali",
+    "dayEarned": "Mapato halisi",
+    "dayVoucher": "Vocha",
+    "dayPackage": "Kifurushi",
     "day_supplies": "Vifaa",
     "day_rent": "Kodi ya pango",
     "day_utilities": "Maji na umeme",

@@ -273,18 +273,6 @@
     "pages": "Kaca",
     "pageOf": "Kaca {page} saka {pages}",
     "did": {
-      "health": {
-        "saved": "Nyimpen data kesehatan",
-        "withdrawn": "Nyabut idin data kesehatan"
-      },
-      "patch_test": {
-        "recorded": "Nyathet tes tempel",
-        "skipped": "Miwiti tanpa tes tempel"
-      },
-      "client": {
-        "merged": "Nggabung loro pelanggan",
-        "erased": "Mbusak data pelanggan"
-      },
       "discount": {
         "set": "Menehi diskon"
       },
@@ -381,11 +369,49 @@
         "backup": "Nggawe cadhangan",
         "download": "Nyimpen salinan basis data",
         "restore": "Mulihake cadhangan"
+      },
+      "plan": {
+        "saved": "Nyimpen paket utawa keanggotaan"
+      },
+      "prepaid": {
+        "extended": "Ngganti tanggal pungkasan",
+        "adjusted": "Ngganti saldo kanthi manual",
+        "given_back": "Mbalekake sing wis dienggo",
+        "cancelled": "Mbatalake paket utawa voucher",
+        "refunded": "Mbalekake dhuwit paket utawa voucher",
+        "reissued": "Menehi voucher kode anyar",
+        "checked": "Mriksa saldo",
+        "tax_changed": "Ngganti setelan paket lan voucher"
+      },
+      "health": {
+        "saved": "Nyimpen data kesehatan",
+        "withdrawn": "Nyabut idin data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Nyathet tes tempel",
+        "skipped": "Miwiti tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Nggabung loro pelanggan",
+        "erased": "Mbusak data pelanggan"
       }
     },
     "field": {
-      "category": "Kategori",
-      "merged_id": "Kertu sing dibusak",
+      "valid_days": "Berlaku (dina)",
+      "valid_months": "Berlaku (sasi)",
+      "includes": "Kalebu",
+      "services_percent": "Potongan layanan (%)",
+      "products_percent": "Potongan produk (%)",
+      "is_active": "Didol",
+      "ends_on": "Dina pungkasan",
+      "sessions": "Sesi",
+      "tax_when_package": "Pajak paket",
+      "tax_when_membership": "Pajak keanggotaan",
+      "tax_when_voucher": "Pajak voucher hadiah",
+      "commission_prepaid": "Komisi gawean prabayar",
+      "voucher_valid_months": "Umur voucher (sasi)",
+      "voucher_terms": "Syarat voucher",
+      "renewal_reminder_days": "Pangeling sadurunge entek (dina)",
       "name": "Jeneng",
       "phone": "Telpon",
       "email": "Email",
@@ -426,7 +452,9 @@
       "staff": "Sapa",
       "target": "Apa",
       "item": "Jeneng",
-      "commission": "Komisi"
+      "commission": "Komisi",
+      "category": "Kategori",
+      "merged_id": "Kertu sing dibusak"
     },
     "value": {
       "yes": "Iya",
@@ -445,7 +473,12 @@
       "products": "Kabèh produk",
       "after_discount": "Rega sawisé diskon",
       "before_discount": "Rega sadurungé diskon",
-      "each": "{amount} saben siji"
+      "each": "{amount} saben siji",
+      "pack": "Miturut negara",
+      "sale": "Nalika didol",
+      "use": "Nalika dienggo",
+      "paid_value": "Sing dibayar",
+      "list_price": "Rega daftar"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Pambayaran staf",
     "dayVoided": "Dibatalake",
     "dayChanged": "Owah sawise ditutup",
+    "dayAdvance": "Dibayar luwih dhisik",
+    "dayUsed": "Dienggo saka bayaran dhisikan",
+    "dayEarned": "Asil sing ditampa",
+    "dayVoucher": "Voucer",
+    "dayPackage": "Paket",
     "day_supplies": "Piranti",
     "day_rent": "Sewa",
     "day_utilities": "Listrik lan banyu",

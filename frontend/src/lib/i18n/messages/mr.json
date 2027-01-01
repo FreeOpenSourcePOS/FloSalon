@@ -273,18 +273,6 @@
     "pages": "पाने",
     "pageOf": "पान {page} / {pages}",
     "did": {
-      "health": {
-        "saved": "आरोग्य माहिती जतन केली",
-        "withdrawn": "आरोग्य माहितीची संमती मागे घेतली"
-      },
-      "patch_test": {
-        "recorded": "पॅच टेस्ट नोंदवली",
-        "skipped": "पॅच टेस्टशिवाय सुरू केले"
-      },
-      "client": {
-        "merged": "दोन ग्राहक एकत्र केले",
-        "erased": "एका ग्राहकाची माहिती पुसली"
-      },
       "discount": {
         "set": "सवलत दिली"
       },
@@ -381,11 +369,49 @@
         "backup": "बॅकअप घेतला",
         "download": "डेटाबेसची प्रत जतन केली",
         "restore": "बॅकअप पुनर्संचयित केला"
+      },
+      "plan": {
+        "saved": "पॅकेज किंवा सदस्यत्व योजना जतन केली"
+      },
+      "prepaid": {
+        "extended": "समाप्ती तारीख बदलली",
+        "adjusted": "हाताने शिल्लक बदलली",
+        "given_back": "वापरलेले परत दिले",
+        "cancelled": "पॅकेज किंवा व्हाउचर रद्द केले",
+        "refunded": "पॅकेज किंवा व्हाउचरचे पैसे परत दिले",
+        "reissued": "व्हाउचरला नवीन कोड दिला",
+        "checked": "शिल्लक तपासली",
+        "tax_changed": "पॅकेज आणि व्हाउचर सेटिंग बदलली"
+      },
+      "health": {
+        "saved": "आरोग्य माहिती जतन केली",
+        "withdrawn": "आरोग्य माहितीची संमती मागे घेतली"
+      },
+      "patch_test": {
+        "recorded": "पॅच टेस्ट नोंदवली",
+        "skipped": "पॅच टेस्टशिवाय सुरू केले"
+      },
+      "client": {
+        "merged": "दोन ग्राहक एकत्र केले",
+        "erased": "एका ग्राहकाची माहिती पुसली"
       }
     },
     "field": {
-      "category": "श्रेणी",
-      "merged_id": "काढलेले कार्ड",
+      "valid_days": "वैधता (दिवस)",
+      "valid_months": "वैधता (महिने)",
+      "includes": "समाविष्ट",
+      "services_percent": "सेवांवर सूट (%)",
+      "products_percent": "उत्पादनांवर सूट (%)",
+      "is_active": "विक्रीत",
+      "ends_on": "शेवटचा दिवस",
+      "sessions": "सत्रे",
+      "tax_when_package": "पॅकेजवरील कर",
+      "tax_when_membership": "सदस्यत्वावरील कर",
+      "tax_when_voucher": "गिफ्ट व्हाउचरवरील कर",
+      "commission_prepaid": "प्रीपेड कामावरील कमिशन",
+      "voucher_valid_months": "व्हाउचरची मुदत (महिने)",
+      "voucher_terms": "व्हाउचरच्या अटी",
+      "renewal_reminder_days": "संपण्यापूर्वी आठवण (दिवस)",
       "name": "नाव",
       "phone": "फोन",
       "email": "ईमेल",
@@ -426,7 +452,9 @@
       "staff": "कोण",
       "target": "काय",
       "item": "नाव",
-      "commission": "कमिशन"
+      "commission": "कमिशन",
+      "category": "श्रेणी",
+      "merged_id": "काढलेले कार्ड"
     },
     "value": {
       "yes": "होय",
@@ -445,7 +473,12 @@
       "products": "सर्व उत्पादने",
       "after_discount": "सवलतीनंतरची किंमत",
       "before_discount": "सवलतीआधीची किंमत",
-      "each": "प्रत्येकी {amount}"
+      "each": "प्रत्येकी {amount}",
+      "pack": "देशानुसार",
+      "sale": "विकताना",
+      "use": "वापरताना",
+      "paid_value": "भरलेली रक्कम",
+      "list_price": "यादी किंमत"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "स्टाफ पेमेंट",
     "dayVoided": "रद्द",
     "dayChanged": "बंद केल्यानंतर बदल",
+    "dayAdvance": "आगाऊ भरणा",
+    "dayUsed": "आगाऊ रकमेतून वापर",
+    "dayEarned": "कमावलेली रक्कम",
+    "dayVoucher": "व्हाउचर",
+    "dayPackage": "पॅकेज",
     "day_supplies": "साहित्य",
     "day_rent": "भाडे",
     "day_utilities": "वीज-पाणी",

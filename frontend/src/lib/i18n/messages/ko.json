@@ -273,18 +273,6 @@
     "pages": "페이지",
     "pageOf": "{pages}페이지 중 {page}페이지",
     "did": {
-      "health": {
-        "saved": "건강 정보를 저장함",
-        "withdrawn": "건강 정보 동의를 철회함"
-      },
-      "patch_test": {
-        "recorded": "패치 테스트를 기록함",
-        "skipped": "패치 테스트 없이 시작함"
-      },
-      "client": {
-        "merged": "고객 두 명을 합침",
-        "erased": "고객 정보를 삭제함"
-      },
       "discount": {
         "set": "할인 적용"
       },
@@ -381,11 +369,49 @@
         "backup": "백업 생성",
         "download": "데이터베이스 사본 저장",
         "restore": "백업 복원"
+      },
+      "plan": {
+        "saved": "이용권 또는 멤버십 상품 저장"
+      },
+      "prepaid": {
+        "extended": "종료일 변경",
+        "adjusted": "잔액 직접 변경",
+        "given_back": "사용분 되돌림",
+        "cancelled": "이용권 또는 상품권 취소",
+        "refunded": "이용권 또는 상품권 환불",
+        "reissued": "상품권에 새 코드 발급",
+        "checked": "잔액 확인",
+        "tax_changed": "이용권·상품권 설정 변경"
+      },
+      "health": {
+        "saved": "건강 정보를 저장함",
+        "withdrawn": "건강 정보 동의를 철회함"
+      },
+      "patch_test": {
+        "recorded": "패치 테스트를 기록함",
+        "skipped": "패치 테스트 없이 시작함"
+      },
+      "client": {
+        "merged": "고객 두 명을 합침",
+        "erased": "고객 정보를 삭제함"
       }
     },
     "field": {
-      "category": "카테고리",
-      "merged_id": "삭제된 카드",
+      "valid_days": "유효 기간(일)",
+      "valid_months": "유효 기간(개월)",
+      "includes": "포함 내용",
+      "services_percent": "서비스 할인(%)",
+      "products_percent": "제품 할인(%)",
+      "is_active": "판매 중",
+      "ends_on": "마지막 날",
+      "sessions": "횟수",
+      "tax_when_package": "이용권 과세",
+      "tax_when_membership": "멤버십 과세",
+      "tax_when_voucher": "상품권 과세",
+      "commission_prepaid": "선불 시술 수수료",
+      "voucher_valid_months": "상품권 유효 기간(개월)",
+      "voucher_terms": "상품권 이용 조건",
+      "renewal_reminder_days": "만료 전 알림(일)",
       "name": "이름",
       "phone": "전화",
       "email": "이메일",
@@ -426,7 +452,9 @@
       "staff": "대상자",
       "target": "항목",
       "item": "이름",
-      "commission": "수수료"
+      "commission": "수수료",
+      "category": "카테고리",
+      "merged_id": "삭제된 카드"
     },
     "value": {
       "yes": "예",
@@ -445,7 +473,12 @@
       "products": "모든 상품",
       "after_discount": "할인 후 가격",
       "before_discount": "할인 전 가격",
-      "each": "개당 {amount}"
+      "each": "개당 {amount}",
+      "pack": "국가 기본값",
+      "sale": "판매할 때",
+      "use": "사용할 때",
+      "paid_value": "결제 금액",
+      "list_price": "정가"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "직원 지급",
     "dayVoided": "취소됨",
     "dayChanged": "마감 후 변경",
+    "dayAdvance": "선결제",
+    "dayUsed": "선결제 사용",
+    "dayEarned": "실현 매출",
+    "dayVoucher": "상품권",
+    "dayPackage": "패키지",
     "day_supplies": "소모품",
     "day_rent": "임대료",
     "day_utilities": "공과금",

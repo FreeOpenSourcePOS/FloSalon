@@ -33,10 +33,16 @@ function validTaxCategory(id: unknown, current?: unknown): boolean {
   return !pack || pack.categories.some((category) => category.id === id);
 }
 
+router.param('id', (_req, res, next, id) => {
+  if (getDatabase().prepare('SELECT 1 FROM products WHERE id = ? AND sells IS NOT NULL').get(id)) res.status(404).json({ error: 'Product not found' });
+  else next();
+});
+
 router.get('/', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
-    let query = 'SELECT * FROM products WHERE deleted_at IS NULL';
+    // The rows behind packages, memberships and vouchers are sold from those, not from the product lists.
+    let query = 'SELECT * FROM products WHERE deleted_at IS NULL AND sells IS NULL';
     const params: any[] = [];
 
     if (req.query.category_id) { query += ' AND category_id = ?'; params.push(req.query.category_id); }

@@ -273,18 +273,6 @@
     "pages": "Halaman",
     "pageOf": "Halaman {page} dari {pages}",
     "did": {
-      "health": {
-        "saved": "Menyimpan data kesehatan",
-        "withdrawn": "Mencabut persetujuan data kesehatan"
-      },
-      "patch_test": {
-        "recorded": "Mencatat tes tempel",
-        "skipped": "Memulai tanpa tes tempel"
-      },
-      "client": {
-        "merged": "Menggabungkan dua klien",
-        "erased": "Menghapus data klien"
-      },
       "discount": {
         "set": "Memberi diskon"
       },
@@ -381,11 +369,49 @@
         "backup": "Membuat cadangan",
         "download": "Menyimpan salinan basis data",
         "restore": "Memulihkan cadangan"
+      },
+      "plan": {
+        "saved": "Menyimpan paket atau keanggotaan"
+      },
+      "prepaid": {
+        "extended": "Mengubah tanggal berakhir",
+        "adjusted": "Mengubah saldo secara manual",
+        "given_back": "Mengembalikan yang sudah dipakai",
+        "cancelled": "Membatalkan paket atau voucer",
+        "refunded": "Mengembalikan uang paket atau voucer",
+        "reissued": "Memberi voucer kode baru",
+        "checked": "Memeriksa saldo",
+        "tax_changed": "Mengubah pengaturan paket dan voucer"
+      },
+      "health": {
+        "saved": "Menyimpan data kesehatan",
+        "withdrawn": "Mencabut persetujuan data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Mencatat tes tempel",
+        "skipped": "Memulai tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Menggabungkan dua klien",
+        "erased": "Menghapus data klien"
       }
     },
     "field": {
-      "category": "Kategori",
-      "merged_id": "Kartu yang dihapus",
+      "valid_days": "Berlaku (hari)",
+      "valid_months": "Berlaku (bulan)",
+      "includes": "Termasuk",
+      "services_percent": "Potongan layanan (%)",
+      "products_percent": "Potongan produk (%)",
+      "is_active": "Dijual",
+      "ends_on": "Hari terakhir",
+      "sessions": "Sesi",
+      "tax_when_package": "Pajak paket",
+      "tax_when_membership": "Pajak keanggotaan",
+      "tax_when_voucher": "Pajak voucer hadiah",
+      "commission_prepaid": "Komisi pekerjaan prabayar",
+      "voucher_valid_months": "Masa voucer (bulan)",
+      "voucher_terms": "Syarat voucer",
+      "renewal_reminder_days": "Pengingat sebelum berakhir (hari)",
       "name": "Nama",
       "phone": "Telepon",
       "email": "Email",
@@ -426,7 +452,9 @@
       "staff": "Siapa",
       "target": "Apa",
       "item": "Nama",
-      "commission": "Komisi"
+      "commission": "Komisi",
+      "category": "Kategori",
+      "merged_id": "Kartu yang dihapus"
     },
     "value": {
       "yes": "Ya",
@@ -445,7 +473,12 @@
       "products": "Semua produk",
       "after_discount": "Harga setelah diskon",
       "before_discount": "Harga sebelum diskon",
-      "each": "{amount} per item"
+      "each": "{amount} per item",
+      "pack": "Sesuai negara",
+      "sale": "Saat dijual",
+      "use": "Saat dipakai",
+      "paid_value": "Yang dibayar",
+      "list_price": "Harga daftar"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Pembayaran staf",
     "dayVoided": "Dibatalkan",
     "dayChanged": "Berubah setelah ditutup",
+    "dayAdvance": "Dibayar di muka",
+    "dayUsed": "Dipakai dari uang muka",
+    "dayEarned": "Pendapatan diperoleh",
+    "dayVoucher": "Voucer",
+    "dayPackage": "Paket",
     "day_supplies": "Perlengkapan",
     "day_rent": "Sewa",
     "day_utilities": "Utilitas",

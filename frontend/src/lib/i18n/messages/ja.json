@@ -273,18 +273,6 @@
     "pages": "ページ",
     "pageOf": "{page} / {pages} ページ",
     "did": {
-      "health": {
-        "saved": "健康情報を保存",
-        "withdrawn": "健康情報の同意を撤回"
-      },
-      "patch_test": {
-        "recorded": "パッチテストを記録",
-        "skipped": "パッチテストなしで開始"
-      },
-      "client": {
-        "merged": "2人の顧客を統合",
-        "erased": "顧客の情報を消去"
-      },
       "discount": {
         "set": "割引を適用"
       },
@@ -381,11 +369,49 @@
         "backup": "バックアップを作成",
         "download": "データベースのコピーを保存",
         "restore": "バックアップを復元"
+      },
+      "plan": {
+        "saved": "回数券・会員プランを保存"
+      },
+      "prepaid": {
+        "extended": "終了日を変更",
+        "adjusted": "残高を手動で変更",
+        "given_back": "使用分を戻した",
+        "cancelled": "回数券・商品券を取り消し",
+        "refunded": "回数券・商品券を返金",
+        "reissued": "商品券に新しいコードを発行",
+        "checked": "残高を確認",
+        "tax_changed": "回数券・商品券の設定を変更"
+      },
+      "health": {
+        "saved": "健康情報を保存",
+        "withdrawn": "健康情報の同意を撤回"
+      },
+      "patch_test": {
+        "recorded": "パッチテストを記録",
+        "skipped": "パッチテストなしで開始"
+      },
+      "client": {
+        "merged": "2人の顧客を統合",
+        "erased": "顧客の情報を消去"
       }
     },
     "field": {
-      "category": "カテゴリー",
-      "merged_id": "削除したカード",
+      "valid_days": "有効期間（日）",
+      "valid_months": "有効期間（月）",
+      "includes": "内容",
+      "services_percent": "サービス割引（%）",
+      "products_percent": "商品割引（%）",
+      "is_active": "販売中",
+      "ends_on": "最終日",
+      "sessions": "回数",
+      "tax_when_package": "回数券の課税",
+      "tax_when_membership": "会員の課税",
+      "tax_when_voucher": "商品券の課税",
+      "commission_prepaid": "前払い分の歩合",
+      "voucher_valid_months": "商品券の期限（月）",
+      "voucher_terms": "商品券の利用条件",
+      "renewal_reminder_days": "終了前のお知らせ（日）",
       "name": "名前",
       "phone": "電話",
       "email": "メール",
@@ -426,7 +452,9 @@
       "staff": "対象者",
       "target": "内容",
       "item": "名前",
-      "commission": "歩合"
+      "commission": "歩合",
+      "category": "カテゴリー",
+      "merged_id": "削除したカード"
     },
     "value": {
       "yes": "はい",
@@ -445,7 +473,12 @@
       "products": "すべての商品",
       "after_discount": "割引後の価格",
       "before_discount": "割引前の価格",
-      "each": "1点につき{amount}"
+      "each": "1点につき{amount}",
+      "pack": "国の標準",
+      "sale": "販売時",
+      "use": "利用時",
+      "paid_value": "支払額",
+      "list_price": "定価"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "スタッフへの支払い",
     "dayVoided": "キャンセル済み",
     "dayChanged": "締め後の変更",
+    "dayAdvance": "前払い",
+    "dayUsed": "前払い分の利用",
+    "dayEarned": "実現売上",
+    "dayVoucher": "ギフト券",
+    "dayPackage": "パッケージ",
     "day_supplies": "消耗品",
     "day_rent": "家賃",
     "day_utilities": "光熱費",

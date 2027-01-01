@@ -273,18 +273,6 @@
     "pages": "Mga pahina",
     "pageOf": "Pahina {page} ng {pages}",
     "did": {
-      "health": {
-        "saved": "Nag-save ng detalye sa kalusugan",
-        "withdrawn": "Binawi ang pahintulot sa detalye sa kalusugan"
-      },
-      "patch_test": {
-        "recorded": "Nagtala ng patch test",
-        "skipped": "Nagsimula nang walang patch test"
-      },
-      "client": {
-        "merged": "Pinagsama ang dalawang kliyente",
-        "erased": "Binura ang datos ng kliyente"
-      },
       "discount": {
         "set": "Nagbigay ng diskuwento"
       },
@@ -381,11 +369,49 @@
         "backup": "Gumawa ng backup",
         "download": "Nag-save ng kopya ng database",
         "restore": "Nag-restore ng backup"
+      },
+      "plan": {
+        "saved": "Nag-save ng plano ng package o membership"
+      },
+      "prepaid": {
+        "extended": "Nagbago ng petsa ng pagtatapos",
+        "adjusted": "Nagbago ng balanse nang mano-mano",
+        "given_back": "Ibinalik ang nagamit",
+        "cancelled": "Nagkansela ng package o voucher",
+        "refunded": "Nag-refund ng package o voucher",
+        "reissued": "Binigyan ng bagong code ang voucher",
+        "checked": "Sinuri ang balanse",
+        "tax_changed": "Nagbago ng settings ng package at voucher"
+      },
+      "health": {
+        "saved": "Nag-save ng detalye sa kalusugan",
+        "withdrawn": "Binawi ang pahintulot sa detalye sa kalusugan"
+      },
+      "patch_test": {
+        "recorded": "Nagtala ng patch test",
+        "skipped": "Nagsimula nang walang patch test"
+      },
+      "client": {
+        "merged": "Pinagsama ang dalawang kliyente",
+        "erased": "Binura ang datos ng kliyente"
       }
     },
     "field": {
-      "category": "Kategorya",
-      "merged_id": "Inalis na card",
+      "valid_days": "Balido (araw)",
+      "valid_months": "Balido (buwan)",
+      "includes": "Kasama",
+      "services_percent": "Bawas sa serbisyo (%)",
+      "products_percent": "Bawas sa produkto (%)",
+      "is_active": "Ibinebenta",
+      "ends_on": "Huling araw",
+      "sessions": "Mga sesyon",
+      "tax_when_package": "Buwis sa package",
+      "tax_when_membership": "Buwis sa membership",
+      "tax_when_voucher": "Buwis sa gift voucher",
+      "commission_prepaid": "Komisyon sa prepaid na gawa",
+      "voucher_valid_months": "Tagal ng voucher (buwan)",
+      "voucher_terms": "Mga tuntunin ng voucher",
+      "renewal_reminder_days": "Paalala bago matapos (araw)",
       "name": "Pangalan",
       "phone": "Telepono",
       "email": "Email",
@@ -426,7 +452,9 @@
       "staff": "Sino",
       "target": "Ano",
       "item": "Pangalan",
-      "commission": "Komisyon"
+      "commission": "Komisyon",
+      "category": "Kategorya",
+      "merged_id": "Inalis na card"
     },
     "value": {
       "yes": "Oo",
@@ -445,7 +473,12 @@
       "products": "Lahat ng produkto",
       "after_discount": "Presyo matapos ang diskwento",
       "before_discount": "Presyo bago ang diskwento",
-      "each": "{amount} bawat isa"
+      "each": "{amount} bawat isa",
+      "pack": "Ayon sa bansa",
+      "sale": "Pagbenta",
+      "use": "Paggamit",
+      "paid_value": "Ang binayaran",
+      "list_price": "Presyo sa listahan"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Bayad sa staff",
     "dayVoided": "Kinansela",
     "dayChanged": "Nagbago matapos isara",
+    "dayAdvance": "Paunang bayad",
+    "dayUsed": "Nagamit mula sa paunang bayad",
+    "dayEarned": "Kinita",
+    "dayVoucher": "Voucher",
+    "dayPackage": "Package",
     "day_supplies": "Mga suplay",
     "day_rent": "Upa",
     "day_utilities": "Mga utility",

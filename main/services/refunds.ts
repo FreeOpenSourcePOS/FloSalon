@@ -3,6 +3,7 @@
  * paid it stay as they were.
  */
 import { REFUND_REASONS, type Approval, type Refund, type RefundLine, type RefundReason } from '../../shared/money-types';
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '../../shared/prepaid-types';
 import { quantityAmount, refundTotal, type Refundable } from '../../shared/refund-math';
 import { businessDateForInstant } from '../../shared/business-date';
 import { getAllSettings, getDatabase, now, parseDbTimestamp, withTxn } from '../db';
@@ -12,7 +13,12 @@ import { onRefund } from './bill-hooks';
 import { lineMoney } from './line-money';
 import { fromMinorUnits as money, OrderInputError, returnStock, toMinorUnits as units } from './order-totals';
 import { addPayment } from './payments';
+import { giveBackItem, returnToVouchers } from './prepaid';
+import { allPackagePaid, packagePaid, saleHolding } from './prepaid-ticket';
 import { storeContext } from './store-context';
+
+/** Points, vouchers and packages are not money: each goes back only as itself. */
+const NOT_MONEY = ['wallet', VOUCHER_METHOD, PACKAGE_METHOD];
 
 interface TaxPart {
   title: string;
@@ -46,7 +52,7 @@ function remaining(billId: unknown) {
   if (bill.payment_status !== 'paid') throw new OrderInputError('Only a paid bill can be refunded', 409);
 
   const items = new Map((db.prepare(`SELECT i.id, i.product_id, i.product_name, i.quantity, i.tax_breakdown,
-      p.kind, p.track_inventory, p.deleted_at
+      i.total, i.prepaid_id, i.prepaid_group, p.kind, p.track_inventory, p.deleted_at, p.sells
     FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = ?`).all(bill.order_id) as any[])
     .map((item) => [item.id, item]));
   const earlier = db.prepare(`SELECT l.* FROM refund_lines l JOIN refunds r ON r.id = l.refund_id WHERE r.bill_id = ?`)
@@ -82,9 +88,16 @@ function remaining(billId: unknown) {
   };
 }
 
-/** Points go back only as points; money methods share what money paid. */
+/** Money methods share what money paid. */
 const moneyLeft = (methods: { method: string; left: number }[]) =>
-  total(methods.filter((row) => row.method !== 'wallet'), (row) => row.left);
+  total(methods.filter((row) => !NOT_MONEY.includes(row.method)), (row) => row.left);
+
+/** What refunding `amount` of one line of a bill comes to, in minor units. */
+export function refundSum(billId: number, orderItemId: number, amount: number): number {
+  const state = remaining(billId);
+  const empties = state.lines.every((line) => line.left === (line.id === orderItemId ? amount : 0));
+  return refundTotal({ sum: Math.min(amount, state.lines.find((line) => line.id === orderItemId)?.left ?? 0), billLeft: state.left, empties, step: state.step });
+}
 
 /**
  * India allows a credit note to reduce tax until 30 November after the bill's financial year (April to March).
@@ -118,15 +131,17 @@ export function refundable(billId: unknown): Refundable {
     lines: state.lines.map((line) => ({
       order_item_id: line.id,
       name: line.item.product_name,
-      stocked: line.item.kind === 'retail' && !!line.item.track_inventory,
+      stocked: line.item.kind === 'retail' && !!line.item.track_inventory && !line.item.sells,
       quantity: line.quantity,
-      left_quantity: line.leftQuantity,
+      // A package, membership or voucher is refunded from its own page, so that the two never disagree.
+      left_quantity: line.item.sells ? 0 : line.leftQuantity,
       net: money(line.net),
-      left: money(line.left),
+      left: money(line.item.sells ? 0 : line.left),
+      ...(line.item.sells ? { prepaid: true } : {}),
     })),
     methods: state.methods.map((row) => ({
       method: row.method,
-      left: money(Math.max(0, row.method === 'wallet' ? row.left : Math.min(row.left, cash))),
+      left: money(Math.max(0, NOT_MONEY.includes(row.method) ? row.left : Math.min(row.left, cash))),
     })),
     left: money(state.left),
     whole_units: state.step > 1,
@@ -214,8 +229,28 @@ function chosenLines(state: State, input: unknown) {
   });
 }
 
+/**
+ * A session taxed when used was paid by its package. A refund of its line takes money for what money paid, or the
+ * whole line, and then the session comes back. Returns the lines emptied so and what of `sum` goes to the package.
+ */
+function packageBack(state: State, chosen: ReturnType<typeof chosenLines>, sum: number) {
+  const emptied: { id: number; prepaidId: string }[] = [];
+  let value = 0;
+  for (const { line, amount } of chosen) {
+    const paid = packagePaid(line.item);
+    if (!paid || amount <= line.net - paid - line.refunded) continue;
+    if (amount !== line.left) throw new OrderInputError('Refund the whole line, or only what was paid in money', 409);
+    emptied.push({ id: line.id, prepaidId: line.item.prepaid_id });
+    value += paid;
+  }
+  const held = state.methods.find((row) => row.method === PACKAGE_METHOD)?.left ?? 0;
+  // A package that paid the whole bill paid its rounding too, so that goes back to it as well.
+  if (emptied.length && allPackagePaid(state.lines.map((line) => line.item))) value = sum;
+  return { emptied, amount: Math.max(0, Math.min(value, held, sum)) };
+}
+
 /** How the money goes back, and whether that takes the owner. */
-function moneyBack(state: State, input: unknown, sum: number, country: string) {
+function moneyBack(state: State, input: unknown, sum: number, country: string, fromPackage: number) {
   const back = (Array.isArray(input) ? input : [])
     .map((row: any) => ({ method: row?.method as string, amount: sumOf(row?.amount) }))
     .filter((row) => row.amount > 0);
@@ -225,15 +260,23 @@ function moneyBack(state: State, input: unknown, sum: number, country: string) {
   }
   if (total(back, (row) => row.amount) !== sum) invalid('The money back must add up to the refund');
   const paidBy = (method: string) => state.methods.find((row) => row.method === method)?.left ?? 0;
-  const points = total(back.filter((row) => row.method === 'wallet'), (row) => row.amount);
-  if (points > paidBy('wallet') || sum - points > moneyLeft(state.methods)) {
+  const given = (method: string) => total(back.filter((row) => row.method === method), (row) => row.amount);
+  if (given(PACKAGE_METHOD) !== fromPackage) {
+    throw new OrderInputError('What the package paid goes back to the package', 409, { package: money(fromPackage) });
+  }
+  const points = given('wallet');
+  const voucher = given(VOUCHER_METHOD);
+  if (points > paidBy('wallet') || voucher > paidBy(VOUCHER_METHOD) || sum - points - voucher - fromPackage > moneyLeft(state.methods)) {
     throw new OrderInputError('That is more than what was paid this way', 409);
   }
-  return { back, other: back.some((row) => row.method !== 'wallet' && row.amount > paidBy(row.method)) };
+  return { back, other: back.some((row) => !NOT_MONEY.includes(row.method) && row.amount > paidBy(row.method)) };
 }
 
-/** Records the refund. The same `client_request_id` again gives back the refund it made. */
-export function createRefund(userId: string, body: any): { refund: FullRefund; stock_skipped: string[] } {
+/**
+ * Records the refund. The same `client_request_id` again gives back the refund it made. `prepaid` is set by the
+ * refund of a package or voucher, the only way its sale line is refunded.
+ */
+export function createRefund(userId: string, body: any, { prepaid = false } = {}): { refund: FullRefund; stock_skipped: string[] } {
   const requestId: unknown = body?.client_request_id;
   if (typeof requestId !== 'string' || !/^[\w-]{1,64}$/.test(requestId)) invalid('Invalid request id');
   const reason = body.reason as RefundReason;
@@ -254,10 +297,14 @@ export function createRefund(userId: string, body: any): { refund: FullRefund; s
     const settings = getAllSettings();
     const country = settings.country || 'IN';
     const chosen = chosenLines(state, body.lines);
+    if (!prepaid && chosen.some((entry) => saleHolding(entry.line.id))) {
+      throw new OrderInputError('Refund this from the package or voucher', 409, { code: 'use_package_refund' });
+    }
     const empties = state.lines.every((line) => line.left === (chosen.find((entry) => entry.line === line)?.amount ?? 0));
     const sum = refundTotal({ sum: total(chosen, (entry) => entry.amount), billLeft: state.left, empties, step: state.step });
     if (sum <= 0) throw new OrderInputError('There is nothing left to refund', 409);
-    const { back, other } = moneyBack(state, body.back, sum, country);
+    const fromPackage = packageBack(state, chosen, sum);
+    const { back, other } = moneyBack(state, body.back, sum, country, fromPackage.amount);
 
     const tips = body.return_tip === true ? state.methods.filter((row) => row.tip > 0) : [];
     if (tips.length && db.prepare('SELECT 1 FROM tip_entries WHERE bill_id = ? AND payout_id IS NOT NULL').get(bill.id)) {
@@ -314,6 +361,9 @@ export function createRefund(userId: string, body: any): { refund: FullRefund; s
       const tip = tips.find((row) => row.method === method)?.tip ?? 0;
       addPayment({ billId: bill.id, refundId: id, kind: 'refund', method, amount: -money(amount), tip: -money(tip), userId });
     }
+    const voucher = back.find((row) => row.method === VOUCHER_METHOD);
+    if (voucher) returnToVouchers(bill.id, userId, voucher.amount, id);
+    for (const line of fromPackage.emptied) giveBackItem(line.id, { userId, billId: bill.id, refundId: id, prepaidId: line.prepaidId });
     audit({
       userId, action: 'refund.created', entity: 'refund', entityId: id, amount: money(sum), reason: note || reason, approvedBy,
       after: { bill: bill.bill_number, methods: [...methods] },

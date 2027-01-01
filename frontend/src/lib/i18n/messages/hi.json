@@ -273,18 +273,6 @@
     "pages": "पेज",
     "pageOf": "पेज {page} / {pages}",
     "did": {
-      "health": {
-        "saved": "स्वास्थ्य जानकारी सहेजी",
-        "withdrawn": "स्वास्थ्य जानकारी की सहमति वापस ली"
-      },
-      "patch_test": {
-        "recorded": "पैच टेस्ट दर्ज किया",
-        "skipped": "बिना पैच टेस्ट के शुरू किया"
-      },
-      "client": {
-        "merged": "दो ग्राहकों को मिलाया",
-        "erased": "एक ग्राहक का डेटा मिटाया"
-      },
       "discount": {
         "set": "छूट दी"
       },
@@ -381,11 +369,49 @@
         "backup": "बैकअप बनाया",
         "download": "डेटाबेस की कॉपी सहेजी",
         "restore": "बैकअप बहाल किया"
+      },
+      "plan": {
+        "saved": "पैकेज या सदस्यता प्लान सहेजा"
+      },
+      "prepaid": {
+        "extended": "समाप्ति तारीख बदली",
+        "adjusted": "हाथ से बैलेंस बदला",
+        "given_back": "इस्तेमाल हुआ वापस किया",
+        "cancelled": "पैकेज या वाउचर रद्द किया",
+        "refunded": "पैकेज या वाउचर का पैसा लौटाया",
+        "reissued": "वाउचर को नया कोड दिया",
+        "checked": "बैलेंस जाँचा",
+        "tax_changed": "पैकेज और वाउचर की सेटिंग बदली"
+      },
+      "health": {
+        "saved": "स्वास्थ्य जानकारी सहेजी",
+        "withdrawn": "स्वास्थ्य जानकारी की सहमति वापस ली"
+      },
+      "patch_test": {
+        "recorded": "पैच टेस्ट दर्ज किया",
+        "skipped": "बिना पैच टेस्ट के शुरू किया"
+      },
+      "client": {
+        "merged": "दो ग्राहकों को मिलाया",
+        "erased": "एक ग्राहक का डेटा मिटाया"
       }
     },
     "field": {
-      "category": "श्रेणी",
-      "merged_id": "हटाया गया कार्ड",
+      "valid_days": "वैधता (दिन)",
+      "valid_months": "वैधता (महीने)",
+      "includes": "शामिल",
+      "services_percent": "सेवाओं पर छूट (%)",
+      "products_percent": "उत्पादों पर छूट (%)",
+      "is_active": "बिक्री में",
+      "ends_on": "आखिरी दिन",
+      "sessions": "सेशन",
+      "tax_when_package": "पैकेज पर टैक्स",
+      "tax_when_membership": "सदस्यता पर टैक्स",
+      "tax_when_voucher": "गिफ्ट वाउचर पर टैक्स",
+      "commission_prepaid": "प्रीपेड काम पर कमीशन",
+      "voucher_valid_months": "वाउचर की अवधि (महीने)",
+      "voucher_terms": "वाउचर की शर्तें",
+      "renewal_reminder_days": "खत्म होने से पहले याद दिलाएँ (दिन)",
       "name": "नाम",
       "phone": "फ़ोन",
       "email": "ईमेल",
@@ -426,7 +452,9 @@
       "staff": "कौन",
       "target": "क्या",
       "item": "नाम",
-      "commission": "कमीशन"
+      "commission": "कमीशन",
+      "category": "श्रेणी",
+      "merged_id": "हटाया गया कार्ड"
     },
     "value": {
       "yes": "हाँ",
@@ -445,7 +473,12 @@
       "products": "सभी उत्पाद",
       "after_discount": "छूट के बाद की कीमत",
       "before_discount": "छूट से पहले की कीमत",
-      "each": "{amount} प्रति नग"
+      "each": "{amount} प्रति नग",
+      "pack": "देश के अनुसार",
+      "sale": "बेचते समय",
+      "use": "इस्तेमाल करते समय",
+      "paid_value": "जो चुकाया गया",
+      "list_price": "सूची मूल्य"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "स्टाफ़ भुगतान",
     "dayVoided": "रद्द",
     "dayChanged": "बंद होने के बाद बदलाव",
+    "dayAdvance": "अग्रिम भुगतान",
+    "dayUsed": "अग्रिम से उपयोग",
+    "dayEarned": "अर्जित आय",
+    "dayVoucher": "वाउचर",
+    "dayPackage": "पैकेज",
     "day_supplies": "सामान",
     "day_rent": "किराया",
     "day_utilities": "बिजली-पानी",

@@ -273,18 +273,6 @@
     "pages": "Pagina’s",
     "pageOf": "Pagina {page} van {pages}",
     "did": {
-      "health": {
-        "saved": "Gezondheidsgegevens opgeslagen",
-        "withdrawn": "Toestemming voor gezondheidsgegevens ingetrokken"
-      },
-      "patch_test": {
-        "recorded": "Plaktest vastgelegd",
-        "skipped": "Gestart zonder plaktest"
-      },
-      "client": {
-        "merged": "Twee klanten samengevoegd",
-        "erased": "Gegevens van een klant gewist"
-      },
       "discount": {
         "set": "Korting gegeven"
       },
@@ -381,11 +369,49 @@
         "backup": "Back-up gemaakt",
         "download": "Kopie van de database opgeslagen",
         "restore": "Back-up teruggezet"
+      },
+      "plan": {
+        "saved": "Pakket- of lidmaatschapsplan opgeslagen"
+      },
+      "prepaid": {
+        "extended": "Einddatum gewijzigd",
+        "adjusted": "Saldo met de hand gewijzigd",
+        "given_back": "Gebruikt deel teruggegeven",
+        "cancelled": "Pakket of cadeaubon geannuleerd",
+        "refunded": "Pakket of cadeaubon terugbetaald",
+        "reissued": "Cadeaubon een nieuwe code gegeven",
+        "checked": "Saldo gecontroleerd",
+        "tax_changed": "Instellingen voor pakketten en cadeaubonnen gewijzigd"
+      },
+      "health": {
+        "saved": "Gezondheidsgegevens opgeslagen",
+        "withdrawn": "Toestemming voor gezondheidsgegevens ingetrokken"
+      },
+      "patch_test": {
+        "recorded": "Plaktest vastgelegd",
+        "skipped": "Gestart zonder plaktest"
+      },
+      "client": {
+        "merged": "Twee klanten samengevoegd",
+        "erased": "Gegevens van een klant gewist"
       }
     },
     "field": {
-      "category": "Categorie",
-      "merged_id": "Verwijderde kaart",
+      "valid_days": "Geldig (dagen)",
+      "valid_months": "Geldig (maanden)",
+      "includes": "Bevat",
+      "services_percent": "Korting op behandelingen (%)",
+      "products_percent": "Korting op producten (%)",
+      "is_active": "Te koop",
+      "ends_on": "Laatste dag",
+      "sessions": "Sessies",
+      "tax_when_package": "Btw op pakketten",
+      "tax_when_membership": "Btw op lidmaatschappen",
+      "tax_when_voucher": "Btw op cadeaubonnen",
+      "commission_prepaid": "Commissie op vooruitbetaald werk",
+      "voucher_valid_months": "Geldigheid cadeaubonnen (maanden)",
+      "voucher_terms": "Voorwaarden cadeaubon",
+      "renewal_reminder_days": "Herinnering voor het einde (dagen)",
       "name": "Naam",
       "phone": "Telefoon",
       "email": "E-mail",
@@ -426,7 +452,9 @@
       "staff": "Wie",
       "target": "Wat",
       "item": "Naam",
-      "commission": "Commissie"
+      "commission": "Commissie",
+      "category": "Categorie",
+      "merged_id": "Verwijderde kaart"
     },
     "value": {
       "yes": "Ja",
@@ -445,7 +473,12 @@
       "products": "Alle producten",
       "after_discount": "Prijs na korting",
       "before_discount": "Prijs vóór korting",
-      "each": "{amount} per stuk"
+      "each": "{amount} per stuk",
+      "pack": "Volgens het land",
+      "sale": "Bij verkoop",
+      "use": "Bij gebruik",
+      "paid_value": "Betaald bedrag",
+      "list_price": "Catalogusprijs"
     }
   },
   "region": {
@@ -789,6 +822,11 @@
     "dayPayout": "Uitbetaling personeel",
     "dayVoided": "Geannuleerd",
     "dayChanged": "Gewijzigd na afsluiten",
+    "dayAdvance": "Vooruitbetaald",
+    "dayUsed": "Gebruikt uit vooruitbetaling",
+    "dayEarned": "Verdiend",
+    "dayVoucher": "Tegoedbon",
+    "dayPackage": "Pakket",
     "day_supplies": "Benodigdheden",
     "day_rent": "Huur",
     "day_utilities": "Gas, water en licht",

@@ -22,6 +22,9 @@ const ENTRIES = `(SELECT a.*, a.rowid AS row, (SELECT name FROM users WHERE id =
       WHEN 'refund' THEN (SELECT number FROM refunds WHERE id = a.entity_id)
       WHEN 'product' THEN (SELECT name FROM products WHERE id = a.entity_id)
       WHEN 'addon' THEN (SELECT name FROM addons WHERE id = a.entity_id)
+      WHEN 'prepaid_plan' THEN (SELECT name FROM prepaid_plans WHERE id = a.entity_id)
+      WHEN 'prepaid' THEN (SELECT p.name || COALESCE(' · ' || c.name, '') FROM prepaid p LEFT JOIN customers c ON c.id = p.customer_id
+        WHERE p.id = a.entity_id)
     END,
     CASE WHEN json_valid(a.after) THEN json_extract(a.after, '$.name') END,
     CASE WHEN json_valid(a.before) THEN json_extract(a.before, '$.name') END) AS subject

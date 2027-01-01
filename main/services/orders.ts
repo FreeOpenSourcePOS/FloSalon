@@ -4,6 +4,7 @@ import { audit } from './audit';
 import {
   allowReduction, discountReason, insertOrderItems, OrderInputError, recalculateOrder, recordDiscount, reductionPercent, repriceItem, returnStock,
 } from './order-totals';
+import { cancelLine } from './prepaid-ticket';
 import { generateOrderNumber } from './store-context';
 
 export interface NewOrder {
@@ -35,9 +36,12 @@ export function cancelTicket(orderId: unknown, userId: string, reason: string | 
   const { total } = orderRow(orderId as number);
   audit({ userId, action: 'ticket.cancelled', entity: 'order', entityId: Number(orderId), amount: total, reason });
   // Items cancelled one by one have already gone back to stock.
-  const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'")
-    .all(orderId) as { product_id: string; quantity: number }[];
-  for (const item of items) returnStock(item.product_id, item.quantity);
+  const items = db.prepare("SELECT id, product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'")
+    .all(orderId) as { id: number; product_id: string; quantity: number }[];
+  for (const item of items) {
+    returnStock(item.product_id, item.quantity);
+    cancelLine(item.id, userId);
+  }
   db.prepare("UPDATE orders SET status = 'cancelled', cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?")
     .run(at, reason, at, orderId);
 }
