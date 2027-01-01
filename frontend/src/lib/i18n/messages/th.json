@@ -44,7 +44,8 @@
     "cash": "ปิดยอดประจำวัน",
     "pay": "ค่าตอบแทน",
     "audit": "บันทึกกิจกรรม",
-    "board": "กระดานบริการ"
+    "board": "กระดานบริการ",
+    "prepaid": "ชำระล่วงหน้า"
   },
   "roles": {
     "owner": "เจ้าของ",
@@ -833,7 +834,26 @@
     "day_salary": "เงินเดือนหรือเบิกล่วงหน้า",
     "day_cleaning": "ทำความสะอาด",
     "day_refreshments": "เครื่องดื่มและของว่าง",
-    "day_other": "อื่น ๆ"
+    "day_other": "อื่น ๆ",
+    "fromPackage": "ใช้จากแพ็กเกจ",
+    "fromMembership": "ใช้จากสมาชิก",
+    "fromVoucher": "ใช้จากบัตรของขวัญ",
+    "memberDiscount": "ส่วนลดสมาชิก",
+    "giftVoucher": "บัตรของขวัญ",
+    "voucherName": "บัตรของขวัญ {code}",
+    "voucherLeft": "คงเหลือใน {code}",
+    "sessionsBack": "ครั้งที่คืนให้: {count}",
+    "allergy": "แพ้: {text}",
+    "voucherFor": "สำหรับ: {name}",
+    "voucherFrom": "จาก: {name}",
+    "validTo": "ใช้ได้ถึง: {date}",
+    "noEnd": "ไม่มีวันหมดอายุ",
+    "notCash": "แลกเป็นเงินสดไม่ได้",
+    "balanceSlip": "ยอดคงเหลือ",
+    "balanceLeft": "เหลือ: {amount}",
+    "sessionsLeft": "เหลือ {left} จาก {total}",
+    "offServices": "ลดค่าบริการ {percent}%",
+    "offProducts": "ลดค่าสินค้า {percent}%"
   },
   "payment": {
     "title": "การชำระเงิน",

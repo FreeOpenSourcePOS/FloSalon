@@ -967,5 +967,9 @@
   "audit.did.client.merged": "고객 두 명을 합침",
   "audit.did.client.erased": "고객 정보를 삭제함",
   "audit.field.category": "카테고리",
-  "audit.field.merged_id": "삭제된 카드"
+  "audit.field.merged_id": "삭제된 카드",
+  "nav.prepaid": "선불", "receipt.fromPackage": "패키지에서 차감", "receipt.fromMembership": "멤버십에서 차감", "receipt.fromVoucher": "상품권에서 차감", "receipt.memberDiscount": "회원 할인",
+  "receipt.giftVoucher": "상품권", "receipt.voucherName": "상품권 {code}", "receipt.voucherLeft": "{code} 잔액", "receipt.sessionsBack": "돌려준 횟수: {count}", "receipt.allergy": "알레르기: {text}",
+  "receipt.voucherFor": "받는 분: {name}", "receipt.voucherFrom": "보낸 분: {name}", "receipt.validTo": "유효 기간: {date}까지", "receipt.noEnd": "종료일 없음", "receipt.notCash": "현금으로 교환할 수 없음",
+  "receipt.balanceSlip": "잔액", "receipt.balanceLeft": "남음: {amount}", "receipt.sessionsLeft": "{total}회 중 {left}회 남음", "receipt.offServices": "서비스 {percent}% 할인", "receipt.offProducts": "제품 {percent}% 할인"
 }

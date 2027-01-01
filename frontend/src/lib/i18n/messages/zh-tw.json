@@ -44,7 +44,8 @@
     "cash": "日結",
     "pay": "薪酬",
     "audit": "操作紀錄",
-    "board": "服務看板"
+    "board": "服務看板",
+    "prepaid": "預付"
   },
   "roles": {
     "owner": "店主",
@@ -833,7 +834,26 @@
     "day_salary": "薪資或預支",
     "day_cleaning": "清潔",
     "day_refreshments": "茶點",
-    "day_other": "其他"
+    "day_other": "其他",
+    "fromPackage": "套票抵扣",
+    "fromMembership": "會員權益抵扣",
+    "fromVoucher": "禮券抵扣",
+    "memberDiscount": "會員折扣",
+    "giftVoucher": "禮券",
+    "voucherName": "禮券 {code}",
+    "voucherLeft": "{code} 餘額",
+    "sessionsBack": "退回次數：{count}",
+    "allergy": "過敏：{text}",
+    "voucherFor": "贈予：{name}",
+    "voucherFrom": "贈送人：{name}",
+    "validTo": "有效至：{date}",
+    "noEnd": "無截止日期",
+    "notCash": "不可兌換現金",
+    "balanceSlip": "餘額",
+    "balanceLeft": "剩餘：{amount}",
+    "sessionsLeft": "剩 {left}/{total} 次",
+    "offServices": "服務折扣 {percent}%",
+    "offProducts": "商品折扣 {percent}%"
   },
   "payment": {
     "title": "支付",

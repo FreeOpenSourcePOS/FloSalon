@@ -967,5 +967,9 @@
   "audit.did.client.merged": "ఇద్దరు కస్టమర్లను కలిపారు",
   "audit.did.client.erased": "ఒక కస్టమర్ డేటాను తుడిచేశారు",
   "audit.field.category": "వర్గం",
-  "audit.field.merged_id": "తొలగించిన కార్డ్"
+  "audit.field.merged_id": "తొలగించిన కార్డ్",
+  "nav.prepaid": "ప్రీపెయిడ్", "receipt.fromPackage": "ప్యాకేజీ నుండి", "receipt.fromMembership": "సభ్యత్వం నుండి", "receipt.fromVoucher": "గిఫ్ట్ వోచర్ నుండి", "receipt.memberDiscount": "సభ్యుల తగ్గింపు",
+  "receipt.giftVoucher": "గిఫ్ట్ వోచర్", "receipt.voucherName": "గిఫ్ట్ వోచర్ {code}", "receipt.voucherLeft": "{code}లో మిగిలింది", "receipt.sessionsBack": "తిరిగి ఇచ్చిన సెషన్లు: {count}", "receipt.allergy": "అలెర్జీ: {text}",
+  "receipt.voucherFor": "ఎవరికి: {name}", "receipt.voucherFrom": "ఎవరి నుండి: {name}", "receipt.validTo": "చెల్లుబాటు: {date} వరకు", "receipt.noEnd": "ముగింపు తేదీ లేదు", "receipt.notCash": "నగదుగా మార్చలేరు",
+  "receipt.balanceSlip": "బ్యాలెన్స్", "receipt.balanceLeft": "మిగిలింది: {amount}", "receipt.sessionsLeft": "{total}లో {left} మిగిలాయి", "receipt.offServices": "సేవలపై {percent}% తగ్గింపు", "receipt.offProducts": "వస్తువులపై {percent}% తగ్గింపు"
 }

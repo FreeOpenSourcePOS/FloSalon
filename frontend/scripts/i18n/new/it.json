@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Due clienti uniti",
   "audit.did.client.erased": "Dati di un cliente cancellati",
   "audit.field.category": "Categoria",
-  "audit.field.merged_id": "Scheda rimossa"
+  "audit.field.merged_id": "Scheda rimossa",
+  "nav.prepaid": "Prepagato", "receipt.fromPackage": "Dal pacchetto", "receipt.fromMembership": "Dall’abbonamento", "receipt.fromVoucher": "Dal buono regalo", "receipt.memberDiscount": "Sconto soci",
+  "receipt.giftVoucher": "Buono regalo", "receipt.voucherName": "Buono regalo {code}", "receipt.voucherLeft": "Restante su {code}", "receipt.sessionsBack": "Sedute restituite: {count}", "receipt.allergy": "ALLERGIA: {text}",
+  "receipt.voucherFor": "Per: {name}", "receipt.voucherFrom": "Da: {name}", "receipt.validTo": "Valido fino al: {date}", "receipt.noEnd": "Senza scadenza", "receipt.notCash": "Non convertibile in denaro",
+  "receipt.balanceSlip": "Saldo", "receipt.balanceLeft": "Restano: {amount}", "receipt.sessionsLeft": "{left} di {total} rimaste", "receipt.offServices": "{percent}% di sconto sui servizi", "receipt.offProducts": "{percent}% di sconto sui prodotti"
 }

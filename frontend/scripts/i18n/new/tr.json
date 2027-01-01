@@ -967,5 +967,9 @@
   "audit.did.client.merged": "İki müşteriyi birleştirdi",
   "audit.did.client.erased": "Bir müşterinin verilerini sildi",
   "audit.field.category": "Kategori",
-  "audit.field.merged_id": "Kaldırılan kart"
+  "audit.field.merged_id": "Kaldırılan kart",
+  "nav.prepaid": "Ön ödemeli", "receipt.fromPackage": "Paketten", "receipt.fromMembership": "Üyelikten", "receipt.fromVoucher": "Hediye çekinden", "receipt.memberDiscount": "Üye indirimi",
+  "receipt.giftVoucher": "Hediye çeki", "receipt.voucherName": "Hediye çeki {code}", "receipt.voucherLeft": "{code} üzerinde kalan", "receipt.sessionsBack": "Geri verilen seans: {count}", "receipt.allergy": "ALERJİ: {text}",
+  "receipt.voucherFor": "Kime: {name}", "receipt.voucherFrom": "Kimden: {name}", "receipt.validTo": "Son geçerlilik: {date}", "receipt.noEnd": "Bitiş tarihi yok", "receipt.notCash": "Nakde çevrilemez",
+  "receipt.balanceSlip": "Bakiye", "receipt.balanceLeft": "Kalan: {amount}", "receipt.sessionsLeft": "{total} seanstan {left} kaldı", "receipt.offServices": "Hizmetlerde %{percent} indirim", "receipt.offProducts": "Ürünlerde %{percent} indirim"
 }

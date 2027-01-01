@@ -967,5 +967,9 @@
   "audit.did.client.merged": "รวมลูกค้าสองราย",
   "audit.did.client.erased": "ลบข้อมูลลูกค้า",
   "audit.field.category": "หมวดหมู่",
-  "audit.field.merged_id": "บัตรที่ลบแล้ว"
+  "audit.field.merged_id": "บัตรที่ลบแล้ว",
+  "nav.prepaid": "ชำระล่วงหน้า", "receipt.fromPackage": "ใช้จากแพ็กเกจ", "receipt.fromMembership": "ใช้จากสมาชิก", "receipt.fromVoucher": "ใช้จากบัตรของขวัญ", "receipt.memberDiscount": "ส่วนลดสมาชิก",
+  "receipt.giftVoucher": "บัตรของขวัญ", "receipt.voucherName": "บัตรของขวัญ {code}", "receipt.voucherLeft": "คงเหลือใน {code}", "receipt.sessionsBack": "ครั้งที่คืนให้: {count}", "receipt.allergy": "แพ้: {text}",
+  "receipt.voucherFor": "สำหรับ: {name}", "receipt.voucherFrom": "จาก: {name}", "receipt.validTo": "ใช้ได้ถึง: {date}", "receipt.noEnd": "ไม่มีวันหมดอายุ", "receipt.notCash": "แลกเป็นเงินสดไม่ได้",
+  "receipt.balanceSlip": "ยอดคงเหลือ", "receipt.balanceLeft": "เหลือ: {amount}", "receipt.sessionsLeft": "เหลือ {left} จาก {total}", "receipt.offServices": "ลดค่าบริการ {percent}%", "receipt.offProducts": "ลดค่าสินค้า {percent}%"
 }

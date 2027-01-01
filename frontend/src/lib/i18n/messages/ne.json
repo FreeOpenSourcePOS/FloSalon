@@ -44,7 +44,8 @@
     "cash": "दिन बन्द",
     "pay": "पारिश्रमिक",
     "audit": "गतिविधि लग",
-    "board": "सेवा बोर्ड"
+    "board": "सेवा बोर्ड",
+    "prepaid": "प्रिपेड"
   },
   "roles": {
     "owner": "मालिक",
@@ -833,7 +834,26 @@
     "day_salary": "तलब वा पेस्की",
     "day_cleaning": "सरसफाइ",
     "day_refreshments": "खाजा-पेय",
-    "day_other": "अन्य"
+    "day_other": "अन्य",
+    "fromPackage": "प्याकेजबाट",
+    "fromMembership": "सदस्यताबाट",
+    "fromVoucher": "गिफ्ट भौचरबाट",
+    "memberDiscount": "सदस्य छुट",
+    "giftVoucher": "गिफ्ट भौचर",
+    "voucherName": "गिफ्ट भौचर {code}",
+    "voucherLeft": "{code} मा बाँकी",
+    "sessionsBack": "फिर्ता गरिएका सेसन: {count}",
+    "allergy": "एलर्जी: {text}",
+    "voucherFor": "कसका लागि: {name}",
+    "voucherFrom": "कसबाट: {name}",
+    "validTo": "मान्य: {date} सम्म",
+    "noEnd": "अन्तिम मिति छैन",
+    "notCash": "नगदमा साट्न मिल्दैन",
+    "balanceSlip": "ब्यालेन्स",
+    "balanceLeft": "बाँकी: {amount}",
+    "sessionsLeft": "{total} मध्ये {left} बाँकी",
+    "offServices": "सेवामा {percent}% छुट",
+    "offProducts": "सामानमा {percent}% छुट"
   },
   "payment": {
     "title": "भुक्तानी",

@@ -44,7 +44,8 @@
     "cash": "Pagsasara ng araw",
     "pay": "Bayad sa staff",
     "audit": "Talaan ng aktibidad",
-    "board": "Board ng serbisyo"
+    "board": "Board ng serbisyo",
+    "prepaid": "Prepaid"
   },
   "roles": {
     "owner": "May-ari",
@@ -833,7 +834,26 @@
     "day_salary": "Suweldo o bale",
     "day_cleaning": "Paglilinis",
     "day_refreshments": "Pampalamig",
-    "day_other": "Iba pa"
+    "day_other": "Iba pa",
+    "fromPackage": "Mula sa package",
+    "fromMembership": "Mula sa membership",
+    "fromVoucher": "Mula sa gift voucher",
+    "memberDiscount": "Diskuwento ng miyembro",
+    "giftVoucher": "Gift voucher",
+    "voucherName": "Gift voucher {code}",
+    "voucherLeft": "Natitira sa {code}",
+    "sessionsBack": "Naibalik na session: {count}",
+    "allergy": "ALLERGY: {text}",
+    "voucherFor": "Para kay: {name}",
+    "voucherFrom": "Mula kay: {name}",
+    "validTo": "Balido hanggang: {date}",
+    "noEnd": "Walang petsa ng pagtatapos",
+    "notCash": "Hindi maipapalit sa cash",
+    "balanceSlip": "Balanse",
+    "balanceLeft": "Natitira: {amount}",
+    "sessionsLeft": "{left} sa {total} ang natitira",
+    "offServices": "{percent}% diskuwento sa serbisyo",
+    "offProducts": "{percent}% diskuwento sa produkto"
   },
   "payment": {
     "title": "Bayad",

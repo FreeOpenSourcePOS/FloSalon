@@ -44,7 +44,8 @@
     "cash": "Cierre del día",
     "pay": "Pagos al personal",
     "audit": "Registro de actividad",
-    "board": "Tablero de servicio"
+    "board": "Tablero de servicio",
+    "prepaid": "Prepago"
   },
   "roles": {
     "owner": "Propietario",
@@ -833,7 +834,26 @@
     "day_salary": "Salario o anticipo",
     "day_cleaning": "Limpieza",
     "day_refreshments": "Refrigerios",
-    "day_other": "Otro"
+    "day_other": "Otro",
+    "fromPackage": "Del paquete",
+    "fromMembership": "De la membresía",
+    "fromVoucher": "De la tarjeta regalo",
+    "memberDiscount": "Descuento de socio",
+    "giftVoucher": "Tarjeta regalo",
+    "voucherName": "Tarjeta regalo {code}",
+    "voucherLeft": "Queda en {code}",
+    "sessionsBack": "Sesiones devueltas: {count}",
+    "allergy": "ALERGIA: {text}",
+    "voucherFor": "Para: {name}",
+    "voucherFrom": "De: {name}",
+    "validTo": "Válido hasta: {date}",
+    "noEnd": "Sin fecha de fin",
+    "notCash": "No canjeable por dinero",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Queda: {amount}",
+    "sessionsLeft": "Quedan {left} de {total}",
+    "offServices": "{percent} % de descuento en servicios",
+    "offProducts": "{percent} % de descuento en productos"
   },
   "payment": {
     "title": "Pago",

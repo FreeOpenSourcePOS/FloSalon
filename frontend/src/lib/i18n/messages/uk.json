@@ -44,7 +44,8 @@
     "cash": "Закриття дня",
     "pay": "Виплати",
     "audit": "Журнал дій",
-    "board": "Дошка послуг"
+    "board": "Дошка послуг",
+    "prepaid": "Передоплата"
   },
   "roles": {
     "owner": "Власник",
@@ -833,7 +834,26 @@
     "day_salary": "Зарплата або аванс",
     "day_cleaning": "Прибирання",
     "day_refreshments": "Напої та частування",
-    "day_other": "Інше"
+    "day_other": "Інше",
+    "fromPackage": "З абонемента",
+    "fromMembership": "За членством",
+    "fromVoucher": "З подарункового сертифіката",
+    "memberDiscount": "Знижка учасника",
+    "giftVoucher": "Подарунковий сертифікат",
+    "voucherName": "Подарунковий сертифікат {code}",
+    "voucherLeft": "Залишок на {code}",
+    "sessionsBack": "Повернуто сеансів: {count}",
+    "allergy": "АЛЕРГІЯ: {text}",
+    "voucherFor": "Кому: {name}",
+    "voucherFrom": "Від кого: {name}",
+    "validTo": "Дійсний до: {date}",
+    "noEnd": "Без кінцевої дати",
+    "notCash": "Не обмінюється на гроші",
+    "balanceSlip": "Залишок",
+    "balanceLeft": "Залишилось: {amount}",
+    "sessionsLeft": "Залишилось {left} з {total}",
+    "offServices": "Знижка {percent}% на послуги",
+    "offProducts": "Знижка {percent}% на товари"
   },
   "payment": {
     "title": "Оплата",

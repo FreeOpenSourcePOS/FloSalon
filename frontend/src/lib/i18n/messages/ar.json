@@ -44,7 +44,8 @@
     "cash": "إقفال اليوم",
     "pay": "المستحقات",
     "audit": "سجل النشاط",
-    "board": "لوحة الخدمة"
+    "board": "لوحة الخدمة",
+    "prepaid": "المدفوع مسبقًا"
   },
   "roles": {
     "owner": "المالك",
@@ -833,7 +834,26 @@
     "day_salary": "راتب أو سلفة",
     "day_cleaning": "تنظيف",
     "day_refreshments": "ضيافة",
-    "day_other": "سبب آخر"
+    "day_other": "سبب آخر",
+    "fromPackage": "من الباقة",
+    "fromMembership": "من العضوية",
+    "fromVoucher": "من قسيمة الهدية",
+    "memberDiscount": "خصم العضو",
+    "giftVoucher": "قسيمة هدية",
+    "voucherName": "قسيمة هدية {code}",
+    "voucherLeft": "المتبقي في {code}",
+    "sessionsBack": "الجلسات المُعادة: {count}",
+    "allergy": "حساسية: {text}",
+    "voucherFor": "إلى: {name}",
+    "voucherFrom": "من: {name}",
+    "validTo": "صالحة حتى: {date}",
+    "noEnd": "بلا تاريخ انتهاء",
+    "notCash": "لا تُستبدل بالنقود",
+    "balanceSlip": "الرصيد",
+    "balanceLeft": "المتبقي: {amount}",
+    "sessionsLeft": "متبقٍ {left} من {total}",
+    "offServices": "خصم {percent}% على الخدمات",
+    "offProducts": "خصم {percent}% على المنتجات"
   },
   "payment": {
     "title": "الدفع",

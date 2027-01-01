@@ -967,5 +967,9 @@
   "audit.did.client.merged": "2人の顧客を統合",
   "audit.did.client.erased": "顧客の情報を消去",
   "audit.field.category": "カテゴリー",
-  "audit.field.merged_id": "削除したカード"
+  "audit.field.merged_id": "削除したカード",
+  "nav.prepaid": "前払い", "receipt.fromPackage": "回数券から", "receipt.fromMembership": "会員特典から", "receipt.fromVoucher": "ギフト券から", "receipt.memberDiscount": "会員割引",
+  "receipt.giftVoucher": "ギフト券", "receipt.voucherName": "ギフト券 {code}", "receipt.voucherLeft": "{code} の残高", "receipt.sessionsBack": "戻した回数：{count}", "receipt.allergy": "アレルギー：{text}",
+  "receipt.voucherFor": "宛先：{name}", "receipt.voucherFrom": "贈り主：{name}", "receipt.validTo": "有効期限：{date}", "receipt.noEnd": "期限なし", "receipt.notCash": "現金との交換はできません",
+  "receipt.balanceSlip": "残高", "receipt.balanceLeft": "残り：{amount}", "receipt.sessionsLeft": "残り {left}/{total}", "receipt.offServices": "サービス {percent}% 引き", "receipt.offProducts": "商品 {percent}% 引き"
 }

@@ -968,5 +968,9 @@
   "audit.did.client.merged": "Uniu dois clientes",
   "audit.did.client.erased": "Apagou os dados de um cliente",
   "audit.field.category": "Categoria",
-  "audit.field.merged_id": "Ficha removida"
+  "audit.field.merged_id": "Ficha removida",
+  "nav.prepaid": "Pré-pago", "receipt.fromPackage": "Do pacote", "receipt.fromMembership": "Da assinatura", "receipt.fromVoucher": "Do vale-presente", "receipt.memberDiscount": "Desconto de membro",
+  "receipt.giftVoucher": "Vale-presente", "receipt.voucherName": "Vale-presente {code}", "receipt.voucherLeft": "Restante em {code}", "receipt.sessionsBack": "Sessões devolvidas: {count}", "receipt.allergy": "ALERGIA: {text}",
+  "receipt.voucherFor": "Para: {name}", "receipt.voucherFrom": "De: {name}", "receipt.validTo": "Válido até: {date}", "receipt.noEnd": "Sem data de fim", "receipt.notCash": "Não trocável por dinheiro",
+  "receipt.balanceSlip": "Saldo", "receipt.balanceLeft": "Resta: {amount}", "receipt.sessionsLeft": "Restam {left} de {total}", "receipt.offServices": "{percent}% de desconto em serviços", "receipt.offProducts": "{percent}% de desconto em produtos"
 }

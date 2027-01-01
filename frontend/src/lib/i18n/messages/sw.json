@@ -44,7 +44,8 @@
     "cash": "Kufunga siku",
     "pay": "Malipo ya wafanyakazi",
     "audit": "Kumbukumbu ya shughuli",
-    "board": "Ubao wa huduma"
+    "board": "Ubao wa huduma",
+    "prepaid": "Malipo ya awali"
   },
   "roles": {
     "owner": "Mmiliki",
@@ -833,7 +834,26 @@
     "day_salary": "Mshahara au malipo ya awali",
     "day_cleaning": "Usafi",
     "day_refreshments": "Viburudisho",
-    "day_other": "Nyingine"
+    "day_other": "Nyingine",
+    "fromPackage": "Kutoka kifurushi",
+    "fromMembership": "Kutoka uanachama",
+    "fromVoucher": "Kutoka vocha ya zawadi",
+    "memberDiscount": "Punguzo la mwanachama",
+    "giftVoucher": "Vocha ya zawadi",
+    "voucherName": "Vocha ya zawadi {code}",
+    "voucherLeft": "Salio kwenye {code}",
+    "sessionsBack": "Vipindi vilivyorudishwa: {count}",
+    "allergy": "MZIO: {text}",
+    "voucherFor": "Kwa: {name}",
+    "voucherFrom": "Kutoka: {name}",
+    "validTo": "Halali hadi: {date}",
+    "noEnd": "Haina tarehe ya mwisho",
+    "notCash": "Haibadilishwi kwa pesa",
+    "balanceSlip": "Salio",
+    "balanceLeft": "Imebaki: {amount}",
+    "sessionsLeft": "Vimebaki {left} kati ya {total}",
+    "offServices": "Punguzo la {percent}% kwa huduma",
+    "offProducts": "Punguzo la {percent}% kwa bidhaa"
   },
   "payment": {
     "title": "Malipo",

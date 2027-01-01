@@ -967,5 +967,9 @@
   "audit.did.client.merged": "ਦੋ ਗਾਹਕ ਮਿਲਾਏ",
   "audit.did.client.erased": "ਇੱਕ ਗਾਹਕ ਦਾ ਡਾਟਾ ਮਿਟਾਇਆ",
   "audit.field.category": "ਸ਼੍ਰੇਣੀ",
-  "audit.field.merged_id": "ਹਟਾਇਆ ਗਿਆ ਕਾਰਡ"
+  "audit.field.merged_id": "ਹਟਾਇਆ ਗਿਆ ਕਾਰਡ",
+  "nav.prepaid": "ਪ੍ਰੀਪੇਡ", "receipt.fromPackage": "ਪੈਕੇਜ ਵਿੱਚੋਂ", "receipt.fromMembership": "ਮੈਂਬਰਸ਼ਿਪ ਵਿੱਚੋਂ", "receipt.fromVoucher": "ਗਿਫ਼ਟ ਵਾਊਚਰ ਵਿੱਚੋਂ", "receipt.memberDiscount": "ਮੈਂਬਰ ਛੋਟ",
+  "receipt.giftVoucher": "ਗਿਫ਼ਟ ਵਾਊਚਰ", "receipt.voucherName": "ਗਿਫ਼ਟ ਵਾਊਚਰ {code}", "receipt.voucherLeft": "{code} ਉੱਤੇ ਬਾਕੀ", "receipt.sessionsBack": "ਵਾਪਸ ਕੀਤੇ ਸੈਸ਼ਨ: {count}", "receipt.allergy": "ਐਲਰਜੀ: {text}",
+  "receipt.voucherFor": "ਕਿਸ ਲਈ: {name}", "receipt.voucherFrom": "ਕਿਸ ਵੱਲੋਂ: {name}", "receipt.validTo": "ਮੰਨਣਯੋਗ: {date} ਤੱਕ", "receipt.noEnd": "ਕੋਈ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨਹੀਂ", "receipt.notCash": "ਨਕਦ ਵਿੱਚ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਦਾ",
+  "receipt.balanceSlip": "ਬੈਲੇਂਸ", "receipt.balanceLeft": "ਬਾਕੀ: {amount}", "receipt.sessionsLeft": "{total} ਵਿੱਚੋਂ {left} ਬਾਕੀ", "receipt.offServices": "ਸੇਵਾਵਾਂ 'ਤੇ {percent}% ਛੋਟ", "receipt.offProducts": "ਸਮਾਨ 'ਤੇ {percent}% ਛੋਟ"
 }

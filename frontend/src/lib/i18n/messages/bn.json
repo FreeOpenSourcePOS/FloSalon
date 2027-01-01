@@ -44,7 +44,8 @@
     "cash": "দিন বন্ধ",
     "pay": "পারিশ্রমিক",
     "audit": "কার্যকলাপের লগ",
-    "board": "সার্ভিস বোর্ড"
+    "board": "সার্ভিস বোর্ড",
+    "prepaid": "অগ্রিম কেনা"
   },
   "roles": {
     "owner": "মালিক",
@@ -833,7 +834,26 @@
     "day_salary": "বেতন বা অগ্রিম",
     "day_cleaning": "পরিষ্কার",
     "day_refreshments": "আপ্যায়ন",
-    "day_other": "অন্যান্য"
+    "day_other": "অন্যান্য",
+    "fromPackage": "প্যাকেজ থেকে",
+    "fromMembership": "মেম্বারশিপ থেকে",
+    "fromVoucher": "গিফট ভাউচার থেকে",
+    "memberDiscount": "সদস্য ছাড়",
+    "giftVoucher": "গিফট ভাউচার",
+    "voucherName": "গিফট ভাউচার {code}",
+    "voucherLeft": "{code}-এ বাকি",
+    "sessionsBack": "ফেরত দেওয়া সেশন: {count}",
+    "allergy": "অ্যালার্জি: {text}",
+    "voucherFor": "প্রাপক: {name}",
+    "voucherFrom": "প্রেরক: {name}",
+    "validTo": "বৈধ: {date} পর্যন্ত",
+    "noEnd": "কোনো শেষ তারিখ নেই",
+    "notCash": "নগদে বদলানো যাবে না",
+    "balanceSlip": "ব্যালেন্স",
+    "balanceLeft": "বাকি: {amount}",
+    "sessionsLeft": "{total}টির মধ্যে {left}টি বাকি",
+    "offServices": "সেবায় {percent}% ছাড়",
+    "offProducts": "পণ্যে {percent}% ছাড়"
   },
   "payment": {
     "title": "পেমেন্ট",

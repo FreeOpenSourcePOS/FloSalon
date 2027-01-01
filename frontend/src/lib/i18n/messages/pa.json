@@ -44,7 +44,8 @@
     "cash": "ਦਿਨ ਬੰਦ ਕਰਨਾ",
     "pay": "ਭੁਗਤਾਨ",
     "audit": "ਸਰਗਰਮੀ ਲਾਗ",
-    "board": "ਸਰਵਿਸ ਬੋਰਡ"
+    "board": "ਸਰਵਿਸ ਬੋਰਡ",
+    "prepaid": "ਪ੍ਰੀਪੇਡ"
   },
   "roles": {
     "owner": "ਮਾਲਕ",
@@ -833,7 +834,26 @@
     "day_salary": "ਤਨਖਾਹ ਜਾਂ ਪੇਸ਼ਗੀ",
     "day_cleaning": "ਸਫ਼ਾਈ",
     "day_refreshments": "ਚਾਹ-ਪਾਣੀ",
-    "day_other": "ਹੋਰ"
+    "day_other": "ਹੋਰ",
+    "fromPackage": "ਪੈਕੇਜ ਵਿੱਚੋਂ",
+    "fromMembership": "ਮੈਂਬਰਸ਼ਿਪ ਵਿੱਚੋਂ",
+    "fromVoucher": "ਗਿਫ਼ਟ ਵਾਊਚਰ ਵਿੱਚੋਂ",
+    "memberDiscount": "ਮੈਂਬਰ ਛੋਟ",
+    "giftVoucher": "ਗਿਫ਼ਟ ਵਾਊਚਰ",
+    "voucherName": "ਗਿਫ਼ਟ ਵਾਊਚਰ {code}",
+    "voucherLeft": "{code} ਉੱਤੇ ਬਾਕੀ",
+    "sessionsBack": "ਵਾਪਸ ਕੀਤੇ ਸੈਸ਼ਨ: {count}",
+    "allergy": "ਐਲਰਜੀ: {text}",
+    "voucherFor": "ਕਿਸ ਲਈ: {name}",
+    "voucherFrom": "ਕਿਸ ਵੱਲੋਂ: {name}",
+    "validTo": "ਮੰਨਣਯੋਗ: {date} ਤੱਕ",
+    "noEnd": "ਕੋਈ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨਹੀਂ",
+    "notCash": "ਨਕਦ ਵਿੱਚ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਦਾ",
+    "balanceSlip": "ਬੈਲੇਂਸ",
+    "balanceLeft": "ਬਾਕੀ: {amount}",
+    "sessionsLeft": "{total} ਵਿੱਚੋਂ {left} ਬਾਕੀ",
+    "offServices": "ਸੇਵਾਵਾਂ 'ਤੇ {percent}% ਛੋਟ",
+    "offProducts": "ਸਮਾਨ 'ਤੇ {percent}% ਛੋਟ"
   },
   "payment": {
     "title": "ਭੁਗਤਾਨ",

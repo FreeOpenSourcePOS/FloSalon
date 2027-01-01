@@ -970,5 +970,9 @@
   "audit.did.client.merged": "Объединены два клиента",
   "audit.did.client.erased": "Удалены данные клиента",
   "audit.field.category": "Категория",
-  "audit.field.merged_id": "Удалённая карточка"
+  "audit.field.merged_id": "Удалённая карточка",
+  "nav.prepaid": "Предоплата", "receipt.fromPackage": "Из абонемента", "receipt.fromMembership": "По членству", "receipt.fromVoucher": "Из подарочного сертификата", "receipt.memberDiscount": "Скидка участника",
+  "receipt.giftVoucher": "Подарочный сертификат", "receipt.voucherName": "Подарочный сертификат {code}", "receipt.voucherLeft": "Остаток на {code}", "receipt.sessionsBack": "Возвращено сеансов: {count}", "receipt.allergy": "АЛЛЕРГИЯ: {text}",
+  "receipt.voucherFor": "Кому: {name}", "receipt.voucherFrom": "От кого: {name}", "receipt.validTo": "Действует до: {date}", "receipt.noEnd": "Без срока действия", "receipt.notCash": "Не обменивается на деньги",
+  "receipt.balanceSlip": "Остаток", "receipt.balanceLeft": "Осталось: {amount}", "receipt.sessionsLeft": "Осталось {left} из {total}", "receipt.offServices": "Скидка {percent}% на услуги", "receipt.offProducts": "Скидка {percent}% на товары"
 }

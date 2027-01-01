@@ -44,7 +44,8 @@
     "cash": "Fechamento do dia",
     "pay": "Pagamentos à equipe",
     "audit": "Registro de atividades",
-    "board": "Quadro de atendimento"
+    "board": "Quadro de atendimento",
+    "prepaid": "Pré-pago"
   },
   "roles": {
     "owner": "Proprietário",
@@ -833,7 +834,26 @@
     "day_salary": "Salário ou adiantamento",
     "day_cleaning": "Limpeza",
     "day_refreshments": "Lanches e bebidas",
-    "day_other": "Outro"
+    "day_other": "Outro",
+    "fromPackage": "Do pacote",
+    "fromMembership": "Da assinatura",
+    "fromVoucher": "Do vale-presente",
+    "memberDiscount": "Desconto de membro",
+    "giftVoucher": "Vale-presente",
+    "voucherName": "Vale-presente {code}",
+    "voucherLeft": "Restante em {code}",
+    "sessionsBack": "Sessões devolvidas: {count}",
+    "allergy": "ALERGIA: {text}",
+    "voucherFor": "Para: {name}",
+    "voucherFrom": "De: {name}",
+    "validTo": "Válido até: {date}",
+    "noEnd": "Sem data de fim",
+    "notCash": "Não trocável por dinheiro",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Resta: {amount}",
+    "sessionsLeft": "Restam {left} de {total}",
+    "offServices": "{percent}% de desconto em serviços",
+    "offProducts": "{percent}% de desconto em produtos"
   },
   "payment": {
     "title": "Pagamento",

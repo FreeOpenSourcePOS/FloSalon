@@ -44,7 +44,8 @@
     "cash": "Chốt ngày",
     "pay": "Thù lao",
     "audit": "Nhật ký hoạt động",
-    "board": "Bảng dịch vụ"
+    "board": "Bảng dịch vụ",
+    "prepaid": "Trả trước"
   },
   "roles": {
     "owner": "Chủ cửa hàng",
@@ -833,7 +834,26 @@
     "day_salary": "Lương hoặc tạm ứng",
     "day_cleaning": "Vệ sinh",
     "day_refreshments": "Đồ uống",
-    "day_other": "Khác"
+    "day_other": "Khác",
+    "fromPackage": "Trừ từ gói",
+    "fromMembership": "Trừ từ thẻ hội viên",
+    "fromVoucher": "Trừ từ phiếu quà tặng",
+    "memberDiscount": "Giảm giá hội viên",
+    "giftVoucher": "Phiếu quà tặng",
+    "voucherName": "Phiếu quà tặng {code}",
+    "voucherLeft": "Còn lại trên {code}",
+    "sessionsBack": "Số buổi trả lại: {count}",
+    "allergy": "DỊ ỨNG: {text}",
+    "voucherFor": "Dành cho: {name}",
+    "voucherFrom": "Người tặng: {name}",
+    "validTo": "Dùng đến: {date}",
+    "noEnd": "Không có ngày hết hạn",
+    "notCash": "Không đổi thành tiền mặt",
+    "balanceSlip": "Số dư",
+    "balanceLeft": "Còn: {amount}",
+    "sessionsLeft": "Còn {left}/{total} buổi",
+    "offServices": "Giảm {percent}% dịch vụ",
+    "offProducts": "Giảm {percent}% sản phẩm"
   },
   "payment": {
     "title": "Thanh toán",

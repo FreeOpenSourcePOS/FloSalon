@@ -1,6 +1,7 @@
 'use client';
 
-import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, ReceiptText, RefreshCw, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
+import type { MoneyFigures } from '@shared/prepaid-types';
+import { Banknote, CalendarDays, ChartColumn, ClipboardList, CreditCard, HandCoins, ReceiptText, RefreshCw, Scissors, UserPlus, UsersRound, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -15,6 +16,8 @@ import { RankedList } from '@/components/dashboard/RankedList';
 import { Register } from '@/components/dashboard/Register';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
+import { HeldForClients } from '@/components/prepaid/HeldForClients';
+import { useMethodName } from '../cash/Report';
 import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -33,6 +36,8 @@ interface Summary {
   bills: { count: number; collected: number; refunded: number };
   customers: { new: number };
   topPaymentMethods: { method: string; count: number; total: number }[];
+  /** Left out while nothing prepaid exists. */
+  advance?: MoneyFigures;
 }
 interface TopService { product_name: string; quantity: number; revenue: number }
 interface StaffPerf { id: string; name: string; services_performed: number; total_sales: number }
@@ -65,6 +70,8 @@ export default function DashboardPage() {
   const t = useTranslations('dashboard');
   const tickets = useTranslations('orders');
   const tp = useTranslations('products');
+  const tpre = useTranslations('prepaid');
+  const tr = useTranslations('receipt');
   const ts = useTranslations('support');
   const { money, number, fullDate, date: shortDate } = useFormat();
   // The store's business day, known after the first answer.
@@ -199,8 +206,15 @@ export default function DashboardPage() {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile icon={Banknote} color="emerald" label={isToday ? t('salesToday') : t('sales')} value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)} note={summary?.bills.refunded ? t('refunds', { amount: money(summary.bills.refunded) }) : undefined} />
+      <div className={`grid gap-4 sm:grid-cols-2 ${summary?.advance ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+        <StatTile
+          icon={Banknote} color="emerald" label={summary?.advance ? tpre('received') : isToday ? t('salesToday') : t('sales')}
+          value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)}
+          note={[summary?.advance && tpre('receivedHint'), summary?.bills.refunded && t('refunds', { amount: money(summary.bills.refunded) })].filter(Boolean).join(' ') || undefined}
+        />
+        {summary?.advance && (
+          <StatTile icon={HandCoins} color="emerald" label={tr('dayEarned')} value={money(summary.advance.earned)} change={compare((s) => s.advance?.earned ?? s.bills.collected)} note={tpre('earnedHint')} />
+        )}
         <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && current ? `${t('inService')}: ${number(current.inService)}` : undefined} />
         <StatTile icon={ReceiptText} color="amber" label={t('averageTicket')} value={summary ? money(average(summary)) : null} change={compare(average)} />
         <StatTile icon={UserPlus} color="violet" label={t('newCustomers')} value={summary ? number(summary.customers.new) : null} change={compare((s) => s.customers.new)} />
@@ -229,6 +243,7 @@ export default function DashboardPage() {
         </Section>
         <PaymentMethods list={shown ? shown.summary.topPaymentMethods : null} />
         <Register from={summary?.start_date} to={summary?.end_date} updates={updates + attempt} />
+        {summary?.advance && <HeldForClients updates={updates + attempt} />}
       </div>
     </div>
   );
@@ -248,13 +263,12 @@ function ViewAll({ href }: { href: string }) {
 
 function PaymentMethods({ list }: { list: Summary['topPaymentMethods'] | null }) {
   const t = useTranslations('dashboard');
-  const tp = useTranslations('payment');
+  const methodName = useMethodName();
   const { money, number } = useFormat();
-  const names: Record<string, string> = { cash: tp('cash'), card: tp('card'), wallet: tp('wallet'), upi: 'UPI' };
   return (
     <Section icon={CreditCard} color="emerald" title={t('paymentMethods')} className="lg:col-span-2">
       <Rows ready={!!list} empty={!list?.length} icon={CreditCard} text={t('noData')}>
-        <RankedList rows={(list ?? []).map((entry) => ({ key: entry.method, name: names[entry.method] ?? entry.method, note: `× ${number(entry.count)}`, amount: entry.total, value: money(entry.total) }))} />
+        <RankedList rows={(list ?? []).map((entry) => ({ key: entry.method, name: methodName(entry.method), note: `× ${number(entry.count)}`, amount: entry.total, value: money(entry.total) }))} />
       </Rows>
     </Section>
   );

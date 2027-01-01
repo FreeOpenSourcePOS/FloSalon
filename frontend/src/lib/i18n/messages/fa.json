@@ -44,7 +44,8 @@
     "cash": "بستن روز",
     "pay": "دستمزد",
     "audit": "گزارش فعالیت",
-    "board": "تابلوی خدمات"
+    "board": "تابلوی خدمات",
+    "prepaid": "پیش‌خرید"
   },
   "roles": {
     "owner": "مالک",
@@ -833,7 +834,26 @@
     "day_salary": "حقوق یا مساعده",
     "day_cleaning": "نظافت",
     "day_refreshments": "پذیرایی",
-    "day_other": "سایر"
+    "day_other": "سایر",
+    "fromPackage": "از بسته",
+    "fromMembership": "از عضویت",
+    "fromVoucher": "از کارت هدیه",
+    "memberDiscount": "تخفیف عضو",
+    "giftVoucher": "کارت هدیه",
+    "voucherName": "کارت هدیه {code}",
+    "voucherLeft": "مانده در {code}",
+    "sessionsBack": "جلسه‌های برگشتی: {count}",
+    "allergy": "حساسیت: {text}",
+    "voucherFor": "برای: {name}",
+    "voucherFrom": "از طرف: {name}",
+    "validTo": "معتبر تا: {date}",
+    "noEnd": "بدون تاریخ پایان",
+    "notCash": "قابل تبدیل به پول نقد نیست",
+    "balanceSlip": "مانده",
+    "balanceLeft": "مانده: {amount}",
+    "sessionsLeft": "{left} از {total} مانده",
+    "offServices": "{percent}٪ تخفیف خدمات",
+    "offProducts": "{percent}٪ تخفیف کالا"
   },
   "payment": {
     "title": "پرداخت",

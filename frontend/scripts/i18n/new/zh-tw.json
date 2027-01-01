@@ -967,5 +967,9 @@
   "audit.did.client.merged": "合併了兩位顧客",
   "audit.did.client.erased": "清除了顧客資料",
   "audit.field.category": "類別",
-  "audit.field.merged_id": "已移除的資料卡"
+  "audit.field.merged_id": "已移除的資料卡",
+  "nav.prepaid": "預付", "receipt.fromPackage": "套票抵扣", "receipt.fromMembership": "會員權益抵扣", "receipt.fromVoucher": "禮券抵扣", "receipt.memberDiscount": "會員折扣",
+  "receipt.giftVoucher": "禮券", "receipt.voucherName": "禮券 {code}", "receipt.voucherLeft": "{code} 餘額", "receipt.sessionsBack": "退回次數：{count}", "receipt.allergy": "過敏：{text}",
+  "receipt.voucherFor": "贈予：{name}", "receipt.voucherFrom": "贈送人：{name}", "receipt.validTo": "有效至：{date}", "receipt.noEnd": "無截止日期", "receipt.notCash": "不可兌換現金",
+  "receipt.balanceSlip": "餘額", "receipt.balanceLeft": "剩餘：{amount}", "receipt.sessionsLeft": "剩 {left}/{total} 次", "receipt.offServices": "服務折扣 {percent}%", "receipt.offProducts": "商品折扣 {percent}%"
 }

@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Deux clients fusionnés",
   "audit.did.client.erased": "Données d’un client effacées",
   "audit.field.category": "Catégorie",
-  "audit.field.merged_id": "Fiche supprimée"
+  "audit.field.merged_id": "Fiche supprimée",
+  "nav.prepaid": "Prépayé", "receipt.fromPackage": "Sur le forfait", "receipt.fromMembership": "Sur l’abonnement", "receipt.fromVoucher": "Sur le bon cadeau", "receipt.memberDiscount": "Remise membre",
+  "receipt.giftVoucher": "Bon cadeau", "receipt.voucherName": "Bon cadeau {code}", "receipt.voucherLeft": "Reste sur {code}", "receipt.sessionsBack": "Séances rendues : {count}", "receipt.allergy": "ALLERGIE : {text}",
+  "receipt.voucherFor": "Pour : {name}", "receipt.voucherFrom": "De : {name}", "receipt.validTo": "Valable jusqu’au : {date}", "receipt.noEnd": "Sans date de fin", "receipt.notCash": "Non échangeable contre des espèces",
+  "receipt.balanceSlip": "Solde", "receipt.balanceLeft": "Reste : {amount}", "receipt.sessionsLeft": "{left} sur {total} restantes", "receipt.offServices": "{percent} % de remise sur les services", "receipt.offProducts": "{percent} % de remise sur les produits"
 }

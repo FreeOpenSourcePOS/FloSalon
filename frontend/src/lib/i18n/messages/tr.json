@@ -44,7 +44,8 @@
     "cash": "Gün kapanışı",
     "pay": "Hakediş",
     "audit": "İşlem kaydı",
-    "board": "Hizmet panosu"
+    "board": "Hizmet panosu",
+    "prepaid": "Ön ödemeli"
   },
   "roles": {
     "owner": "İşletme Sahibi",
@@ -833,7 +834,26 @@
     "day_salary": "Maaş veya avans",
     "day_cleaning": "Temizlik",
     "day_refreshments": "İkramlar",
-    "day_other": "Diğer"
+    "day_other": "Diğer",
+    "fromPackage": "Paketten",
+    "fromMembership": "Üyelikten",
+    "fromVoucher": "Hediye çekinden",
+    "memberDiscount": "Üye indirimi",
+    "giftVoucher": "Hediye çeki",
+    "voucherName": "Hediye çeki {code}",
+    "voucherLeft": "{code} üzerinde kalan",
+    "sessionsBack": "Geri verilen seans: {count}",
+    "allergy": "ALERJİ: {text}",
+    "voucherFor": "Kime: {name}",
+    "voucherFrom": "Kimden: {name}",
+    "validTo": "Son geçerlilik: {date}",
+    "noEnd": "Bitiş tarihi yok",
+    "notCash": "Nakde çevrilemez",
+    "balanceSlip": "Bakiye",
+    "balanceLeft": "Kalan: {amount}",
+    "sessionsLeft": "{total} seanstan {left} kaldı",
+    "offServices": "Hizmetlerde %{percent} indirim",
+    "offProducts": "Ürünlerde %{percent} indirim"
   },
   "payment": {
     "title": "Ödeme",

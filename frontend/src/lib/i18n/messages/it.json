@@ -44,7 +44,8 @@
     "cash": "Chiusura giornata",
     "pay": "Compensi",
     "audit": "Registro attività",
-    "board": "Bacheca servizi"
+    "board": "Bacheca servizi",
+    "prepaid": "Prepagato"
   },
   "roles": {
     "owner": "Proprietario",
@@ -833,7 +834,26 @@
     "day_salary": "Stipendio o anticipo",
     "day_cleaning": "Pulizie",
     "day_refreshments": "Rinfreschi",
-    "day_other": "Altro"
+    "day_other": "Altro",
+    "fromPackage": "Dal pacchetto",
+    "fromMembership": "Dall’abbonamento",
+    "fromVoucher": "Dal buono regalo",
+    "memberDiscount": "Sconto soci",
+    "giftVoucher": "Buono regalo",
+    "voucherName": "Buono regalo {code}",
+    "voucherLeft": "Restante su {code}",
+    "sessionsBack": "Sedute restituite: {count}",
+    "allergy": "ALLERGIA: {text}",
+    "voucherFor": "Per: {name}",
+    "voucherFrom": "Da: {name}",
+    "validTo": "Valido fino al: {date}",
+    "noEnd": "Senza scadenza",
+    "notCash": "Non convertibile in denaro",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Restano: {amount}",
+    "sessionsLeft": "{left} di {total} rimaste",
+    "offServices": "{percent}% di sconto sui servizi",
+    "offProducts": "{percent}% di sconto sui prodotti"
   },
   "payment": {
     "title": "Pagamento",

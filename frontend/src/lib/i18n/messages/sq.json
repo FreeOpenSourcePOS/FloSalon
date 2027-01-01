@@ -44,7 +44,8 @@
     "cash": "Mbyllja e ditës",
     "pay": "Pagesat e stafit",
     "audit": "Regjistri i veprimtarisë",
-    "board": "Tabela e shërbimeve"
+    "board": "Tabela e shërbimeve",
+    "prepaid": "Parapagim"
   },
   "roles": {
     "owner": "Pronar",
@@ -833,7 +834,26 @@
     "day_salary": "Rroga ose paradhënia",
     "day_cleaning": "Pastrimi",
     "day_refreshments": "Pije dhe ushqime",
-    "day_other": "Tjetër"
+    "day_other": "Tjetër",
+    "fromPackage": "Nga paketa",
+    "fromMembership": "Nga anëtarësimi",
+    "fromVoucher": "Nga kuponi dhuratë",
+    "memberDiscount": "Zbritje anëtari",
+    "giftVoucher": "Kupon dhuratë",
+    "voucherName": "Kupon dhuratë {code}",
+    "voucherLeft": "Mbetur në {code}",
+    "sessionsBack": "Seanca të kthyera: {count}",
+    "allergy": "ALERGJI: {text}",
+    "voucherFor": "Për: {name}",
+    "voucherFrom": "Nga: {name}",
+    "validTo": "E vlefshme deri më: {date}",
+    "noEnd": "Pa datë përfundimi",
+    "notCash": "Nuk këmbehet me para",
+    "balanceSlip": "Gjendja",
+    "balanceLeft": "Mbetur: {amount}",
+    "sessionsLeft": "{left} nga {total} të mbetura",
+    "offServices": "{percent}% zbritje për shërbimet",
+    "offProducts": "{percent}% zbritje për produktet"
   },
   "payment": {
     "title": "Pagesë",

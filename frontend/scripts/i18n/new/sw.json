@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Aliunganisha wateja wawili",
   "audit.did.client.erased": "Alifuta data ya mteja",
   "audit.field.category": "Aina",
-  "audit.field.merged_id": "Kadi iliyoondolewa"
+  "audit.field.merged_id": "Kadi iliyoondolewa",
+  "nav.prepaid": "Malipo ya awali", "receipt.fromPackage": "Kutoka kifurushi", "receipt.fromMembership": "Kutoka uanachama", "receipt.fromVoucher": "Kutoka vocha ya zawadi", "receipt.memberDiscount": "Punguzo la mwanachama",
+  "receipt.giftVoucher": "Vocha ya zawadi", "receipt.voucherName": "Vocha ya zawadi {code}", "receipt.voucherLeft": "Salio kwenye {code}", "receipt.sessionsBack": "Vipindi vilivyorudishwa: {count}", "receipt.allergy": "MZIO: {text}",
+  "receipt.voucherFor": "Kwa: {name}", "receipt.voucherFrom": "Kutoka: {name}", "receipt.validTo": "Halali hadi: {date}", "receipt.noEnd": "Haina tarehe ya mwisho", "receipt.notCash": "Haibadilishwi kwa pesa",
+  "receipt.balanceSlip": "Salio", "receipt.balanceLeft": "Imebaki: {amount}", "receipt.sessionsLeft": "Vimebaki {left} kati ya {total}", "receipt.offServices": "Punguzo la {percent}% kwa huduma", "receipt.offProducts": "Punguzo la {percent}% kwa bidhaa"
 }

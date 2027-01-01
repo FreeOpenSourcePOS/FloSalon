@@ -972,5 +972,9 @@
   "audit.did.client.merged": "Об’єднано двох клієнтів",
   "audit.did.client.erased": "Стерто дані клієнта",
   "audit.field.category": "Категорія",
-  "audit.field.merged_id": "Видалена картка"
+  "audit.field.merged_id": "Видалена картка",
+  "nav.prepaid": "Передоплата", "receipt.fromPackage": "З абонемента", "receipt.fromMembership": "За членством", "receipt.fromVoucher": "З подарункового сертифіката", "receipt.memberDiscount": "Знижка учасника",
+  "receipt.giftVoucher": "Подарунковий сертифікат", "receipt.voucherName": "Подарунковий сертифікат {code}", "receipt.voucherLeft": "Залишок на {code}", "receipt.sessionsBack": "Повернуто сеансів: {count}", "receipt.allergy": "АЛЕРГІЯ: {text}",
+  "receipt.voucherFor": "Кому: {name}", "receipt.voucherFrom": "Від кого: {name}", "receipt.validTo": "Дійсний до: {date}", "receipt.noEnd": "Без кінцевої дати", "receipt.notCash": "Не обмінюється на гроші",
+  "receipt.balanceSlip": "Залишок", "receipt.balanceLeft": "Залишилось: {amount}", "receipt.sessionsLeft": "Залишилось {left} з {total}", "receipt.offServices": "Знижка {percent}% на послуги", "receipt.offProducts": "Знижка {percent}% на товари"
 }

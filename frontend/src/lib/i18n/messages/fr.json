@@ -44,7 +44,8 @@
     "cash": "Clôture du jour",
     "pay": "Rémunération",
     "audit": "Journal d’activité",
-    "board": "Tableau des services"
+    "board": "Tableau des services",
+    "prepaid": "Prépayé"
   },
   "roles": {
     "owner": "Propriétaire",
@@ -833,7 +834,26 @@
     "day_salary": "Salaire ou avance",
     "day_cleaning": "Ménage",
     "day_refreshments": "Rafraîchissements",
-    "day_other": "Autre"
+    "day_other": "Autre",
+    "fromPackage": "Sur le forfait",
+    "fromMembership": "Sur l’abonnement",
+    "fromVoucher": "Sur le bon cadeau",
+    "memberDiscount": "Remise membre",
+    "giftVoucher": "Bon cadeau",
+    "voucherName": "Bon cadeau {code}",
+    "voucherLeft": "Reste sur {code}",
+    "sessionsBack": "Séances rendues : {count}",
+    "allergy": "ALLERGIE : {text}",
+    "voucherFor": "Pour : {name}",
+    "voucherFrom": "De : {name}",
+    "validTo": "Valable jusqu’au : {date}",
+    "noEnd": "Sans date de fin",
+    "notCash": "Non échangeable contre des espèces",
+    "balanceSlip": "Solde",
+    "balanceLeft": "Reste : {amount}",
+    "sessionsLeft": "{left} sur {total} restantes",
+    "offServices": "{percent} % de remise sur les services",
+    "offProducts": "{percent} % de remise sur les produits"
   },
   "payment": {
     "title": "Paiement",

@@ -2,7 +2,9 @@ import { parseDbTimestamp } from '../db';
 import { getCountryByCode, getCurrencyFractionDigits, getCurrencySymbol } from '../countries';
 import { formatStoreLocalDateTime } from '../../shared/business-date';
 import { toPrintable } from '../../shared/print/text';
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '../../shared/prepaid-types';
 import type { Line } from './escpos';
+import type { PrepaidOnBill } from './prepaid-lines';
 import { receiptLabels, textLabels, type ReceiptLabels } from './receipt-labels';
 
 export interface Rendered {
@@ -24,6 +26,7 @@ export interface ReceiptInput {
   latin: boolean;
   /** Compose for an image: every character is kept. */
   image?: boolean;
+  prepaid?: PrepaidOnBill;
 }
 
 function parseList(value: unknown): any[] {
@@ -186,7 +189,7 @@ function taxSummary(sold: SoldLine[]) {
   return [...rates].sort(([a], [b]) => b - a).map(([rate, group]) => ({ rate, base: group.base, taxes: [...group.taxes.values()] }));
 }
 
-export function renderReceipt({ bill, order, items, customer, staff, settings, latin, image }: ReceiptInput): Rendered {
+export function renderReceipt({ bill, order, items, customer, staff, settings, latin, image, prepaid }: ReceiptInput): Rendered {
   const { print, label, plain, result } = createWriter({ settings, latin, image });
   const format = createMoneyFormatter(settings, latin);
   const { currency, digits } = format;
@@ -246,7 +249,9 @@ export function renderReceipt({ bill, order, items, customer, staff, settings, l
 
   items.forEach((item, index) => {
     add(print(item.product_name, 'item names', `Item ${index + 1}`), number(item.subtotal));
-    const discount = Number(item.discount_amount) || 0;
+    // A member's discount has its own line below.
+    const member = Number(item.member_discount) || 0;
+    const discount = member > 0 ? 0 : Number(item.discount_amount) || 0;
     // A tax invoice states the quantity of every line.
     if (item.quantity !== 1 || discount > 0 || title) {
       const less = discount > 0 ? `, ${label('less', { amount: number(discount) })}` : '';
@@ -256,6 +261,10 @@ export function renderReceipt({ bill, order, items, customer, staff, settings, l
       const price = Number(addon?.price) || 0;
       add(`  + ${print(addon?.name, 'add-on names', 'Add-on')}${price ? ` (${number(price)})` : ''}`);
     }
+    if (member > 0) add(`  ${label('memberDiscount')}`, number(-member));
+    const cover = prepaid?.covers[item.id];
+    if (cover?.session) add(`  ${label(cover.kind === 'membership' ? 'fromMembership' : 'fromPackage')}`, number(-cover.session));
+    if (cover?.voucher) add(`  ${label('fromVoucher')}`, number(-cover.voucher));
     if (india && mode !== 'unregistered') {
       const rate = title && title !== 'billOfSupply' ? sold[index].rate : 0;
       const codes = [item.hsn_sac ? `HSN/SAC ${item.hsn_sac}` : '', rate ? `GST ${rate}%` : ''].filter(Boolean).join(', ');
@@ -296,15 +305,22 @@ export function renderReceipt({ bill, order, items, customer, staff, settings, l
   add(label('total'), money(bill.total), { bold: true, tall: true });
   rule('=');
 
+  const vouchers = prepaid?.vouchers ?? [];
+  const voucherCode = (last4: string) => plain(`...${last4}`);
   for (const payment of parseList(bill.payment_details)) {
     const known = (['cash', 'card', 'wallet'] as const).find((method) => method === payment?.method);
-    const method = known ? label(known) : print(payment?.method && capitalize(String(payment.method).trim()), 'payment method', 'Payment');
+    const method = known ? label(known)
+      : payment?.method === PACKAGE_METHOD ? label('dayPackage')
+      : payment?.method === VOUCHER_METHOD
+        ? (vouchers.length === 1 ? label('voucherName', { code: voucherCode(vouchers[0].last4) }) : label('giftVoucher'))
+        : print(payment?.method && capitalize(String(payment.method).trim()), 'payment method', 'Payment');
     if (method) add(method, number(payment.amount));
   }
   const paid = Number(bill.paid_amount) || 0;
   add(label('paid'), money(paid));
   if (paid - bill.total >= smallest / 2) add(label('change'), money(paid - bill.total));
   else add(label('balanceDue'), money(bill.balance), { bold: bill.balance > 0 });
+  for (const voucher of vouchers) add(label('voucherLeft', { code: voucherCode(voucher.last4) }), money(voucher.left));
   add('');
   add(label('thanks'), undefined, { center: true });
   return result(lines);

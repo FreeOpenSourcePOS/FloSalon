@@ -967,5 +967,9 @@
   "audit.did.client.merged": "दुई ग्राहक मिलायो",
   "audit.did.client.erased": "एक ग्राहकको विवरण मेटायो",
   "audit.field.category": "श्रेणी",
-  "audit.field.merged_id": "हटाइएको कार्ड"
+  "audit.field.merged_id": "हटाइएको कार्ड",
+  "nav.prepaid": "प्रिपेड", "receipt.fromPackage": "प्याकेजबाट", "receipt.fromMembership": "सदस्यताबाट", "receipt.fromVoucher": "गिफ्ट भौचरबाट", "receipt.memberDiscount": "सदस्य छुट",
+  "receipt.giftVoucher": "गिफ्ट भौचर", "receipt.voucherName": "गिफ्ट भौचर {code}", "receipt.voucherLeft": "{code} मा बाँकी", "receipt.sessionsBack": "फिर्ता गरिएका सेसन: {count}", "receipt.allergy": "एलर्जी: {text}",
+  "receipt.voucherFor": "कसका लागि: {name}", "receipt.voucherFrom": "कसबाट: {name}", "receipt.validTo": "मान्य: {date} सम्म", "receipt.noEnd": "अन्तिम मिति छैन", "receipt.notCash": "नगदमा साट्न मिल्दैन",
+  "receipt.balanceSlip": "ब्यालेन्स", "receipt.balanceLeft": "बाँकी: {amount}", "receipt.sessionsLeft": "{total} मध्ये {left} बाँकी", "receipt.offServices": "सेवामा {percent}% छुट", "receipt.offProducts": "सामानमा {percent}% छुट"
 }

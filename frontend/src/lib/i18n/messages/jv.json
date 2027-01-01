@@ -44,7 +44,8 @@
     "cash": "Tutup dina",
     "pay": "Bayaran staf",
     "audit": "Cathetan kagiyatan",
-    "board": "Papan layanan"
+    "board": "Papan layanan",
+    "prepaid": "Bayar dhisik"
   },
   "roles": {
     "owner": "Panduwe",
@@ -833,7 +834,26 @@
     "day_salary": "Gaji utawa bon",
     "day_cleaning": "Resik-resik",
     "day_refreshments": "Wedang lan panganan",
-    "day_other": "Liyané"
+    "day_other": "Liyané",
+    "fromPackage": "Saka paket",
+    "fromMembership": "Saka anggota",
+    "fromVoucher": "Saka voucher hadiah",
+    "memberDiscount": "Diskon anggota",
+    "giftVoucher": "Voucher hadiah",
+    "voucherName": "Voucher hadiah {code}",
+    "voucherLeft": "Turahan ing {code}",
+    "sessionsBack": "Sesi dibalekake: {count}",
+    "allergy": "ALERGI: {text}",
+    "voucherFor": "Kanggo: {name}",
+    "voucherFrom": "Saka: {name}",
+    "validTo": "Lumaku nganti: {date}",
+    "noEnd": "Tanpa tanggal pungkasan",
+    "notCash": "Ora bisa diijoli dhuwit",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Turah: {amount}",
+    "sessionsLeft": "Turah {left} saka {total}",
+    "offServices": "Diskon layanan {percent}%",
+    "offProducts": "Diskon produk {percent}%"
   },
   "payment": {
     "title": "Pambayaran",

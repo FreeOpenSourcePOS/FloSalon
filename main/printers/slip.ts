@@ -1,4 +1,5 @@
 /** The service slip (docs/design/scheduler.md 5.3): what to do for whom. Never a price or a phone number. */
+import type { ClientAlert } from '../../shared/client-types';
 import { getAllSettings } from '../db';
 import { buildEscPos, type Line } from './escpos';
 import type { PrinterRow } from './profiles';
@@ -10,6 +11,8 @@ export interface SlipVisit {
   customer_name: string;
   notes: string | null;
   order_number?: string | null;
+  /** Kept only with the client's consent. */
+  client_alert?: ClientAlert | null;
   lines: { name: string; staff_name: string | null; resource_name: string | null }[];
 }
 
@@ -24,6 +27,8 @@ export function renderSlip({ visit, copy, settings, latin, image }: {
     ? { text: label('token', { number: plain(String(visit.token)) }), right: time, bold: true, tall: true }
     : { text: time });
   lines.push({ text: print(visit.customer_name, 'customer name', 'Customer'), bold: true });
+  const allergies = visit.client_alert?.allergies;
+  if (allergies) lines.push({ text: label('allergy', { text: print(allergies, 'allergies') }), bold: true });
   visit.lines.forEach((line, index) => {
     const who = [
       line.staff_name && print(line.staff_name, 'staff names'),

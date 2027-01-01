@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Nggabung loro pelanggan",
   "audit.did.client.erased": "Mbusak data pelanggan",
   "audit.field.category": "Kategori",
-  "audit.field.merged_id": "Kertu sing dibusak"
+  "audit.field.merged_id": "Kertu sing dibusak",
+  "nav.prepaid": "Bayar dhisik", "receipt.fromPackage": "Saka paket", "receipt.fromMembership": "Saka anggota", "receipt.fromVoucher": "Saka voucher hadiah", "receipt.memberDiscount": "Diskon anggota",
+  "receipt.giftVoucher": "Voucher hadiah", "receipt.voucherName": "Voucher hadiah {code}", "receipt.voucherLeft": "Turahan ing {code}", "receipt.sessionsBack": "Sesi dibalekake: {count}", "receipt.allergy": "ALERGI: {text}",
+  "receipt.voucherFor": "Kanggo: {name}", "receipt.voucherFrom": "Saka: {name}", "receipt.validTo": "Lumaku nganti: {date}", "receipt.noEnd": "Tanpa tanggal pungkasan", "receipt.notCash": "Ora bisa diijoli dhuwit",
+  "receipt.balanceSlip": "Saldo", "receipt.balanceLeft": "Turah: {amount}", "receipt.sessionsLeft": "Turah {left} saka {total}", "receipt.offServices": "Diskon layanan {percent}%", "receipt.offProducts": "Diskon produk {percent}%"
 }

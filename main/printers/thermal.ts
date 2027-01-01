@@ -3,6 +3,7 @@ import { PEOPLE } from '../services/staff';
 import { detectConnectedPrinters } from './detect';
 import { buildEscPos, DRAWER_KICK, type PrintOptions } from './escpos';
 import { probeNetworkPrinterStatus } from './escpos-status';
+import { prepaidOnBill } from './prepaid-lines';
 import { resolveColumns, resolvePrinterProfile, resolveRasterWidth, type CutMode, type PrinterRow } from './profiles';
 import { encodeRaster } from './raster';
 import { drawLines } from './raster-renderer';
@@ -94,7 +95,8 @@ export async function buildBillJob(
 
   const options = optionsFor(printer);
   const settings = getAllSettings();
-  const compose = (image: boolean) => renderReceipt({ bill, order, items, customer, staff, settings, latin: options.latin, image });
+  const prepaid = prepaidOnBill(bill.id, order.id, items);
+  const compose = (image: boolean) => renderReceipt({ bill, order, items, customer, staff, settings, latin: options.latin, image, prepaid });
   const { image, failed } = await drawIfNeeded(printer, settings, compose);
   const { lines, warnings } = compose(false);
   return {

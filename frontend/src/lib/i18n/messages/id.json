@@ -44,7 +44,8 @@
     "cash": "Tutup hari",
     "pay": "Upah staf",
     "audit": "Log aktivitas",
-    "board": "Papan layanan"
+    "board": "Papan layanan",
+    "prepaid": "Prabayar"
   },
   "roles": {
     "owner": "Pemilik",
@@ -833,7 +834,26 @@
     "day_salary": "Gaji atau kasbon",
     "day_cleaning": "Kebersihan",
     "day_refreshments": "Konsumsi",
-    "day_other": "Lainnya"
+    "day_other": "Lainnya",
+    "fromPackage": "Dari paket",
+    "fromMembership": "Dari keanggotaan",
+    "fromVoucher": "Dari voucher hadiah",
+    "memberDiscount": "Diskon anggota",
+    "giftVoucher": "Voucher hadiah",
+    "voucherName": "Voucher hadiah {code}",
+    "voucherLeft": "Sisa di {code}",
+    "sessionsBack": "Sesi dikembalikan: {count}",
+    "allergy": "ALERGI: {text}",
+    "voucherFor": "Untuk: {name}",
+    "voucherFrom": "Dari: {name}",
+    "validTo": "Berlaku sampai: {date}",
+    "noEnd": "Tanpa tanggal akhir",
+    "notCash": "Tidak dapat diuangkan",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Sisa: {amount}",
+    "sessionsLeft": "Sisa {left} dari {total}",
+    "offServices": "Diskon layanan {percent}%",
+    "offProducts": "Diskon produk {percent}%"
   },
   "payment": {
     "title": "Pembayaran",

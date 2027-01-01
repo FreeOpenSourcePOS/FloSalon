@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Bashkoi dy klientë",
   "audit.did.client.erased": "Fshiu të dhënat e një klienti",
   "audit.field.category": "Kategoria",
-  "audit.field.merged_id": "Karta e hequr"
+  "audit.field.merged_id": "Karta e hequr",
+  "nav.prepaid": "Parapagim", "receipt.fromPackage": "Nga paketa", "receipt.fromMembership": "Nga anëtarësimi", "receipt.fromVoucher": "Nga kuponi dhuratë", "receipt.memberDiscount": "Zbritje anëtari",
+  "receipt.giftVoucher": "Kupon dhuratë", "receipt.voucherName": "Kupon dhuratë {code}", "receipt.voucherLeft": "Mbetur në {code}", "receipt.sessionsBack": "Seanca të kthyera: {count}", "receipt.allergy": "ALERGJI: {text}",
+  "receipt.voucherFor": "Për: {name}", "receipt.voucherFrom": "Nga: {name}", "receipt.validTo": "E vlefshme deri më: {date}", "receipt.noEnd": "Pa datë përfundimi", "receipt.notCash": "Nuk këmbehet me para",
+  "receipt.balanceSlip": "Gjendja", "receipt.balanceLeft": "Mbetur: {amount}", "receipt.sessionsLeft": "{left} nga {total} të mbetura", "receipt.offServices": "{percent}% zbritje për shërbimet", "receipt.offProducts": "{percent}% zbritje për produktet"
 }

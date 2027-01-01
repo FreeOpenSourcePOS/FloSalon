@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Zwei Kunden zusammengeführt",
   "audit.did.client.erased": "Kundendaten gelöscht",
   "audit.field.category": "Kategorie",
-  "audit.field.merged_id": "Entfernte Karte"
+  "audit.field.merged_id": "Entfernte Karte",
+  "nav.prepaid": "Guthaben", "receipt.fromPackage": "Aus Paket", "receipt.fromMembership": "Aus Mitgliedschaft", "receipt.fromVoucher": "Aus Geschenkgutschein", "receipt.memberDiscount": "Mitgliederrabatt",
+  "receipt.giftVoucher": "Geschenkgutschein", "receipt.voucherName": "Geschenkgutschein {code}", "receipt.voucherLeft": "Restwert auf {code}", "receipt.sessionsBack": "Zurückgegebene Sitzungen: {count}", "receipt.allergy": "ALLERGIE: {text}",
+  "receipt.voucherFor": "Für: {name}", "receipt.voucherFrom": "Von: {name}", "receipt.validTo": "Gültig bis: {date}", "receipt.noEnd": "Ohne Ablaufdatum", "receipt.notCash": "Keine Barauszahlung",
+  "receipt.balanceSlip": "Guthaben", "receipt.balanceLeft": "Rest: {amount}", "receipt.sessionsLeft": "{left} von {total} übrig", "receipt.offServices": "{percent} % Rabatt auf Leistungen", "receipt.offProducts": "{percent} % Rabatt auf Produkte"
 }

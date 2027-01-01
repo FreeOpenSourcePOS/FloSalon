@@ -44,7 +44,8 @@
     "cash": "Day close",
     "pay": "Pay",
     "audit": "Activity log",
-    "board": "Service board"
+    "board": "Service board",
+    "prepaid": "Prepaid"
   },
   "roles": {
     "owner": "Owner",
@@ -833,7 +834,26 @@
     "day_salary": "Salary or advance",
     "day_cleaning": "Cleaning",
     "day_refreshments": "Refreshments",
-    "day_other": "Other"
+    "day_other": "Other",
+    "fromPackage": "From package",
+    "fromMembership": "From membership",
+    "fromVoucher": "From gift voucher",
+    "memberDiscount": "Member discount",
+    "giftVoucher": "Gift voucher",
+    "voucherName": "Gift voucher {code}",
+    "voucherLeft": "Left on {code}",
+    "sessionsBack": "Sessions given back: {count}",
+    "allergy": "ALLERGY: {text}",
+    "voucherFor": "For: {name}",
+    "voucherFrom": "From: {name}",
+    "validTo": "Valid to: {date}",
+    "noEnd": "No end date",
+    "notCash": "Not exchangeable for cash",
+    "balanceSlip": "Balance",
+    "balanceLeft": "Left: {amount}",
+    "sessionsLeft": "{left} of {total} left",
+    "offServices": "{percent}% off services",
+    "offProducts": "{percent}% off products"
   },
   "payment": {
     "title": "Payment",

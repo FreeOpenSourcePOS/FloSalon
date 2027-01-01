@@ -44,7 +44,8 @@
     "cash": "दिन बंद करना",
     "pay": "भुगतान",
     "audit": "गतिविधि लॉग",
-    "board": "सर्विस बोर्ड"
+    "board": "सर्विस बोर्ड",
+    "prepaid": "प्रीपेड"
   },
   "roles": {
     "owner": "स्वामी",
@@ -833,7 +834,26 @@
     "day_salary": "वेतन या अग्रिम",
     "day_cleaning": "सफ़ाई",
     "day_refreshments": "जलपान",
-    "day_other": "अन्य"
+    "day_other": "अन्य",
+    "fromPackage": "पैकेज से",
+    "fromMembership": "मेंबरशिप से",
+    "fromVoucher": "गिफ्ट वाउचर से",
+    "memberDiscount": "सदस्य छूट",
+    "giftVoucher": "गिफ्ट वाउचर",
+    "voucherName": "गिफ्ट वाउचर {code}",
+    "voucherLeft": "{code} पर बाकी",
+    "sessionsBack": "लौटाए गए सेशन: {count}",
+    "allergy": "एलर्जी: {text}",
+    "voucherFor": "किसके लिए: {name}",
+    "voucherFrom": "किसकी ओर से: {name}",
+    "validTo": "मान्य: {date} तक",
+    "noEnd": "कोई अंतिम तारीख नहीं",
+    "notCash": "नकद में नहीं बदला जा सकता",
+    "balanceSlip": "बैलेंस",
+    "balanceLeft": "बाकी: {amount}",
+    "sessionsLeft": "{total} में से {left} बाकी",
+    "offServices": "सेवाओं पर {percent}% छूट",
+    "offProducts": "सामान पर {percent}% छूट"
   },
   "payment": {
     "title": "भुगतान",

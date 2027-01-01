@@ -967,5 +967,9 @@
   "audit.did.client.merged": "دو مشتری ادغام شدند",
   "audit.did.client.erased": "اطلاعات یک مشتری پاک شد",
   "audit.field.category": "دسته",
-  "audit.field.merged_id": "کارت حذف‌شده"
+  "audit.field.merged_id": "کارت حذف‌شده",
+  "nav.prepaid": "پیش‌خرید", "receipt.fromPackage": "از بسته", "receipt.fromMembership": "از عضویت", "receipt.fromVoucher": "از کارت هدیه", "receipt.memberDiscount": "تخفیف عضو",
+  "receipt.giftVoucher": "کارت هدیه", "receipt.voucherName": "کارت هدیه {code}", "receipt.voucherLeft": "مانده در {code}", "receipt.sessionsBack": "جلسه‌های برگشتی: {count}", "receipt.allergy": "حساسیت: {text}",
+  "receipt.voucherFor": "برای: {name}", "receipt.voucherFrom": "از طرف: {name}", "receipt.validTo": "معتبر تا: {date}", "receipt.noEnd": "بدون تاریخ پایان", "receipt.notCash": "قابل تبدیل به پول نقد نیست",
+  "receipt.balanceSlip": "مانده", "receipt.balanceLeft": "مانده: {amount}", "receipt.sessionsLeft": "{left} از {total} مانده", "receipt.offServices": "{percent}٪ تخفیف خدمات", "receipt.offProducts": "{percent}٪ تخفیف کالا"
 }

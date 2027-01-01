@@ -44,7 +44,8 @@
     "cash": "日次締め",
     "pay": "報酬",
     "audit": "操作履歴",
-    "board": "サービスボード"
+    "board": "サービスボード",
+    "prepaid": "前払い"
   },
   "roles": {
     "owner": "オーナー",
@@ -833,7 +834,26 @@
     "day_salary": "給与・前払い",
     "day_cleaning": "清掃",
     "day_refreshments": "飲み物・軽食",
-    "day_other": "その他"
+    "day_other": "その他",
+    "fromPackage": "回数券から",
+    "fromMembership": "会員特典から",
+    "fromVoucher": "ギフト券から",
+    "memberDiscount": "会員割引",
+    "giftVoucher": "ギフト券",
+    "voucherName": "ギフト券 {code}",
+    "voucherLeft": "{code} の残高",
+    "sessionsBack": "戻した回数：{count}",
+    "allergy": "アレルギー：{text}",
+    "voucherFor": "宛先：{name}",
+    "voucherFrom": "贈り主：{name}",
+    "validTo": "有効期限：{date}",
+    "noEnd": "期限なし",
+    "notCash": "現金との交換はできません",
+    "balanceSlip": "残高",
+    "balanceLeft": "残り：{amount}",
+    "sessionsLeft": "残り {left}/{total}",
+    "offServices": "サービス {percent}% 引き",
+    "offProducts": "商品 {percent}% 引き"
   },
   "payment": {
     "title": "支払い",

@@ -9,8 +9,11 @@ import { Button } from '@/components/ui/button';
 export function useMethodName() {
   const t = useTranslations('payment');
   const tp = useTranslations('payments');
+  const tr = useTranslations('receipt');
   return (method: string) => {
     if (method === 'cash' || method === 'card' || method === 'wallet') return t(method);
+    if (method === 'prepaid_voucher') return tr('dayVoucher');
+    if (method === 'prepaid_package') return tr('dayPackage');
     if (method === 'upi') return 'UPI';
     return method === 'other' || method === 'unknown' ? tp('other') : method;
   };
@@ -31,8 +34,12 @@ function Row({ label, children, strong }: { label: ReactNode; children: ReactNod
   );
 }
 
+/** Points, vouchers and packages are not money, so there is nothing to count. */
+export const isUncounted = (method: string) => method === 'wallet' || method === 'prepaid_voucher' || method === 'prepaid_package';
+
 export function Summary({ report }: { report: DayReport }) {
   const t = useTranslations('receipt');
+  const tpre = useTranslations('prepaid');
   const { money, number } = useFormat();
   return (
     <>
@@ -45,6 +52,22 @@ export function Summary({ report }: { report: DayReport }) {
         <Row label={t('dayRefunds')}>{money(report.refunds)}</Row>
         <Row label={t('dayNet')} strong>{money(report.net)}</Row>
       </dl>
+      {report.advance && (
+        <dl className="mt-3">
+          {([
+            ['dayAdvance', 'advanceHint', report.advance.paid_in_advance],
+            ['dayUsed', 'usedHint', report.advance.used],
+            ['dayEarned', 'earnedHint', report.advance.earned],
+          ] as const).map(([label, hint, amount]) => (
+            <Row
+              key={label} strong={label === 'dayEarned'}
+              label={<>{t(label)}<span className="block text-xs font-normal opacity-70">{tpre(hint)}</span></>}
+            >
+              {money(amount)}
+            </Row>
+          ))}
+        </dl>
+      )}
       {report.tips.length > 0 && (
         <>
           <h3 className="mt-3 font-semibold">{t('dayTips')}</h3>
@@ -117,7 +140,7 @@ export function ReportBody({ report }: { report: DayReport }) {
               <tr key={row.method} className="border-t border-current/10">
                 <th scope="row" className="text-start">{methodName(row.method)}</th>
                 <td className="text-end"><bdi>{money(row.expected)}</bdi></td>
-                <td className="text-end"><bdi>{row.counted !== null ? money(row.counted) : row.method === 'wallet' ? '—' : t('dayNotChecked')}</bdi></td>
+                <td className="text-end"><bdi>{row.counted !== null ? money(row.counted) : isUncounted(row.method) ? '—' : t('dayNotChecked')}</bdi></td>
                 <td className="text-end"><bdi>{row.difference !== null ? money(row.difference) : '—'}</bdi></td>
               </tr>
             ))}

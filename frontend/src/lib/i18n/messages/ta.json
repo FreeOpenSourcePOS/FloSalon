@@ -44,7 +44,8 @@
     "cash": "நாள் முடிப்பு",
     "pay": "ஊதியம்",
     "audit": "செயல்பாட்டுப் பதிவு",
-    "board": "சேவைப் பலகை"
+    "board": "சேவைப் பலகை",
+    "prepaid": "முன்பணம்"
   },
   "roles": {
     "owner": "உரிமையாளர்",
@@ -833,7 +834,26 @@
     "day_salary": "சம்பளம் அல்லது முன்பணம்",
     "day_cleaning": "சுத்தம்",
     "day_refreshments": "சிற்றுண்டி",
-    "day_other": "பிற"
+    "day_other": "பிற",
+    "fromPackage": "தொகுப்பிலிருந்து",
+    "fromMembership": "உறுப்பினர் திட்டத்திலிருந்து",
+    "fromVoucher": "பரிசு வவுச்சரிலிருந்து",
+    "memberDiscount": "உறுப்பினர் தள்ளுபடி",
+    "giftVoucher": "பரிசு வவுச்சர்",
+    "voucherName": "பரிசு வவுச்சர் {code}",
+    "voucherLeft": "{code} இல் மீதி",
+    "sessionsBack": "திருப்பிய அமர்வுகள்: {count}",
+    "allergy": "ஒவ்வாமை: {text}",
+    "voucherFor": "யாருக்கு: {name}",
+    "voucherFrom": "யாரிடமிருந்து: {name}",
+    "validTo": "செல்லும் நாள்: {date} வரை",
+    "noEnd": "முடிவுத் தேதி இல்லை",
+    "notCash": "பணமாக மாற்ற முடியாது",
+    "balanceSlip": "இருப்பு",
+    "balanceLeft": "மீதி: {amount}",
+    "sessionsLeft": "{total} இல் {left} மீதி",
+    "offServices": "சேவைகளில் {percent}% தள்ளுபடி",
+    "offProducts": "பொருட்களில் {percent}% தள்ளுபடி"
   },
   "payment": {
     "title": "கட்டணம்",

@@ -44,7 +44,8 @@
     "cash": "Rufe ranar",
     "pay": "Biyan ma’aikata",
     "audit": "Tarihin ayyuka",
-    "board": "Allon ayyuka"
+    "board": "Allon ayyuka",
+    "prepaid": "Biyan gaba"
   },
   "roles": {
     "owner": "Mai shago",
@@ -833,7 +834,26 @@
     "day_salary": "Albashi ko rance",
     "day_cleaning": "Tsafta",
     "day_refreshments": "Abin sha",
-    "day_other": "Wani abu"
+    "day_other": "Wani abu",
+    "fromPackage": "Daga fakiti",
+    "fromMembership": "Daga mambobi",
+    "fromVoucher": "Daga takardar kyauta",
+    "memberDiscount": "Ragin mamba",
+    "giftVoucher": "Takardar kyauta",
+    "voucherName": "Takardar kyauta {code}",
+    "voucherLeft": "Saura a {code}",
+    "sessionsBack": "Zaman da aka mayar: {count}",
+    "allergy": "RASHIN JITUWA: {text}",
+    "voucherFor": "Ga: {name}",
+    "voucherFrom": "Daga: {name}",
+    "validTo": "Yana aiki har: {date}",
+    "noEnd": "Babu ranar ƙarewa",
+    "notCash": "Ba a canzawa zuwa kuɗi",
+    "balanceSlip": "Ragowa",
+    "balanceLeft": "Saura: {amount}",
+    "sessionsLeft": "Saura {left} cikin {total}",
+    "offServices": "Ragin {percent}% kan ayyuka",
+    "offProducts": "Ragin {percent}% kan kayayyaki"
   },
   "payment": {
     "title": "Biyan Kuɗi",

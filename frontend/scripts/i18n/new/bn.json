@@ -967,5 +967,9 @@
   "audit.did.client.merged": "দুটি গ্রাহক কার্ড একত্র করেছেন",
   "audit.did.client.erased": "একজন গ্রাহকের তথ্য মুছেছেন",
   "audit.field.category": "বিভাগ",
-  "audit.field.merged_id": "সরানো কার্ড"
+  "audit.field.merged_id": "সরানো কার্ড",
+  "nav.prepaid": "অগ্রিম কেনা", "receipt.fromPackage": "প্যাকেজ থেকে", "receipt.fromMembership": "মেম্বারশিপ থেকে", "receipt.fromVoucher": "গিফট ভাউচার থেকে", "receipt.memberDiscount": "সদস্য ছাড়",
+  "receipt.giftVoucher": "গিফট ভাউচার", "receipt.voucherName": "গিফট ভাউচার {code}", "receipt.voucherLeft": "{code}-এ বাকি", "receipt.sessionsBack": "ফেরত দেওয়া সেশন: {count}", "receipt.allergy": "অ্যালার্জি: {text}",
+  "receipt.voucherFor": "প্রাপক: {name}", "receipt.voucherFrom": "প্রেরক: {name}", "receipt.validTo": "বৈধ: {date} পর্যন্ত", "receipt.noEnd": "কোনো শেষ তারিখ নেই", "receipt.notCash": "নগদে বদলানো যাবে না",
+  "receipt.balanceSlip": "ব্যালেন্স", "receipt.balanceLeft": "বাকি: {amount}", "receipt.sessionsLeft": "{total}টির মধ্যে {left}টি বাকি", "receipt.offServices": "সেবায় {percent}% ছাড়", "receipt.offProducts": "পণ্যে {percent}% ছাড়"
 }

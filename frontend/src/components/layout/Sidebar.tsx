@@ -20,6 +20,7 @@ import {
   HandCoins,
   History,
   SquareKanban,
+  Ticket,
 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },
   { href: '/customers', label: 'customers', icon: Users },
+  { href: '/prepaid', label: 'prepaid', icon: Ticket },
   { href: '/staff', label: 'staff', icon: UserCog },
   { href: '/cash', label: 'cash', icon: Banknote },
   { href: '/pay', label: 'pay', icon: HandCoins },

@@ -44,7 +44,8 @@
     "cash": "دن کی بندش",
     "pay": "ادائیگی",
     "audit": "سرگرمی کا لاگ",
-    "board": "سروس بورڈ"
+    "board": "سروس بورڈ",
+    "prepaid": "پری پیڈ"
   },
   "roles": {
     "owner": "مالک",
@@ -833,7 +834,26 @@
     "day_salary": "تنخواہ یا پیشگی",
     "day_cleaning": "صفائی",
     "day_refreshments": "چائے پانی",
-    "day_other": "دیگر"
+    "day_other": "دیگر",
+    "fromPackage": "پیکج سے",
+    "fromMembership": "ممبرشپ سے",
+    "fromVoucher": "گفٹ واؤچر سے",
+    "memberDiscount": "ممبر رعایت",
+    "giftVoucher": "گفٹ واؤچر",
+    "voucherName": "گفٹ واؤچر {code}",
+    "voucherLeft": "{code} پر باقی",
+    "sessionsBack": "واپس کیے گئے سیشن: {count}",
+    "allergy": "الرجی: {text}",
+    "voucherFor": "کس کے لیے: {name}",
+    "voucherFrom": "کس کی طرف سے: {name}",
+    "validTo": "کارآمد: {date} تک",
+    "noEnd": "کوئی آخری تاریخ نہیں",
+    "notCash": "نقد رقم میں تبدیل نہیں ہوگا",
+    "balanceSlip": "بیلنس",
+    "balanceLeft": "باقی: {amount}",
+    "sessionsLeft": "{total} میں سے {left} باقی",
+    "offServices": "خدمات پر {percent}% رعایت",
+    "offProducts": "سامان پر {percent}% رعایت"
   },
   "payment": {
     "title": "ادائیگی",

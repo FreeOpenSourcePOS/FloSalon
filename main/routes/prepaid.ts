@@ -7,7 +7,9 @@ import {
   setPeople, voucherByCode,
 } from '../services/prepaid';
 import { listPlans, savePlan, saveSettings, settingsAnswer, voucherProductId } from '../services/prepaid-plans';
-import { notBuilt } from './not-built';
+import { dispatchJob, getDefaultPrinter, isPrinterChosen } from '../printers/thermal';
+import { buildVoucherJob, shareSlip, slipHolding } from '../printers/voucher';
+import { respond } from './printers';
 
 const router = Router();
 const view = requirePermission('prepaid.view');
@@ -51,7 +53,19 @@ router.post('/:id/refund', adjustment, requirePermission('refunds.create'),
   answer((req) => refundUnused(userOf(req), req.params.id, req.body ?? {}, full(req))));
 router.post('/:id/people', use, answer((req) => setPeople(req.params.id, req.body, full(req))));
 // A printed voucher carries its code, so printing is not open to everyone who may print.
-router.post('/:id/print', use, requirePermission('printers.print'), notBuilt);
-router.get('/:id/share', use, notBuilt);
+router.post('/:id/print', use, requirePermission('printers.print'), async (req: Request, res: Response) => {
+  try {
+    const held = slipHolding(req.params.id);
+    const printer = getDefaultPrinter();
+    if (!printer) return void res.status(400).json({ error: 'No default printer configured. Add a printer in Settings.' });
+    if (!(await isPrinterChosen(printer))) {
+      return void res.status(400).json({ error: `Choose the installed printer for "${printer.name}" in Settings, under Printers.` });
+    }
+    respond(res, printer, await dispatchJob(printer, await buildVoucherJob(printer, held, req.body?.reprint === true)));
+  } catch (error: any) {
+    sendOrderError(res, error);
+  }
+});
+router.get('/:id/share', use, answer((req) => shareSlip(req.params.id)));
 
 export const prepaidRoutes = router;

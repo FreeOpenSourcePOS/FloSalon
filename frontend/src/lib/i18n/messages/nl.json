@@ -44,7 +44,8 @@
     "cash": "Dagafsluiting",
     "pay": "Uitbetaling",
     "audit": "Activiteitenlogboek",
-    "board": "Servicebord"
+    "board": "Servicebord",
+    "prepaid": "Vooruitbetaald"
   },
   "roles": {
     "owner": "Eigenaar",
@@ -833,7 +834,26 @@
     "day_salary": "Salaris of voorschot",
     "day_cleaning": "Schoonmaak",
     "day_refreshments": "Verfrissingen",
-    "day_other": "Anders"
+    "day_other": "Anders",
+    "fromPackage": "Uit pakket",
+    "fromMembership": "Uit lidmaatschap",
+    "fromVoucher": "Van cadeaubon",
+    "memberDiscount": "Ledenkorting",
+    "giftVoucher": "Cadeaubon",
+    "voucherName": "Cadeaubon {code}",
+    "voucherLeft": "Resterend op {code}",
+    "sessionsBack": "Teruggegeven sessies: {count}",
+    "allergy": "ALLERGIE: {text}",
+    "voucherFor": "Voor: {name}",
+    "voucherFrom": "Van: {name}",
+    "validTo": "Geldig tot: {date}",
+    "noEnd": "Geen einddatum",
+    "notCash": "Niet inwisselbaar voor geld",
+    "balanceSlip": "Saldo",
+    "balanceLeft": "Resteert: {amount}",
+    "sessionsLeft": "{left} van {total} over",
+    "offServices": "{percent}% korting op diensten",
+    "offProducts": "{percent}% korting op producten"
   },
   "payment": {
     "title": "Betaling",

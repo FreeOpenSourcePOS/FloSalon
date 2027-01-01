@@ -967,5 +967,9 @@
   "audit.did.client.merged": "An haɗa abokan ciniki biyu",
   "audit.did.client.erased": "An goge bayanan abokin ciniki",
   "audit.field.category": "Rukuni",
-  "audit.field.merged_id": "Katin da aka cire"
+  "audit.field.merged_id": "Katin da aka cire",
+  "nav.prepaid": "Biyan gaba", "receipt.fromPackage": "Daga fakiti", "receipt.fromMembership": "Daga mambobi", "receipt.fromVoucher": "Daga takardar kyauta", "receipt.memberDiscount": "Ragin mamba",
+  "receipt.giftVoucher": "Takardar kyauta", "receipt.voucherName": "Takardar kyauta {code}", "receipt.voucherLeft": "Saura a {code}", "receipt.sessionsBack": "Zaman da aka mayar: {count}", "receipt.allergy": "RASHIN JITUWA: {text}",
+  "receipt.voucherFor": "Ga: {name}", "receipt.voucherFrom": "Daga: {name}", "receipt.validTo": "Yana aiki har: {date}", "receipt.noEnd": "Babu ranar ƙarewa", "receipt.notCash": "Ba a canzawa zuwa kuɗi",
+  "receipt.balanceSlip": "Ragowa", "receipt.balanceLeft": "Saura: {amount}", "receipt.sessionsLeft": "Saura {left} cikin {total}", "receipt.offServices": "Ragin {percent}% kan ayyuka", "receipt.offProducts": "Ragin {percent}% kan kayayyaki"
 }

@@ -44,7 +44,8 @@
     "cash": "Tagesabschluss",
     "pay": "Vergütung",
     "audit": "Aktivitätsprotokoll",
-    "board": "Service-Übersicht"
+    "board": "Service-Übersicht",
+    "prepaid": "Guthaben"
   },
   "roles": {
     "owner": "Inhaber",
@@ -833,7 +834,26 @@
     "day_salary": "Gehalt oder Vorschuss",
     "day_cleaning": "Reinigung",
     "day_refreshments": "Erfrischungen",
-    "day_other": "Sonstiges"
+    "day_other": "Sonstiges",
+    "fromPackage": "Aus Paket",
+    "fromMembership": "Aus Mitgliedschaft",
+    "fromVoucher": "Aus Geschenkgutschein",
+    "memberDiscount": "Mitgliederrabatt",
+    "giftVoucher": "Geschenkgutschein",
+    "voucherName": "Geschenkgutschein {code}",
+    "voucherLeft": "Restwert auf {code}",
+    "sessionsBack": "Zurückgegebene Sitzungen: {count}",
+    "allergy": "ALLERGIE: {text}",
+    "voucherFor": "Für: {name}",
+    "voucherFrom": "Von: {name}",
+    "validTo": "Gültig bis: {date}",
+    "noEnd": "Ohne Ablaufdatum",
+    "notCash": "Keine Barauszahlung",
+    "balanceSlip": "Guthaben",
+    "balanceLeft": "Rest: {amount}",
+    "sessionsLeft": "{left} von {total} übrig",
+    "offServices": "{percent} % Rabatt auf Leistungen",
+    "offProducts": "{percent} % Rabatt auf Produkte"
   },
   "payment": {
     "title": "Zahlung",

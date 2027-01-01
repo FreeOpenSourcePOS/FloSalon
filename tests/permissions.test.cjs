@@ -239,7 +239,7 @@ test('each new route admits who may use it', async () => {
   }
 });
 
-test('the routes for repeat visits check the permission, and who the client is, before they are built', async () => {
+test('the routes for repeat visits check the permission, and who the client is', async () => {
   const ok = (res) => { assert.ok(res.status < 300, JSON.stringify(res.body)); return res.body; };
   const sql = app.db.getDatabase();
   const idOf = (role) => sql.prepare('SELECT id FROM users WHERE role = ?').get(role).id;
@@ -278,11 +278,9 @@ test('the routes for repeat visits check the permission, and who the client is, 
     for (const [method, route, permission] of routes) {
       const { status } = await call(method, route, role);
       const what = `${role} ${method} ${route}`;
-      // Only printing and sharing are not built yet; the others refuse the empty request in their own way.
-      const built = !/^\/prepaid\/.*\/(print|share)$/.test(route);
+      // The allowed ones refuse the empty request in their own way.
       if (TABLE[permission][index] !== 'Y') assert.equal(status, 403, what);
-      else if (built) assert.ok(![401, 403, 500, 501].includes(status), `${what} ${status}`);
-      else assert.equal(status, 501, what);
+      else assert.ok(![401, 403, 500, 501].includes(status), `${what} ${status}`);
     }
   }
   for (const role of ['stylist', 'assistant']) {

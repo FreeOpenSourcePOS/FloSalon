@@ -44,7 +44,8 @@
     "cash": "일 마감",
     "pay": "정산",
     "audit": "활동 기록",
-    "board": "서비스 보드"
+    "board": "서비스 보드",
+    "prepaid": "선불"
   },
   "roles": {
     "owner": "사장님",
@@ -833,7 +834,26 @@
     "day_salary": "급여 또는 가불",
     "day_cleaning": "청소",
     "day_refreshments": "다과",
-    "day_other": "기타"
+    "day_other": "기타",
+    "fromPackage": "패키지에서 차감",
+    "fromMembership": "멤버십에서 차감",
+    "fromVoucher": "상품권에서 차감",
+    "memberDiscount": "회원 할인",
+    "giftVoucher": "상품권",
+    "voucherName": "상품권 {code}",
+    "voucherLeft": "{code} 잔액",
+    "sessionsBack": "돌려준 횟수: {count}",
+    "allergy": "알레르기: {text}",
+    "voucherFor": "받는 분: {name}",
+    "voucherFrom": "보낸 분: {name}",
+    "validTo": "유효 기간: {date}까지",
+    "noEnd": "종료일 없음",
+    "notCash": "현금으로 교환할 수 없음",
+    "balanceSlip": "잔액",
+    "balanceLeft": "남음: {amount}",
+    "sessionsLeft": "{total}회 중 {left}회 남음",
+    "offServices": "서비스 {percent}% 할인",
+    "offProducts": "제품 {percent}% 할인"
   },
   "payment": {
     "title": "결제",

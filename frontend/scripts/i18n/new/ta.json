@@ -967,5 +967,9 @@
   "audit.did.client.merged": "இரண்டு வாடிக்கையாளர்கள் இணைக்கப்பட்டனர்",
   "audit.did.client.erased": "ஒரு வாடிக்கையாளரின் தரவு அழிக்கப்பட்டது",
   "audit.field.category": "வகை",
-  "audit.field.merged_id": "நீக்கப்பட்ட அட்டை"
+  "audit.field.merged_id": "நீக்கப்பட்ட அட்டை",
+  "nav.prepaid": "முன்பணம்", "receipt.fromPackage": "தொகுப்பிலிருந்து", "receipt.fromMembership": "உறுப்பினர் திட்டத்திலிருந்து", "receipt.fromVoucher": "பரிசு வவுச்சரிலிருந்து", "receipt.memberDiscount": "உறுப்பினர் தள்ளுபடி",
+  "receipt.giftVoucher": "பரிசு வவுச்சர்", "receipt.voucherName": "பரிசு வவுச்சர் {code}", "receipt.voucherLeft": "{code} இல் மீதி", "receipt.sessionsBack": "திருப்பிய அமர்வுகள்: {count}", "receipt.allergy": "ஒவ்வாமை: {text}",
+  "receipt.voucherFor": "யாருக்கு: {name}", "receipt.voucherFrom": "யாரிடமிருந்து: {name}", "receipt.validTo": "செல்லும் நாள்: {date} வரை", "receipt.noEnd": "முடிவுத் தேதி இல்லை", "receipt.notCash": "பணமாக மாற்ற முடியாது",
+  "receipt.balanceSlip": "இருப்பு", "receipt.balanceLeft": "மீதி: {amount}", "receipt.sessionsLeft": "{total} இல் {left} மீதி", "receipt.offServices": "சேவைகளில் {percent}% தள்ளுபடி", "receipt.offProducts": "பொருட்களில் {percent}% தள்ளுபடி"
 }

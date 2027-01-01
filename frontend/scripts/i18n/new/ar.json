@@ -968,5 +968,9 @@
   "audit.did.client.merged": "دمج عميلين",
   "audit.did.client.erased": "محو بيانات عميل",
   "audit.field.category": "الفئة",
-  "audit.field.merged_id": "البطاقة المحذوفة"
+  "audit.field.merged_id": "البطاقة المحذوفة",
+  "nav.prepaid": "المدفوع مسبقًا", "receipt.fromPackage": "من الباقة", "receipt.fromMembership": "من العضوية", "receipt.fromVoucher": "من قسيمة الهدية", "receipt.memberDiscount": "خصم العضو",
+  "receipt.giftVoucher": "قسيمة هدية", "receipt.voucherName": "قسيمة هدية {code}", "receipt.voucherLeft": "المتبقي في {code}", "receipt.sessionsBack": "الجلسات المُعادة: {count}", "receipt.allergy": "حساسية: {text}",
+  "receipt.voucherFor": "إلى: {name}", "receipt.voucherFrom": "من: {name}", "receipt.validTo": "صالحة حتى: {date}", "receipt.noEnd": "بلا تاريخ انتهاء", "receipt.notCash": "لا تُستبدل بالنقود",
+  "receipt.balanceSlip": "الرصيد", "receipt.balanceLeft": "المتبقي: {amount}", "receipt.sessionsLeft": "متبقٍ {left} من {total}", "receipt.offServices": "خصم {percent}% على الخدمات", "receipt.offProducts": "خصم {percent}% على المنتجات"
 }

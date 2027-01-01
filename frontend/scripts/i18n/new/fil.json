@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Pinagsama ang dalawang kliyente",
   "audit.did.client.erased": "Binura ang datos ng kliyente",
   "audit.field.category": "Kategorya",
-  "audit.field.merged_id": "Inalis na card"
+  "audit.field.merged_id": "Inalis na card",
+  "nav.prepaid": "Prepaid", "receipt.fromPackage": "Mula sa package", "receipt.fromMembership": "Mula sa membership", "receipt.fromVoucher": "Mula sa gift voucher", "receipt.memberDiscount": "Diskuwento ng miyembro",
+  "receipt.giftVoucher": "Gift voucher", "receipt.voucherName": "Gift voucher {code}", "receipt.voucherLeft": "Natitira sa {code}", "receipt.sessionsBack": "Naibalik na session: {count}", "receipt.allergy": "ALLERGY: {text}",
+  "receipt.voucherFor": "Para kay: {name}", "receipt.voucherFrom": "Mula kay: {name}", "receipt.validTo": "Balido hanggang: {date}", "receipt.noEnd": "Walang petsa ng pagtatapos", "receipt.notCash": "Hindi maipapalit sa cash",
+  "receipt.balanceSlip": "Balanse", "receipt.balanceLeft": "Natitira: {amount}", "receipt.sessionsLeft": "{left} sa {total} ang natitira", "receipt.offServices": "{percent}% diskuwento sa serbisyo", "receipt.offProducts": "{percent}% diskuwento sa produkto"
 }

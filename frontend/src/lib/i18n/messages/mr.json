@@ -44,7 +44,8 @@
     "cash": "दिवस बंद करणे",
     "pay": "मोबदला",
     "audit": "क्रियाकलाप नोंद",
-    "board": "सर्व्हिस बोर्ड"
+    "board": "सर्व्हिस बोर्ड",
+    "prepaid": "प्रीपेड"
   },
   "roles": {
     "owner": "मालक",
@@ -833,7 +834,26 @@
     "day_salary": "पगार किंवा उचल",
     "day_cleaning": "साफसफाई",
     "day_refreshments": "अल्पोपहार",
-    "day_other": "इतर"
+    "day_other": "इतर",
+    "fromPackage": "पॅकेजमधून",
+    "fromMembership": "सदस्यत्वातून",
+    "fromVoucher": "गिफ्ट व्हाउचरमधून",
+    "memberDiscount": "सदस्य सवलत",
+    "giftVoucher": "गिफ्ट व्हाउचर",
+    "voucherName": "गिफ्ट व्हाउचर {code}",
+    "voucherLeft": "{code} वर शिल्लक",
+    "sessionsBack": "परत केलेली सत्रे: {count}",
+    "allergy": "ॲलर्जी: {text}",
+    "voucherFor": "कोणासाठी: {name}",
+    "voucherFrom": "कोणाकडून: {name}",
+    "validTo": "वैध: {date} पर्यंत",
+    "noEnd": "शेवटची तारीख नाही",
+    "notCash": "रोख रकमेत बदलता येणार नाही",
+    "balanceSlip": "शिल्लक",
+    "balanceLeft": "शिल्लक: {amount}",
+    "sessionsLeft": "{total} पैकी {left} शिल्लक",
+    "offServices": "सेवांवर {percent}% सवलत",
+    "offProducts": "वस्तूंवर {percent}% सवलत"
   },
   "payment": {
     "title": "पेमेंट",

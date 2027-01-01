@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Twee klanten samengevoegd",
   "audit.did.client.erased": "Gegevens van een klant gewist",
   "audit.field.category": "Categorie",
-  "audit.field.merged_id": "Verwijderde kaart"
+  "audit.field.merged_id": "Verwijderde kaart",
+  "nav.prepaid": "Vooruitbetaald", "receipt.fromPackage": "Uit pakket", "receipt.fromMembership": "Uit lidmaatschap", "receipt.fromVoucher": "Van cadeaubon", "receipt.memberDiscount": "Ledenkorting",
+  "receipt.giftVoucher": "Cadeaubon", "receipt.voucherName": "Cadeaubon {code}", "receipt.voucherLeft": "Resterend op {code}", "receipt.sessionsBack": "Teruggegeven sessies: {count}", "receipt.allergy": "ALLERGIE: {text}",
+  "receipt.voucherFor": "Voor: {name}", "receipt.voucherFrom": "Van: {name}", "receipt.validTo": "Geldig tot: {date}", "receipt.noEnd": "Geen einddatum", "receipt.notCash": "Niet inwisselbaar voor geld",
+  "receipt.balanceSlip": "Saldo", "receipt.balanceLeft": "Resteert: {amount}", "receipt.sessionsLeft": "{left} van {total} over", "receipt.offServices": "{percent}% korting op diensten", "receipt.offProducts": "{percent}% korting op producten"
 }

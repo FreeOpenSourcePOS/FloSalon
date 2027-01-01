@@ -967,5 +967,9 @@
   "audit.did.client.merged": "دو گاہکوں کو ملایا",
   "audit.did.client.erased": "ایک گاہک کا ڈیٹا مٹایا",
   "audit.field.category": "زمرہ",
-  "audit.field.merged_id": "ہٹایا گیا کارڈ"
+  "audit.field.merged_id": "ہٹایا گیا کارڈ",
+  "nav.prepaid": "پری پیڈ", "receipt.fromPackage": "پیکج سے", "receipt.fromMembership": "ممبرشپ سے", "receipt.fromVoucher": "گفٹ واؤچر سے", "receipt.memberDiscount": "ممبر رعایت",
+  "receipt.giftVoucher": "گفٹ واؤچر", "receipt.voucherName": "گفٹ واؤچر {code}", "receipt.voucherLeft": "{code} پر باقی", "receipt.sessionsBack": "واپس کیے گئے سیشن: {count}", "receipt.allergy": "الرجی: {text}",
+  "receipt.voucherFor": "کس کے لیے: {name}", "receipt.voucherFrom": "کس کی طرف سے: {name}", "receipt.validTo": "کارآمد: {date} تک", "receipt.noEnd": "کوئی آخری تاریخ نہیں", "receipt.notCash": "نقد رقم میں تبدیل نہیں ہوگا",
+  "receipt.balanceSlip": "بیلنس", "receipt.balanceLeft": "باقی: {amount}", "receipt.sessionsLeft": "{total} میں سے {left} باقی", "receipt.offServices": "خدمات پر {percent}% رعایت", "receipt.offProducts": "سامان پر {percent}% رعایت"
 }

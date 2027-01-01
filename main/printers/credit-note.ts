@@ -1,8 +1,10 @@
 /** The credit note or refund receipt (docs/design/money.md 4), printed from what the refund recorded. */
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '../../shared/prepaid-types';
 import { getCountryByCode } from '../countries';
 import { getAllSettings } from '../db';
 import type { FullRefund } from '../services/refunds';
 import { buildEscPos, type Line } from './escpos';
+import { prepaidOnRefund, type PrepaidOnRefund } from './prepaid-lines';
 import type { PrinterRow } from './profiles';
 import type { ReceiptLabels } from './receipt-labels';
 import { COMPOSITION_DECLARATION, createMoneyFormatter, createWriter, storeTime, type Rendered } from './receipt';
@@ -13,8 +15,8 @@ const REASONS = {
   double_charge: 'reasonDoubleCharge', other: 'reasonOther',
 } as const satisfies Record<FullRefund['reason'], keyof ReceiptLabels>;
 
-export function renderCreditNote({ refund, settings, latin, image }: {
-  refund: FullRefund; settings: Record<string, string>; latin: boolean; image?: boolean;
+export function renderCreditNote({ refund, settings, latin, image, prepaid }: {
+  refund: FullRefund; settings: Record<string, string>; latin: boolean; image?: boolean; prepaid?: PrepaidOnRefund;
 }): Rendered {
   const { print, label, plain, result } = createWriter({ settings, latin, image });
   const format = createMoneyFormatter(settings, latin);
@@ -69,7 +71,15 @@ export function renderCreditNote({ refund, settings, latin, image }: {
   if (paid.length) add(label('moneyBack'), undefined, { bold: true });
   for (const { method, amount } of paid) {
     const known = (['cash', 'card', 'wallet'] as const).find((entry) => entry === method);
-    add(known ? label(known) : print(method === 'upi' ? 'UPI' : method, 'payment method', 'Payment'), number(-amount));
+    const name = known ? label(known)
+      : method === PACKAGE_METHOD ? label('dayPackage')
+      : method === VOUCHER_METHOD ? label('giftVoucher')
+      : print(method === 'upi' ? 'UPI' : method, 'payment method', 'Payment');
+    add(name, number(-amount));
+  }
+  if (prepaid?.sessions) add(label('sessionsBack', { count: plain(String(prepaid.sessions)) }));
+  for (const voucher of prepaid?.vouchers ?? []) {
+    add(label('voucherLeft', { code: plain(`...${voucher.last4}`) }), plain(format.money(voucher.left)));
   }
   if (document.tip) add(label('tipReturned'), plain(format.money(document.tip)));
   return result(lines);
@@ -78,7 +88,8 @@ export function renderCreditNote({ refund, settings, latin, image }: {
 export async function buildCreditNoteJob(printer: PrinterRow, refund: FullRefund): Promise<PrintJob> {
   const options = optionsFor(printer);
   const settings = getAllSettings();
-  const compose = (image: boolean) => renderCreditNote({ refund, settings, latin: options.latin, image });
+  const prepaid = prepaidOnRefund(refund.id);
+  const compose = (image: boolean) => renderCreditNote({ refund, settings, latin: options.latin, image, prepaid });
   const { image, failed } = await drawIfNeeded(printer, settings, compose);
   const { lines, warnings } = compose(false);
   return {

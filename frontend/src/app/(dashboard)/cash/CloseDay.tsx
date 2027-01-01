@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { useMethodName } from './Report';
+import { isUncounted, useMethodName } from './Report';
 
 /** The count. A difference shows only once something is typed, and needs a reason. */
 export function CloseDay({ day, onDone, onChanged }: {
@@ -58,7 +58,12 @@ export function CloseDay({ day, onDone, onChanged }: {
 
   return (
     <form onSubmit={save} className="space-y-4">
-      {day.report.methods.filter((row) => row.method !== 'wallet').map((row, index) => {
+      {day.report.methods.filter((row) => row.method.startsWith('prepaid_')).map((row) => (
+        <p key={row.method} className="flex justify-between gap-3 text-sm">
+          {methodName(row.method)}<span className="tabular-nums"><bdi>{money(row.expected)}</bdi></span>
+        </p>
+      ))}
+      {day.report.methods.filter((row) => !isUncounted(row.method)).map((row, index) => {
         const difference = differenceOf(row.method, row.expected);
         const isCash = row.method === 'cash';
         return (

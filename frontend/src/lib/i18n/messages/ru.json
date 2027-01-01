@@ -44,7 +44,8 @@
     "cash": "Закрытие дня",
     "pay": "Выплаты",
     "audit": "Журнал действий",
-    "board": "Доска услуг"
+    "board": "Доска услуг",
+    "prepaid": "Предоплата"
   },
   "roles": {
     "owner": "Владелец",
@@ -833,7 +834,26 @@
     "day_salary": "Зарплата или аванс",
     "day_cleaning": "Уборка",
     "day_refreshments": "Напитки и угощения",
-    "day_other": "Другое"
+    "day_other": "Другое",
+    "fromPackage": "Из абонемента",
+    "fromMembership": "По членству",
+    "fromVoucher": "Из подарочного сертификата",
+    "memberDiscount": "Скидка участника",
+    "giftVoucher": "Подарочный сертификат",
+    "voucherName": "Подарочный сертификат {code}",
+    "voucherLeft": "Остаток на {code}",
+    "sessionsBack": "Возвращено сеансов: {count}",
+    "allergy": "АЛЛЕРГИЯ: {text}",
+    "voucherFor": "Кому: {name}",
+    "voucherFrom": "От кого: {name}",
+    "validTo": "Действует до: {date}",
+    "noEnd": "Без срока действия",
+    "notCash": "Не обменивается на деньги",
+    "balanceSlip": "Остаток",
+    "balanceLeft": "Осталось: {amount}",
+    "sessionsLeft": "Осталось {left} из {total}",
+    "offServices": "Скидка {percent}% на услуги",
+    "offProducts": "Скидка {percent}% на товары"
   },
   "payment": {
     "title": "Оплата",

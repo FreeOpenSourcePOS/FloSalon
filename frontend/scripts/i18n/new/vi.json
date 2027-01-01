@@ -967,5 +967,9 @@
   "audit.did.client.merged": "Đã gộp hai khách hàng",
   "audit.did.client.erased": "Đã xóa dữ liệu khách hàng",
   "audit.field.category": "Danh mục",
-  "audit.field.merged_id": "Thẻ đã xóa"
+  "audit.field.merged_id": "Thẻ đã xóa",
+  "nav.prepaid": "Trả trước", "receipt.fromPackage": "Trừ từ gói", "receipt.fromMembership": "Trừ từ thẻ hội viên", "receipt.fromVoucher": "Trừ từ phiếu quà tặng", "receipt.memberDiscount": "Giảm giá hội viên",
+  "receipt.giftVoucher": "Phiếu quà tặng", "receipt.voucherName": "Phiếu quà tặng {code}", "receipt.voucherLeft": "Còn lại trên {code}", "receipt.sessionsBack": "Số buổi trả lại: {count}", "receipt.allergy": "DỊ ỨNG: {text}",
+  "receipt.voucherFor": "Dành cho: {name}", "receipt.voucherFrom": "Người tặng: {name}", "receipt.validTo": "Dùng đến: {date}", "receipt.noEnd": "Không có ngày hết hạn", "receipt.notCash": "Không đổi thành tiền mặt",
+  "receipt.balanceSlip": "Số dư", "receipt.balanceLeft": "Còn: {amount}", "receipt.sessionsLeft": "Còn {left}/{total} buổi", "receipt.offServices": "Giảm {percent}% dịch vụ", "receipt.offProducts": "Giảm {percent}% sản phẩm"
 }

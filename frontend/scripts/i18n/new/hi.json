@@ -967,5 +967,9 @@
   "audit.did.client.merged": "दो ग्राहकों को मिलाया",
   "audit.did.client.erased": "एक ग्राहक का डेटा मिटाया",
   "audit.field.category": "श्रेणी",
-  "audit.field.merged_id": "हटाया गया कार्ड"
+  "audit.field.merged_id": "हटाया गया कार्ड",
+  "nav.prepaid": "प्रीपेड", "receipt.fromPackage": "पैकेज से", "receipt.fromMembership": "मेंबरशिप से", "receipt.fromVoucher": "गिफ्ट वाउचर से", "receipt.memberDiscount": "सदस्य छूट",
+  "receipt.giftVoucher": "गिफ्ट वाउचर", "receipt.voucherName": "गिफ्ट वाउचर {code}", "receipt.voucherLeft": "{code} पर बाकी", "receipt.sessionsBack": "लौटाए गए सेशन: {count}", "receipt.allergy": "एलर्जी: {text}",
+  "receipt.voucherFor": "किसके लिए: {name}", "receipt.voucherFrom": "किसकी ओर से: {name}", "receipt.validTo": "मान्य: {date} तक", "receipt.noEnd": "कोई अंतिम तारीख नहीं", "receipt.notCash": "नकद में नहीं बदला जा सकता",
+  "receipt.balanceSlip": "बैलेंस", "receipt.balanceLeft": "बाकी: {amount}", "receipt.sessionsLeft": "{total} में से {left} बाकी", "receipt.offServices": "सेवाओं पर {percent}% छूट", "receipt.offProducts": "सामान पर {percent}% छूट"
 }

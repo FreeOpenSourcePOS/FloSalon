@@ -44,7 +44,8 @@
     "cash": "రోజు ముగింపు",
     "pay": "చెల్లింపులు",
     "audit": "కార్యకలాపాల లాగ్",
-    "board": "సేవల బోర్డు"
+    "board": "సేవల బోర్డు",
+    "prepaid": "ప్రీపెయిడ్"
   },
   "roles": {
     "owner": "యజమాని",
@@ -833,7 +834,26 @@
     "day_salary": "జీతం లేదా అడ్వాన్స్",
     "day_cleaning": "శుభ్రత",
     "day_refreshments": "అల్పాహారం",
-    "day_other": "ఇతర"
+    "day_other": "ఇతర",
+    "fromPackage": "ప్యాకేజీ నుండి",
+    "fromMembership": "సభ్యత్వం నుండి",
+    "fromVoucher": "గిఫ్ట్ వోచర్ నుండి",
+    "memberDiscount": "సభ్యుల తగ్గింపు",
+    "giftVoucher": "గిఫ్ట్ వోచర్",
+    "voucherName": "గిఫ్ట్ వోచర్ {code}",
+    "voucherLeft": "{code}లో మిగిలింది",
+    "sessionsBack": "తిరిగి ఇచ్చిన సెషన్లు: {count}",
+    "allergy": "అలెర్జీ: {text}",
+    "voucherFor": "ఎవరికి: {name}",
+    "voucherFrom": "ఎవరి నుండి: {name}",
+    "validTo": "చెల్లుబాటు: {date} వరకు",
+    "noEnd": "ముగింపు తేదీ లేదు",
+    "notCash": "నగదుగా మార్చలేరు",
+    "balanceSlip": "బ్యాలెన్స్",
+    "balanceLeft": "మిగిలింది: {amount}",
+    "sessionsLeft": "{total}లో {left} మిగిలాయి",
+    "offServices": "సేవలపై {percent}% తగ్గింపు",
+    "offProducts": "వస్తువులపై {percent}% తగ్గింపు"
   },
   "payment": {
     "title": "చెల్లింపు",
