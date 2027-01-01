@@ -15,6 +15,14 @@ function withItems(order: any) {
   return { ...order, items };
 }
 
+/** Which of these tickets have been refunded, in one query. A flag, not a sum: not every role may see refunds. */
+function refundStates(orderIds: number[]) {
+  const rows = getDatabase().prepare(`SELECT r.order_id, b.total - SUM(r.total) < 0.0004 AS whole
+    FROM refunds r JOIN bills b ON b.id = r.bill_id WHERE r.order_id IN (SELECT value FROM json_each(?)) GROUP BY r.order_id`)
+    .all(JSON.stringify(orderIds)) as { order_id: number; whole: number }[];
+  return new Map(rows.map((row) => [row.order_id, row.whole ? 'full' as const : 'part' as const]));
+}
+
 const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
 
 // Every route naming a ticket: someone else's does not exist for a stylist.
@@ -44,12 +52,13 @@ router.get('/', (req: Request, res: Response) => {
     if (req.query.per_page) query += ` LIMIT ${parseInt(req.query.per_page as string)}`;
 
     const orders = db.prepare(query).all(...params);
+    const refunded = refundStates(orders.map((order: any) => order.id));
     const ordersWithRelations = orders.map((order: any) => {
       const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id).map(parseItemJson);
       const customer = order.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(order.customer_id) : null;
       const stylist = order.stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get(order.stylist_id) : null;
       const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(order.id) as any;
-      return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill) };
+      return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill), refund: refunded.get(order.id) ?? null };
     });
 
     res.json({ orders: ordersWithRelations });
@@ -69,7 +78,10 @@ router.get('/:id', (req: Request, res: Response) => {
     const stylist = (order as any).stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get((order as any).stylist_id) : null;
     const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(req.params.id);
 
-    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill) } });
+    const { id } = order as { id: number };
+    const refund = refundStates([id]).get(id) ?? null;
+
+    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill), refund } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

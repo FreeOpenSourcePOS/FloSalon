@@ -15,7 +15,7 @@ import { RankedList } from '@/components/dashboard/RankedList';
 import { Register } from '@/components/dashboard/Register';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
-import { TICKET_TONES } from '@/components/tickets/status';
+import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -274,7 +274,9 @@ function Tickets({ list }: { list: Order[] | null }) {
                   <span className="block truncate font-medium">{order.customer?.name || <bdi>{order.order_number}</bdi>}</span>
                   <span className="block truncate text-xs text-muted-foreground"><bdi>{dateTime(order.created_at)}</bdi></span>
                 </span>
-                <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>
+                {order.refund
+                  ? <Badge tone="warning">{t(REFUND_LABELS[order.refund])}</Badge>
+                  : <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>}
                 <span className="font-semibold tabular-nums">{money(order.total)}</span>
               </Link>
             </li>

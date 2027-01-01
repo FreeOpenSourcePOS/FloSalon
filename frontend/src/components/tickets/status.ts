@@ -7,3 +7,6 @@ export const TICKET_TONES: Record<Order['status'], Tone> = {
   completed: 'success',
   cancelled: 'danger',
 };
+
+/** The text under `orders` for a ticket whose money was given back. */
+export const REFUND_LABELS = { full: 'refunded', part: 'partlyRefunded' } as const;

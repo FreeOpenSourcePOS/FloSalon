@@ -123,7 +123,7 @@ export function pointsWallet(customerId: string) {
 
 /** Pays `amount` of a bill with points. Call inside the payment's transaction. */
 export function redeemPoints(customerId: string | null, billId: number, amount: number): void {
-  if (!customerId || !clientExists(customerId)) throw new OrderInputError('Customer not found for wallet payment');
+  if (!customerId || !clientExists(customerId)) throw new OrderInputError('Customer not found for a points payment');
   expire(customerId);
   const balance = worthOf(balanceOf(customerId));
   if (units(amount) > units(balance)) throw new OrderInputError('Insufficient wallet balance', 400, { balance });

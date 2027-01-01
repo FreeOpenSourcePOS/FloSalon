@@ -1,8 +1,10 @@
-// The table of docs/design/money.md 8, and that the new roles can change nothing they should not.
+// The table of docs/design/money.md 8, and that the new roles get from every route what it says.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const express = require('express');
 const { startApp } = require('./helpers/app.cjs');
-const { PERMISSIONS, ROLE_KEYS } = require('../dist/shared/permissions');
+const { registerRoutes } = require('../dist/main/routes');
+const { PERMISSIONS, ROLE_KEYS, roleHasPermission } = require('../dist/shared/permissions');
 
 // One letter per role: owner, manager, front desk, service staff, assistant, accountant.
 const TABLE = {
@@ -17,39 +19,123 @@ const TABLE = {
   'database.manage': 'Y-----', 'network.manage': 'Y-----',
 };
 
-// Every route that changes something. Signing in and out, one's own password, printing and support tickets are
-// for everyone with the permission of the table, and are not listed.
-const WRITES = `
-  POST /categories | PUT /categories/x | DELETE /categories/x
-  POST /products | PUT /products/x | DELETE /products/x | POST /products/x/stock
-  POST /addon-groups | PUT /addon-groups/x | DELETE /addon-groups/x | POST /addon-groups/x/addons
-  PUT /addon-groups/x/addons/y | DELETE /addon-groups/x/addons/y
-  POST /orders | POST /orders/1/items | PATCH /orders/1/status | POST /orders/1/items/1/price
-  PATCH /orders/1/items/1/cancel | PATCH /orders/1/items/1/restore | PATCH /order-items/1/status
-  POST /appointments | PUT /appointments/x | POST /appointments/x/checkout | POST /appointments/check
-  POST /appointments/walk-in | POST /appointments/x/lines/y/undo | POST /appointments/x/lines
-  DELETE /appointments/x/lines/y | POST /appointments/x/products
-  PUT /schedule/hours | PUT /schedule/staff/x/week | PUT /schedule/staff/x/days/2027-01-01 | DELETE /schedule/staff/x/days/2027-01-01
-  POST /schedule/blocks | PUT /schedule/blocks/x | DELETE /schedule/blocks/x
-  POST /schedule/resources | PUT /schedule/resources/x | DELETE /schedule/resources/x
-  POST /bills/generate | POST /bills/1/payment | POST /bills/1/tip | POST /bills/1/payments/1/correct | POST /bills/1/applyDiscount
-  POST /customers | PUT /customers/x | DELETE /customers/x | DELETE /customers/admin/cleanup
-  POST /customers/x/points | POST /customers/x/points/check
-  PUT /discounts/limits | POST /refunds
-  POST /cash/open | POST /cash/movements | POST /cash/movements/1/void | POST /cash/categories | PUT /cash/categories/1
-  POST /cash/1/close | POST /cash/1/reopen
-  PUT /pay/rules | PUT /pay/items/1/staff | POST /pay/adjustments | POST /pay/payouts | POST /pay/payouts/1/cancel
-  POST /staff | PUT /staff/x | DELETE /staff/x | PUT /staff/x/signin | DELETE /staff/x/signin
-  POST /staff/x/leave-salon | POST /staff/x/return | PUT /staff/x/services
-  PUT /settings/business | PUT /settings/tax | PUT /settings/loyalty | PUT /settings/offline-mode | PUT /settings/network-access
-  PUT /settings/theme_mode
-  POST /printers | PUT /printers/x | DELETE /printers/x | POST /printers/x/set-default | POST /printers/x/test | POST /printers/x/open-drawer
-  PUT /connect/enabled | PUT /connect/server | POST /connect/pairing | POST /connect/pairing/decision
-  DELETE /connect/devices/x | DELETE /connect/devices
-  POST /support-ticket/retry
-  POST /tax-packs/activate | POST /tax-packs/deactivate | PUT /tax-packs/manual | POST /tax-packs/check-updates
-  POST /db/import
-`.split(/[|\n]/).map((entry) => entry.trim()).filter(Boolean).map((entry) => entry.split(' '));
+// Every route of the API under the permission that decides it. 'signed-in' is open to every role, 'owner' is
+// checked by the handler, and 'public' needs no session (or ends it) and is not called.
+const ROUTES = {
+  'public': `
+    POST /auth/login | POST /auth/logout | POST /auth/recover-password
+    GET /auth/setup/status | POST /auth/setup/restore | POST /auth/setup/initialize
+  `,
+  'owner': 'PUT /auth/recovery-pin',
+  'signed-in': `
+    POST /auth/tenants/select | POST /auth/refresh | GET /auth/me | POST /auth/password/change | GET /auth/recovery-pin
+    GET /categories | GET /categories/:id | GET /products | GET /products/:id | GET /addon-groups | GET /addon-groups/:id
+    GET /bills | GET /bills/:id | GET /customers/:id | GET /discounts/limits | POST /tax/preview
+    GET /staff | GET /users
+    GET /settings/regional
+  `,
+  'catalog.manage': `
+    POST /categories | PUT /categories/:id | DELETE /categories/:id
+    POST /products | PUT /products/:id | DELETE /products/:id | POST /products/:id/stock
+    POST /addon-groups | PUT /addon-groups/:id | DELETE /addon-groups/:id | POST /addon-groups/:groupId/addons
+    PUT /addon-groups/:groupId/addons/:addonId | DELETE /addon-groups/:groupId/addons/:addonId
+  `,
+  'orders.use': `
+    GET /orders | GET /orders/:id | POST /orders | POST /orders/:id/items | PATCH /orders/:id/status | PATCH /order-items/:id/status
+  `,
+  'orders.item.cancel': `
+    PATCH /orders/:orderId/items/:itemId/cancel | PATCH /orders/:orderId/items/:itemId/restore
+    PATCH /order-items/:orderId/items/:itemId/cancel | PATCH /order-items/:orderId/items/:itemId/restore
+  `,
+  'bills.manage': `
+    POST /orders/:id/items/:itemId/price | POST /bills/generate | GET /bills/:id/payments | POST /bills/:id/payment
+    POST /bills/:id/tip | POST /bills/:id/applyDiscount | POST /refunds
+    GET /pay/orders/:orderId/staff | PUT /pay/items/:itemId/staff | GET /pay/bills/:billId/tips | PUT /pay/bills/:billId/tips
+  `,
+  'appointments.use': `
+    GET /appointments | PATCH /appointments/:id/status | GET /schedule
+    POST /appointments/:id/lines/:lineId/start | POST /appointments/:id/lines/:lineId/done
+  `,
+  'appointments.manage': `
+    POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check
+    GET /appointments/:id/events | POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
+    POST /appointments/:id/lines | DELETE /appointments/:id/lines/:lineId | POST /appointments/:id/products | GET /board
+  `,
+  'schedule.manage': `
+    PUT /schedule/hours | PUT /schedule/staff/:id/week | PUT /schedule/staff/:id/days/:date | DELETE /schedule/staff/:id/days/:date
+    POST /schedule/blocks | PUT /schedule/blocks/:id | DELETE /schedule/blocks/:id
+    POST /schedule/resources | PUT /schedule/resources/:id | DELETE /schedule/resources/:id
+  `,
+  'customers.use': 'POST /customers | GET /crm/lookup',
+  'records.view-all': `
+    GET /customers | GET /customers/search | GET /customers/:id/wallet | PUT /customers/:id | GET /customers-search
+  `,
+  'customers.delete': 'DELETE /customers/:id | DELETE /customers/admin/cleanup',
+  'payments.correct': 'POST /bills/:id/payments/:paymentId/correct | POST /customers/:id/points | POST /customers/:id/points/check',
+  'refunds.view': 'GET /refunds | GET /refunds/refundable/:billId | GET /refunds/:id | POST /refunds/:id/print',
+  'cash.day': `
+    GET /cash/current | POST /cash/open | POST /cash/movements | POST /cash/movements/:id/void
+    GET /cash/categories | POST /cash/categories | PUT /cash/categories/:id | POST /cash/:id/close
+  `,
+  'cash.view': 'GET /cash/days | GET /cash/days/:id | POST /cash/days/:id/print',
+  'cash.reopen': 'POST /cash/:id/reopen',
+  'pay.own': 'GET /pay/mine',
+  'pay.view-all': 'GET /pay | GET /pay/:staffId',
+  'pay.manage': 'GET /pay/rules | PUT /pay/rules | POST /pay/adjustments | POST /pay/payouts/:id/cancel',
+  'tips.payout': 'GET /pay/tips | POST /pay/payouts',
+  'audit.view': 'GET /audit | GET /audit/export',
+  'reports.view': `
+    GET /reports/daily-stats | GET /reports/summary | GET /reports/sales | GET /reports/staff-performance
+    GET /reports/top-services | GET /reports/register
+  `,
+  'staff.manage': ['/staff', '/users'].map((base) => `
+    GET ${base}/:id | POST ${base} | PUT ${base}/:id | DELETE ${base}/:id | PUT ${base}/:id/signin | DELETE ${base}/:id/signin
+    POST ${base}/:id/leave-salon | POST ${base}/:id/return | GET ${base}/:id/services | PUT ${base}/:id/services
+  `).join(''),
+  'settings.manage': `
+    PUT /discounts/limits | PUT /settings/business | PUT /settings/loyalty | PUT /settings/offline-mode | PUT /settings/:key
+    GET /settings | GET /settings/:key | GET /settings/business | GET /settings/loyalty | GET /settings/offline-mode
+    GET /support-ticket | POST /support-ticket/retry
+  `,
+  'network.manage': 'GET /settings/network-access | PUT /settings/network-access',
+  'printers.print': `
+    GET /printers | GET /printers/:id | POST /printers/print-bill | POST /printers/print-bill/:billId/printed
+    POST /print/service-slip/:id
+  `,
+  'printers.manage': `
+    GET /printers/profiles | GET /printers/detect | GET /printers/discover | GET /printers/:id/status
+    POST /printers | PUT /printers/:id | DELETE /printers/:id
+    POST /printers/:id/set-default | POST /printers/:id/test | POST /printers/:id/open-drawer
+  `,
+  'cloud.manage': 'PUT /connect/enabled | PUT /connect/server',
+  'mobile-access.manage': `
+    GET /connect/status | POST /connect/pairing | POST /connect/pairing/decision
+    GET /connect/devices | DELETE /connect/devices/:deviceId | DELETE /connect/devices
+  `,
+  'support.use': 'GET /support-ticket/profile | GET /support-ticket/:id/status | POST /support-ticket',
+  'tax.manage': `
+    GET /settings/tax | PUT /settings/tax | GET /tax-packs | POST /tax-packs/activate |POST /tax-packs/deactivate | PUT /tax-packs/manual | POST /tax-packs/check-updates
+  `,
+  'database.manage': 'GET /db/export | POST /db/import | GET /db/backup | GET /db/download | GET /db/tables',
+};
+const listed = Object.entries(ROUTES).flatMap(([permission, text]) =>
+  text.split(/[|\n]/).map((entry) => entry.trim()).filter(Boolean).map((entry) => [permission, ...entry.split(' ')]));
+
+/** What the app really serves, as `METHOD /path`. */
+function servedRoutes() {
+  const served = express();
+  registerRoutes(served);
+  const walk = (stack, prefix) => stack.flatMap((layer) => {
+    if (layer.route) {
+      const path = (prefix + layer.route.path).replace(/^\/api/, '').replace(/\/$/, '');
+      return Object.keys(layer.route.methods).map((method) => `${method.toUpperCase()} ${path}`);
+    }
+    if (layer.name !== 'router') return [];
+    const mount = layer.regexp.source.replace('^', '').replace('\\/?(?=\\/|$)', '').replaceAll('\\/', '/');
+    return walk(layer.handle.stack, prefix + mount);
+  });
+  return walk(served._router.stack, '');
+}
 
 let app;
 const tokens = {};
@@ -75,13 +161,19 @@ test('each role has exactly the permissions of the table', async () => {
   }
 });
 
-test('an accountant and an assistant are refused every write', async () => {
-  for (const role of ['accountant', 'assistant']) {
-    for (const [method, route] of WRITES) {
-      // The table gives an assistant `customers.use`, so they may add a client.
-      if (role === 'assistant' && `${method} ${route}` === 'POST /customers') continue;
-      const res = await app.call(method, route, {}, tokens[role]);
-      assert.equal(res.status, 403, `${role} ${method} ${route}: ${JSON.stringify(res.body)}`);
+test('the list of routes above holds every route', () => {
+  assert.deepEqual(listed.map(([, method, path]) => `${method} ${path}`).sort(), [...new Set(servedRoutes())].sort());
+});
+
+test('an assistant and an accountant get from every route what the table says', async () => {
+  for (const role of ['assistant', 'accountant']) {
+    for (const [permission, method, path] of listed.filter(([permission]) => permission !== 'public')) {
+      const allowed = permission === 'signed-in' || (permission !== 'owner' && roleHasPermission(role, permission));
+      const route = path.replace(':date', '2027-01-01').replace(':key', 'theme_mode').replace(/:\w+/g, '1');
+      const res = await app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
+      const told = `${role} ${method} ${route}: ${res.status} ${JSON.stringify(res.body)}`;
+      if (allowed) assert.ok(![401, 403].includes(res.status) && res.status < 500, told);
+      else assert.equal(res.status, 403, told);
     }
   }
 });

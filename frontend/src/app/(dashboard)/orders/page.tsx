@@ -1,5 +1,6 @@
 'use client';
 
+import axios from 'axios';
 import { ClipboardList } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
@@ -22,7 +23,7 @@ import { BillPayments } from '@/components/tickets/BillPayments';
 import { CashFields } from '@/components/tickets/CashFields';
 import { DiscountButton } from '@/components/tickets/DiscountDialog';
 import { PaymentMethodSelect } from '@/components/tickets/PaymentMethodSelect';
-import { TICKET_TONES } from '@/components/tickets/status';
+import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar, Person } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,7 @@ import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { LiveNote } from '@/components/ui/live-note';
 import { Modal } from '@/components/ui/modal';
+import { Notice } from '@/components/ui/notice';
 import { PageHeader } from '@/components/ui/page-header';
 
 export default function OrdersPage() {
@@ -59,6 +61,7 @@ function Orders() {
   const [busy, setBusy] = useState(false);
   // Sent again when a payment is tried again, so it is not taken twice.
   const paymentRequest = useRef('');
+  const [notFound, setNotFound] = useState(false);
   const selected = orders?.find((order) => order.id === selectedId) ?? null;
   const ticketStaff = useTicketStaff(canBill ? selected?.id : undefined, selected);
 
@@ -66,10 +69,17 @@ function Orders() {
     try {
       const { data } = await api.get('/orders', { params: { per_page: 100 } });
       const list: Order[] = data.orders;
-      // The linked ticket can be older than the ones listed.
+      // The linked ticket can be older than the ones listed, or not exist at all.
+      let missing = false;
       if (linkedId && !list.some((order) => order.id === linkedId)) {
-        list.push((await api.get(`/orders/${linkedId}`)).data.order);
+        try {
+          list.push((await api.get(`/orders/${linkedId}`)).data.order);
+        } catch (err) {
+          if (!axios.isAxiosError(err) || err.response?.status !== 404) throw err;
+          missing = true;
+        }
       }
+      setNotFound(missing);
       setOrders(list);
     } catch (err) {
       setOrders((current) => current ?? []);
@@ -150,6 +160,8 @@ function Orders() {
         <LiveNote live={live} />
       </PageHeader>
 
+      {notFound && <Notice role="status"><span className="min-w-0 flex-1">{t('notFound')}</span></Notice>}
+
       <DataTable
         loading={!orders}
         empty={orders?.length === 0}
@@ -165,7 +177,12 @@ function Orders() {
             <td>{o.customer?.name ? <Person name={o.customer.name} /> : '—'}</td>
             <td>{o.stylist?.name || '—'}</td>
             <td className="whitespace-nowrap text-muted-foreground"><bdi>{dateTime(o.created_at)}</bdi></td>
-            <td><Badge tone={TICKET_TONES[o.status]}>{t(`status.${o.status}`)}</Badge></td>
+            <td>
+              <span className="flex flex-wrap gap-1.5">
+                <Badge tone={TICKET_TONES[o.status]}>{t(`status.${o.status}`)}</Badge>
+                {o.refund && <Badge tone="warning">{t(REFUND_LABELS[o.refund])}</Badge>}
+              </span>
+            </td>
             <td className="whitespace-nowrap text-end font-semibold tabular-nums">{money(o.total)}</td>
           </tr>
         ))}
@@ -212,7 +229,9 @@ function Orders() {
             </div>
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="text-muted-foreground">{tp('title')}</span>
-              <Badge tone={paid ? 'success' : 'warning'}>{tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}</Badge>
+              <Badge tone={paid && !selected.refund ? 'success' : 'warning'}>
+                {selected.refund ? t(REFUND_LABELS[selected.refund]) : tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}
+              </Badge>
             </div>
             {canBill && selected.bill && hasPayments && <BillPayments key={`payments_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
 
