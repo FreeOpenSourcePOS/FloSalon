@@ -251,7 +251,164 @@
     "percent": "Prozent",
     "fixedAmount": "Fester Betrag"
   },
-  "audit": {},
+  "audit": {
+    "note": "Dieses Protokoll kann in der App nicht geändert werden.",
+    "time": "Uhrzeit",
+    "person": "Person",
+    "role": "Rolle",
+    "what": "Was geschah",
+    "record": "Eintrag",
+    "amount": "Betrag",
+    "details": "Details",
+    "reason": "Grund",
+    "approver": "Genehmigt von",
+    "before": "Vorher",
+    "after": "Nachher",
+    "search": "Suchen",
+    "everyone": "Alle",
+    "allActions": "Alle Aktionen",
+    "empty": "Noch nichts protokolliert",
+    "download": "CSV herunterladen",
+    "dateOrder": "Der letzte Tag darf nicht vor dem ersten liegen.",
+    "pages": "Seiten",
+    "pageOf": "Seite {page} von {pages}",
+    "did": {
+      "discount": {
+        "set": "Rabatt gewährt"
+      },
+      "price": {
+        "changed": "Preis auf einem Ticket geändert",
+        "catalogue": "Preis einer Leistung oder eines Produkts geändert",
+        "addon": "Preis eines Extras geändert"
+      },
+      "payment": {
+        "corrected": "Zahlungsart korrigiert",
+        "removed": "Zahlung entfernt"
+      },
+      "refund": {
+        "created": "Rechnung erstattet"
+      },
+      "tip": {
+        "added": "Trinkgeld hinzugefügt"
+      },
+      "points": {
+        "adjusted": "Punkte von Hand geändert",
+        "checked": "Punkte geprüft und korrigiert"
+      },
+      "ticket": {
+        "cancelled": "Ticket storniert"
+      },
+      "line": {
+        "cancelled": "Ticketposition storniert",
+        "restored": "Ticketposition wiederhergestellt"
+      },
+      "cash": {
+        "opened": "Tag geöffnet",
+        "closed": "Tag abgeschlossen",
+        "reopened": "Tag wieder geöffnet",
+        "in": "Bargeld eingelegt",
+        "out": "Bargeld entnommen",
+        "expense": "Ausgabe erfasst",
+        "payout": "Aus der Kasse bezahlt",
+        "voided": "Kassenbuchung storniert"
+      },
+      "approval": {
+        "wrong_pin": "Falsche Genehmigungs-PIN"
+      },
+      "discount_limits": {
+        "change": "Rabattgrenzen geändert"
+      },
+      "staff": {
+        "added": "Teammitglied hinzugefügt",
+        "changed": "Teammitglied geändert",
+        "deleted": "Teammitglied gelöscht",
+        "left": "Teammitglied als ausgeschieden markiert",
+        "returned": "Teammitglied zurückgeholt"
+      },
+      "signin": {
+        "given": "Anmeldung erteilt",
+        "changed": "Anmeldung geändert",
+        "removed": "Anmeldung entzogen",
+        "failed": "Anmeldung fehlgeschlagen"
+      },
+      "password": {
+        "changed": "Eigenes Passwort geändert",
+        "recovered": "Passwort mit Wiederherstellungs-PIN zurückgesetzt"
+      },
+      "recovery_pin": {
+        "set": "Wiederherstellungs-PIN festgelegt"
+      },
+      "settings": {
+        "tax": "Steuereinstellungen geändert",
+        "loyalty": "Treueeinstellungen geändert"
+      },
+      "tax": {
+        "pack": "Steuerregeln geändert"
+      },
+      "network": {
+        "access": "Zugriff für andere Geräte geändert"
+      },
+      "phone": {
+        "paired": "Telefon gekoppelt",
+        "revoked": "Gekoppeltes Telefon entfernt"
+      },
+      "database": {
+        "export": "Daten exportiert",
+        "import": "Daten importiert",
+        "backup": "Sicherung erstellt",
+        "download": "Kopie der Datenbank gespeichert",
+        "restore": "Sicherung wiederhergestellt"
+      }
+    },
+    "field": {
+      "name": "Name",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "signin_phone": "Anmeldetelefon",
+      "job_title": "Berufsbezeichnung",
+      "colour": "Farbe",
+      "does_services": "Erbringt Leistungen",
+      "category_ids": "Kategorien",
+      "services": "Eigene Preise und Zeiten",
+      "role": "Rolle",
+      "sign_in": "Kann sich anmelden",
+      "pin_set": "Hat eine PIN",
+      "pin": "PIN",
+      "password": "Passwort",
+      "moved_to": "Termine übertragen an",
+      "bill": "Rechnung",
+      "price": "Preis",
+      "method": "Zahlungsart",
+      "methods": "Geld zurück per",
+      "points": "Punkte",
+      "type": "Rabattart",
+      "value": "Rabatt",
+      "percent": "Anteil am Listenpreis",
+      "tax_registered": "Steuerlich registriert",
+      "tax_scheme": "Steuerregelung",
+      "tax_number": "Steuernummer",
+      "state_code": "Bundesstaat-Code",
+      "country": "Land",
+      "pack": "Steuerregeln",
+      "loyalty_enabled": "Treuepunkte aktiv",
+      "loyalty_expiry_days": "Tage bis zum Verfall der Punkte",
+      "loyalty_points_per_rs": "Punkte je 1 Umsatz",
+      "loyalty_redeem_value": "Wert eines Punktes",
+      "enabled": "Erlaubt",
+      "all": "Alle Telefone"
+    },
+    "value": {
+      "yes": "Ja",
+      "no": "Nein",
+      "empty": "Leer",
+      "changed": "Geändert",
+      "notOffered": "Nicht angeboten",
+      "percentage": "Prozent",
+      "fixed": "Fester Betrag",
+      "regular": "Regulär",
+      "composition": "Pauschal (Composition)"
+    }
+  },
   "region": {
     "country": "Land",
     "currency": "Währung",

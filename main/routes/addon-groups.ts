@@ -1,6 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
 import { randomUUID } from 'crypto';
+import { auditChange } from '../services/audit';
+import type { AuthedRequest } from '../services/authorization';
 
 const router = Router();
 
@@ -154,13 +156,17 @@ router.put('/:groupId/addons/:addonId', (req: Request, res: Response) => {
       return res.status(404).json({ error: 'Addon not found' });
     }
 
-    db.prepare(`
-      UPDATE addons SET name = COALESCE(?, name), price = COALESCE(?, price),
-        is_active = COALESCE(?, is_active), sort_order = COALESCE(?, sort_order)
-      WHERE id = ?
-    `).run(name, price, is_active, sort_order, req.params.addonId);
-
-    const updated = db.prepare('SELECT * FROM addons WHERE id = ?').get(req.params.addonId);
+    const updated = withTxn(() => {
+      db.prepare(`
+        UPDATE addons SET name = COALESCE(?, name), price = COALESCE(?, price),
+          is_active = COALESCE(?, is_active), sort_order = COALESCE(?, sort_order)
+        WHERE id = ?
+      `).run(name, price, is_active, sort_order, req.params.addonId);
+      const saved = db.prepare('SELECT * FROM addons WHERE id = ?').get(req.params.addonId) as { name: string; price: number };
+      auditChange({ userId: (req as AuthedRequest).user!.userId, action: 'price.addon', entity: 'addon', entityId: String(req.params.addonId) },
+        { price: (addon as any).price }, { price: saved.price }, saved.name);
+      return saved;
+    });
     res.json({ addon: updated });
   } catch (error: any) {
     res.status(500).json({ error: error.message });

@@ -8,6 +8,7 @@ import bcrypt from 'bcryptjs';
 import { v4 as uuidv4 } from 'uuid';
 import { getDatabase, getSettingValue, now, withTxn } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
+import { audit, auditChange } from '../services/audit';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
 import { applyMoves, PEOPLE, planMoves, upcomingLines } from '../services/staff';
 import { storeContext, todayBounds } from '../services/store-context';
@@ -53,6 +54,32 @@ function present(row: StaffRow, services = overrides(row.id)) {
     category_ids: row.category_ids ? JSON.parse(row.category_ids) as string[] : [],
     services: services(row.id),
   };
+}
+
+/** What the activity log records of a person. Contact details and the PIN are only marked as changed. */
+function logged(id: string): Record<string, unknown> {
+  const person = present(read(id)!);
+  const service = getDatabase().prepare('SELECT name FROM products WHERE id = ?');
+  return {
+    name: person.name, phone: person.phone, job_title: person.job_title, colour: person.colour, does_services: person.does_services,
+    category_ids: person.category_ids,
+    services: person.services.map(({ service_id, ...terms }) => ({ service: (service.get(service_id) as { name: string } | undefined)?.name, ...terms })),
+    role: person.sign_in ? person.role : null, sign_in: person.sign_in, email: person.email, signin_phone: person.signin_phone,
+    pin_set: person.has_pin,
+  };
+}
+
+const entry = (req: Request, id: string, action: string) => ({ userId: actorId(req), action, entity: 'user', entityId: id });
+
+function logChange(req: Request, id: string, before: Record<string, unknown>): void {
+  auditChange(entry(req, id, 'staff.changed'), before, logged(id), String(before.name));
+}
+
+/** A new sign-in or a change to one. A typed PIN or password is only marked as new. */
+function logSignIn(req: Request, id: string, before: Record<string, unknown>): void {
+  const after = logged(id);
+  const typed = { ...(req.body.pin ? { pin: true } : {}), ...(req.body.password ? { password: true } : {}) };
+  auditChange(entry(req, id, before.sign_in ? 'signin.changed' : 'signin.given'), before, { ...after, ...typed }, String(after.name));
 }
 
 const answer = (res: Response, id: string, status = 200) => res.status(status).json({ staff: present(read(id)!) });
@@ -271,6 +298,8 @@ router.post('/', manage, handle((req, res) => {
     if (body.password || body.email || body.pin || body.signin_phone) {
       writeSignIn(req, read(id)!, { ...body, phone: body.signin_phone ?? body.phone });
     }
+    const { name, role, sign_in } = logged(id);
+    audit({ ...entry(req, id, 'staff.added'), after: { name, role, sign_in } });
   });
   answer(res, id, 201);
 }));
@@ -279,8 +308,10 @@ router.put('/:id', manage, handle((req, res) => {
   withTxn(() => {
     const member = target(req);
     requireFresh(req, member);
+    const before = logged(member.id);
     writePerson(member.id, req.body);
     touch(member.id);
+    logChange(req, member.id, before);
   });
   answer(res, req.params.id);
 }));
@@ -301,6 +332,7 @@ router.delete('/:id', manage, handle((req, res) => {
       OR EXISTS (SELECT 1 FROM commission_entries WHERE staff_id = @id)
       OR EXISTS (SELECT 1 FROM tip_entries WHERE staff_id = @id)`).get({ id: member.id });
     if (used) throw new StaffError(409, 'This person has history. Mark them as left instead.', { code: 'history' });
+    audit({ ...entry(req, member.id, 'staff.deleted'), before: { name: member.name, role: member.role } });
     for (const table of ['staff_services', 'shift_patterns', 'shift_changes', 'time_blocks']) {
       db.prepare(`DELETE FROM ${table} WHERE staff_id = ?`).run(member.id);
     }
@@ -314,8 +346,10 @@ router.put('/:id/signin', manage, handle((req, res) => {
   withTxn(() => {
     const member = target(req);
     requireFresh(req, member);
+    const before = logged(member.id);
     writeSignIn(req, member, req.body);
     touch(member.id);
+    logSignIn(req, member.id, before);
   });
   answer(res, req.params.id);
 }));
@@ -326,6 +360,7 @@ router.delete('/:id/signin', manage, handle((req, res) => {
     keepAnOwner(member);
     removeSignIn(member.id);
     touch(member.id);
+    if (member.sign_in) audit({ ...entry(req, member.id, 'signin.removed'), before: { name: member.name, role: member.role } });
   });
   answer(res, req.params.id);
 }));
@@ -362,6 +397,7 @@ router.post('/:id/leave-salon', manage, handle((req, res) => {
     db.prepare('DELETE FROM shift_changes WHERE staff_id = ? AND date >= ?').run(member.id, today);
     removeSignIn(member.id);
     touch(member.id);
+    audit({ ...entry(req, member.id, 'staff.left'), after: { name: member.name, moved_to: moveTo ? read(moveTo)?.name : undefined } });
     return clashing;
   });
   res.json({ staff: present(read(req.params.id)!), unassigned });
@@ -374,6 +410,7 @@ router.post('/:id/return', manage, handle((req, res) => {
     requireFresh(req, member);
     getDatabase().prepare('UPDATE staff SET left_on = NULL WHERE id = ?').run(member.id);
     touch(member.id);
+    if (member.left_on) audit({ ...entry(req, member.id, 'staff.returned'), after: { name: member.name } });
   });
   answer(res, req.params.id);
 }));
@@ -387,8 +424,10 @@ router.put('/:id/services', manage, handle((req, res) => {
   withTxn(() => {
     const member = target(req);
     requireFresh(req, member);
+    const before = logged(member.id);
     writeServices(member.id, req.body.services);
     touch(member.id);
+    logChange(req, member.id, before);
   });
   answer(res, req.params.id);
 }));

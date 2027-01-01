@@ -4,6 +4,7 @@ import * as path from 'path';
 import { createBackup, getBackupDir, getDatabase, getDbPath, getSettingValue, restoreBackup, upsertSettings } from '../db';
 import { clearJWTSecretCache } from '../security/jwt-secret';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
+import { audit } from './audit';
 import { checkBackupFile } from './backup-file';
 
 /** Messages the interface translates (frontend/src/hooks/useApiError.ts). */
@@ -47,13 +48,15 @@ async function writeBackup(file: string): Promise<void> {
 }
 
 /** Saves a backup file where the user chose. */
-export function saveBackup(target: string): Promise<void> {
+export function saveBackup(target: string, userId?: string): Promise<void> {
   return exclusive(() => withTempFolder(async (folder) => {
     const live = getDbPath();
     const same = (file: string) => fs.existsSync(file) && fs.existsSync(target) && fs.statSync(file).ino === fs.statSync(target).ino;
     if ([live, `${live}-wal`, `${live}-shm`].some((file) => path.resolve(target) === path.resolve(file) || same(file))) {
       throw new Error(BACKUP_ERRORS.sameFile);
     }
+    // Written first, so that the file itself says it was taken.
+    audit({ userId, action: 'database.download', entity: 'database' });
     // Built aside and then copied: the Mac App Store lets the app write only the chosen file.
     const file = path.join(folder, 'backup.db');
     await writeBackup(file);

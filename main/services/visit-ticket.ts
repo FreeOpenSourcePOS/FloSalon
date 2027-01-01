@@ -232,7 +232,7 @@ export function dropFromTicket(visitId: string, userId: string): void {
   for (const orderId of allTickets([visitId])) {
     if (hasPayments(orderId)) fail('This appointment has payments and cannot be cancelled', 409);
     if (visitsOn(orderId).every((id) => id === visitId)) {
-      cancelTicket(orderId, null, now());
+      cancelTicket(orderId, userId, null, now());
       continue;
     }
     // Others share the ticket: only this person's items leave it.
@@ -241,7 +241,7 @@ export function dropFromTicket(visitId: string, userId: string): void {
       UNION SELECT added.value FROM visit_events e JOIN json_each(e.data, '$.items') added
         WHERE e.type = 'changed' AND e.appointment_id = @visitId)`).all({ orderId, visitId }) as { id: number }[];
     for (const item of mine) markItem(orderId, item.id, true, userId);
-    if (!hasItems(orderId)) cancelTicket(orderId, null, now());
+    if (!hasItems(orderId)) cancelTicket(orderId, userId, null, now());
   }
   db.prepare("UPDATE appointment_services SET order_item_id = NULL WHERE appointment_id = ? AND status != 'removed'").run(visitId);
   db.prepare('UPDATE appointments SET order_id = NULL WHERE id = ?').run(visitId);

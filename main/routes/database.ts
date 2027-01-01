@@ -5,13 +5,17 @@ import {
   tenantBusinessDayStartTime,
 } from '../db';
 import { insertOldAppointments } from '../services/appointment-lines';
-import { insertAuditRows } from '../services/audit';
+import { audit, auditRow, insertAuditRows } from '../services/audit';
+import type { AuthedRequest } from '../services/authorization';
 import { backfillMoney } from '../services/money-backfill';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { markBackupSaved } from '../services/backups';
 import * as path from 'path';
 
 const router = Router();
+
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+const logData = (req: Request, action: string) => audit({ userId: userOf(req), action, entity: 'database' });
 
 /** Neither sessions that were ended nor screen pairings travel in a file. */
 const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
@@ -53,6 +57,8 @@ router.get('/export', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     
+    // Written first, so that the file itself says it was taken.
+    logData(req, 'database.export');
     const tables = db.prepare(`
       SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
     `).all() as { name: string }[];
@@ -113,6 +119,9 @@ router.post('/import', async (req: Request, res: Response) => {
     if (hasVersionMismatch) {
       console.log(`[DB Import] Version mismatch: import v${importSchemaVersion} vs current v${SCHEMA_VERSION}. Using data-only merge.`);
     }
+
+    // Read now: the file replaces the users this names.
+    const imported = auditRow({ userId: userOf(req), action: 'database.import', entity: 'database' });
 
     db.exec('BEGIN IMMEDIATE');
     // Tables are replaced one at a time, so links between them are checked at the end.
@@ -192,6 +201,7 @@ router.post('/import', async (req: Request, res: Response) => {
         return res.status(400).json({ error: 'The file has no active owner, so nothing was imported' });
       }
 
+      insertAuditRows([imported]);
       db.exec('COMMIT');
       res.json({ 
         success: true, 
@@ -224,6 +234,7 @@ function getTableColumns(db: Database.Database, tableName: string): string[] {
 
 router.get('/backup', async (req: Request, res: Response) => {
   try {
+    logData(req, 'database.backup');
     const { path: backupPath, schemaVersion } = await createBackup();
     res.json({ 
       success: true, 
@@ -242,6 +253,7 @@ router.get('/download', async (req: Request, res: Response) => {
   let folder: string | undefined;
   const clean = () => { if (folder) void removeTempFolder(folder); };
   try {
+    logData(req, 'database.download');
     folder = createTempFolder('download');
     const file = path.join(folder, 'download.db');
     await createBackup(file);

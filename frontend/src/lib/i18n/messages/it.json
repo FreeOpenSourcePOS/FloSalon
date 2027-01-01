@@ -251,7 +251,164 @@
     "percent": "Percentuale",
     "fixedAmount": "Importo fisso"
   },
-  "audit": {},
+  "audit": {
+    "note": "Questo registro non si può modificare nell’app.",
+    "time": "Ora",
+    "person": "Persona",
+    "role": "Ruolo",
+    "what": "Cosa è successo",
+    "record": "Elemento",
+    "amount": "Importo",
+    "details": "Dettagli",
+    "reason": "Motivo",
+    "approver": "Approvato da",
+    "before": "Prima",
+    "after": "Dopo",
+    "search": "Cerca",
+    "everyone": "Tutti",
+    "allActions": "Tutte le azioni",
+    "empty": "Non c’è ancora nulla",
+    "download": "Scarica CSV",
+    "dateOrder": "L’ultimo giorno non può precedere il primo.",
+    "pages": "Pagine",
+    "pageOf": "Pagina {page} di {pages}",
+    "did": {
+      "discount": {
+        "set": "Applicato uno sconto"
+      },
+      "price": {
+        "changed": "Modificato un prezzo su un ticket",
+        "catalogue": "Modificato il prezzo di un servizio o prodotto",
+        "addon": "Modificato il prezzo di un extra"
+      },
+      "payment": {
+        "corrected": "Corretto un metodo di pagamento",
+        "removed": "Rimosso un pagamento"
+      },
+      "refund": {
+        "created": "Rimborsato un conto"
+      },
+      "tip": {
+        "added": "Aggiunta una mancia"
+      },
+      "points": {
+        "adjusted": "Punti modificati a mano",
+        "checked": "Punti controllati e corretti"
+      },
+      "ticket": {
+        "cancelled": "Annullato un ticket"
+      },
+      "line": {
+        "cancelled": "Annullata una voce del ticket",
+        "restored": "Ripristinata una voce del ticket"
+      },
+      "cash": {
+        "opened": "Aperta la giornata",
+        "closed": "Chiusa la giornata",
+        "reopened": "Riaperta una giornata",
+        "in": "Versati contanti",
+        "out": "Prelevati contanti",
+        "expense": "Registrata una spesa",
+        "payout": "Pagato dalla cassa",
+        "voided": "Annullato un movimento di cassa"
+      },
+      "approval": {
+        "wrong_pin": "PIN di approvazione errato"
+      },
+      "discount_limits": {
+        "change": "Modificati i limiti di sconto"
+      },
+      "staff": {
+        "added": "Aggiunto un membro dello staff",
+        "changed": "Modificato un membro dello staff",
+        "deleted": "Eliminato un membro dello staff",
+        "left": "Segnato un membro dello staff come uscito",
+        "returned": "Rientrato un membro dello staff"
+      },
+      "signin": {
+        "given": "Concesso l’accesso",
+        "changed": "Modificato l’accesso",
+        "removed": "Rimosso l’accesso",
+        "failed": "Accesso non riuscito"
+      },
+      "password": {
+        "changed": "Ha cambiato la propria password",
+        "recovered": "Password reimpostata con il PIN di recupero"
+      },
+      "recovery_pin": {
+        "set": "Impostato il PIN di recupero"
+      },
+      "settings": {
+        "tax": "Modificate le impostazioni fiscali",
+        "loyalty": "Modificate le impostazioni fedeltà"
+      },
+      "tax": {
+        "pack": "Modificate le regole fiscali"
+      },
+      "network": {
+        "access": "Modificato l’accesso per altri dispositivi"
+      },
+      "phone": {
+        "paired": "Abbinato un telefono",
+        "revoked": "Rimosso un telefono abbinato"
+      },
+      "database": {
+        "export": "Esportati i dati",
+        "import": "Importati dei dati",
+        "backup": "Creato un backup",
+        "download": "Salvata una copia del database",
+        "restore": "Ripristinato un backup"
+      }
+    },
+    "field": {
+      "name": "Nome",
+      "phone": "Telefono",
+      "email": "Email",
+      "signin_phone": "Telefono di accesso",
+      "job_title": "Qualifica",
+      "colour": "Colore",
+      "does_services": "Esegue servizi",
+      "category_ids": "Categorie",
+      "services": "Prezzi e durate propri",
+      "role": "Ruolo",
+      "sign_in": "Può accedere",
+      "pin_set": "Ha un PIN",
+      "pin": "PIN",
+      "password": "Password",
+      "moved_to": "Appuntamenti passati a",
+      "bill": "Conto",
+      "price": "Prezzo",
+      "method": "Metodo di pagamento",
+      "methods": "Restituisci il denaro con",
+      "points": "Punti",
+      "type": "Tipo di sconto",
+      "value": "Sconto",
+      "percent": "Quota del prezzo di listino",
+      "tax_registered": "Registrato ai fini fiscali",
+      "tax_scheme": "Regime fiscale",
+      "tax_number": "Codice fiscale",
+      "state_code": "Codice dello stato",
+      "country": "Paese",
+      "pack": "Regole fiscali",
+      "loyalty_enabled": "Punti fedeltà attivi",
+      "loyalty_expiry_days": "Giorni alla scadenza dei punti",
+      "loyalty_points_per_rs": "Punti per 1 speso",
+      "loyalty_redeem_value": "Valore di un punto",
+      "enabled": "Consentito",
+      "all": "Tutti i telefoni"
+    },
+    "value": {
+      "yes": "Sì",
+      "no": "No",
+      "empty": "Vuoto",
+      "changed": "Modificato",
+      "notOffered": "Non offerto",
+      "percentage": "Percentuale",
+      "fixed": "Importo fisso",
+      "regular": "Ordinario",
+      "composition": "Forfettario (Composition)"
+    }
+  },
   "region": {
     "country": "Paese",
     "currency": "Valuta",

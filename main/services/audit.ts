@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import type { AuditEntry } from '../../shared/money-types';
 import { getDatabase, now } from '../db';
-import { redactForAudit } from '../lib/audit-redaction';
+import { diffForAudit, redactForAudit } from '../lib/audit-redaction';
 
 export interface AuditInput {
   userId?: string | null;
@@ -51,4 +51,12 @@ export function insertAuditRows(rows: Partial<AuditEntry>[]): void {
 /** Call inside the transaction of the change it records. */
 export function audit(input: AuditInput): void {
   insertAuditRows([auditRow(input)]);
+}
+
+/** One entry with only what differs, or none when nothing does. `name` says whose record it was, should it be deleted. */
+export function auditChange(input: AuditInput, before: Record<string, unknown>, after: Record<string, unknown>, name?: string): void {
+  const diff = diffForAudit(before, after);
+  if (!diff) return;
+  const side = (end: 'from' | 'to') => ({ ...(name ? { name } : {}), ...Object.fromEntries(Object.entries(diff).map(([key, value]) => [key, value[end]])) });
+  audit({ ...input, before: side('from'), after: side('to') });
 }

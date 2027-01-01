@@ -251,7 +251,164 @@
     "percent": "百分比",
     "fixedAmount": "固定金額"
   },
-  "audit": {},
+  "audit": {
+    "note": "此紀錄無法在應用程式中修改。",
+    "time": "時間",
+    "person": "人員",
+    "role": "角色",
+    "what": "操作內容",
+    "record": "對象",
+    "amount": "金額",
+    "details": "詳細資料",
+    "reason": "原因",
+    "approver": "核准人",
+    "before": "之前",
+    "after": "之後",
+    "search": "搜尋",
+    "everyone": "所有人",
+    "allActions": "全部操作",
+    "empty": "尚無紀錄",
+    "download": "下載 CSV",
+    "dateOrder": "最後一天不能早於第一天。",
+    "pages": "分頁",
+    "pageOf": "第 {page} 頁，共 {pages} 頁",
+    "did": {
+      "discount": {
+        "set": "給予折扣"
+      },
+      "price": {
+        "changed": "修改了單據上的價格",
+        "catalogue": "修改了服務或商品價格",
+        "addon": "修改了加購項目價格"
+      },
+      "payment": {
+        "corrected": "更正了付款方式",
+        "removed": "刪除了一筆付款"
+      },
+      "refund": {
+        "created": "帳單退款"
+      },
+      "tip": {
+        "added": "新增了小費"
+      },
+      "points": {
+        "adjusted": "手動修改點數",
+        "checked": "核對並更正點數"
+      },
+      "ticket": {
+        "cancelled": "取消了單據"
+      },
+      "line": {
+        "cancelled": "取消了單據項目",
+        "restored": "復原了單據項目"
+      },
+      "cash": {
+        "opened": "開始營業日",
+        "closed": "日結",
+        "reopened": "重新開啟營業日",
+        "in": "存入現金",
+        "out": "取出現金",
+        "expense": "記錄支出",
+        "payout": "從錢櫃支付",
+        "voided": "作廢現金紀錄"
+      },
+      "approval": {
+        "wrong_pin": "核准 PIN 錯誤"
+      },
+      "discount_limits": {
+        "change": "修改了折扣上限"
+      },
+      "staff": {
+        "added": "新增員工",
+        "changed": "修改員工",
+        "deleted": "刪除員工",
+        "left": "將員工標示為離職",
+        "returned": "員工回任"
+      },
+      "signin": {
+        "given": "開通登入",
+        "changed": "修改登入",
+        "removed": "取消登入",
+        "failed": "登入失敗"
+      },
+      "password": {
+        "changed": "修改了自己的密碼",
+        "recovered": "用復原 PIN 重設了密碼"
+      },
+      "recovery_pin": {
+        "set": "設定了復原 PIN"
+      },
+      "settings": {
+        "tax": "修改了稅務設定",
+        "loyalty": "修改了點數設定"
+      },
+      "tax": {
+        "pack": "修改了稅則"
+      },
+      "network": {
+        "access": "修改了其他裝置的存取權"
+      },
+      "phone": {
+        "paired": "配對了手機",
+        "revoked": "移除了已配對手機"
+      },
+      "database": {
+        "export": "匯出了資料",
+        "import": "匯入了資料",
+        "backup": "建立了備份",
+        "download": "儲存了資料庫副本",
+        "restore": "還原了備份"
+      }
+    },
+    "field": {
+      "name": "姓名",
+      "phone": "電話",
+      "email": "電子郵件",
+      "signin_phone": "登入手機號碼",
+      "job_title": "職稱",
+      "colour": "顏色",
+      "does_services": "提供服務",
+      "category_ids": "類別",
+      "services": "個人價格與時長",
+      "role": "角色",
+      "sign_in": "可以登入",
+      "pin_set": "已設 PIN",
+      "pin": "PIN",
+      "password": "密碼",
+      "moved_to": "預約轉給",
+      "bill": "帳單",
+      "price": "價格",
+      "method": "付款方式",
+      "methods": "退款方式",
+      "points": "點數",
+      "type": "折扣類型",
+      "value": "折扣",
+      "percent": "占定價比例",
+      "tax_registered": "已辦稅籍登記",
+      "tax_scheme": "計稅方案",
+      "tax_number": "稅籍編號",
+      "state_code": "邦代碼",
+      "country": "國家/地區",
+      "pack": "稅則",
+      "loyalty_enabled": "點數已啟用",
+      "loyalty_expiry_days": "點數有效天數",
+      "loyalty_points_per_rs": "每消費 1 可得點數",
+      "loyalty_redeem_value": "每個積分的價值",
+      "enabled": "允許",
+      "all": "所有手機"
+    },
+    "value": {
+      "yes": "是",
+      "no": "否",
+      "empty": "空白",
+      "changed": "已變更",
+      "notOffered": "不提供",
+      "percentage": "百分比",
+      "fixed": "固定金額",
+      "regular": "一般",
+      "composition": "綜合（Composition）"
+    }
+  },
   "region": {
     "country": "國家/地區",
     "currency": "貨幣",

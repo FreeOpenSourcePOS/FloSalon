@@ -201,8 +201,8 @@ test('each new route admits who may use it', async () => {
     ['POST', '/cash/1/reopen', 'cash.reopen', 400],
     ['GET', '/pay', 'pay.view-all', 200], ['GET', '/pay/x', 'pay.view-all', 404], ['GET', '/pay/mine', 'pay.own', 200],
     ['GET', '/pay/rules', 'pay.manage', 200], ['GET', '/pay/tips', 'tips.payout', 200], ['GET', '/pay/orders/1/staff', 'bills.manage', 200],
-    ['GET', '/pay/bills/999/tips', 'bills.manage', 404], ['POST', '/pay/payouts', 'tips.payout', 400],['PUT', '/discounts/limits', 'settings.manage', 400],
-    ['GET', '/audit', 'audit.view'], ['GET', '/audit/export', 'audit.view'], ['GET', '/reports/register', 'reports.view', 200],
+    ['GET', '/pay/bills/999/tips', 'bills.manage', 404], ['POST', '/pay/payouts', 'tips.payout', 400], ['PUT', '/discounts/limits', 'settings.manage', 400],
+    ['GET', '/audit', 'audit.view', 200], ['GET', '/audit/export', 'audit.view', 200], ['GET', '/reports/register', 'reports.view', 200],
     ['POST', '/bills/1/tip', 'bills.manage', 400], ['POST', '/bills/1/payments/1/correct', 'payments.correct', 400],
     ['POST', '/customers/x/points', 'payments.correct', 400],
   ];

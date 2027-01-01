@@ -5,7 +5,7 @@
 export const SHOWN: Record<'cash' | 'pay' | 'audit' | 'discounts' | 'commission', boolean> = {
   cash: true, // day close
   pay: true, // commission and tips
-  audit: false, // activity log
+  audit: true, // activity log
   discounts: true, // settings tab
   commission: true, // settings tab
 };

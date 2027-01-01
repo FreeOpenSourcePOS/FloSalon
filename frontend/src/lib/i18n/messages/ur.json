@@ -251,7 +251,164 @@
     "percent": "فیصد",
     "fixedAmount": "مقررہ رقم"
   },
-  "audit": {},
+  "audit": {
+    "note": "یہ لاگ ایپ میں تبدیل نہیں کیا جا سکتا۔",
+    "time": "وقت",
+    "person": "شخص",
+    "role": "کردار",
+    "what": "کیا ہوا",
+    "record": "ریکارڈ",
+    "amount": "رقم",
+    "details": "تفصیلات",
+    "reason": "وجہ",
+    "approver": "منظور کرنے والے",
+    "before": "پہلے",
+    "after": "بعد میں",
+    "search": "تلاش کریں",
+    "everyone": "سب",
+    "allActions": "تمام کارروائیاں",
+    "empty": "ابھی کچھ درج نہیں ہوا",
+    "download": "CSV ڈاؤن لوڈ کریں",
+    "dateOrder": "آخری دن پہلے دن سے پہلے نہیں ہو سکتا۔",
+    "pages": "صفحات",
+    "pageOf": "صفحہ {page} از {pages}",
+    "did": {
+      "discount": {
+        "set": "رعایت دی"
+      },
+      "price": {
+        "changed": "ٹکٹ پر قیمت بدلی",
+        "catalogue": "سروس یا پروڈکٹ کی قیمت بدلی",
+        "addon": "اضافی آئٹم کی قیمت بدلی"
+      },
+      "payment": {
+        "corrected": "ادائیگی کا طریقہ درست کیا",
+        "removed": "ادائیگی ہٹائی"
+      },
+      "refund": {
+        "created": "بل کی رقم واپس کی"
+      },
+      "tip": {
+        "added": "ٹپ شامل کی"
+      },
+      "points": {
+        "adjusted": "پوائنٹس ہاتھ سے بدلے",
+        "checked": "پوائنٹس جانچ کر درست کیے"
+      },
+      "ticket": {
+        "cancelled": "ٹکٹ منسوخ کیا"
+      },
+      "line": {
+        "cancelled": "ٹکٹ کا آئٹم منسوخ کیا",
+        "restored": "ٹکٹ کا آئٹم بحال کیا"
+      },
+      "cash": {
+        "opened": "دن کھولا",
+        "closed": "دن بند کیا",
+        "reopened": "دن دوبارہ کھولا",
+        "in": "نقد رقم ڈالی",
+        "out": "نقد رقم نکالی",
+        "expense": "خرچ درج کیا",
+        "payout": "دراز سے ادائیگی کی",
+        "voided": "نقد اندراج کالعدم کیا"
+      },
+      "approval": {
+        "wrong_pin": "منظوری کا غلط PIN"
+      },
+      "discount_limits": {
+        "change": "رعایت کی حدیں بدلیں"
+      },
+      "staff": {
+        "added": "عملے کا رکن شامل کیا",
+        "changed": "عملے کا رکن تبدیل کیا",
+        "deleted": "عملے کا رکن حذف کیا",
+        "left": "عملے کے رکن کو رخصت شدہ لکھا",
+        "returned": "عملے کا رکن واپس لایا"
+      },
+      "signin": {
+        "given": "سائن اِن دیا",
+        "changed": "سائن اِن بدلا",
+        "removed": "سائن اِن ہٹایا",
+        "failed": "سائن اِن ناکام"
+      },
+      "password": {
+        "changed": "اپنا پاس ورڈ بدلا",
+        "recovered": "ریکوری PIN سے پاس ورڈ دوبارہ سیٹ کیا"
+      },
+      "recovery_pin": {
+        "set": "ریکوری PIN سیٹ کیا"
+      },
+      "settings": {
+        "tax": "ٹیکس کی ترتیبات بدلیں",
+        "loyalty": "لائلٹی کی ترتیبات بدلیں"
+      },
+      "tax": {
+        "pack": "ٹیکس کے قواعد بدلے"
+      },
+      "network": {
+        "access": "دوسرے آلات کی رسائی بدلی"
+      },
+      "phone": {
+        "paired": "فون جوڑا",
+        "revoked": "جوڑا ہوا فون ہٹایا"
+      },
+      "database": {
+        "export": "ڈیٹا برآمد کیا",
+        "import": "ڈیٹا درآمد کیا",
+        "backup": "بیک اپ بنایا",
+        "download": "ڈیٹابیس کی کاپی محفوظ کی",
+        "restore": "بیک اپ بحال کیا"
+      }
+    },
+    "field": {
+      "name": "نام",
+      "phone": "فون",
+      "email": "ای میل",
+      "signin_phone": "سائن اِن فون",
+      "job_title": "عہدہ",
+      "colour": "رنگ",
+      "does_services": "سروس دیتے ہیں",
+      "category_ids": "زمرے",
+      "services": "ذاتی قیمتیں اور اوقات",
+      "role": "کردار",
+      "sign_in": "سائن ان کر سکتے ہیں",
+      "pin_set": "PIN موجود ہے",
+      "pin": "PIN",
+      "password": "پاس ورڈ",
+      "moved_to": "ملاقاتیں منتقل ہوئیں",
+      "bill": "بل",
+      "price": "قیمت",
+      "method": "ادائیگی کا طریقہ",
+      "methods": "رقم واپسی کا طریقہ",
+      "points": "پوائنٹس",
+      "type": "رعایت کی قسم",
+      "value": "رعایت",
+      "percent": "فہرست قیمت کا حصہ",
+      "tax_registered": "ٹیکس میں رجسٹرڈ",
+      "tax_scheme": "ٹیکس اسکیم",
+      "tax_number": "ٹیکس نمبر",
+      "state_code": "ریاست کا کوڈ",
+      "country": "ملک",
+      "pack": "ٹیکس کے قواعد",
+      "loyalty_enabled": "لائلٹی پوائنٹس آن",
+      "loyalty_expiry_days": "پوائنٹس ختم ہونے تک دن",
+      "loyalty_points_per_rs": "ہر 1 خرچ پر پوائنٹس",
+      "loyalty_redeem_value": "ایک پوائنٹ کی قیمت",
+      "enabled": "اجازت ہے",
+      "all": "تمام فون"
+    },
+    "value": {
+      "yes": "ہاں",
+      "no": "نہیں",
+      "empty": "خالی",
+      "changed": "تبدیل ہوا",
+      "notOffered": "پیش نہیں کی جاتی",
+      "percentage": "فیصد",
+      "fixed": "مقررہ رقم",
+      "regular": "عام",
+      "composition": "کمپوزیشن"
+    }
+  },
   "region": {
     "country": "ملک",
     "currency": "کرنسی",

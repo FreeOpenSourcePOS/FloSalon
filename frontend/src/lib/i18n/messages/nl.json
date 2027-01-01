@@ -251,7 +251,164 @@
     "percent": "Procent",
     "fixedAmount": "Vast bedrag"
   },
-  "audit": {},
+  "audit": {
+    "note": "Dit logboek kan niet in de app worden gewijzigd.",
+    "time": "Tijd",
+    "person": "Persoon",
+    "role": "Rol",
+    "what": "Wat er gebeurde",
+    "record": "Onderdeel",
+    "amount": "Bedrag",
+    "details": "Details",
+    "reason": "Reden",
+    "approver": "Goedgekeurd door",
+    "before": "Voor",
+    "after": "Na",
+    "search": "Zoeken",
+    "everyone": "Iedereen",
+    "allActions": "Alle acties",
+    "empty": "Nog niets vastgelegd",
+    "download": "CSV downloaden",
+    "dateOrder": "De laatste dag kan niet voor de eerste liggen.",
+    "pages": "Pagina’s",
+    "pageOf": "Pagina {page} van {pages}",
+    "did": {
+      "discount": {
+        "set": "Korting gegeven"
+      },
+      "price": {
+        "changed": "Prijs op een ticket gewijzigd",
+        "catalogue": "Prijs van een dienst of product gewijzigd",
+        "addon": "Prijs van een extra gewijzigd"
+      },
+      "payment": {
+        "corrected": "Betaalmethode gecorrigeerd",
+        "removed": "Betaling verwijderd"
+      },
+      "refund": {
+        "created": "Rekening terugbetaald"
+      },
+      "tip": {
+        "added": "Fooi toegevoegd"
+      },
+      "points": {
+        "adjusted": "Punten handmatig gewijzigd",
+        "checked": "Punten gecontroleerd en gecorrigeerd"
+      },
+      "ticket": {
+        "cancelled": "Ticket geannuleerd"
+      },
+      "line": {
+        "cancelled": "Ticketregel geannuleerd",
+        "restored": "Ticketregel hersteld"
+      },
+      "cash": {
+        "opened": "Dag geopend",
+        "closed": "Dag afgesloten",
+        "reopened": "Dag heropend",
+        "in": "Contant geld toegevoegd",
+        "out": "Contant geld uitgenomen",
+        "expense": "Uitgave vastgelegd",
+        "payout": "Uit de kassa betaald",
+        "voided": "Kasboeking ongeldig gemaakt"
+      },
+      "approval": {
+        "wrong_pin": "Verkeerde goedkeurings-PIN"
+      },
+      "discount_limits": {
+        "change": "Kortingslimieten gewijzigd"
+      },
+      "staff": {
+        "added": "Medewerker toegevoegd",
+        "changed": "Medewerker gewijzigd",
+        "deleted": "Medewerker verwijderd",
+        "left": "Medewerker als vertrokken gemarkeerd",
+        "returned": "Medewerker teruggehaald"
+      },
+      "signin": {
+        "given": "Toegang gegeven",
+        "changed": "Toegang gewijzigd",
+        "removed": "Toegang ingetrokken",
+        "failed": "Aanmelden mislukt"
+      },
+      "password": {
+        "changed": "Eigen wachtwoord gewijzigd",
+        "recovered": "Wachtwoord hersteld met de herstel-PIN"
+      },
+      "recovery_pin": {
+        "set": "Herstel-PIN ingesteld"
+      },
+      "settings": {
+        "tax": "Belastinginstellingen gewijzigd",
+        "loyalty": "Spaarinstellingen gewijzigd"
+      },
+      "tax": {
+        "pack": "Belastingregels gewijzigd"
+      },
+      "network": {
+        "access": "Toegang voor andere apparaten gewijzigd"
+      },
+      "phone": {
+        "paired": "Telefoon gekoppeld",
+        "revoked": "Gekoppelde telefoon verwijderd"
+      },
+      "database": {
+        "export": "Gegevens geëxporteerd",
+        "import": "Gegevens geïmporteerd",
+        "backup": "Back-up gemaakt",
+        "download": "Kopie van de database opgeslagen",
+        "restore": "Back-up teruggezet"
+      }
+    },
+    "field": {
+      "name": "Naam",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "signin_phone": "Aanmeldtelefoon",
+      "job_title": "Functie",
+      "colour": "Kleur",
+      "does_services": "Voert diensten uit",
+      "category_ids": "Categorieën",
+      "services": "Eigen prijzen en tijden",
+      "role": "Rol",
+      "sign_in": "Kan zich aanmelden",
+      "pin_set": "Heeft een PIN",
+      "pin": "PIN",
+      "password": "Wachtwoord",
+      "moved_to": "Afspraken verplaatst naar",
+      "bill": "Bon",
+      "price": "Prijs",
+      "method": "Betaalmethode",
+      "methods": "Geld terug via",
+      "points": "Punten",
+      "type": "Soort korting",
+      "value": "Korting",
+      "percent": "Deel van de lijstprijs",
+      "tax_registered": "Belastingplichtig geregistreerd",
+      "tax_scheme": "Belastingregeling",
+      "tax_number": "Belastingnummer",
+      "state_code": "Staatscode",
+      "country": "Land",
+      "pack": "Belastingregels",
+      "loyalty_enabled": "Spaarpunten aan",
+      "loyalty_expiry_days": "Dagen tot punten verlopen",
+      "loyalty_points_per_rs": "Punten per 1 besteed",
+      "loyalty_redeem_value": "Waarde van één punt",
+      "enabled": "Toegestaan",
+      "all": "Alle telefoons"
+    },
+    "value": {
+      "yes": "Ja",
+      "no": "Nee",
+      "empty": "Leeg",
+      "changed": "Gewijzigd",
+      "notOffered": "Niet aangeboden",
+      "percentage": "Procent",
+      "fixed": "Vast bedrag",
+      "regular": "Normaal",
+      "composition": "Forfaitair (Composition)"
+    }
+  },
   "region": {
     "country": "Land",
     "currency": "Valuta",

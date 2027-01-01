@@ -251,7 +251,164 @@
     "percent": "Kashi cikin ɗari",
     "fixedAmount": "Kuɗi tsayayye"
   },
-  "audit": {},
+  "audit": {
+    "note": "Ba za a iya canza wannan rajistar a cikin manhajar ba.",
+    "time": "Lokaci",
+    "person": "Mutum",
+    "role": "Matsayi",
+    "what": "Abin da ya faru",
+    "record": "Bayani",
+    "amount": "Kuɗi",
+    "details": "Cikakken bayani",
+    "reason": "Dalili",
+    "approver": "Wanda ya amince",
+    "before": "Kafin",
+    "after": "Bayan",
+    "search": "Nema",
+    "everyone": "Kowa",
+    "allActions": "Duk ayyuka",
+    "empty": "Babu abin da aka rubuta tukuna",
+    "download": "Sauke CSV",
+    "dateOrder": "Ranar ƙarshe ba za ta kasance kafin ta farko ba.",
+    "pages": "Shafuka",
+    "pageOf": "Shafi {page} cikin {pages}",
+    "did": {
+      "discount": {
+        "set": "An ba da ragi"
+      },
+      "price": {
+        "changed": "An canza farashi a tikiti",
+        "catalogue": "An canza farashin sabis ko kaya",
+        "addon": "An canza farashin ƙari"
+      },
+      "payment": {
+        "corrected": "An gyara hanyar biya",
+        "removed": "An cire biya"
+      },
+      "refund": {
+        "created": "An mayar da kuɗin lissafi"
+      },
+      "tip": {
+        "added": "An ƙara kyauta"
+      },
+      "points": {
+        "adjusted": "An canza maki da hannu",
+        "checked": "An duba an gyara maki"
+      },
+      "ticket": {
+        "cancelled": "An soke tikiti"
+      },
+      "line": {
+        "cancelled": "An soke abu a tikiti",
+        "restored": "An mayar da abu a tikiti"
+      },
+      "cash": {
+        "opened": "An buɗe rana",
+        "closed": "An rufe rana",
+        "reopened": "An sake buɗe rana",
+        "in": "An saka tsabar kuɗi",
+        "out": "An fitar da tsabar kuɗi",
+        "expense": "An rubuta kashe kuɗi",
+        "payout": "An biya daga aljihun kuɗi",
+        "voided": "An soke shigarwar kuɗi"
+      },
+      "approval": {
+        "wrong_pin": "PIN ɗin amincewa ba daidai ba"
+      },
+      "discount_limits": {
+        "change": "An canza iyakokin ragi"
+      },
+      "staff": {
+        "added": "An ƙara ma’aikaci",
+        "changed": "An canza ma’aikaci",
+        "deleted": "An goge ma’aikaci",
+        "left": "An nuna ma’aikaci ya bar aiki",
+        "returned": "An dawo da ma’aikaci"
+      },
+      "signin": {
+        "given": "An ba da damar shiga",
+        "changed": "An canza shiga",
+        "removed": "An cire damar shiga",
+        "failed": "Shiga bai yi nasara ba"
+      },
+      "password": {
+        "changed": "Ya canza kalmar sirrinsa",
+        "recovered": "An sake saita kalmar sirri da PIN ɗin farfaɗowa"
+      },
+      "recovery_pin": {
+        "set": "An saita PIN ɗin farfaɗowa"
+      },
+      "settings": {
+        "tax": "An canza saitunan haraji",
+        "loyalty": "An canza saitunan aminci"
+      },
+      "tax": {
+        "pack": "An canza dokokin haraji"
+      },
+      "network": {
+        "access": "An canza damar wasu na’urori"
+      },
+      "phone": {
+        "paired": "An haɗa waya",
+        "revoked": "An cire wayar da aka haɗa"
+      },
+      "database": {
+        "export": "An fitar da bayanai",
+        "import": "An shigo da bayanai",
+        "backup": "An yi ajiyar baya",
+        "download": "An ajiye kwafin rumbun bayanai",
+        "restore": "An dawo da ajiyar baya"
+      }
+    },
+    "field": {
+      "name": "Suna",
+      "phone": "Waya",
+      "email": "Imel",
+      "signin_phone": "Wayar shiga",
+      "job_title": "Muƙamin aiki",
+      "colour": "Launi",
+      "does_services": "Yana yin ayyuka",
+      "category_ids": "Rukunoni",
+      "services": "Farashi da lokaci na musamman",
+      "role": "Matsayi",
+      "sign_in": "Zai iya shiga",
+      "pin_set": "Yana da PIN",
+      "pin": "PIN",
+      "password": "Kalmar sirri",
+      "moved_to": "An mayar da alƙawura zuwa",
+      "bill": "Lissafi",
+      "price": "Farashi",
+      "method": "Hanyar biya",
+      "methods": "Mayar da kuɗi ta",
+      "points": "Maki",
+      "type": "Irin ragi",
+      "value": "Rangwame",
+      "percent": "Kason farashin jeri",
+      "tax_registered": "An yi rajistar haraji",
+      "tax_scheme": "Tsarin haraji",
+      "tax_number": "Lambar haraji",
+      "state_code": "Lambar jiha",
+      "country": "Ƙasa",
+      "pack": "Dokokin haraji",
+      "loyalty_enabled": "An kunna makin aminci",
+      "loyalty_expiry_days": "Kwanaki kafin maki ya ƙare",
+      "loyalty_points_per_rs": "Maki ga kowane 1 da aka kashe",
+      "loyalty_redeem_value": "Darajar maki ɗaya",
+      "enabled": "An yarda",
+      "all": "Duk wayoyi"
+    },
+    "value": {
+      "yes": "Eh",
+      "no": "A’a",
+      "empty": "Fanko",
+      "changed": "An canza",
+      "notOffered": "Ba a bayarwa",
+      "percentage": "Kashi cikin ɗari",
+      "fixed": "Adadi tsayayye",
+      "regular": "Na yau da kullum",
+      "composition": "Mai sauƙi (Composition)"
+    }
+  },
   "region": {
     "country": "Ƙasa",
     "currency": "Kuɗin ƙasa",

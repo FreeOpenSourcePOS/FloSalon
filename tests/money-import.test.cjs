@@ -11,7 +11,10 @@ const ok = (res) => { assert.ok(res.status < 300, JSON.stringify(res.body)); ret
 const sql = () => app.db.getDatabase();
 const all = (table) => sql().prepare(`SELECT * FROM ${table}`).all().map((row) => JSON.stringify(row)).sort();
 const audit = (action) => require('../dist/main/services/audit').audit({ userId: owner, action, entity: 'test' });
-const actions = () => sql().prepare('SELECT action FROM audit_log').all().map((row) => row.action).sort();
+// Exporting and importing record themselves; tests/audit.test.cjs checks that.
+const OWN = ['database.export', 'database.import'];
+const actions = () => sql().prepare('SELECT action FROM audit_log').all().map((row) => row.action).filter((action) => !OWN.includes(action)).sort();
+const log = () => all('audit_log').filter((row) => !OWN.some((action) => row.includes(action)));
 const MONEY = ['payments', 'refunds', 'refund_lines', 'cash_days', 'cash_day_reports', 'cash_movements', 'expense_categories',
   'order_item_staff', 'commission_rules', 'commission_entries', 'tip_entries', 'payouts', 'loyalty_ledger'];
 
@@ -75,7 +78,7 @@ test('an export from before v9 replaces the money rows with ones made from its b
   delete data.data.audit_log;
   data.data.loyalty_ledger = [{ id: 9, customer_id: 'c', type: 'credit', amount: 4 }];
   for (const item of data.data.order_items) delete item.list_price;
-  const log = all('audit_log');
+  const kept = log();
 
   await load(data);
   const bill = sql().prepare('SELECT id, total FROM bills').get();
@@ -85,7 +88,7 @@ test('an export from before v9 replaces the money rows with ones made from its b
   assert.equal(all('expense_categories').length, 7);
   assert.deepEqual(sql().prepare('SELECT points, reason FROM loyalty_ledger').all(), [{ points: 4, reason: 'earn' }]);
   assert.equal(sql().prepare('SELECT 1 FROM order_items WHERE list_price IS NULL').get(), undefined);
-  assert.deepEqual(all('audit_log'), log);
+  assert.deepEqual(log(), kept);
 });
 
 test('a restore keeps the current log, adds the backup\'s and records itself', async () => {
@@ -102,19 +105,19 @@ test('a restore keeps the current log, adds the backup\'s and records itself', a
 
 test('a version 8 backup is restored and migrated, keeping the log', async () => {
   const file = path.join(path.dirname(app.db.getDbPath()), 'v8.db');
-  const log = actions();
+  const recorded = actions();
   const payments = sql().prepare('SELECT bill_id, amount FROM payments').all();
   toV8(sql());
   await app.db.createBackup(file);
   app.db.closeDatabase();
   app.db.initDatabase();
   // The log came back empty with the migration just now.
-  for (const action of log) audit(action);
+  for (const action of recorded) audit(action);
   const result = app.db.restoreBackup(file);
   assert.equal(result.success, true, result.error);
   assert.equal(result.backupSchemaVersion, 8);
   assert.deepEqual(sql().prepare('SELECT bill_id, amount FROM payments').all(), payments);
-  assert.deepEqual(actions(), [...log, 'database.restore'].sort());
+  assert.deepEqual(actions(), [...recorded, 'database.restore'].sort());
   fs.rmSync(file);
 });
 

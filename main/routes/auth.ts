@@ -13,6 +13,7 @@ import { PASSWORD_POLICY_MESSAGE, validatePassword } from '../../shared/password
 import { RECOVERY_PIN_MESSAGE, STARTING_DATA, TERMS_VERSION, validateRecoveryPin, type StartingData } from '../../shared/signup';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { isFromThisComputer } from '../security/loopback';
+import { audit } from '../services/audit';
 import { checkBackupFile, NOT_A_BACKUP } from '../services/backup-file';
 import { seedStartingData } from '../services/starting-data';
 
@@ -75,6 +76,9 @@ function session(user: PublicUserRow) {
 const currentUser = (req: Request) => (req as Request & { user: SessionUser }).user;
 const readUser = (id: string) => getDatabase().prepare('SELECT * FROM users WHERE id = ?').get(id) as UserRow | undefined;
 
+/** Only requests the rate limit let through get here, so the log cannot be flooded. What was typed is not kept. */
+const signInFailed = (user: UserRow | undefined) => audit({ action: 'signin.failed', entity: 'user', entityId: user?.id });
+
 /** Finds an active user by email address or phone number. */
 function findByIdentifier(identifier: string): UserRow | undefined {
   const db = getDatabase();
@@ -92,7 +96,10 @@ router.post('/login', authRateLimit(), (req: Request, res: Response) => {
     const password = String(req.body.password ?? '');
     if (!identifier || !password) return res.status(400).json({ error: 'Email or phone, and password are required' });
     const user = findByIdentifier(identifier);
-    if (!user || !bcrypt.compareSync(password, user.password)) return res.status(401).json({ error: 'Invalid credentials' });
+    if (!user || !bcrypt.compareSync(password, user.password)) {
+      signInFailed(user);
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
     res.json(session(user));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
@@ -127,9 +134,12 @@ router.post('/password/change', authRateLimit(), (req: Request, res: Response) =
     if (!user) return res.status(404).json({ error: 'User not found' });
     if (!bcrypt.compareSync(String(current_password ?? ''), user.password)) return res.status(400).json({ error: 'Current password is incorrect' });
     if (!validatePassword(password)) return res.status(400).json({ error: PASSWORD_POLICY_MESSAGE });
-    getDatabase()
-      .prepare('UPDATE users SET password = ?, tokens_valid_after = ?, updated_at = ? WHERE id = ?')
-      .run(bcrypt.hashSync(password, 10), now(), now(), user.id);
+    withTxn(() => {
+      getDatabase()
+        .prepare('UPDATE users SET password = ?, tokens_valid_after = ?, updated_at = ? WHERE id = ?')
+        .run(bcrypt.hashSync(password, 10), now(), now(), user.id);
+      audit({ userId: user.id, action: 'password.changed', entity: 'user', entityId: user.id });
+    });
     // Older sessions end here; this one carries on with a new token.
     res.json({ message: 'Password changed successfully', access_token: signSession(user.id, user.role) });
   } catch (error: any) {
@@ -172,13 +182,19 @@ router.post('/recover-password', (req: Request, res: Response) => {
     const user = findByIdentifier(identifier);
     const hash = user?.role === 'owner' ? user.recovery_pin_hash : null;
     if (!bcrypt.compareSync(pin, hash || NO_PIN_HASH) || !hash) {
-      saveRecoveryAttempts(failures + 1);
+      withTxn(() => {
+        saveRecoveryAttempts(failures + 1);
+        signInFailed(user);
+      });
       return res.status(400).json({ error: 'Wrong account or recovery PIN' });
     }
-    getDatabase()
-      .prepare('UPDATE users SET password = ?, tokens_valid_after = ?, updated_at = ? WHERE id = ?')
-      .run(bcrypt.hashSync(password, 10), now(), now(), user!.id);
-    saveRecoveryAttempts(0);
+    withTxn(() => {
+      getDatabase()
+        .prepare('UPDATE users SET password = ?, tokens_valid_after = ?, updated_at = ? WHERE id = ?')
+        .run(bcrypt.hashSync(password, 10), now(), now(), user!.id);
+      saveRecoveryAttempts(0);
+      audit({ userId: user!.id, action: 'password.recovered', entity: 'user', entityId: user!.id });
+    });
     res.json({ message: 'Password changed successfully' });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
@@ -195,10 +211,13 @@ router.put('/recovery-pin', authRateLimit(), (req: Request, res: Response) => {
     if (!user || user.role !== 'owner') return res.status(403).json({ error: 'Only an owner can set a recovery PIN' });
     if (!bcrypt.compareSync(String(req.body.current_password ?? ''), user.password)) return res.status(400).json({ error: 'Current password is incorrect' });
     if (!validateRecoveryPin(req.body.pin)) return res.status(400).json({ error: RECOVERY_PIN_MESSAGE });
-    getDatabase()
-      .prepare('UPDATE users SET recovery_pin_hash = ?, updated_at = ? WHERE id = ?')
-      .run(bcrypt.hashSync(req.body.pin, 10), now(), user.id);
-    saveRecoveryAttempts(0);
+    withTxn(() => {
+      getDatabase()
+        .prepare('UPDATE users SET recovery_pin_hash = ?, updated_at = ? WHERE id = ?')
+        .run(bcrypt.hashSync(req.body.pin, 10), now(), user.id);
+      saveRecoveryAttempts(0);
+      audit({ userId: user.id, action: 'recovery_pin.set', entity: 'user', entityId: user.id });
+    });
     res.json({ set: true });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
