@@ -369,9 +369,37 @@
         "backup": "Creato un backup",
         "download": "Salvata una copia del database",
         "restore": "Ripristinato un backup"
+      },
+      "plan": {
+        "saved": "Ha salvato un pacchetto o un abbonamento"
+      },
+      "prepaid": {
+        "extended": "Ha cambiato una data di scadenza",
+        "adjusted": "Ha cambiato un saldo a mano",
+        "given_back": "Ha restituito quanto usato",
+        "cancelled": "Ha annullato un pacchetto o un buono",
+        "refunded": "Ha rimborsato un pacchetto o un buono",
+        "reissued": "Ha dato un nuovo codice a un buono",
+        "checked": "Ha controllato un saldo",
+        "tax_changed": "Ha cambiato le impostazioni di pacchetti e buoni"
       }
     },
     "field": {
+      "valid_days": "Validità (giorni)",
+      "valid_months": "Validità (mesi)",
+      "includes": "Comprende",
+      "services_percent": "Sconto sui servizi (%)",
+      "products_percent": "Sconto sui prodotti (%)",
+      "is_active": "In vendita",
+      "ends_on": "Ultimo giorno",
+      "sessions": "Sedute",
+      "tax_when_package": "Imposta sui pacchetti",
+      "tax_when_membership": "Imposta sugli abbonamenti",
+      "tax_when_voucher": "Imposta sui buoni regalo",
+      "commission_prepaid": "Provvigione sul prepagato",
+      "voucher_valid_months": "Durata dei buoni (mesi)",
+      "voucher_terms": "Condizioni dei buoni",
+      "renewal_reminder_days": "Promemoria prima della fine (giorni)",
       "name": "Nome",
       "phone": "Telefono",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "Tutti i prodotti",
       "after_discount": "Prezzo dopo lo sconto",
       "before_discount": "Prezzo prima dello sconto",
-      "each": "{amount} ciascuno"
+      "each": "{amount} ciascuno",
+      "pack": "Secondo il paese",
+      "sale": "Alla vendita",
+      "use": "All’utilizzo",
+      "paid_value": "Quanto pagato",
+      "list_price": "Prezzo di listino"
     }
   },
   "region": {

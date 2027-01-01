@@ -369,9 +369,37 @@
         "backup": "Tạo bản sao lưu",
         "download": "Lưu bản sao cơ sở dữ liệu",
         "restore": "Khôi phục bản sao lưu"
+      },
+      "plan": {
+        "saved": "Đã lưu gói hoặc thẻ thành viên"
+      },
+      "prepaid": {
+        "extended": "Đã đổi ngày kết thúc",
+        "adjusted": "Đã sửa số dư bằng tay",
+        "given_back": "Đã hoàn lại phần đã dùng",
+        "cancelled": "Đã hủy gói hoặc phiếu quà tặng",
+        "refunded": "Đã hoàn tiền gói hoặc phiếu quà tặng",
+        "reissued": "Đã cấp mã mới cho phiếu",
+        "checked": "Đã kiểm tra số dư",
+        "tax_changed": "Đã đổi cài đặt gói và phiếu quà tặng"
       }
     },
     "field": {
+      "valid_days": "Hiệu lực (ngày)",
+      "valid_months": "Hiệu lực (tháng)",
+      "includes": "Bao gồm",
+      "services_percent": "Giảm dịch vụ (%)",
+      "products_percent": "Giảm sản phẩm (%)",
+      "is_active": "Đang bán",
+      "ends_on": "Ngày cuối",
+      "sessions": "Số buổi",
+      "tax_when_package": "Thuế gói",
+      "tax_when_membership": "Thuế thành viên",
+      "tax_when_voucher": "Thuế phiếu quà tặng",
+      "commission_prepaid": "Hoa hồng cho dịch vụ trả trước",
+      "voucher_valid_months": "Thời hạn phiếu (tháng)",
+      "voucher_terms": "Điều kiện phiếu",
+      "renewal_reminder_days": "Nhắc trước khi hết hạn (ngày)",
       "name": "Tên",
       "phone": "Điện thoại",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "Tất cả sản phẩm",
       "after_discount": "Giá sau giảm",
       "before_discount": "Giá trước giảm",
-      "each": "{amount} mỗi mục"
+      "each": "{amount} mỗi mục",
+      "pack": "Theo quốc gia",
+      "sale": "Khi bán",
+      "use": "Khi dùng",
+      "paid_value": "Số đã trả",
+      "list_price": "Giá niêm yết"
     }
   },
   "region": {

@@ -30,6 +30,8 @@ export interface Refundable {
     left_quantity: number;
     net: number;
     left: number;
+    /** Sells a package, membership or voucher: refunded from there, not here. */
+    prepaid?: boolean;
   }[];
   /** How the bill was paid and how much of that can still go back. */
   methods: { method: string; left: number }[];

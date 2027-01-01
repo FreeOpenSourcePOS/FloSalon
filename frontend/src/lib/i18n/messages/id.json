@@ -369,9 +369,37 @@
         "backup": "Membuat cadangan",
         "download": "Menyimpan salinan basis data",
         "restore": "Memulihkan cadangan"
+      },
+      "plan": {
+        "saved": "Menyimpan paket atau keanggotaan"
+      },
+      "prepaid": {
+        "extended": "Mengubah tanggal berakhir",
+        "adjusted": "Mengubah saldo secara manual",
+        "given_back": "Mengembalikan yang sudah dipakai",
+        "cancelled": "Membatalkan paket atau voucer",
+        "refunded": "Mengembalikan uang paket atau voucer",
+        "reissued": "Memberi voucer kode baru",
+        "checked": "Memeriksa saldo",
+        "tax_changed": "Mengubah pengaturan paket dan voucer"
       }
     },
     "field": {
+      "valid_days": "Berlaku (hari)",
+      "valid_months": "Berlaku (bulan)",
+      "includes": "Termasuk",
+      "services_percent": "Potongan layanan (%)",
+      "products_percent": "Potongan produk (%)",
+      "is_active": "Dijual",
+      "ends_on": "Hari terakhir",
+      "sessions": "Sesi",
+      "tax_when_package": "Pajak paket",
+      "tax_when_membership": "Pajak keanggotaan",
+      "tax_when_voucher": "Pajak voucer hadiah",
+      "commission_prepaid": "Komisi pekerjaan prabayar",
+      "voucher_valid_months": "Masa voucer (bulan)",
+      "voucher_terms": "Syarat voucer",
+      "renewal_reminder_days": "Pengingat sebelum berakhir (hari)",
       "name": "Nama",
       "phone": "Telepon",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "Semua produk",
       "after_discount": "Harga setelah diskon",
       "before_discount": "Harga sebelum diskon",
-      "each": "{amount} per item"
+      "each": "{amount} per item",
+      "pack": "Sesuai negara",
+      "sale": "Saat dijual",
+      "use": "Saat dipakai",
+      "paid_value": "Yang dibayar",
+      "list_price": "Harga daftar"
     }
   },
   "region": {

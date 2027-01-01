@@ -369,9 +369,37 @@
         "backup": "Hizo una copia de seguridad",
         "download": "Guardó una copia de la base de datos",
         "restore": "Restauró una copia de seguridad"
+      },
+      "plan": {
+        "saved": "Guardó un plan de paquete o membresía"
+      },
+      "prepaid": {
+        "extended": "Cambió una fecha de fin",
+        "adjusted": "Cambió un saldo a mano",
+        "given_back": "Devolvió lo usado",
+        "cancelled": "Anuló un paquete o vale",
+        "refunded": "Reembolsó un paquete o vale",
+        "reissued": "Dio un código nuevo a un vale",
+        "checked": "Revisó un saldo",
+        "tax_changed": "Cambió los ajustes de paquetes y vales"
       }
     },
     "field": {
+      "valid_days": "Válido (días)",
+      "valid_months": "Válido (meses)",
+      "includes": "Incluye",
+      "services_percent": "Descuento en servicios (%)",
+      "products_percent": "Descuento en productos (%)",
+      "is_active": "A la venta",
+      "ends_on": "Último día",
+      "sessions": "Sesiones",
+      "tax_when_package": "Impuesto de paquetes",
+      "tax_when_membership": "Impuesto de membresías",
+      "tax_when_voucher": "Impuesto de vales regalo",
+      "commission_prepaid": "Comisión del trabajo prepagado",
+      "voucher_valid_months": "Duración de los vales (meses)",
+      "voucher_terms": "Condiciones del vale",
+      "renewal_reminder_days": "Aviso antes del fin (días)",
       "name": "Nombre",
       "phone": "Teléfono",
       "email": "Correo",
@@ -431,7 +459,12 @@
       "products": "Todos los productos",
       "after_discount": "Precio con descuento",
       "before_discount": "Precio sin descuento",
-      "each": "{amount} cada uno"
+      "each": "{amount} cada uno",
+      "pack": "Según el país",
+      "sale": "Al venderlo",
+      "use": "Al usarlo",
+      "paid_value": "Lo pagado",
+      "list_price": "Precio de lista"
     }
   },
   "region": {

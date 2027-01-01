@@ -15,7 +15,9 @@ export type LogEntry = Omit<AuditEntry, 'before' | 'after'> & {
 export interface Change { key: string; label: string; before?: string; after?: string }
 interface Service { service: string; price: number | null; duration_minutes: number | null; offered: boolean }
 
-const FLAGS = ['tax_registered', 'loyalty_enabled', 'does_services', 'sign_in', 'pin_set', 'enabled', 'all'];
+const FLAGS = ['tax_registered', 'loyalty_enabled', 'does_services', 'sign_in', 'pin_set', 'enabled', 'all', 'is_active'];
+/** Written as one of a few words. */
+const CHOICES = ['type', 'tax_scheme', 'target', 'base', 'tax_when_package', 'tax_when_membership', 'tax_when_voucher', 'commission_prepaid'];
 /** The server keeps these out of the log and only says that they changed. */
 const HIDDEN = ['[REDACTED]', '[changed]'];
 /** Written as the server's own ids, which say nothing to a person. */
@@ -58,7 +60,7 @@ export function useDescribe() {
     }
     if (key === 'method') return methodName(String(given));
     if (key === 'methods') return (given as string[]).map(methodName).join(', ');
-    if (['type', 'tax_scheme', 'target', 'base'].includes(key)) return known(`value.${given}`, String(given));
+    if (CHOICES.includes(key)) return known(`value.${given}`, String(given));
     if (key === 'services') {
       return (given as Service[]).map((one) => [
         one.service,

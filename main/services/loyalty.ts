@@ -5,6 +5,7 @@
  */
 import Decimal from 'decimal.js';
 import type { PointEntry, PointReason } from '../../shared/money-types';
+import { PACKAGE_METHOD } from '../../shared/prepaid-types';
 import { getAllSettings, getDatabase, now, parseDbTimestamp, withTxn } from '../db';
 import { audit } from './audit';
 import { fromMinorUnits as money, OrderInputError, toMinorUnits as units } from './order-totals';
@@ -139,8 +140,23 @@ const paidWithPoints = (billId: number) => units((getDatabase()
   .prepare("SELECT COALESCE(SUM(amount), 0) AS n FROM payments WHERE bill_id = ? AND method = 'wallet' AND kind != 'refund'")
   .get(billId) as { n: number }).n);
 
-/** The part of a bill that earns points: its total less what points paid. Minor units. */
-export const earningBase = (billId: number) => Math.max(0, units(billOf(billId).total) - paidWithPoints(billId));
+/** What the package method paid; a refund of it is counted apart. Minor units. */
+const paidByPackage = (billId: number, refunds = false) => units((getDatabase()
+  .prepare(`SELECT COALESCE(SUM(amount), 0) AS n FROM payments WHERE bill_id = ? AND method = ? AND (kind = 'refund') = ?`)
+  .get(billId, PACKAGE_METHOD, refunds ? 1 : 0) as { n: number }).n);
+
+/** The lines of a bill that sell a voucher: their value earns when it is spent. Minor units, less what is refunded of them. */
+function voucherSales(billId: number): { total: number; refunded: number } {
+  const row = getDatabase().prepare(`SELECT COALESCE(SUM(i.total), 0) AS total,
+      COALESCE(SUM((SELECT SUM(l.amount) FROM refund_lines l WHERE l.order_item_id = i.id)), 0) AS refunded
+    FROM bills b JOIN order_items i ON i.order_id = b.order_id JOIN products p ON p.id = i.product_id
+    WHERE b.id = ? AND p.sells = 'voucher' AND i.status <> 'cancelled'`).get(billId) as { total: number; refunded: number };
+  return { total: units(row.total), refunded: units(row.refunded) };
+}
+
+/** The part of a bill that earns points: its total less what points and packages paid, and less vouchers sold. Minor units. */
+export const earningBase = (billId: number) =>
+  Math.max(0, units(billOf(billId).total) - paidWithPoints(billId) - paidByPackage(billId) - voucherSales(billId).total);
 
 const pointsFor = (base: number) => {
   const { loyalty_enabled, loyalty_points_per_rs } = loyaltySettings();
@@ -213,7 +229,11 @@ export function returnPoints(refundId: number): void {
 
   const refunded = (db.prepare('SELECT total FROM refunds WHERE bill_id = ?').all(billId) as { total: number }[])
     .reduce((sum, row) => sum + units(row.total), 0);
-  const take = share(pointsEarned(billId), refunded, units(bill.total)) + billPoints(billId, "reason = 'take_back' AND refund_id IS NOT NULL");
+  // Nothing was earned on what a package paid or on a voucher sold, so their refunds take nothing back.
+  const vouchers = voucherSales(billId);
+  const pack = paidByPackage(billId);
+  const take = share(pointsEarned(billId), refunded + paidByPackage(billId, true) - vouchers.refunded, units(bill.total) - pack - vouchers.total)
+    + billPoints(billId, "reason = 'take_back' AND refund_id IS NOT NULL");
   if (take > 0) addEntry({ customerId, billId, refundId, points: -take, reason: 'take_back' });
 }
 

@@ -369,9 +369,37 @@
         "backup": "Back-up gemaakt",
         "download": "Kopie van de database opgeslagen",
         "restore": "Back-up teruggezet"
+      },
+      "plan": {
+        "saved": "Pakket- of lidmaatschapsplan opgeslagen"
+      },
+      "prepaid": {
+        "extended": "Einddatum gewijzigd",
+        "adjusted": "Saldo met de hand gewijzigd",
+        "given_back": "Gebruikt deel teruggegeven",
+        "cancelled": "Pakket of cadeaubon geannuleerd",
+        "refunded": "Pakket of cadeaubon terugbetaald",
+        "reissued": "Cadeaubon een nieuwe code gegeven",
+        "checked": "Saldo gecontroleerd",
+        "tax_changed": "Instellingen voor pakketten en cadeaubonnen gewijzigd"
       }
     },
     "field": {
+      "valid_days": "Geldig (dagen)",
+      "valid_months": "Geldig (maanden)",
+      "includes": "Bevat",
+      "services_percent": "Korting op behandelingen (%)",
+      "products_percent": "Korting op producten (%)",
+      "is_active": "Te koop",
+      "ends_on": "Laatste dag",
+      "sessions": "Sessies",
+      "tax_when_package": "Btw op pakketten",
+      "tax_when_membership": "Btw op lidmaatschappen",
+      "tax_when_voucher": "Btw op cadeaubonnen",
+      "commission_prepaid": "Commissie op vooruitbetaald werk",
+      "voucher_valid_months": "Geldigheid cadeaubonnen (maanden)",
+      "voucher_terms": "Voorwaarden cadeaubon",
+      "renewal_reminder_days": "Herinnering voor het einde (dagen)",
       "name": "Naam",
       "phone": "Telefoon",
       "email": "E-mail",
@@ -431,7 +459,12 @@
       "products": "Alle producten",
       "after_discount": "Prijs na korting",
       "before_discount": "Prijs vóór korting",
-      "each": "{amount} per stuk"
+      "each": "{amount} per stuk",
+      "pack": "Volgens het land",
+      "sale": "Bij verkoop",
+      "use": "Bij gebruik",
+      "paid_value": "Betaald bedrag",
+      "list_price": "Catalogusprijs"
     }
   },
   "region": {

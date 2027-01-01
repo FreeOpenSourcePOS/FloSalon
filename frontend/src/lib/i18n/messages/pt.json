@@ -369,9 +369,37 @@
         "backup": "Fez um backup",
         "download": "Salvou uma cópia do banco de dados",
         "restore": "Restaurou um backup"
+      },
+      "plan": {
+        "saved": "Guardou um plano de pacote ou assinatura"
+      },
+      "prepaid": {
+        "extended": "Alterou uma data de fim",
+        "adjusted": "Alterou um saldo à mão",
+        "given_back": "Devolveu o que foi usado",
+        "cancelled": "Anulou um pacote ou vale",
+        "refunded": "Reembolsou um pacote ou vale",
+        "reissued": "Deu um código novo a um vale",
+        "checked": "Verificou um saldo",
+        "tax_changed": "Alterou as definições de pacotes e vales"
       }
     },
     "field": {
+      "valid_days": "Válido (dias)",
+      "valid_months": "Válido (meses)",
+      "includes": "Inclui",
+      "services_percent": "Desconto em serviços (%)",
+      "products_percent": "Desconto em produtos (%)",
+      "is_active": "À venda",
+      "ends_on": "Último dia",
+      "sessions": "Sessões",
+      "tax_when_package": "Imposto dos pacotes",
+      "tax_when_membership": "Imposto das assinaturas",
+      "tax_when_voucher": "Imposto dos vales-presente",
+      "commission_prepaid": "Comissão do trabalho pré-pago",
+      "voucher_valid_months": "Duração dos vales (meses)",
+      "voucher_terms": "Condições do vale",
+      "renewal_reminder_days": "Lembrar antes do fim (dias)",
       "name": "Nome",
       "phone": "Telefone",
       "email": "E-mail",
@@ -431,7 +459,12 @@
       "products": "Todos os produtos",
       "after_discount": "Preço depois do desconto",
       "before_discount": "Preço antes do desconto",
-      "each": "{amount} cada"
+      "each": "{amount} cada",
+      "pack": "Conforme o país",
+      "sale": "Na venda",
+      "use": "Na utilização",
+      "paid_value": "O que foi pago",
+      "list_price": "Preço de tabela"
     }
   },
   "region": {

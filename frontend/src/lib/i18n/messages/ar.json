@@ -369,9 +369,37 @@
         "backup": "أنشأ نسخة احتياطية",
         "download": "حفظ نسخة من قاعدة البيانات",
         "restore": "استعاد نسخة احتياطية"
+      },
+      "plan": {
+        "saved": "حفظ خطة باقة أو عضوية"
+      },
+      "prepaid": {
+        "extended": "غيّر تاريخ الانتهاء",
+        "adjusted": "غيّر رصيدًا يدويًا",
+        "given_back": "أعاد ما استُخدم",
+        "cancelled": "ألغى باقة أو قسيمة",
+        "refunded": "ردّ مبلغ باقة أو قسيمة",
+        "reissued": "أعطى قسيمة رمزًا جديدًا",
+        "checked": "فحص رصيدًا",
+        "tax_changed": "غيّر إعدادات الباقات والقسائم"
       }
     },
     "field": {
+      "valid_days": "صالحة لمدة (أيام)",
+      "valid_months": "صالحة لمدة (أشهر)",
+      "includes": "تشمل",
+      "services_percent": "خصم الخدمات (%)",
+      "products_percent": "خصم المنتجات (%)",
+      "is_active": "معروضة للبيع",
+      "ends_on": "آخر يوم",
+      "sessions": "الجلسات",
+      "tax_when_package": "ضريبة الباقات",
+      "tax_when_membership": "ضريبة العضويات",
+      "tax_when_voucher": "ضريبة قسائم الهدايا",
+      "commission_prepaid": "العمولة على العمل المدفوع مقدمًا",
+      "voucher_valid_months": "مدة القسائم (أشهر)",
+      "voucher_terms": "شروط القسيمة",
+      "renewal_reminder_days": "التذكير قبل الانتهاء (أيام)",
       "name": "الاسم",
       "phone": "الهاتف",
       "email": "البريد الإلكتروني",
@@ -431,7 +459,12 @@
       "products": "كل المنتجات",
       "after_discount": "السعر بعد الخصم",
       "before_discount": "السعر قبل الخصم",
-      "each": "{amount} لكل وحدة"
+      "each": "{amount} لكل وحدة",
+      "pack": "حسب البلد",
+      "sale": "عند البيع",
+      "use": "عند الاستخدام",
+      "paid_value": "ما دُفع",
+      "list_price": "سعر القائمة"
     }
   },
   "region": {

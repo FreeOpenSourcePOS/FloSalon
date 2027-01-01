@@ -369,9 +369,37 @@
         "backup": "بیک اپ بنایا",
         "download": "ڈیٹابیس کی کاپی محفوظ کی",
         "restore": "بیک اپ بحال کیا"
+      },
+      "plan": {
+        "saved": "پیکیج یا ممبرشپ پلان محفوظ کیا"
+      },
+      "prepaid": {
+        "extended": "اختتامی تاریخ بدلی",
+        "adjusted": "بیلنس ہاتھ سے بدلا",
+        "given_back": "استعمال شدہ واپس کیا",
+        "cancelled": "پیکیج یا واؤچر منسوخ کیا",
+        "refunded": "پیکیج یا واؤچر کی رقم واپس کی",
+        "reissued": "واؤچر کو نیا کوڈ دیا",
+        "checked": "بیلنس جانچا",
+        "tax_changed": "پیکیج اور واؤچر کی ترتیبات بدلیں"
       }
     },
     "field": {
+      "valid_days": "میعاد (دن)",
+      "valid_months": "میعاد (مہینے)",
+      "includes": "شامل ہے",
+      "services_percent": "خدمات پر رعایت (%)",
+      "products_percent": "مصنوعات پر رعایت (%)",
+      "is_active": "فروخت میں",
+      "ends_on": "آخری دن",
+      "sessions": "سیشن",
+      "tax_when_package": "پیکیج پر ٹیکس",
+      "tax_when_membership": "ممبرشپ پر ٹیکس",
+      "tax_when_voucher": "گفٹ واؤچر پر ٹیکس",
+      "commission_prepaid": "پیشگی ادا شدہ کام پر کمیشن",
+      "voucher_valid_months": "واؤچر کی مدت (مہینے)",
+      "voucher_terms": "واؤچر کی شرائط",
+      "renewal_reminder_days": "ختم ہونے سے پہلے یاد دہانی (دن)",
       "name": "نام",
       "phone": "فون",
       "email": "ای میل",
@@ -431,7 +459,12 @@
       "products": "تمام مصنوعات",
       "after_discount": "رعایت کے بعد قیمت",
       "before_discount": "رعایت سے پہلے قیمت",
-      "each": "{amount} فی عدد"
+      "each": "{amount} فی عدد",
+      "pack": "ملک کے مطابق",
+      "sale": "فروخت کے وقت",
+      "use": "استعمال کے وقت",
+      "paid_value": "ادا شدہ رقم",
+      "list_price": "فہرست قیمت"
     }
   },
   "region": {

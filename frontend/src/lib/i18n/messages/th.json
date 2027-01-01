@@ -369,9 +369,37 @@
         "backup": "สำรองข้อมูล",
         "download": "บันทึกสำเนาฐานข้อมูล",
         "restore": "กู้คืนข้อมูลสำรอง"
+      },
+      "plan": {
+        "saved": "บันทึกแพ็กเกจหรือสมาชิก"
+      },
+      "prepaid": {
+        "extended": "เปลี่ยนวันสิ้นสุด",
+        "adjusted": "แก้ยอดคงเหลือด้วยมือ",
+        "given_back": "คืนส่วนที่ใช้ไป",
+        "cancelled": "ยกเลิกแพ็กเกจหรือบัตรกำนัล",
+        "refunded": "คืนเงินแพ็กเกจหรือบัตรกำนัล",
+        "reissued": "ออกรหัสใหม่ให้บัตรกำนัล",
+        "checked": "ตรวจยอดคงเหลือ",
+        "tax_changed": "เปลี่ยนการตั้งค่าแพ็กเกจและบัตรกำนัล"
       }
     },
     "field": {
+      "valid_days": "ใช้ได้ (วัน)",
+      "valid_months": "ใช้ได้ (เดือน)",
+      "includes": "ประกอบด้วย",
+      "services_percent": "ส่วนลดบริการ (%)",
+      "products_percent": "ส่วนลดสินค้า (%)",
+      "is_active": "เปิดขาย",
+      "ends_on": "วันสุดท้าย",
+      "sessions": "ครั้ง",
+      "tax_when_package": "ภาษีแพ็กเกจ",
+      "tax_when_membership": "ภาษีสมาชิก",
+      "tax_when_voucher": "ภาษีบัตรกำนัล",
+      "commission_prepaid": "ค่าคอมมิชชันงานที่จ่ายล่วงหน้า",
+      "voucher_valid_months": "อายุบัตรกำนัล (เดือน)",
+      "voucher_terms": "เงื่อนไขบัตรกำนัล",
+      "renewal_reminder_days": "เตือนก่อนหมดอายุ (วัน)",
       "name": "ชื่อ",
       "phone": "โทรศัพท์",
       "email": "อีเมล",
@@ -431,7 +459,12 @@
       "products": "สินค้าทั้งหมด",
       "after_discount": "ราคาหลังส่วนลด",
       "before_discount": "ราคาก่อนส่วนลด",
-      "each": "ชิ้นละ {amount}"
+      "each": "ชิ้นละ {amount}",
+      "pack": "ตามประเทศ",
+      "sale": "ตอนขาย",
+      "use": "ตอนใช้",
+      "paid_value": "ยอดที่จ่าย",
+      "list_price": "ราคาป้าย"
     }
   },
   "region": {

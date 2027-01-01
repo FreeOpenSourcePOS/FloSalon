@@ -369,9 +369,37 @@
         "backup": "Yedek alındı",
         "download": "Veritabanı kopyası kaydedildi",
         "restore": "Yedek geri yüklendi"
+      },
+      "plan": {
+        "saved": "Paket veya üyelik planı kaydetti"
+      },
+      "prepaid": {
+        "extended": "Bitiş tarihini değiştirdi",
+        "adjusted": "Bakiyeyi elle değiştirdi",
+        "given_back": "Kullanılanı geri verdi",
+        "cancelled": "Paket veya hediye çekini iptal etti",
+        "refunded": "Paket veya hediye çekini iade etti",
+        "reissued": "Hediye çekine yeni kod verdi",
+        "checked": "Bakiyeyi kontrol etti",
+        "tax_changed": "Paket ve hediye çeki ayarlarını değiştirdi"
       }
     },
     "field": {
+      "valid_days": "Geçerlilik (gün)",
+      "valid_months": "Geçerlilik (ay)",
+      "includes": "İçerik",
+      "services_percent": "Hizmet indirimi (%)",
+      "products_percent": "Ürün indirimi (%)",
+      "is_active": "Satışta",
+      "ends_on": "Son gün",
+      "sessions": "Seanslar",
+      "tax_when_package": "Paket vergisi",
+      "tax_when_membership": "Üyelik vergisi",
+      "tax_when_voucher": "Hediye çeki vergisi",
+      "commission_prepaid": "Ön ödemeli işte prim",
+      "voucher_valid_months": "Hediye çeki süresi (ay)",
+      "voucher_terms": "Hediye çeki koşulları",
+      "renewal_reminder_days": "Bitmeden hatırlatma (gün)",
       "name": "Ad",
       "phone": "Telefon",
       "email": "E-posta",
@@ -431,7 +459,12 @@
       "products": "Tüm ürünler",
       "after_discount": "İndirimli fiyat",
       "before_discount": "İndirimsiz fiyat",
-      "each": "Adet başı {amount}"
+      "each": "Adet başı {amount}",
+      "pack": "Ülkeye göre",
+      "sale": "Satışta",
+      "use": "Kullanımda",
+      "paid_value": "Ödenen tutar",
+      "list_price": "Liste fiyatı"
     }
   },
   "region": {

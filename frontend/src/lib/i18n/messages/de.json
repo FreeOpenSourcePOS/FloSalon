@@ -369,9 +369,37 @@
         "backup": "Sicherung erstellt",
         "download": "Kopie der Datenbank gespeichert",
         "restore": "Sicherung wiederhergestellt"
+      },
+      "plan": {
+        "saved": "Paket- oder Mitgliedschaftsplan gespeichert"
+      },
+      "prepaid": {
+        "extended": "Enddatum geändert",
+        "adjusted": "Guthaben von Hand geändert",
+        "given_back": "Verbrauchtes zurückgegeben",
+        "cancelled": "Paket oder Gutschein storniert",
+        "refunded": "Paket oder Gutschein erstattet",
+        "reissued": "Gutschein mit neuem Code versehen",
+        "checked": "Guthaben geprüft",
+        "tax_changed": "Einstellungen für Pakete und Gutscheine geändert"
       }
     },
     "field": {
+      "valid_days": "Gültig (Tage)",
+      "valid_months": "Gültig (Monate)",
+      "includes": "Enthält",
+      "services_percent": "Rabatt auf Leistungen (%)",
+      "products_percent": "Rabatt auf Produkte (%)",
+      "is_active": "Im Verkauf",
+      "ends_on": "Letzter Tag",
+      "sessions": "Sitzungen",
+      "tax_when_package": "Steuer auf Pakete",
+      "tax_when_membership": "Steuer auf Mitgliedschaften",
+      "tax_when_voucher": "Steuer auf Geschenkgutscheine",
+      "commission_prepaid": "Provision für Vorausbezahltes",
+      "voucher_valid_months": "Gutscheine gültig (Monate)",
+      "voucher_terms": "Gutscheinbedingungen",
+      "renewal_reminder_days": "Erinnerung vor Ablauf (Tage)",
       "name": "Name",
       "phone": "Telefon",
       "email": "E-Mail",
@@ -431,7 +459,12 @@
       "products": "Alle Produkte",
       "after_discount": "Preis nach Rabatt",
       "before_discount": "Preis vor Rabatt",
-      "each": "{amount} je Stück"
+      "each": "{amount} je Stück",
+      "pack": "Landesvorgabe",
+      "sale": "Beim Verkauf",
+      "use": "Bei der Einlösung",
+      "paid_value": "Gezahlter Betrag",
+      "list_price": "Listenpreis"
     }
   },
   "region": {

@@ -275,7 +275,13 @@ test('the routes for repeat visits check the permission, and who the client is, 
   const call = (method, route, role) => app.call(method, route, method === 'GET' ? undefined : {}, tokens[role]);
   for (const [index, role] of ROLE_KEYS.entries()) {
     for (const [method, route, permission] of routes) {
-      assert.equal((await call(method, route, role)).status, TABLE[permission][index] === 'Y' ? 501 : 403, `${role} ${method} ${route}`);
+      const { status } = await call(method, route, role);
+      const what = `${role} ${method} ${route}`;
+      // Built ones refuse the empty request in their own way.
+      const built = /^\/prepaid(?!.*\/(print|share)$)|\/prepaid$/.test(route) && !route.startsWith('/reports/');
+      if (TABLE[permission][index] !== 'Y') assert.equal(status, 403, what);
+      else if (built) assert.ok(status < 500 && status !== 403, `${what} ${status}`);
+      else assert.equal(status, 501, what);
     }
   }
   for (const role of ['stylist', 'assistant']) {

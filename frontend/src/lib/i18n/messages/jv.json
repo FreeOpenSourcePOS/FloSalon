@@ -369,9 +369,37 @@
         "backup": "Nggawe cadhangan",
         "download": "Nyimpen salinan basis data",
         "restore": "Mulihake cadhangan"
+      },
+      "plan": {
+        "saved": "Nyimpen paket utawa keanggotaan"
+      },
+      "prepaid": {
+        "extended": "Ngganti tanggal pungkasan",
+        "adjusted": "Ngganti saldo kanthi manual",
+        "given_back": "Mbalekake sing wis dienggo",
+        "cancelled": "Mbatalake paket utawa voucher",
+        "refunded": "Mbalekake dhuwit paket utawa voucher",
+        "reissued": "Menehi voucher kode anyar",
+        "checked": "Mriksa saldo",
+        "tax_changed": "Ngganti setelan paket lan voucher"
       }
     },
     "field": {
+      "valid_days": "Berlaku (dina)",
+      "valid_months": "Berlaku (sasi)",
+      "includes": "Kalebu",
+      "services_percent": "Potongan layanan (%)",
+      "products_percent": "Potongan produk (%)",
+      "is_active": "Didol",
+      "ends_on": "Dina pungkasan",
+      "sessions": "Sesi",
+      "tax_when_package": "Pajak paket",
+      "tax_when_membership": "Pajak keanggotaan",
+      "tax_when_voucher": "Pajak voucher hadiah",
+      "commission_prepaid": "Komisi gawean prabayar",
+      "voucher_valid_months": "Umur voucher (sasi)",
+      "voucher_terms": "Syarat voucher",
+      "renewal_reminder_days": "Pangeling sadurunge entek (dina)",
       "name": "Jeneng",
       "phone": "Telpon",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "Kabèh produk",
       "after_discount": "Rega sawisé diskon",
       "before_discount": "Rega sadurungé diskon",
-      "each": "{amount} saben siji"
+      "each": "{amount} saben siji",
+      "pack": "Miturut negara",
+      "sale": "Nalika didol",
+      "use": "Nalika dienggo",
+      "paid_value": "Sing dibayar",
+      "list_price": "Rega daftar"
     }
   },
   "region": {

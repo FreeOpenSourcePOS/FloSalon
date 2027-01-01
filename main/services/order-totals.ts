@@ -13,13 +13,18 @@ import { approve, discountLimit } from './approval';
 import { hasPermission } from './authorization';
 import { audit } from './audit';
 import type { Approval } from '../../shared/money-types';
+import { findHolding, itemUse, sessionsLeft, sessionValue, termsOf } from './prepaid';
+import {
+  applyUse, cancelLine, checkUse, coverOf, createHolding, memberOff, memberPercents, needsIncludedTax, packagePaid, readSale,
+  releaseLine, restoreSale, saleHolding, syncPrepaid, type Sale,
+} from './prepaid-ticket';
 
 /**
  * How an order is taxed. It is fixed when the order is created, so changing packs or registration never re-prices
  * an open order. `legacy` uses the product's own tax_type and tax_rate; `own` does too, for a registered Indian
  * store without a pack, and takes the bill discount off before tax.
  */
-type TaxMode =
+export type TaxMode =
   | { mode: 'legacy' }
   | { mode: 'own' }
   | { mode: 'composition' }
@@ -41,6 +46,12 @@ interface Line {
   unit: Decimal;
   quantity: number;
   discount: Decimal;
+  /** Taken off by a session or a voucher already taxed. Like a discount in the sums, but not one. */
+  cover?: Decimal;
+  /** What of the line a package pays; a bill discount does not reach it. */
+  paid?: Decimal;
+  /** A sale that is taxed when it is used. */
+  exempt?: boolean;
   /** Set for a stored line: the category and price basis it was sold under. */
   soldAs?: { categoryId: string | null; behavior: TaxBehavior };
   taxCategoryId?: string | null;
@@ -84,7 +95,7 @@ export class OrderInputError extends Error {
   }
 }
 
-function loadStore(): Store {
+export function loadStore(): Store {
   const settings = getAllSettings();
   const country = (settings.country || 'IN').toUpperCase();
   const currency = resolveTenantCurrency(settings.currency, country);
@@ -96,7 +107,7 @@ function loadStore(): Store {
 }
 
 /** Outside India an unregistered store is only untaxed with a pack; without one nothing changes from v1. */
-function currentMode(store: Store): TaxMode {
+export function currentMode(store: Store): TaxMode {
   if (store.composition) return { mode: 'composition' };
   const pack = getActivePack();
   const india = store.country === 'IN';
@@ -149,10 +160,29 @@ function withCatalogueAddons(items: any[], digits: number, userId?: string): any
 }
 
 function readProduct(item: any): any {
-  const product = getDatabase().prepare('SELECT * FROM products WHERE id = ? AND deleted_at IS NULL').get(item?.product_id);
+  const product = getDatabase().prepare('SELECT * FROM products WHERE id = ? AND deleted_at IS NULL').get(item?.product_id) as any;
   if (!product) throw new OrderInputError(`Product ${item?.product_id} not found`);
+  // Packages, memberships and vouchers are sold with `sale`, which says what is sold.
+  if (product.sells) throw new OrderInputError(`${product.name} is sold from the packages and vouchers`);
   return product;
 }
+
+/** Selling and using prepaid takes its own permission. */
+function requirePrepaid(items: any[], userId: string | undefined): void {
+  if (items.some((item) => item?.sale || item?.use) && !(userId && hasPermission(userId, 'prepaid.use'))) {
+    throw new OrderInputError('You do not have permission to sell or use packages and vouchers', 403);
+  }
+}
+
+/** A sale line is one of it, without add-ons and without a person: commission is paid when the work is done. */
+const asSold = (item: any) => ({ ...item, quantity: 1, addons: null, performed_by_user_id: null });
+
+/** The items as they are written: a covered line takes no other discount. */
+const asWritten = (items: any[], sales: (Sale | undefined)[]) =>
+  items.map((item, index) => (sales[index] ? asSold(item) : item?.use ? { ...item, discount_amount: 0 } : item));
+
+const saleProductOf = (sale: Sale) =>
+  (sale.timing === 'use' ? { ...sale.product, tax_type: 'none', tax_rate: 0, tax_category_id: null } : sale.product);
 
 /** The product at the price of the person doing the service. A price in the request is never read. */
 function pricedFor(product: any, staffId: unknown): any {
@@ -175,8 +205,9 @@ function requestedLine(item: any, product: any, index: number, store: Store): Li
     quantity,
     discount,
     taxCategoryId: product.tax_category_id,
-    kind: product.kind === 'retail' ? 'retail' : 'service',
-    localSupply: store.country === 'IN' && product.kind !== 'retail',
+    // The catalogue row of a plan or voucher is a product only to keep it out of the calendar.
+    kind: product.kind === 'retail' && !product.sells ? 'retail' : 'service',
+    localSupply: store.country === 'IN' && (product.kind !== 'retail' || !!product.sells),
     taxType: product.tax_type || 'none',
     taxRate: Number(product.tax_rate) || 0,
   };
@@ -191,6 +222,8 @@ function storedLine(row: any, store: Store): Line {
     unit: new Decimal(row.unit_price).plus(addonsPerUnit(item.addons, store.digits)),
     quantity: row.quantity,
     discount: new Decimal(row.discount_amount || 0),
+    cover: new Decimal(row.prepaid_cover || 0),
+    paid: new Decimal(fromMinorUnits(packagePaid(row))),
     ...(sold ? { soldAs: { categoryId: sold.categoryId, behavior: sold.taxBehavior } } : {}),
     localSupply: snapshot?.supply === 'local',
     taxType: row.tax_type || 'none',
@@ -200,7 +233,7 @@ function storedLine(row: any, store: Store): Line {
 }
 
 const grossOf = (line: Line, digits: number) =>
-  Decimal.max(0, line.unit.mul(line.quantity).minus(line.discount)).toDecimalPlaces(digits, Decimal.ROUND_HALF_UP);
+  Decimal.max(0, line.unit.mul(line.quantity).minus(line.discount).minus(line.cover ?? 0)).toDecimalPlaces(digits, Decimal.ROUND_HALF_UP);
 
 /** Spreads a bill discount over the lines in proportion to their value, to the last minor unit. */
 export function shareDiscount(grosses: Decimal[], discount: Decimal, digits: number): Decimal[] {
@@ -234,7 +267,8 @@ function runPack(pack: CountryPack, lines: Line[], extraDiscounts: Decimal[] | n
         localSupply: line.localSupply,
         quantity: String(line.quantity),
         unitPrice: line.unit.toString(),
-        discount: line.discount.plus(extraDiscounts?.[index] ?? 0).toString(),
+        discount: line.discount.plus(line.cover ?? 0).plus(extraDiscounts?.[index] ?? 0).toString(),
+        ...(line.exempt ? { transactionExempt: true } : {}),
         ...(line.soldAs
           ? { taxCategoryId: line.soldAs.categoryId ?? undefined, taxBehavior: line.soldAs.behavior }
           : {
@@ -268,14 +302,17 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
   const sum = (values: Decimal[]) => values.reduce((total, value) => total.plus(value), new Decimal(0));
   const grosses = lines.map((line) => grossOf(line, digits));
   const subtotal = sum(grosses);
+  const paid = sum(lines.map((line) => line.paid ?? new Decimal(0)));
+  // What a bill discount can take from: not what a package pays.
+  const open = grosses.map((gross, index) => Decimal.max(0, gross.minus(lines[index].paid ?? 0)));
 
   if (mode.mode === 'pack' || mode.mode === 'own') {
     const priced = mode.mode === 'pack' ? lines
       : lines.map((line) => (line.soldAs ? line : { ...line, taxCategoryId: ownRateCategory(line.taxType, line.taxRate) }));
     const pack = mode.mode === 'pack' ? mode.pack
       : ownRatesPack(priced.map((line) => line.soldAs?.categoryId ?? line.taxCategoryId ?? ''));
-    const discount = Decimal.min(billDiscount, subtotal);
-    const final = runPack(pack, priced, discount.isZero() ? null : shareDiscount(grosses, discount, digits), customer, store);
+    const discount = Decimal.min(billDiscount, subtotal.minus(paid));
+    const final = runPack(pack, priced, discount.isZero() ? null : shareDiscount(open, discount, digits), customer, store);
     const inclusive = (calculation: TaxCalculation) =>
       sum(calculation.lines.filter((line) => line.taxBehavior === 'inclusive').map((line) => new Decimal(line.taxAmount)));
     return {
@@ -328,7 +365,7 @@ function computeTotals(mode: TaxMode, lines: Line[], customer: any, billDiscount
   const added = sum(taxes.map((tax) => new Decimal(tax.type === 'inclusive' ? 0 : tax.amount)));
   const tax = sum(taxes.map((entry) => new Decimal(entry.amount)));
   // Without a pack a bill discount reduces the total but not the tax, as in v1.
-  const discount = mode.mode === 'legacy' ? billDiscount : Decimal.min(billDiscount, subtotal);
+  const discount = mode.mode === 'legacy' && paid.isZero() ? billDiscount : Decimal.min(billDiscount, subtotal.minus(paid));
   const exact = Decimal.max(0, subtotal.plus(added).minus(discount)).toDecimalPlaces(digits, Decimal.ROUND_HALF_UP);
   const total = legacyPayable(exact, store);
   const stampPack = mode.mode === 'unregistered' ? mode.pack : undefined;
@@ -365,24 +402,59 @@ function requireItems(items: unknown): asserts items is any[] {
   if (!Array.isArray(items) || items.length === 0) throw new OrderInputError('At least one item is required');
 }
 
+/** A line of a preview that uses a session: checked and covered as on a ticket, without writing. */
+function previewUse(line: Line, item: any, product: any, customerId: string | null, taken: Map<string, number>): void {
+  const row = findHolding(item.use.prepaid_id);
+  if (!row) throw new OrderInputError('Not found', 404, { code: 'not_active' });
+  const group = Number(item.use.group);
+  const key = `${row.id}|${group}`;
+  const left = (termsOf(row).groups[group] ? sessionsLeft(row, group) : 0) - (taken.get(key) ?? 0);
+  checkUse(row, { orderId: null, customerId }, product.id, group, line.quantity, left);
+  if (row.tax_at === 'use' && product.tax_type === 'exclusive') needsIncludedTax();
+  taken.set(key, (taken.get(key) ?? 0) + line.quantity);
+  const service = toMinorUnits(Number(product.price)) * line.quantity;
+  line.cover = new Decimal(fromMinorUnits(coverOf(row.tax_at, service, sessionValue(row, group, line.quantity).amount)));
+}
+
 /** What an order with these items would come to; `POST /api/tax/preview`. */
 export function previewOrder(body: any, userId?: string) {
   const items = body?.items;
   requireItems(items);
+  requirePrepaid(items, userId);
   const store = loadStore();
-  const products = items.map((item) => pricedFor(readProduct(item), item.performed_by_user_id || body.stylist_id));
-  const totals = computeTotals(
-    currentMode(store),
-    withCatalogueAddons(items, store.digits, userId).map((item, index) => requestedLine(item, products[index], index, store)),
-    loadCustomer(body.customer_id),
-    new Decimal(0),
-    store,
-  );
+  const customerId: string | null = body.customer_id || null;
+  const sales = items.map((item) => (item?.sale ? readSale(item, customerId) : undefined));
+  const products = items.map((item, index) => {
+    const sale = sales[index];
+    return sale ? saleProductOf(sale) : pricedFor(readProduct(item), item.performed_by_user_id || body.stylist_id);
+  });
+  const percents = memberPercents(customerId, null);
+  const taken = new Map<string, number>();
+  const prepaid: object[] = [];
+  const lines = withCatalogueAddons(asWritten(items, sales), store.digits, userId).map((item, index) => {
+    const line = requestedLine(item, products[index], index, store);
+    line.exempt = sales[index]?.timing === 'use';
+    let member = 0;
+    if (item.use) previewUse(line, item, products[index], customerId, taken);
+    else if (!sales[index]) {
+      const off = memberOff(percents, products[index].kind === 'retail', toMinorUnits(line.unit.mul(line.quantity).toNumber()), 0);
+      if (off > toMinorUnits(line.discount.toNumber())) {
+        member = fromMinorUnits(off);
+        line.discount = new Decimal(member);
+      }
+    }
+    prepaid[index] = item.use || sales[index] || member ? {
+      prepaid_id: item.use?.prepaid_id ?? null, prepaid_group: item.use ? Number(item.use.group) : null,
+      prepaid_cover: line.cover?.toNumber() ?? 0, member_discount: member,
+    } : {};
+    return line;
+  });
+  const totals = computeTotals(currentMode(store), lines, loadCustomer(customerId), new Decimal(0), store);
   return {
     items: totals.lines.map((line, index) => ({
       product_id: products[index].id,
       product_name: products[index].name,
-      quantity: items[index].quantity === undefined ? 1 : Number(items[index].quantity),
+      quantity: lines[index].quantity,
       unit_price: Number(products[index].price),
       subtotal: line.subtotal,
       discount_amount: line.discount_amount,
@@ -390,6 +462,7 @@ export function previewOrder(body: any, userId?: string) {
       tax_breakdown: line.tax_breakdown,
       tax_type: line.tax_type,
       total: line.total,
+      ...prepaid[index],
     })),
     summary: {
       subtotal: totals.subtotal,
@@ -411,13 +484,18 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
   const store = loadStore();
   const order = db.prepare('SELECT tax_snapshot FROM orders WHERE id = ?').get(orderId) as { tax_snapshot: string | null };
   const mode = options.isNewOrder ? currentMode(store) : storedMode(order.tax_snapshot);
+  requirePrepaid(items, options.userId);
+  const sales = items.map((item) => (item?.sale ? readSale(item, options.customerId) : undefined));
   const products = items.map((item, index) => {
+    const sale = sales[index];
+    if (sale) return saleProductOf(sale);
     const product = readProduct(item);
     const agreed = options.agreedPrices?.[index];
     return agreed === undefined ? pricedFor(product, item.performed_by_user_id || options.stylistId) : { ...product, price: agreed };
   });
-  const priced = withCatalogueAddons(items, store.digits, options.userId);
-  const totals = computeTotals(mode, priced.map((item, index) => requestedLine(item, products[index], index, store)), loadCustomer(options.customerId), new Decimal(0), store);
+  const priced = withCatalogueAddons(asWritten(items, sales), store.digits, options.userId);
+  const lines = priced.map((item, index) => ({ ...requestedLine(item, products[index], index, store), exempt: sales[index]?.timing === 'use' }));
+  const totals = computeTotals(mode, lines, loadCustomer(options.customerId), new Decimal(0), store);
   if (options.isNewOrder) db.prepare('UPDATE orders SET tax_snapshot = ? WHERE id = ?').run(totals.tax_snapshot, orderId);
 
   const insert = db.prepare(`
@@ -426,21 +504,28 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
       modifier_selection, addons, special_instructions, performed_by_user_id, tax_snapshot, hsn_sac, list_price, status, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
   `);
+  const uses: [number, any][] = [];
   priced.forEach((item, index) => {
     const product = products[index];
+    const sale = sales[index];
     const line = totals.lines[index];
     const unitPrice = new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber();
     const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
     // Taken line by line, so two lines of one product cannot together oversell it.
     if (!takeStock(product.id, quantity)) throw new OrderInputError(`Insufficient stock for ${product.name}`);
-    insert.run(
+    const { lastInsertRowid } = insert.run(
       orderId, product.id, product.name, product.sku,
       unitPrice, quantity,
       line.subtotal, line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type, line.discount_amount, line.total,
       JSON.stringify(item.variant_selection ?? null), JSON.stringify(item.modifier_selection ?? null), JSON.stringify(item.addons ?? null),
-      item.special_instructions || null, item.performed_by_user_id || options.stylistId || null, line.tax_snapshot, product.hsn_sac ?? null, unitPrice, now(), now(),
+      item.special_instructions || null, sale ? null : item.performed_by_user_id || options.stylistId || null, line.tax_snapshot,
+      product.hsn_sac ?? null, unitPrice, now(), now(),
     );
+    if (sale) createHolding(orderId, Number(lastInsertRowid), options.userId!, sale, item.sale);
+    if (item.use) uses.push([Number(lastInsertRowid), item.use]);
   });
+  // After the sales, so that what is sold here can be used here.
+  for (const [itemId, use] of uses) applyUse(Number(orderId), itemId, use, options.userId!);
 }
 
 function billDiscount(order: any, subtotal: Decimal, digits: number): Decimal {
@@ -454,12 +539,16 @@ function billDiscount(order: any, subtotal: Decimal, digits: number): Decimal {
 export function recalculateOrder(orderId: number | bigint | string): any {
   const db = getDatabase();
   const store = loadStore();
+  syncPrepaid(orderId as number);
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId) as any;
   const mode = storedMode(order.tax_snapshot);
   const rows = db.prepare("SELECT * FROM order_items WHERE order_id = ? AND status != 'cancelled' ORDER BY id").all(orderId) as any[];
   const lines = rows.map((row) => storedLine(row, store));
-  const subtotal = lines.reduce((sum, line) => sum.plus(grossOf(line, store.digits)), new Decimal(0));
+  const subtotal = lines.reduce((sum, line) => sum.plus(Decimal.max(0, grossOf(line, store.digits).minus(line.paid!))), new Decimal(0));
   const totals = computeTotals(mode, lines, loadCustomer(order.customer_id), billDiscount(order, subtotal, store.digits), store);
+  if (totals.discount_amount > 0 && rows.some((row) => saleHolding(row.id)?.kind === 'voucher')) {
+    throw new OrderInputError('A ticket that sells a gift voucher takes no bill discount');
+  }
 
   if (mode.mode === 'pack' || mode.mode === 'own') {
     // Document rounding can move a minor unit between lines when one is added or cancelled.
@@ -497,30 +586,63 @@ export function completeOrder(orderId: number | bigint | string): void {
   if (bill) onBillPaid(bill.id);
 }
 
+/**
+ * Writes a stored line again after its price, discount or cover changed, taxed as the line was sold. Call
+ * recalculateOrder() after it.
+ */
+export function retaxItem(itemId: number, change: { unitPrice?: number; discount?: number; cover?: number }): void {
+  const db = getDatabase();
+  const store = loadStore();
+  const row = db.prepare('SELECT * FROM order_items WHERE id = ?').get(itemId) as any;
+  const order = db.prepare('SELECT tax_snapshot, customer_id FROM orders WHERE id = ?').get(row.order_id) as
+    { tax_snapshot: string | null; customer_id: string | null };
+  const { legacyTax, ...stored } = storedLine(row, store);
+  const unitPrice: number = change.unitPrice ?? row.unit_price;
+  const discount = change.discount === undefined ? stored.discount : new Decimal(change.discount);
+  const cover = change.cover === undefined ? stored.cover! : new Decimal(change.cover);
+  const product = db.prepare('SELECT kind, tax_rate, sells FROM products WHERE id = ?').get(row.product_id) as
+    { kind: string; tax_rate: number; sells: string | null } | undefined;
+  // Without a pack, the rate as sold is what the stored tax lines add up to; an untaxed line has none.
+  const soldRate = (legacyTax?.breakdown ?? []).reduce((sum, part) => sum + part.rate, 0);
+  const line = computeTotals(storedMode(order.tax_snapshot), [{
+    ...stored, unit: stored.unit.minus(row.unit_price).plus(unitPrice), discount, cover, paid: new Decimal(0),
+    kind: product?.kind === 'retail' && !product.sells ? 'retail' : 'service', taxRate: soldRate || Number(product?.tax_rate) || 0,
+  }], loadCustomer(order.customer_id), new Decimal(0), store).lines[0];
+
+  db.prepare(`UPDATE order_items SET unit_price = ?, subtotal = ?, discount_amount = ?, prepaid_cover = ?, tax_amount = ?,
+      tax_breakdown = ?, tax_type = ?, total = ?, updated_at = ? WHERE id = ?`)
+    .run(unitPrice, line.subtotal, line.discount_amount, cover.toNumber(), line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type,
+      line.total, now(), row.id);
+}
+
 /** A new unit price for a stored line, taxed as the line was sold. Call recalculateOrder() after it. */
 export function repriceItem(orderId: number | string, itemId: number | string, price: unknown): { before: number; after: number } {
   const db = getDatabase();
   const store = loadStore();
-  const order = db.prepare('SELECT tax_snapshot, customer_id FROM orders WHERE id = ?').get(orderId) as { tax_snapshot: string | null; customer_id: string | null };
-  const row = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?').get(itemId, orderId) as any;
+  const find = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?');
+  let row = find.get(itemId, orderId) as any;
   if (!row) throw new OrderInputError('Item not found in this order', 404);
   if (row.status === 'cancelled') throw new OrderInputError('This item is cancelled', 409);
   if (price === undefined || price === null || price === '') throw new OrderInputError('Price must be zero or more');
   const unitPrice = amount(price, 'Price', store.digits);
+  if (saleHolding(row.id)?.kind === 'voucher') throw new OrderInputError('Remove the voucher and sell another value instead');
 
-  const { legacyTax, ...stored } = storedLine(row, store);
-  const unit = stored.unit.minus(row.unit_price).plus(unitPrice);
-  if (stored.discount.gt(unit.mul(row.quantity))) throw new OrderInputError('The discount on this item is more than the new price');
-  const product = db.prepare('SELECT kind, tax_rate FROM products WHERE id = ?').get(row.product_id) as { kind: string; tax_rate: number } | undefined;
-  // Without a pack, the rate as sold is what the stored tax lines add up to; an untaxed line has none.
-  const soldRate = (legacyTax?.breakdown ?? []).reduce((sum, part) => sum + part.rate, 0);
-  const line = computeTotals(storedMode(order.tax_snapshot), [{
-    ...stored, unit, kind: product?.kind === 'retail' ? 'retail' : 'service', taxRate: soldRate || Number(product?.tax_rate) || 0,
-  }], loadCustomer(order.customer_id), new Decimal(0), store).lines[0];
+  const full = storedLine(row, store).unit.minus(row.unit_price).plus(unitPrice).mul(row.quantity);
+  // A voucher's part that no longer fits goes back to it.
+  if (row.prepaid_group === null && new Decimal(row.prepaid_cover).gt(Decimal.max(0, full.minus(row.discount_amount || 0)))) {
+    releaseLine(row.id, null);
+    row = find.get(itemId, orderId) as any;
+  }
+  // A session covers the new price by the rule of its holding.
+  const cover: number = row.prepaid_group === null ? row.prepaid_cover : fromMinorUnits(coverOf(
+    findHolding(row.prepaid_id)!.tax_at, toMinorUnits(unitPrice.toNumber()) * row.quantity,
+    itemUse(row.id).reduce((sum, use) => sum + use.amount, 0)));
+  // A member's part is put on again by recalculateOrder().
+  const discount = new Decimal(row.discount_amount || 0).minus(row.member_discount || 0);
+  if (discount.gt(full.minus(cover))) throw new OrderInputError('The discount on this item is more than the new price');
 
-  db.prepare(`UPDATE order_items SET unit_price = ?, list_price = COALESCE(list_price, unit_price), subtotal = ?, tax_amount = ?,
-      tax_breakdown = ?, tax_type = ?, total = ?, updated_at = ? WHERE id = ?`)
-    .run(unitPrice.toNumber(), line.subtotal, line.tax_amount, JSON.stringify(line.tax_breakdown), line.tax_type, line.total, now(), row.id);
+  retaxItem(row.id, { unitPrice: unitPrice.toNumber(), discount: discount.toNumber(), cover });
+  db.prepare('UPDATE order_items SET list_price = COALESCE(list_price, ?), member_discount = 0 WHERE id = ?').run(row.unit_price, row.id);
   return { before: row.unit_price, after: unitPrice.toNumber() };
 }
 
@@ -537,10 +659,13 @@ function reduction(orderId: number | bigint | string): { off: number; percent: n
   for (const row of rows) {
     const listPrice = new Decimal(row.list_price ?? row.unit_price);
     const addons = addonsPerUnit(parseItemJson(row).addons, store.digits);
-    // A price raised above the list price counts as the list value, so that it is not taken for a discount.
-    list = list.plus(Decimal.max(listPrice, row.unit_price).plus(addons).mul(row.quantity));
-    off = off.plus(Decimal.max(0, listPrice.minus(row.unit_price)).mul(row.quantity)).plus(row.discount_amount || 0);
-    if (row.discount_amount) rounded += 1;
+    // A price raised above the list price counts as the list value, so that it is not taken for a discount. What
+    // prepaid covers or pays is left out, and a member's percent is not held against anyone.
+    list = list.plus(Decimal.max(listPrice, row.unit_price).plus(addons).mul(row.quantity))
+      .minus(row.prepaid_cover || 0).minus(fromMinorUnits(packagePaid(row)));
+    const given = new Decimal(row.discount_amount || 0).minus(row.member_discount || 0);
+    off = off.plus(Decimal.max(0, listPrice.minus(row.unit_price)).mul(row.quantity)).plus(given);
+    if (!given.isZero()) rounded += 1;
   }
   if (list.isZero()) return { off: off.toNumber(), percent: 0 };
   const slack = new Decimal(rounded).mul(0.5).div(10 ** store.digits);
@@ -654,6 +779,8 @@ export function markItem(orderId: number | string, itemId: number | string, canc
     else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
   }
   const before = reductionPercent(orderId);
+  if (changed && cancelled) cancelLine(item.id, userId);
+  if (changed && !cancelled) restoreSale(item.id);
   db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
   const updated = recalculateOrder(orderId);
   const percent = reductionPercent(orderId);

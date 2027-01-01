@@ -369,9 +369,37 @@
         "backup": "پشتیبان گرفت",
         "download": "رونوشتی از پایگاه داده ذخیره کرد",
         "restore": "پشتیبان را بازیابی کرد"
+      },
+      "plan": {
+        "saved": "طرح بسته یا عضویت را ذخیره کرد"
+      },
+      "prepaid": {
+        "extended": "تاریخ پایان را تغییر داد",
+        "adjusted": "مانده را دستی تغییر داد",
+        "given_back": "آنچه استفاده شده بود را برگرداند",
+        "cancelled": "بسته یا کارت هدیه را لغو کرد",
+        "refunded": "پول بسته یا کارت هدیه را پس داد",
+        "reissued": "به کارت هدیه کد تازه داد",
+        "checked": "مانده را بررسی کرد",
+        "tax_changed": "تنظیمات بسته‌ها و کارت‌های هدیه را تغییر داد"
       }
     },
     "field": {
+      "valid_days": "اعتبار (روز)",
+      "valid_months": "اعتبار (ماه)",
+      "includes": "شامل",
+      "services_percent": "تخفیف خدمات (%)",
+      "products_percent": "تخفیف کالاها (%)",
+      "is_active": "در حال فروش",
+      "ends_on": "آخرین روز",
+      "sessions": "جلسه‌ها",
+      "tax_when_package": "مالیات بسته‌ها",
+      "tax_when_membership": "مالیات عضویت‌ها",
+      "tax_when_voucher": "مالیات کارت‌های هدیه",
+      "commission_prepaid": "پورسانت کار پیش‌پرداخت‌شده",
+      "voucher_valid_months": "اعتبار کارت‌های هدیه (ماه)",
+      "voucher_terms": "شرایط کارت هدیه",
+      "renewal_reminder_days": "یادآوری پیش از پایان (روز)",
       "name": "نام",
       "phone": "تلفن",
       "email": "ایمیل",
@@ -431,7 +459,12 @@
       "products": "همه محصولات",
       "after_discount": "قیمت پس از تخفیف",
       "before_discount": "قیمت پیش از تخفیف",
-      "each": "{amount} برای هر عدد"
+      "each": "{amount} برای هر عدد",
+      "pack": "طبق کشور",
+      "sale": "هنگام فروش",
+      "use": "هنگام استفاده",
+      "paid_value": "مبلغ پرداختی",
+      "list_price": "قیمت فهرست"
     }
   },
   "region": {

@@ -369,9 +369,37 @@
         "backup": "Bëri një kopje rezervë",
         "download": "Ruajti një kopje të bazës së të dhënave",
         "restore": "Riktheu një kopje rezervë"
+      },
+      "plan": {
+        "saved": "Ruajti një plan pakete ose anëtarësie"
+      },
+      "prepaid": {
+        "extended": "Ndryshoi një datë mbarimi",
+        "adjusted": "Ndryshoi një gjendje me dorë",
+        "given_back": "Ktheu atë që ishte përdorur",
+        "cancelled": "Anuloi një paketë ose kupon",
+        "refunded": "Rimbursoi një paketë ose kupon",
+        "reissued": "I dha kuponit një kod të ri",
+        "checked": "Kontrolloi një gjendje",
+        "tax_changed": "Ndryshoi cilësimet e paketave dhe kuponave"
       }
     },
     "field": {
+      "valid_days": "Vlen (ditë)",
+      "valid_months": "Vlen (muaj)",
+      "includes": "Përfshin",
+      "services_percent": "Zbritje për shërbime (%)",
+      "products_percent": "Zbritje për produkte (%)",
+      "is_active": "Në shitje",
+      "ends_on": "Dita e fundit",
+      "sessions": "Seanca",
+      "tax_when_package": "Tatimi i paketave",
+      "tax_when_membership": "Tatimi i anëtarësive",
+      "tax_when_voucher": "Tatimi i kuponave dhuratë",
+      "commission_prepaid": "Komisioni për punën e parapaguar",
+      "voucher_valid_months": "Kohëzgjatja e kuponave (muaj)",
+      "voucher_terms": "Kushtet e kuponit",
+      "renewal_reminder_days": "Kujto para mbarimit (ditë)",
       "name": "Emri",
       "phone": "Telefoni",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "Të gjitha produktet",
       "after_discount": "Çmimin pas zbritjes",
       "before_discount": "Çmimin para zbritjes",
-      "each": "{amount} secili"
+      "each": "{amount} secili",
+      "pack": "Sipas shtetit",
+      "sale": "Kur shitet",
+      "use": "Kur përdoret",
+      "paid_value": "Shuma e paguar",
+      "list_price": "Çmimi i listës"
     }
   },
   "region": {

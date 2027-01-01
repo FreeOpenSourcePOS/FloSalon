@@ -369,9 +369,37 @@
         "backup": "ব্যাকআপ তৈরি করেছেন",
         "download": "ডেটাবেসের কপি সংরক্ষণ করেছেন",
         "restore": "ব্যাকআপ ফিরিয়েছেন"
+      },
+      "plan": {
+        "saved": "প্যাকেজ বা মেম্বারশিপ প্ল্যান সংরক্ষণ করেছেন"
+      },
+      "prepaid": {
+        "extended": "শেষ তারিখ বদলেছেন",
+        "adjusted": "হাতে ব্যালেন্স বদলেছেন",
+        "given_back": "ব্যবহৃত অংশ ফেরত দিয়েছেন",
+        "cancelled": "প্যাকেজ বা ভাউচার বাতিল করেছেন",
+        "refunded": "প্যাকেজ বা ভাউচারের টাকা ফেরত দিয়েছেন",
+        "reissued": "ভাউচারে নতুন কোড দিয়েছেন",
+        "checked": "ব্যালেন্স যাচাই করেছেন",
+        "tax_changed": "প্যাকেজ ও ভাউচারের সেটিংস বদলেছেন"
       }
     },
     "field": {
+      "valid_days": "মেয়াদ (দিন)",
+      "valid_months": "মেয়াদ (মাস)",
+      "includes": "যা আছে",
+      "services_percent": "সেবায় ছাড় (%)",
+      "products_percent": "পণ্যে ছাড় (%)",
+      "is_active": "বিক্রিতে আছে",
+      "ends_on": "শেষ দিন",
+      "sessions": "সেশন",
+      "tax_when_package": "প্যাকেজে কর",
+      "tax_when_membership": "মেম্বারশিপে কর",
+      "tax_when_voucher": "গিফট ভাউচারে কর",
+      "commission_prepaid": "প্রিপেইড কাজে কমিশন",
+      "voucher_valid_months": "ভাউচারের মেয়াদ (মাস)",
+      "voucher_terms": "ভাউচারের শর্ত",
+      "renewal_reminder_days": "শেষ হওয়ার আগে মনে করানো (দিন)",
       "name": "নাম",
       "phone": "ফোন",
       "email": "ইমেল",
@@ -431,7 +459,12 @@
       "products": "সব পণ্য",
       "after_discount": "ছাড়ের পরের দাম",
       "before_discount": "ছাড়ের আগের দাম",
-      "each": "প্রতিটি {amount}"
+      "each": "প্রতিটি {amount}",
+      "pack": "দেশের নিয়ম",
+      "sale": "বিক্রির সময়",
+      "use": "ব্যবহারের সময়",
+      "paid_value": "যা দেওয়া হয়েছে",
+      "list_price": "তালিকা দাম"
     }
   },
   "region": {

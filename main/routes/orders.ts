@@ -1,19 +1,25 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
-import { sendOrderError } from '../services/order-totals';
+import { fromMinorUnits, OrderInputError, recalculateOrder, sendOrderError } from '../services/order-totals';
+import { applyUse, orderPackagePaid, releaseLine } from '../services/prepaid-ticket';
 import { addItems, cancelTicket, changePrice, createOrder, hasPayments, isPaid } from '../services/orders';
 import { followAdded, releaseTicket } from '../services/visit-ticket';
 import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
-import { notBuilt } from './not-built';
 
 const router = Router();
 
+/** What the package method pays of an unpaid ticket, so that the desk asks the client only for the rest. */
+function prepaidDue(orderId: number): { prepaid_due?: number } {
+  const due = isPaid(orderId) ? 0 : orderPackagePaid(orderId);
+  return due ? { prepaid_due: fromMinorUnits(due) } : {};
+}
+
 function withItems(order: any) {
   const items = getDatabase().prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id).map(parseItemJson);
-  return { ...order, items };
+  return { ...order, items, ...prepaidDue(order.id) };
 }
 
 /** Which of these tickets have been refunded, in one query. A flag, not a sum: not every role may see refunds. */
@@ -82,7 +88,7 @@ router.get('/:id', (req: Request, res: Response) => {
     const { id } = order as { id: number };
     const refund = refundStates([id]).get(id) ?? null;
 
-    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill), refund } });
+    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill), refund, ...prepaidDue(id) } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
@@ -130,8 +136,31 @@ router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), (req:
   }
 });
 
-router.put('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'), notBuilt);
-router.delete('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'), notBuilt);
+/** A change to what a line of an unpaid ticket uses, and the totals that follow. */
+const prepaidChange = (change: (orderId: string, itemId: string, req: Request) => void) => (req: Request, res: Response) => {
+  try {
+    const { id, itemId } = req.params as { id: string; itemId: string };
+    const order = withTxn(() => {
+      const db = getDatabase();
+      const row = db.prepare('SELECT status FROM orders WHERE id = ?').get(id) as { status: string } | undefined;
+      if (!row || !db.prepare('SELECT 1 FROM order_items WHERE id = ? AND order_id = ?').get(itemId, id)) {
+        throw new OrderInputError('Item not found in this order', 404);
+      }
+      if (row.status === 'cancelled') throw new OrderInputError('This order is cancelled', 409);
+      if (isPaid(id)) throw new OrderInputError('This order is paid', 409);
+      change(id, itemId, req);
+      return recalculateOrder(id);
+    });
+    res.json({ order: withItems(order) });
+  } catch (error: any) {
+    sendOrderError(res, error);
+  }
+};
+
+router.put('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'),
+  prepaidChange((orderId, itemId, req) => applyUse(orderId, itemId, req.body ?? {}, userOf(req))));
+router.delete('/:id/items/:itemId/prepaid', requirePermission('prepaid.use'),
+  prepaidChange((_orderId, itemId, req) => releaseLine(Number(itemId), userOf(req))));
 
 router.patch('/:id/status', (req: Request, res: Response) => {
   try {
@@ -182,7 +211,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
 
     res.json({ order: Object.assign({}, updatedOrder, { items: orderItems }) });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    sendOrderError(res, error);
   }
 });
 

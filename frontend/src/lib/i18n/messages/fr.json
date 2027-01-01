@@ -369,9 +369,37 @@
         "backup": "Sauvegarde créée",
         "download": "Copie de la base enregistrée",
         "restore": "Sauvegarde restaurée"
+      },
+      "plan": {
+        "saved": "A enregistré une formule de forfait ou d’abonnement"
+      },
+      "prepaid": {
+        "extended": "A changé une date de fin",
+        "adjusted": "A changé un solde à la main",
+        "given_back": "A rendu ce qui avait été utilisé",
+        "cancelled": "A annulé un forfait ou un bon",
+        "refunded": "A remboursé un forfait ou un bon",
+        "reissued": "A donné un nouveau code à un bon",
+        "checked": "A vérifié un solde",
+        "tax_changed": "A changé les réglages des forfaits et bons"
       }
     },
     "field": {
+      "valid_days": "Validité (jours)",
+      "valid_months": "Validité (mois)",
+      "includes": "Comprend",
+      "services_percent": "Remise sur les prestations (%)",
+      "products_percent": "Remise sur les produits (%)",
+      "is_active": "En vente",
+      "ends_on": "Dernier jour",
+      "sessions": "Séances",
+      "tax_when_package": "Taxe sur les forfaits",
+      "tax_when_membership": "Taxe sur les abonnements",
+      "tax_when_voucher": "Taxe sur les bons cadeaux",
+      "commission_prepaid": "Commission sur le prépayé",
+      "voucher_valid_months": "Durée des bons (mois)",
+      "voucher_terms": "Conditions des bons",
+      "renewal_reminder_days": "Rappel avant la fin (jours)",
       "name": "Nom",
       "phone": "Téléphone",
       "email": "E-mail",
@@ -431,7 +459,12 @@
       "products": "Tous les produits",
       "after_discount": "Prix après remise",
       "before_discount": "Prix avant remise",
-      "each": "{amount} par unité"
+      "each": "{amount} par unité",
+      "pack": "Selon le pays",
+      "sale": "À la vente",
+      "use": "À l’utilisation",
+      "paid_value": "Montant payé",
+      "list_price": "Prix catalogue"
     }
   },
   "region": {

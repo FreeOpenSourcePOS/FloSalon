@@ -369,9 +369,37 @@
         "backup": "Made a backup",
         "download": "Saved a copy of the database",
         "restore": "Restored a backup"
+      },
+      "plan": {
+        "saved": "Saved a package or membership plan"
+      },
+      "prepaid": {
+        "extended": "Changed an end date",
+        "adjusted": "Changed a balance by hand",
+        "given_back": "Gave back what was used",
+        "cancelled": "Cancelled a package or voucher",
+        "refunded": "Refunded a package or voucher",
+        "reissued": "Gave a voucher a new code",
+        "checked": "Checked a balance",
+        "tax_changed": "Changed package and voucher settings"
       }
     },
     "field": {
+      "valid_days": "Valid for (days)",
+      "valid_months": "Valid for (months)",
+      "includes": "Includes",
+      "services_percent": "Off services (%)",
+      "products_percent": "Off products (%)",
+      "is_active": "On sale",
+      "ends_on": "Last day",
+      "sessions": "Sessions",
+      "tax_when_package": "Tax on packages",
+      "tax_when_membership": "Tax on memberships",
+      "tax_when_voucher": "Tax on gift vouchers",
+      "commission_prepaid": "Commission on prepaid work",
+      "voucher_valid_months": "Vouchers last (months)",
+      "voucher_terms": "Voucher terms",
+      "renewal_reminder_days": "Remind before the end (days)",
       "name": "Name",
       "phone": "Phone",
       "email": "Email",
@@ -431,7 +459,12 @@
       "products": "All products",
       "after_discount": "Price after discount",
       "before_discount": "Price before discount",
-      "each": "{amount} each"
+      "each": "{amount} each",
+      "pack": "Country default",
+      "sale": "When sold",
+      "use": "When used",
+      "paid_value": "What was paid",
+      "list_price": "List price"
     }
   },
   "region": {
