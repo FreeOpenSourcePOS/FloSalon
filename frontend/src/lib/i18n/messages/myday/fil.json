@@ -1,0 +1,12 @@
+{
+  "title": "Araw ko",
+  "menu": "Menu",
+  "offline": "Hindi maabot ang computer ng salon. Ito ang huling listahan.",
+  "empty": "Walang naka-book sa araw na ito.",
+  "free": "Libre",
+  "askDesk": "Hilingin sa front desk na simulan ito.",
+  "now": "Ngayon",
+  "upNext": "Susunod na kliyente",
+  "qr": "QR code ng address para sa mga telepono",
+  "guests": "Para sa mga teleponong nasa Wi-Fi ng salon. Hindi naka-encrypt ang koneksyon, kaya ilagay ang mga bisita sa ibang Wi-Fi."
+}

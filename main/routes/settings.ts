@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import QRCode from 'qrcode';
 import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
@@ -194,8 +195,20 @@ const networkAccess = (req: Request) => ({
   addresses: [...lanAddresses(), MDNS_HOST].map((host) => `http://${host}:${req.socket.localPort}`),
 });
 
-router.get('/network-access', networkOwner, (req: Request, res: Response) => {
-  res.json(networkAccess(req));
+/** With a QR code of the first network address for phones, which do not all find the `.local` name. */
+async function withPhoneCode(access: ReturnType<typeof networkAccess>) {
+  const [address, ...rest] = access.addresses;
+  // The last address is always the name, so a lone one means there is no network.
+  if (!access.enabled || !rest.length) return access;
+  return { ...access, phone: { address, qr_data_url: await QRCode.toDataURL(address, { errorCorrectionLevel: 'M', width: 256 }) } };
+}
+
+router.get('/network-access', networkOwner, async (req: Request, res: Response) => {
+  try {
+    res.json(await withPhoneCode(networkAccess(req)));
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
 router.put('/network-access', networkOwner, async (req: Request, res: Response) => {
@@ -209,7 +222,7 @@ router.put('/network-access', networkOwner, async (req: Request, res: Response) 
     if (before !== req.body.enabled) {
       audit({ userId: userOf(req), action: 'network.access', entity: 'settings', before: { enabled: before }, after: { enabled: req.body.enabled } });
     }
-    res.json({ enabled: isNetworkAccessOn(), addresses });
+    res.json(await withPhoneCode({ enabled: isNetworkAccessOn(), addresses }));
   } catch (error: any) {
     console.error('[Server] Could not change network access:', error);
     res.status(500).json({ error: error.message });

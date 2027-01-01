@@ -136,12 +136,20 @@ test('loopback only until the owner allows other devices, and data stays', async
   assert.equal(on.status, 200, on.text);
   assert.ok(JSON.parse(on.text).addresses.includes(`http://flosalon.local:${port}`));
   assert.equal(server.getServerPort(), port);
+  const { phone } = JSON.parse(on.text);
+  if (lan) {
+    assert.equal(phone.address, `http://${lan}:${port}`);
+    assert.match(phone.qr_data_url, /^data:image\/png;base64,/);
+    assert.equal(JSON.parse((await request({ path: '/api/settings/network-access', headers })).text).phone.address, phone.address);
+  } else assert.equal(phone, undefined);
   for (const host of ['127.0.0.1', '::1', ...(lan ? [lan] : [])]) assert.equal((await request({ host })).status, 200, host);
   const exported = JSON.parse((await request({ path: '/api/db/export', headers })).text);
   assert.ok(!exported.data.settings.some((row) => row.key === 'network_access'));
 
   // Turned off from the other device itself: it still gets its answer.
-  assert.equal((await set(false, lan ?? '127.0.0.1')).status, 200);
+  const off = await set(false, lan ?? '127.0.0.1');
+  assert.equal(off.status, 200);
+  assert.equal(JSON.parse(off.text).phone, undefined);
   if (lan) await assert.rejects(request({ host: lan }), /ECONNREFUSED/);
   for (const host of ['127.0.0.1', '::1']) assert.equal((await request({ host })).status, 200, host);
   assert.equal((await request({ path: '/api/auth/me', headers })).status, 200);

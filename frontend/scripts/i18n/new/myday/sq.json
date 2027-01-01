@@ -1,0 +1,12 @@
+{
+  "title": "Dita ime",
+  "menu": "Menyja",
+  "offline": "Kompjuteri i sallonit nuk arrihet. Kjo është lista e fundit.",
+  "empty": "Asnjë rezervim për këtë ditë.",
+  "free": "Lirë",
+  "askDesk": "Kërkoji recepsionit ta fillojë këtë.",
+  "now": "Tani",
+  "upNext": "Klienti tjetër",
+  "qr": "Kodi QR i adresës për telefonat",
+  "guests": "Për telefonat në Wi-Fi të sallonit. Lidhja nuk është e koduar, prandaj vendosini mysafirët në një Wi-Fi tjetër."
+}

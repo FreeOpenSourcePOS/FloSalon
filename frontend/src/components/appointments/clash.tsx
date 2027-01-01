@@ -32,11 +32,15 @@ export function BookOver({ clashes, busy, onAccept }: {
   onAccept: (accept: Accept) => void;
 }) {
   const t = useTranslations('calendar');
+  const tm = useTranslations('myday');
+  const canManage = useCan('appointments.manage');
   const canOverride = useCan('appointments.override');
   const [reason, setReason] = useState('');
   const id = useId();
   const override = clashes.some((clash) => clash.severity === 'override');
   if (clashes.some((clash) => clash.severity === 'never')) return <p role="status" className="text-sm font-medium">{t('cannotBook')}</p>;
+  // The server takes no "anyway" from someone starting their own service.
+  if (!canManage) return <p role="status" className="text-sm font-medium">{tm('askDesk')}</p>;
   if (override && !canOverride) return <p role="status" className="text-sm font-medium">{t('onlyManager')}</p>;
   const accept = () => onAccept(override ? { override: { reason: reason.trim() } } : { book_anyway: true });
   return (

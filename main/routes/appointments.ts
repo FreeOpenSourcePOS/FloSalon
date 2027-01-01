@@ -28,7 +28,8 @@ export const handle = (work: (req: Request) => unknown, status = 200) => (req: R
 };
 
 router.get('/', handle((req) => {
-  const own = limitedTo(req);
+  // `mine` gives anyone their own work only, as a stylist reads it: the phone page asks for it.
+  const own = limitedTo(req) ?? (req.query.mine ? actorId(req) : undefined);
   const staffId = typeof req.query.staff_id === 'string' && req.query.staff_id ? req.query.staff_id : undefined;
   if (own && staffId && staffId !== own) throw new OrderInputError('Insufficient permissions', 403);
   return listAppointments(req.query, own);

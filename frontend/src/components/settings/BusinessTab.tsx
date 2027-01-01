@@ -124,7 +124,8 @@ function NetworkAccessCard() {
   const tc = useTranslations('common');
   const apiError = useApiError();
   const allowed = useCan('network.manage');
-  const [access, setAccess] = useState<{ enabled: boolean; addresses: string[] } | null>(null);
+  const tm = useTranslations('myday');
+  const [access, setAccess] = useState<{ enabled: boolean; addresses: string[]; phone?: { address: string; qr_data_url: string } } | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -153,6 +154,16 @@ function NetworkAccessCard() {
           <p className="text-muted-foreground">{t('networkAddresses')}</p>
           <ul>{access.addresses.map((address) => <li key={address}><bdi dir="ltr" className="select-all font-medium">{address}</bdi></li>)}</ul>
         </div>
+      )}
+      {access?.enabled && access.phone && (
+        <figure className="space-y-2 text-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a data URL from the server */}
+          <img src={access.phone.qr_data_url} alt={tm('qr')} className="size-48 max-w-full rounded-lg border border-border" />
+          <figcaption className="space-y-1">
+            <bdi dir="ltr" className="block break-all font-medium">{access.phone.address}</bdi>
+            <p className="text-muted-foreground">{tm('guests')}</p>
+          </figcaption>
+        </figure>
       )}
     </Card>
   );
