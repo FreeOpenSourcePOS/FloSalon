@@ -100,7 +100,7 @@ export function VisitCard({ visit, column, today, now, busy, actions }: {
           </Menu>
         </div>
 
-        {visit.client_alert && <div className="mt-2"><AlertNote alert={visit.client_alert} /></div>}
+        <div className="mt-2 empty:hidden"><AlertNote alert={visit.client_alert} patchTests={visit.patch_warnings} compact /></div>
         {visit.last_formula && column !== 'ready' && (
           <div className="mt-2">
             <FormulaItem formula={visit.last_formula} appointmentId={visit.id} onChanged={actions.changed} />

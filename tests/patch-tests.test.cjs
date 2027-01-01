@@ -120,13 +120,45 @@ test('a walk-in without a card is asked too, and a phone number finds the card',
   assert.equal((await start(byPhone)).body.warnings[0].state, 'reaction');
 });
 
+test('every role gets the same warning with the visit, for its date and their own lines', async () => {
+  const { staff } = ok(await app.call('POST', '/staff', { name: 'ravi', email: 'ravi@example.com', password: 'ravi-pass', role: 'stylist' }));
+  sql("INSERT INTO products (id, name, price, kind) VALUES ('trim', 'Trim', 100, 'service')").run();
+  const lea = await client('Lea');
+  await consent(lea);
+  await record(lea, 'passed');
+  const book = async (starts_at, lines) => ok(await app.call('POST', '/appointments', {
+    customer_id: lea, starts_at, lines, book_anyway: true,
+  })).appointment;
+  const own = await book('2099-03-02T10:00', [{ service_id: 'prod-1', staff_id: mina }]);
+  const shared = await book('2099-03-03T10:00', [{ service_id: 'trim', staff_id: mina }, { service_id: 'prod-1', staff_id: staff.id }]);
+  const seen = async (visit, as) => ok(await app.call('GET', `/appointments?start_date=${visit.business_date}`, undefined, as))
+    .appointments.find((row) => row.id === visit.id);
+  const statesOf = (row) => row.patch_warnings.map((warning) => warning.state);
+
+  const full = await seen(own);
+  const stylist = await seen(own, asMina);
+  assert.deepEqual(statesOf(full), ['expired']);
+  assert.deepEqual(stylist.patch_warnings, full.patch_warnings);
+  assert.equal('customer_id' in stylist, false);
+  assert.deepEqual([statesOf(await seen(shared)), statesOf(await seen(shared, asMina))], [['expired'], []]);
+
+  // Judged for today, the test holds; a client without one is warned until the service has started.
+  assert.deepEqual((await walkIn({ customer_id: lea })).patch_warnings, []);
+  const noa = await walkIn({ customer_id: await client('Noa') });
+  assert.deepEqual(statesOf(noa), ['none']);
+  assert.deepEqual(statesOf(ok(await app.call('GET', '/board')).waiting.find((row) => row.id === noa.id)), ['none']);
+  ok(await start(noa, { reason: 'Tested elsewhere' }));
+  assert.deepEqual(statesOf(await seen(noa)), []);
+});
+
 test('a service without a category starts, and deleting what records refer to works', async () => {
   sql("INSERT INTO products (id, name, price, kind) VALUES ('loose', 'Loose', 100, 'service')").run();
   ok(await start(await walkIn({ customer_id: tara }, 'loose')));
   ok(await app.call('POST', `/clients/${tara}/formulas`, { service_name: 'Colour', formula: '6', category_id: category, staff_id: mina }));
   const staff = await app.call('DELETE', `/staff/${mina}`);
   assert.deepEqual([staff.status, staff.body.code], [409, 'history']);
-  ok(await app.call('DELETE', `/categories/${category}`));
+  const { category: plain } = ok(await app.call('POST', '/categories', { name: 'Cuts' }));
+  ok(await app.call('DELETE', `/categories/${category}?move_to=${plain.id}`));
   assert.deepEqual(await states(tara), []);
   assert.deepEqual(ok(await app.call('GET', `/clients/${tara}/card`)).patch_status, []);
 });

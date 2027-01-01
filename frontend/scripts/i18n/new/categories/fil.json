@@ -1,0 +1,3 @@
+{
+"title":"Mga kategorya","add":"Magdagdag ng kategorya","edit":"I-edit ang kategorya","exists":"Mayroon na ang kategoryang ito.","onHint":"Ang hindi aktibong kategorya ay hindi iniaalok sa POS o sa bagong serbisyo.","up":"Itaas","down":"Ibaba","services":"Mga serbisyo: {count}","products":"Mga produkto: {count}","deleteTitle":"Burahin ang {name}?","inUse":"Ilipat sa ibang kategorya ang laman nito bago ito mabura.","moveTo":"Ilipat sa","moveDelete":"Ilipat at burahin","noOther":"Magdagdag muna ng ibang kategorya na paglilipatan."
+}

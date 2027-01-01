@@ -1,0 +1,3 @@
+{
+"title":"Categorieën","add":"Categorie toevoegen","edit":"Categorie bewerken","exists":"Deze categorie bestaat al.","onHint":"Een inactieve categorie wordt niet aangeboden aan de kassa of voor een nieuwe dienst.","up":"Omhoog","down":"Omlaag","services":"Diensten: {count}","products":"Producten: {count}","deleteTitle":"{name} verwijderen?","inUse":"Verplaats de inhoud naar een andere categorie, dan kan deze worden verwijderd.","moveTo":"Verplaatsen naar","moveDelete":"Verplaatsen en verwijderen","noOther":"Voeg eerst een andere categorie toe om ze naar te verplaatsen."
+}

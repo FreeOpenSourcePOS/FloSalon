@@ -1,0 +1,3 @@
+{
+"title":"Kategoritë","add":"Shto kategori","edit":"Ndrysho kategorinë","exists":"Kjo kategori ekziston tashmë.","onHint":"Një kategori joaktive nuk ofrohet në arkë e as për një shërbim të ri.","up":"Lëviz lart","down":"Lëviz poshtë","services":"Shërbime: {count}","products":"Produkte: {count}","deleteTitle":"Të fshihet {name}?","inUse":"Zhvendosni përmbajtjen në një kategori tjetër, pastaj mund të fshihet.","moveTo":"Zhvendos te","moveDelete":"Zhvendos dhe fshi","noOther":"Shtoni fillimisht një kategori tjetër ku t’i zhvendosni."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Categorie",
+  "add": "Aggiungi categoria",
+  "edit": "Modifica categoria",
+  "exists": "Questa categoria esiste già.",
+  "onHint": "Una categoria non attiva non è proposta in cassa né per un nuovo servizio.",
+  "up": "Sposta su",
+  "down": "Sposta giù",
+  "services": "Servizi: {count}",
+  "products": "Prodotti: {count}",
+  "deleteTitle": "Eliminare {name}?",
+  "inUse": "Sposta il contenuto in un’altra categoria, poi potrai eliminarla.",
+  "moveTo": "Sposta in",
+  "moveDelete": "Sposta ed elimina",
+  "noOther": "Aggiungi prima un’altra categoria in cui spostarli."
+}

@@ -40,27 +40,42 @@ function stateOf(test: PatchTest | undefined, waitHours: number, at: number, dat
   return at - Date.parse(test.tested_at) < waitHours * HOUR_MS ? 'too_soon' : 'passed';
 }
 
+/** Services of one client on one business day (today when left out). */
+export interface PatchCheck {
+  customerId: string;
+  serviceIds: string[];
+  date?: string;
+}
+
 /**
- * What to warn about before these services on the business day `date` (today when left out). A day to come is
- * judged at its start, so that a warning is shown rather than missed.
+ * What to warn about for each check, read in a fixed number of queries. A day to come is judged at its start,
+ * so that a warning is shown rather than missed.
  */
-export function patchWarnings(customerId: string, serviceIds: string[], date?: string): PatchTestWarning[] {
+export function patchWarningsOf(checks: PatchCheck[]): PatchTestWarning[][] {
+  if (!checks.length) return [];
   const ctx = storeContext();
-  const day = date ?? ctx.today;
-  const start = () => Date.parse(`${dayBoundsInTimezone(day, ctx.timezone, ctx.businessDayStart)[0].replace(' ', 'T')}Z`);
-  const at = day === ctx.today ? Date.now() : start();
   const needing = getDatabase().prepare(`SELECT p.id AS service_id, c.id AS category_id, c.name AS category_name,
       COALESCE(c.patch_test_wait_hours, ${DEFAULT_PATCH_TEST_WAIT_HOURS}) AS wait_hours
     FROM products p JOIN categories c ON c.id = p.category_id
     WHERE p.id IN (SELECT value FROM json_each(?)) AND c.deleted_at IS NULL AND c.patch_test_valid_days > 0`)
-    .all(JSON.stringify(serviceIds)) as Pick<PatchTestWarning, 'service_id' | 'category_id' | 'category_name' | 'wait_hours'>[];
-  const tests = patchTestsOf(customerId);
-  return needing.flatMap((service) => {
-    const test = tests.find((row) => row.category_id === service.category_id);
-    const state = stateOf(test, service.wait_hours, at, day);
-    return state === 'passed' ? [] : [{ ...service, state, tested_at: test?.tested_at ?? null, valid_until: test?.valid_until ?? null }];
+    .all(JSON.stringify(checks.flatMap((check) => check.serviceIds))) as Pick<PatchTestWarning, 'service_id' | 'category_id' | 'category_name' | 'wait_hours'>[];
+  if (!needing.length) return checks.map(() => []);
+  const tests = getDatabase().prepare(`${SELECT} WHERE t.customer_id IN (SELECT value FROM json_each(?))
+    ORDER BY t.tested_at DESC, t.created_at DESC, t.rowid DESC`).all(JSON.stringify(checks.map((check) => check.customerId))) as PatchTest[];
+  return checks.map(({ customerId, serviceIds, date }) => {
+    const day = date ?? ctx.today;
+    const at = day === ctx.today ? Date.now()
+      : Date.parse(`${dayBoundsInTimezone(day, ctx.timezone, ctx.businessDayStart)[0].replace(' ', 'T')}Z`);
+    return needing.filter((service) => serviceIds.includes(service.service_id)).flatMap((service) => {
+      const test = tests.find((row) => row.customer_id === customerId && row.category_id === service.category_id);
+      const state = stateOf(test, service.wait_hours, at, day);
+      return state === 'passed' ? [] : [{ ...service, state, tested_at: test?.tested_at ?? null, valid_until: test?.valid_until ?? null }];
+    });
   });
 }
+
+export const patchWarnings = (customerId: string, serviceIds: string[], date?: string): PatchTestWarning[] =>
+  patchWarningsOf([{ customerId, serviceIds, date }])[0];
 
 /** Where each tested category stands today, for the card. */
 export function patchStatus(customerId: string): PatchTestStatus[] {

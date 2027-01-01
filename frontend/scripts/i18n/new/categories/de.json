@@ -1,0 +1,3 @@
+{
+"title":"Kategorien","add":"Kategorie hinzufügen","edit":"Kategorie bearbeiten","exists":"Diese Kategorie gibt es schon.","onHint":"Eine inaktive Kategorie wird weder an der Kasse noch für neue Leistungen angeboten.","up":"Nach oben","down":"Nach unten","services":"Leistungen: {count}","products":"Produkte: {count}","deleteTitle":"{name} löschen?","inUse":"Verschieben Sie den Inhalt in eine andere Kategorie, dann kann sie gelöscht werden.","moveTo":"Verschieben nach","moveDelete":"Verschieben und löschen","noOther":"Legen Sie zuerst eine weitere Kategorie an, um diese dorthin zu verschieben."
+}

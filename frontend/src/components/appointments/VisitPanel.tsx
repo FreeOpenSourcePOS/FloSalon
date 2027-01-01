@@ -12,7 +12,7 @@ import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { statusRefusal } from '@shared/scheduling';
 import type { VisitStatus } from '@shared/scheduling-types';
-import { AlertNote, ClientAlerts } from '@/components/clients/ClientAlerts';
+import { AlertNote } from '@/components/clients/ClientAlerts';
 import { FormulaItem } from '@/components/clients/FormulaItem';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -143,14 +143,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         </Notice>
       )}
 
-      {/* A stylist's entry has no client id to ask with, only the alert it carries. */}
-      {!gone && (visit.customer_id ? (
-        <ClientAlerts
-          customerId={visit.customer_id}
-          serviceIds={visit.lines.filter((line) => line.status === 'pending').map((line) => line.service_id)}
-          date={visit.business_date}
-        />
-      ) : visit.client_alert && <AlertNote alert={visit.client_alert} />)}
+      {!gone && <AlertNote alert={visit.client_alert ?? null} patchTests={visit.patch_warnings ?? []} />}
       {hasCard && (
         <Link href={`/customers/card?id=${visit.customer_id}`} className="inline-flex items-center gap-1.5 rounded font-medium underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
           <Contact aria-hidden="true" className="size-4" /> {tcl('openCard')}

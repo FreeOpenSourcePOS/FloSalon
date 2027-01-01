@@ -1,0 +1,16 @@
+{
+  "title": "Categorías",
+  "add": "Añadir categoría",
+  "edit": "Editar categoría",
+  "exists": "Esta categoría ya existe.",
+  "onHint": "Una categoría inactiva no se ofrece en la caja ni para un servicio nuevo.",
+  "up": "Subir",
+  "down": "Bajar",
+  "services": "Servicios: {count}",
+  "products": "Productos: {count}",
+  "deleteTitle": "¿Eliminar {name}?",
+  "inUse": "Mueva lo que contiene a otra categoría y podrá eliminarla.",
+  "moveTo": "Mover a",
+  "moveDelete": "Mover y eliminar",
+  "noOther": "Añada primero otra categoría para moverlos a ella."
+}

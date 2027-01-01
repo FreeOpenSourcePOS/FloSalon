@@ -18,7 +18,7 @@ import { Select } from '@/components/ui/select';
 import { Modal } from '@/components/ui/modal';
 import { PageHeader } from '@/components/ui/page-header';
 import { ServiceTiming } from '@/components/products/ServiceTiming';
-import { PatchTestRules } from './PatchTestRules';
+import { Categories } from './Categories';
 import { Package, Pencil, Plus, Scissors, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -132,7 +132,7 @@ export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <PageHeader title={t('title')}>
-        <PatchTestRules />
+        <Categories onChanged={() => void load()} />
         <Button onClick={openCreate}><Plus className="size-4" /> {tc('add')}</Button>
       </PageHeader>
 
@@ -180,7 +180,8 @@ export default function ServicesPage() {
             <Field label={t('category')} htmlFor="product_category">
               <Select id="product_category" value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}>
                 <option value="">{tc('none')}</option>
-                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                {/* A switched-off category is listed only for what is already in it. */}
+                {categories.filter((c) => c.is_active || c.id === form.category_id).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </Select>
             </Field>
             <Field label={t('price')} htmlFor="product_price">

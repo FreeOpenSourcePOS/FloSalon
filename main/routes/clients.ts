@@ -5,9 +5,9 @@ import { requirePermission, type AuthedRequest } from '../services/authorization
 import { clientAlerts, clientCard, clientVisits } from '../services/client-card';
 import { saveHealth, withdrawHealth } from '../services/client-health';
 import { mergeClients } from '../services/client-merge';
-import { addFormula, editFormula, formulasOf } from '../services/formulas';
+import { addFormula, copyFormula, editFormula, formulasOf } from '../services/formulas';
 import { recordPatchTest, setPatchTestResult } from '../services/patch-tests';
-import { canSeeCustomer } from '../services/visibility';
+import { canSeeCustomer, seesAll, withoutClient } from '../services/visibility';
 import { actorId, handle } from './appointments';
 
 const router = Router();
@@ -37,6 +37,11 @@ router.post('/:id/patch-tests', edit, client, handle((req) => recordPatchTest(id
 router.put('/patch-tests/:id', edit, ownerOf('patch_tests'), handle((req) => setPatchTestResult(idOf(req), req.body, actorId(req))));
 router.get('/:id/formulas', formulas, client, handle((req) => ({ formulas: formulasOf([idOf(req)]) })));
 router.post('/:id/formulas', formulas, client, handle((req) => addFormula(idOf(req), req.body, actorId(req)), 201));
-router.put('/formulas/:id', formulas, ownerOf('colour_formulas'), handle((req) => editFormula(idOf(req), req.body)));
+/** These two are used from calendar entries, which do not name the client card to everybody. */
+const forReader = (req: Request, { formula }: ReturnType<typeof editFormula>) =>
+  ({ formula: seesAll(actorId(req)) ? formula : withoutClient(formula) });
+router.put('/formulas/:id', formulas, ownerOf('colour_formulas'), handle((req) => forReader(req, editFormula(idOf(req), req.body))));
+router.post('/formulas/:id/copy', formulas, ownerOf('colour_formulas'),
+  handle((req) => forReader(req, copyFormula(idOf(req), req.body, actorId(req))), 201));
 
 export const clientRoutes = router;

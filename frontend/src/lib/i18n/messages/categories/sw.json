@@ -1,0 +1,16 @@
+{
+  "title": "Aina",
+  "add": "Ongeza aina",
+  "edit": "Hariri aina",
+  "exists": "Aina hii tayari ipo.",
+  "onHint": "Aina isiyotumika haionyeshwi kwenye POS wala kwa huduma mpya.",
+  "up": "Sogeza juu",
+  "down": "Sogeza chini",
+  "services": "Huduma: {count}",
+  "products": "Bidhaa: {count}",
+  "deleteTitle": "Futa {name}?",
+  "inUse": "Hamisha vilivyomo kwenda aina nyingine, kisha inaweza kufutwa.",
+  "moveTo": "Hamishia",
+  "moveDelete": "Hamisha na ufute",
+  "noOther": "Ongeza aina nyingine kwanza ili uvihamishie."
+}

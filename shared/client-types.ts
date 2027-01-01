@@ -114,10 +114,15 @@ export interface ClientAlertsAnswer {
   patch_tests: PatchTestWarning[];
 }
 
-/** What a calendar entry and a board card carry besides the visit. `client_alert` only with `health.view`. */
+/**
+ * What a calendar entry and a board card carry besides the visit. `client_alert` only with `health.view`.
+ * `patch_warnings` are for the services still to be done, judged for the appointment's date.
+ */
 export interface VisitClientExtras {
   client_alert: ClientAlert | null;
-  last_formula: ColourFormula | null;
+  /** Without `records.view-all` it has no `customer_id`: it is copied with `POST /clients/formulas/:id/copy`. */
+  last_formula: (Omit<ColourFormula, 'customer_id'> & { customer_id?: string }) | null;
+  patch_warnings: PatchTestWarning[];
 }
 
 /** `patch_test` in the body of `POST /appointments/:id/lines/:lineId/start`, to start anyway. */
