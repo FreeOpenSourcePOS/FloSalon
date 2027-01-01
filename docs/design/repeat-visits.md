@@ -251,8 +251,8 @@ A voucher taxed when used is sold as a line with no tax. It is not "exempt sales
 | Figure | Meaning |
 | --- | --- |
 | Money received | Payment rows as today, without `prepaid_*` methods, without tips, less refunds |
-| of which paid in advance | `sold` entry values on bills paid in the period, less `refund` entries |
-| Used from advances | `used` less `give_back` values, dated when the using bill is paid |
+| of which paid in advance | On bills with sale lines, each payment row (vouchers too) counts the lines' share on its day: round(line value × paid so far / bill total), less what was counted before. Less `refund` entries |
+| Used from advances | `used` less `give_back` values, dated when the using bill is paid; a voucher payment on a bill with sale lines, on its own day |
 | **Earned** | Received − paid in advance + used from advances |
 | Held for clients | All unused value now, split into valid and past expiry. A "still owed" figure, not income |
 

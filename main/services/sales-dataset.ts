@@ -63,7 +63,8 @@ export const isPrepaidMethod = (method: string) => method === VOUCHER_METHOD || 
 /** SQL that leaves out what is not money. */
 export const moneyOnly = (column: string) => `${column} NOT IN ('${VOUCHER_METHOD}', '${PACKAGE_METHOD}')`;
 
-export const hasPrepaid = () => !!getDatabase().prepare('SELECT 1 FROM prepaid_entries LIMIT 1').get();
+/** A sale paid in part has a holding but no entry yet. */
+export const hasPrepaid = () => !!getDatabase().prepare('SELECT 1 FROM prepaid UNION ALL SELECT 1 FROM prepaid_entries LIMIT 1').get();
 
 /** A line that sells a package, membership or voucher is not work or goods: its value counts when it is used. */
 const saleLine = (item: string) => `EXISTS (SELECT 1 FROM products s WHERE s.id = ${item}.product_id AND s.sells IS NOT NULL)`;
@@ -83,8 +84,9 @@ function minorUnits(ctx: SalesWindowContext) {
 }
 
 /**
- * A ledger entry at the moment it counts in the figures. What a ticket sells or uses counts when its bill is
- * paid, and not before; a refund, or a line given back after payment, counts when it happens.
+ * Value at the moment it counts in the figures: `sold` is money paid in advance, from the payment rows; the rest
+ * are ledger entries. What a ticket uses counts when its bill is paid, and not before; a refund, or a line given
+ * back after payment, counts when it happens.
  */
 export type LedgerEvent = Pick<PrepaidEntry, 'reason' | 'amount' | 'base' | 'order_item_id' | 'at'> & {
   tax_at: TaxTiming;
@@ -92,18 +94,60 @@ export type LedgerEvent = Pick<PrepaidEntry, 'reason' | 'amount' | 'base' | 'ord
   /** Set when it goes where the bill's payment or the refund's money went; else it goes by `at`. */
   bill_id: number | null;
   refund_id: number | null;
+  /** Of the payment row it comes from. */
+  cash_day_id?: Payment['cash_day_id'];
 };
 
+/**
+ * Bills that sell something prepaid. Each payment row, voucher ones too, pays in advance the sale lines' share of
+ * it, worked out on the running total so that the parts add up to their value exactly. A voucher payment on such
+ * a bill is used on the row's day as well, so that paying in parts leaves no day short.
+ */
+function saleBills(ctx: SalesWindowContext): { ids: Set<number>; events: LedgerEvent[] } {
+  const db = getDatabase();
+  const { units, money } = minorUnits(ctx);
+  const rows = db.prepare(`SELECT b.order_id, b.total, p.bill_id, p.method, p.amount, p.at, p.business_date, p.cash_day_id
+    FROM payments p JOIN bills b ON b.id = p.bill_id
+    WHERE p.kind IN ('payment', 'correction') AND b.order_id IN (SELECT i.order_id FROM order_items i WHERE ${saleLine('i')})
+    ORDER BY p.id`).all() as (Payment & { order_id: number; total: number })[];
+  const saleItems = db.prepare(`SELECT i.id FROM order_items i WHERE i.order_id = ? AND ${saleLine('i')}`);
+  const bills = new Map<number, { value: number; paid: number }>();
+  const events: LedgerEvent[] = [];
+  for (const row of rows) {
+    let bill = bills.get(row.bill_id);
+    if (!bill) {
+      const ids = new Set((saleItems.all(row.order_id) as { id: number }[]).map((item) => item.id));
+      const value = lineMoney(row.order_id).reduce((sum, line) => sum + (ids.has(line.order_item_id) ? units(line.net) : 0), 0);
+      bills.set(row.bill_id, bill = { value, paid: 0 });
+    }
+    const total = units(row.total);
+    const share = (paid: number) => (total ? Math.round((bill.value * paid) / total) : 0);
+    const paid = bill.paid + units(row.amount);
+    const event = {
+      order_item_id: null, tax_at: 'use' as const, date: row.business_date, at: row.at,
+      bill_id: row.bill_id, refund_id: null, cash_day_id: row.cash_day_id,
+    };
+    const advance = money(share(paid) - share(bill.paid));
+    events.push({ ...event, reason: 'sold', amount: advance, base: advance });
+    if (row.method === VOUCHER_METHOD) events.push({ ...event, reason: 'used', amount: -row.amount, base: -row.amount });
+    bill.paid = paid;
+  }
+  return { ids: new Set(bills.keys()), events };
+}
+
 export function ledger(ctx: SalesWindowContext): LedgerEvent[] {
+  const sales = saleBills(ctx);
   const rows = getDatabase().prepare(`
     SELECT e.reason, e.amount, e.base, e.order_item_id, e.at, e.business_date, e.refund_id, p.tax_at,
       e.bill_id IS NOT NULL OR e.order_item_id IS NOT NULL AS on_ticket, b.id AS bill_id, b.paid_at
     FROM prepaid_entries e JOIN prepaid p ON p.id = e.prepaid_id
     LEFT JOIN bills b ON b.id = COALESCE(e.bill_id, (SELECT t.id FROM order_items i JOIN bills t ON t.order_id = i.order_id
       WHERE i.id = e.order_item_id ORDER BY t.paid_at IS NULL, t.id DESC LIMIT 1))
-    WHERE e.reason IN ('sold', 'used', 'give_back', 'refund') ORDER BY e.id
+    WHERE e.reason IN ('used', 'give_back', 'refund') ORDER BY e.id
   `).all() as (Omit<LedgerEvent, 'date'> & { business_date: string; on_ticket: number; paid_at: string | null })[];
-  return rows.flatMap(({ business_date, on_ticket, paid_at, bill_id, refund_id, ...row }) => {
+  const entries = rows.flatMap(({ business_date, on_ticket, paid_at, bill_id, refund_id, ...row }) => {
+    // A voucher payment on a sale bill is counted from its payment rows.
+    if (row.reason !== 'refund' && row.order_item_id === null && refund_id === null && sales.ids.has(bill_id!)) return [];
     const own = { ...row, date: business_date, bill_id: null, refund_id };
     if (refund_id !== null || row.reason === 'refund' || !on_ticket) return [own];
     if (!paid_at) return [];
@@ -113,6 +157,7 @@ export function ledger(ctx: SalesWindowContext): LedgerEvent[] {
     const date = businessDateForInstant({ instant: paid, timezone: ctx.timezone, startTime: ctx.businessDayStart });
     return [{ ...own, date, at: paid_at, bill_id }];
   });
+  return [...sales.events, ...entries];
 }
 
 function ledgerBetween(from: string, to: string, ctx: SalesWindowContext): LedgerEvent[] {

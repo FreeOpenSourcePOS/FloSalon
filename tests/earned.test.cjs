@@ -148,8 +148,8 @@ test('earned = received - paid in advance + used, per day and over a period', as
   db.prepare("UPDATE prepaid SET status = 'cancelled' WHERE id = ?").run(first);
 
   const expected = [
-    figures(400, 0, 0, 400),
-    figures(600, 1000, 0, -400),
+    figures(400, 400, 0, 0),
+    figures(600, 600, 0, 0),
     figures(600, 600, 100, 100),
     figures(1000, 500, 600, 1100),
     figures(0, 0, -100, -100),
@@ -199,6 +199,66 @@ test('earned = received - paid in advance + used, per day and over a period', as
   pay(gift.bill, 'cash', -500, 7, { kind: 'refund', refund: returned });
   const note = await register(7);
   assert.deepEqual([note.totals.total, note.totals.advance, note.totals.taxable], [-500, -500, 0]);
+});
+
+test('a sale paid in parts is paid in advance as the money comes in', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const { db, ticket, pay, holding, entry } = writer(app);
+  const days = async (from, to) => ok(await app.call('GET', `/reports/prepaid?from=${day(from)}&to=${day(to)}`)).days
+    .map(({ date, ...row }) => row);
+
+  // Two instalments: nothing is earned on either day, with no `sold` entry.
+  const pack = ticket([['pack', 1000]], null);
+  holding('package', { status: 'pending', sale_order_item_id: pack.items[0] });
+  pay(pack.bill, 'cash', 400, 1);
+  assert.deepEqual(await days(1, 1), [figures(400, 400, 0, 0)]);
+  pay(pack.bill, 'card', 600, 2);
+  assert.deepEqual(await days(1, 2), [figures(400, 400, 0, 0), figures(600, 600, 0, 0)]);
+
+  // A package and a haircut on one bill, with a tip: the parts add up to the package exactly.
+  const mixed = ticket([['pack', 1000], ['cut', 500]], at(4));
+  pay(mixed.bill, 'cash', 500, 3);
+  pay(mixed.bill, 'cash', 1000, 4);
+  db.prepare('UPDATE payments SET tip = 50 WHERE bill_id = ?').run(mixed.bill);
+  assert.deepEqual(await days(3, 4), [figures(500, 333.33, 0, 166.67), figures(1000, 666.67, 0, 333.33)]);
+
+  // One instalment entered with the wrong method and corrected, then removed and the ticket cancelled.
+  const wrong = ticket([['pack', 1000]], null);
+  pay(wrong.bill, 'cash', 400, 5);
+  pay(wrong.bill, 'cash', -400, 5, { kind: 'correction' });
+  pay(wrong.bill, 'card', 400, 5, { kind: 'correction' });
+  assert.deepEqual(await days(5, 5), [figures(400, 400, 0, 0)]);
+  pay(wrong.bill, 'card', -400, 5, { kind: 'correction' });
+  db.prepare("UPDATE orders SET status = 'cancelled' WHERE id = ?").run(wrong.order);
+  assert.deepEqual(await days(5, 5), [figures(0, 0, 0, 0)]);
+
+  // Bought with a voucher and cash: the voucher's part is used the day it pays, before the bill is paid in full.
+  const bought = ticket([['pack', 600]], at(7));
+  const voucher = holding('voucher', { tax_at: 'use' });
+  pay(bought.bill, 'prepaid_voucher', 250, 6);
+  entry(voucher, 'used', -250, at(6), { bill_id: bought.bill });
+  pay(bought.bill, 'cash', 350, 7);
+  assert.deepEqual(await days(6, 7), [figures(0, 250, 250, 0), figures(350, 350, 0, 0)]);
+});
+
+test('parts of a sale add up in currencies with no or three decimals', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const { db, ticket, pay, holding } = writer(app);
+  holding('package', { status: 'pending' });
+
+  for (const [currency, n, part, value, advances] of [
+    ['JPY', 1, 1000, 1000, [333, 334, 333]],
+    ['KWD', 4, 1, 1, [0.333, 0.334, 0.333]],
+  ]) {
+    db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('currency', ?)").run(currency);
+    // A package and a haircut of twice its price, paid in three equal parts.
+    const sale = ticket([['pack', value], ['cut', 2 * value]], null);
+    [0, 1, 2].forEach((index) => pay(sale.bill, 'cash', part, n + index));
+    const report = ok(await app.call('GET', `/reports/prepaid?from=${day(n)}&to=${day(n + 2)}`));
+    assert.deepEqual(report.days.map((row) => row.paid_in_advance), advances, currency);
+  }
 });
 
 test('day close lists vouchers and packages without counting them, and shows the figures of its day', async (t) => {

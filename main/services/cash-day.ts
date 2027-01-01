@@ -109,8 +109,8 @@ const ORDER = ['cash', 'card', 'upi'];
 const rank = (method: string) => (uncounted(method) ? ORDER.length + 1 : ORDER.includes(method) ? ORDER.indexOf(method) : ORDER.length);
 
 /**
- * Whether a ledger event belongs to the open day: where the bill's or the refund's money went, else by its time,
- * as `pickUp` does for money.
+ * Whether a ledger event belongs to the open day: its payment row's day, else where the bill's or the refund's
+ * money went, else by its time, as `pickUp` does for money.
  */
 function onOpenDay(day: CashDay): (event: LedgerEvent) => boolean {
   const db = getDatabase();
@@ -119,6 +119,7 @@ function onOpenDay(day: CashDay): (event: LedgerEvent) => boolean {
   const since = (db.prepare("SELECT closed_at FROM cash_days WHERE drawer_id = 'main' AND number < ? ORDER BY number DESC LIMIT 1")
     .get(day.number) as { closed_at: string } | undefined)?.closed_at;
   return (event) => {
+    if (event.cash_day_id !== undefined) return event.cash_day_id === day.id;
     const row = (event.bill_id !== null ? billRow.get(event.bill_id)
       : event.refund_id !== null ? refundRow.get(event.refund_id) : undefined) as { cash_day_id: number | null } | undefined;
     if (row) return row.cash_day_id === day.id;
