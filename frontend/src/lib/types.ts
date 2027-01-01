@@ -99,6 +99,10 @@ export interface OrderItem {
   total: number;
   performed_by_user_id?: string | null;
   status: 'pending' | 'in-service' | 'served' | 'cancelled';
+  prepaid_id?: string | null;
+  prepaid_group?: number | null;
+  prepaid_cover?: number;
+  member_discount?: number;
 }
 
 export interface Order {
@@ -124,6 +128,8 @@ export interface Order {
   bill?: Bill | null;
   /** Money given back: all of the bill, or part of it. */
   refund?: 'full' | 'part' | null;
+  /** What a package pays of an unpaid ticket; only from the routes of one ticket. */
+  prepaid_due?: number;
 }
 
 export interface Bill {
@@ -302,4 +308,6 @@ export interface CartLine {
   quantity: number;
   discount_amount: number;
   stylist_id?: string;
+  /** The key of the package or membership session chosen for the line. */
+  use?: string;
 }

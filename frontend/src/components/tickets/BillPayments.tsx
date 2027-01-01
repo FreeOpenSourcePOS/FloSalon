@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
+import { PACKAGE_METHOD } from '@shared/prepaid-types';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
@@ -19,10 +21,10 @@ type Row = Payment & { stands: boolean };
 /** How a bill was paid, with the fix for a wrongly chosen method. */
 export function BillPayments({ bill, onChanged }: { bill: Bill; onChanged: () => Promise<unknown> }) {
   const t = useTranslations('payments');
-  const tp = useTranslations('payment');
   const tc = useTranslations('common');
   const { money, dateTime } = useFormat();
   const canCorrect = useCan('payments.correct');
+  const methodName = useMethodName();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [correcting, setCorrecting] = useState<number | null>(null);
@@ -42,12 +44,6 @@ export function BillPayments({ bill, onChanged }: { bill: Bill; onChanged: () =>
   useEffect(() => {
     void load();
   }, [load, bill]);
-
-  const methodName = (method: string) => {
-    if (method === 'cash' || method === 'card' || method === 'wallet') return tp(method);
-    if (method === 'upi') return 'UPI';
-    return method === 'unknown' ? t('other') : method;
-  };
 
   function close() {
     setCorrecting(null);
@@ -77,7 +73,7 @@ export function BillPayments({ bill, onChanged }: { bill: Bill; onChanged: () =>
               {row.amount > 0 && money(row.amount)}
               {row.tip > 0 && <span className="block text-xs text-muted-foreground">{t('tip', { amount: money(row.tip) })}</span>}
             </span>
-            {canCorrect && (
+            {canCorrect && row.method !== PACKAGE_METHOD && (
               <Button
                 variant="ghost"
                 size="sm"
