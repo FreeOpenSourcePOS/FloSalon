@@ -90,22 +90,13 @@ export function ApprovalFields({ state }: { state: ReturnType<typeof useApproval
   );
 }
 
-/** On an unpaid ticket: what is taken off, and the way to change it. */
+/** On an unpaid ticket: changes the discount or a price. */
 export function DiscountButton({ order, onSaved }: { order: Order; onSaved: () => unknown }) {
   const t = useTranslations('discounts');
-  const { money } = useFormat();
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      {order.discount_amount > 0 && (
-        <div className="flex justify-between gap-3 text-sm">
-          <span className="min-w-0 truncate text-muted-foreground">
-            {t('discount')}{order.discount_reason && ` · ${order.discount_reason}`}
-          </span>
-          <span className="tabular-nums">−{money(order.discount_amount)}</span>
-        </div>
-      )}
       <Button variant="outline" className="w-full" onClick={() => setOpen(true)}>
         <BadgePercent className="h-4 w-4" /> {t('title')}
       </Button>
@@ -182,7 +173,7 @@ function DiscountForm({ order, onDone }: { order: Order; onDone: () => void }) {
       {mode === 'discount' ? (
         <div className="flex flex-wrap items-start gap-3">
           <Segmented label={t('type')} value={type} onChange={change(setType)}
-            options={[{ value: 'percentage', label: t('percent') }, { value: 'fixed', label: t('amount') }]} className="mt-5" />
+            options={[{ value: 'percentage', label: t('percent') }, { value: 'fixed', label: t('amount') }]} className="mt-6" />
           <Field label={t(type === 'percentage' ? 'percent' : 'amount')} htmlFor="discount_value" hint={limitHint} className="min-w-40 flex-1">
             <Input id="discount_value" type="number" min={0} max={type === 'percentage' ? 100 : undefined}
               step={type === 'percentage' ? 'any' : moneyStep} value={value} onChange={(e) => change(setValue)(e.target.value)} required />

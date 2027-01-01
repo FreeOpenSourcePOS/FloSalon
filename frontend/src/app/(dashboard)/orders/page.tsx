@@ -37,6 +37,7 @@ function Orders() {
   const t = useTranslations('orders');
   const tc = useTranslations('common');
   const tp = useTranslations('payment');
+  const td = useTranslations('discounts');
   const apiError = useApiError();
   const { money, number, dateTime } = useFormat();
   const canBill = useCan('bills.manage');
@@ -174,6 +175,14 @@ function Orders() {
                     <span className="tabular-nums">{money(item.total)}</span>
                   </li>
                 ))}
+                {selected.discount_amount > 0 && (
+                  <li className="flex justify-between gap-3">
+                    <span className="min-w-0 truncate text-muted-foreground">
+                      {td('discount')}{selected.discount_reason && ` · ${selected.discount_reason}`}
+                    </span>
+                    <span className="tabular-nums">−{money(selected.discount_amount)}</span>
+                  </li>
+                )}
               </ul>
               <div className="flex items-center justify-between gap-3 rounded-b-xl border-t border-border bg-secondary px-4 py-3">
                 <span className="font-semibold">{t('total')}</span>
@@ -184,7 +193,7 @@ function Orders() {
               <span className="text-muted-foreground">{tp('title')}</span>
               <Badge tone={paid ? 'success' : 'warning'}>{tp(`status.${selected.bill?.payment_status || 'unpaid'}`)}</Badge>
             </div>
-            {canBill && selected.bill && hasPayments && <BillPayments key={selected.bill.id} bill={selected.bill} onChanged={() => load(true)} />}
+            {canBill && selected.bill && hasPayments && <BillPayments key={`payments_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
 
             {isOpen && !paid && canBill && !cancelling && (
               <div className="space-y-3">
@@ -197,9 +206,9 @@ function Orders() {
               </div>
             )}
 
-            {selected.bill && <BillActions key={selected.id} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
+            {selected.bill && <BillActions key={`actions_${selected.id}`} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
             {/* On a paid ticket, "Add tip" and the refund button go here. */}
-            {paid && selected.bill && <BillRefunds key={selected.bill.id} bill={selected.bill} onChanged={() => load(true)} />}
+            {paid && selected.bill && <BillRefunds key={`refunds_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
 
             {isOpen && !paid && !cancelling && (
               <div className="flex gap-2">
