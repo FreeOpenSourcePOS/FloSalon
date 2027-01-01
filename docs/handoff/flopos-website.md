@@ -107,7 +107,7 @@ The policy describes FloCafe: usage data on by default, diagnostics and PostHog.
 - Salon data stays on the computer. No account is needed.
 - No usage data, diagnostics or product analytics are sent.
 - Phone reports go encrypted through FloConnect, and only after the owner turns them on.
-- A support ticket is sent to FloPOS when the user sends one. The first ticket registers the salon, which sends its name, email, phone number and country.
+- A support ticket is sent to FloPOS when the user sends one. The first ticket registers the salon, which sends its name, the owner's name, email, phone number, country and similar settings.
 - WhatsApp links open WhatsApp with the client's number and the text. What happens then is under WhatsApp's own terms.
 - The app can hold health answers, allergies and patch tests. They stay on the salon's computer, and the salon is responsible for them.
 
