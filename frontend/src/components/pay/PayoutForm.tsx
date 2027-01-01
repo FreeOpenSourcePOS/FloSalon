@@ -9,7 +9,7 @@ import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import { requestId } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
-import { useMethodName } from '@/app/(dashboard)/cash/Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { Button } from '@/components/ui/button';
 import { Check, Field } from '@/components/ui/field';
 import { Segmented } from '@/components/ui/segmented';

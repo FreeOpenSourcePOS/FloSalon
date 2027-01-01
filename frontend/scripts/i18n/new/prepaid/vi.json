@@ -1,4 +1,5 @@
 {
+"printVoucher":"In phiếu quà tặng",
 "packages":"Gói","memberships":"Hội viên","vouchers":"Phiếu quà tặng","renewals":"Gia hạn","search":"Tìm theo khách hoặc mã","client":"Khách hàng","noClient":"Không có hồ sơ khách","left":"Còn lại","validTo":"Dùng đến","empty":"Chưa có gì.","expired":"Hết hạn","pending":"Chưa thanh toán","cancelled":"Đã hủy","replaced":"Đã thay","usedUp":"Đã dùng hết",
 "sessionsLeft":"Còn {left}/{total} buổi","price":"Giá","boughtBy":"Người mua","sharedWith":"Dùng chung với","code":"Mã","history":"Lịch sử","entryBought":"Mua","entryUsed":"Sử dụng","entryGivenBack":"Đã trả lại","entryRefund":"Đã hoàn tiền","entryClosed":"Đã đóng","entryAdjust":"Sửa thủ công","entryTransfer":"Chuyển sang mã khác",
 "sessionsChange":"Số buổi: {count}","bill":"Hóa đơn {number}","extend":"Gia hạn","share":"Dùng chung","giveBack":"Trả lại","adjust":"Điều chỉnh","refund":"Hoàn phần chưa dùng","cancel":"Hủy","reissue":"Mã mới","check":"Kiểm tra","printCopy":"In bản sao","newEnd":"Ngày cuối mới",

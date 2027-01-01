@@ -1,4 +1,5 @@
 {
+"printVoucher":"打印礼券",
 "packages":"套餐","memberships":"会员","vouchers":"礼品券","renewals":"续费","search":"按顾客或代码搜索","client":"顾客","noClient":"无顾客档案","left":"剩余","validTo":"有效期至","empty":"这里还没有内容。","expired":"已过期","pending":"尚未付款","cancelled":"已取消","replaced":"已更换","usedUp":"已用完",
 "sessionsLeft":"剩 {left}/{total} 次","price":"价格","boughtBy":"购买人","sharedWith":"共享对象","code":"代码","history":"记录","entryBought":"购买","entryUsed":"使用","entryGivenBack":"退回","entryRefund":"退款","entryClosed":"关闭","entryAdjust":"手动修改","entryTransfer":"转到其他代码",
 "sessionsChange":"次数：{count}","bill":"账单 {number}","extend":"延期","share":"共享","giveBack":"退回","adjust":"调整","refund":"退还未使用部分","cancel":"取消","reissue":"新代码","check":"核对","printCopy":"打印副本","newEnd":"新的最后一天",

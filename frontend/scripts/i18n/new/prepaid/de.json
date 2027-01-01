@@ -1,4 +1,5 @@
 {
+"printVoucher":"Gutschein drucken",
 "packages":"Pakete","memberships":"Mitgliedschaften","vouchers":"Gutscheine","renewals":"Verlängerungen","search":"Nach Kunde oder Code suchen","client":"Kunde","noClient":"Ohne Kundenkarte","left":"Rest","validTo":"Gültig bis","empty":"Noch nichts vorhanden.","expired":"Abgelaufen","pending":"Noch nicht bezahlt","cancelled":"Storniert","replaced":"Ersetzt","usedUp":"Aufgebraucht",
 "sessionsLeft":"{left} von {total} Sitzungen übrig","price":"Preis","boughtBy":"Gekauft von","sharedWith":"Geteilt mit","code":"Code","history":"Verlauf","entryBought":"Gekauft","entryUsed":"Genutzt","entryGivenBack":"Zurückgegeben","entryRefund":"Geld zurückgegeben","entryClosed":"Geschlossen","entryAdjust":"Von Hand geändert","entryTransfer":"Auf anderen Code übertragen",
 "sessionsChange":"Sitzungen: {count}","bill":"Rechnung {number}","extend":"Verlängern","share":"Teilen","giveBack":"Zurückgeben","adjust":"Anpassen","refund":"Ungenutztes erstatten","cancel":"Stornieren","reissue":"Neuer Code","check":"Prüfen","printCopy":"Kopie drucken","newEnd":"Neuer letzter Tag",

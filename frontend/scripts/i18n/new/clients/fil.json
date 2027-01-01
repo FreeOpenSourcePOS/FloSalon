@@ -1,4 +1,5 @@
 {
+"newTicket":"Bagong ticket",
 "openCard":"Card ng kliyente","hasAlert":"Allergy o tala sa kalusugan","notFound":"Hindi nakita ang kliyente","more":"Iba pang aksyon","since":"Kliyente mula","wasErased":"Binura na ang datos ng kliyenteng ito.",
 "coming":"Paparating","health":"Kalusugan","formulas":"Mga pormula","noVisits":"Wala pang pagbisita","noComing":"Walang paparating na appointment","noFormulas":"Wala pang pormula","olderVisits":"Ipakita ang mas lumang pagbisita","bought":"Binili: {items}",
 "spent":"Nagastos","prepaidUsed":"Nagamit mula sa prepaid","sessionsUsed":"Nagamit na session","allergy":"Allergy: {text}","healthNote":"Tala sa kalusugan: {text}","alertsFailed":"Hindi masuri ang mga allergy at patch test.",

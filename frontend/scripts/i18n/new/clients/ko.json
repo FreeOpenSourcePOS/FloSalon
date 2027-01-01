@@ -1,4 +1,5 @@
 {
+"newTicket":"새 전표",
 "openCard":"고객 카드","hasAlert":"알레르기 또는 건강 메모","notFound":"고객을 찾을 수 없습니다","more":"기타 작업","since":"고객 등록일","wasErased":"이 고객의 데이터는 삭제되었습니다.",
 "coming":"예정","health":"건강","formulas":"염색 배합","noVisits":"아직 방문이 없습니다","noComing":"예정된 예약이 없습니다","noFormulas":"아직 배합이 없습니다","olderVisits":"이전 방문 보기","bought":"구매: {items}",
 "spent":"이용 금액","prepaidUsed":"선불에서 사용","sessionsUsed":"사용한 회차","allergy":"알레르기: {text}","healthNote":"건강 메모: {text}","alertsFailed":"알레르기와 패치 테스트를 확인할 수 없습니다.",

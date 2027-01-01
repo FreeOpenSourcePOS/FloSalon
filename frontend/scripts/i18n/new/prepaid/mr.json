@@ -1,4 +1,5 @@
 {
+"printVoucher":"व्हाउचर प्रिंट करा",
 "packages":"पॅकेज","memberships":"सदस्यत्वे","vouchers":"व्हाउचर","renewals":"नूतनीकरण","search":"क्लायंट किंवा कोडने शोधा","client":"क्लायंट","noClient":"क्लायंट कार्ड नाही","left":"शिल्लक","validTo":"वैधता","empty":"इथे अजून काही नाही.","expired":"मुदत संपली","pending":"अजून भरलेले नाही","cancelled":"रद्द","replaced":"बदलले","usedUp":"संपले",
 "sessionsLeft":"{total} पैकी {left} सत्रे शिल्लक","price":"किंमत","boughtBy":"कोणी घेतले","sharedWith":"कोणासोबत शेअर","code":"कोड","history":"इतिहास","entryBought":"खरेदी","entryUsed":"वापर","entryGivenBack":"परत दिले","entryRefund":"पैसे परत","entryClosed":"बंद","entryAdjust":"हाताने बदलले","entryTransfer":"दुसऱ्या कोडवर हलवले",
 "sessionsChange":"सत्रे: {count}","bill":"बिल {number}","extend":"मुदत वाढवा","share":"शेअर करा","giveBack":"परत द्या","adjust":"समायोजन","refund":"न वापरलेल्याचा परतावा","cancel":"रद्द करा","reissue":"नवा कोड","check":"तपासा","printCopy":"प्रत छापा","newEnd":"नवा शेवटचा दिवस",

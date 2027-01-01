@@ -1,4 +1,5 @@
 {
+"newTicket":"Nuevo ticket",
 "openCard":"Ficha del cliente","hasAlert":"Alergia o nota de salud","notFound":"Cliente no encontrado","more":"Más acciones","since":"Cliente desde","wasErased":"Los datos de este cliente se han borrado.",
 "coming":"Próximas","health":"Salud","formulas":"Fórmulas","noVisits":"Aún no hay visitas","noComing":"No hay citas próximas","noFormulas":"Aún no hay fórmulas","olderVisits":"Ver visitas anteriores","bought":"Compró: {items}",
 "spent":"Gastado","prepaidUsed":"Usado de prepago","sessionsUsed":"Sesiones usadas","allergy":"Alergia: {text}","healthNote":"Nota de salud: {text}","alertsFailed":"No se pudieron comprobar las alergias ni las pruebas de parche.",

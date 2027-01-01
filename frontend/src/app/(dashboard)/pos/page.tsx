@@ -2,9 +2,9 @@
 
 import axios from 'axios';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CircleCheck, Layers, ReceiptText, Search, SearchX, UserRoundCheck } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CircleCheck, Layers, ReceiptText, Search, SearchX, UserRoundCheck, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { VOUCHER_METHOD, type PrepaidPlan } from '@shared/prepaid-types';
@@ -20,6 +20,7 @@ import { useAuthStore, useCan } from '@/store/auth';
 import { ClientAlerts } from '@/components/clients/ClientAlerts';
 import { usePointsPayment } from '@/components/loyalty/usePointsPayment';
 import { PhoneInput } from '@/components/PhoneInput';
+import { SoldPrepaid } from '@/components/prepaid/Send';
 import { categoryTint, ProductTile } from '@/components/pos/ProductTile';
 import { offersFromSales, planSale, PlanShelf, SaleLine, shareOffers, useShelf, VoucherDialog, type Sale } from '@/components/pos/selling';
 import { TicketLine } from '@/components/pos/TicketLine';
@@ -58,6 +59,11 @@ const CHIP = 'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl 
 const CHIP_ON = 'border-primary bg-primary text-primary-foreground';
 
 export default function PosPage() {
+  // The desktop build is a static export, so the query is read under Suspense.
+  return <Suspense><Pos /></Suspense>;
+}
+
+function Pos() {
   const t = useTranslations('pos');
   const tb = useTranslations('bill');
   const tc = useTranslations('common');
@@ -147,6 +153,23 @@ export default function PosPage() {
   }, []);
 
   const e164 = toE164(phone, country);
+
+  // The client card opens a ticket here with ?client=<id>.
+  const linked = useSearchParams().get('client');
+  useEffect(() => {
+    if (!linked) return;
+    let current = true;
+    api.get(`/customers/${encodeURIComponent(linked)}`)
+      .then(({ data }) => {
+        if (!current) return;
+        const known = toE164(data.customer.phone || '', country);
+        // Without a number to type, the client is chosen directly.
+        if (known) setPhone(known);
+        else setCustomer(data.customer);
+      })
+      .catch((err) => { if (current) toast.error(apiError(err, tc('loadFailed'))); });
+    return () => { current = false; };
+  }, [linked, country, apiError, tc]);
 
   // A known number brings its customer; a new one asks for a name.
   useEffect(() => {
@@ -312,6 +335,7 @@ export default function PosPage() {
     setDiscountReason('');
     approval.reset();
     setPhone('');
+    setCustomer(null);
     setCustomerName('');
     setPaymentMethod('cash');
     setCash('');
@@ -331,8 +355,8 @@ export default function PosPage() {
   }
 
   async function findOrCreateCustomer(): Promise<string | undefined> {
-    if (!e164) return undefined;
     if (customer) return customer.id;
+    if (!e164) return undefined;
     const { data: found } = await api.get('/crm/lookup', { params: { phone: e164 } });
     if (found.customer) return found.customer.id;
     const { data } = await api.post('/customers', { name: customerName.trim() || t('walkIn'), phone: e164 });
@@ -350,7 +374,7 @@ export default function PosPage() {
   }
 
   function addPlan(plan: PrepaidPlan) {
-    if (!e164) {
+    if (!e164 && !customer) {
       toast.error(ts('errors.needs_client'));
       document.getElementById('pos_phone')?.focus();
       return;
@@ -526,6 +550,12 @@ export default function PosPage() {
             <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-foreground">
               <UserRoundCheck aria-hidden="true" className="size-4 shrink-0" />
               <span className="truncate">{customer.name}</span>
+              {!phone && (
+                <button type="button" aria-label={`${tc('remove')}: ${customer.name}`} onClick={() => setCustomer(null)}
+                  className="-my-1 ms-auto flex size-7 shrink-0 items-center justify-center rounded-lg outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring">
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              )}
             </p>
           )}
           {e164 && !customer && (
@@ -543,7 +573,7 @@ export default function PosPage() {
         {empty ? (
           <EmptyState icon={ReceiptText} text={t('empty')} className="min-h-36 flex-1" />
         ) : (
-          <ul className="min-h-36 flex-1 space-y-2 overflow-y-auto p-3">
+          <ul className={cn('flex-1 space-y-2 overflow-y-auto p-3', method === VOUCHER_METHOD ? 'min-h-20' : 'min-h-36')}>
             {cart.map((l) => (
               <TicketLine
                 key={l.product.id}
@@ -659,6 +689,7 @@ export default function PosPage() {
               <p className="rounded-xl bg-accent p-3 text-center text-lg font-semibold tabular-nums text-accent-foreground">{tp('change', { amount: money(finished.change) })}</p>
             )}
             {finished.earned > 0 && <p className="text-center text-sm font-medium tabular-nums">{tl('earned', { points: number(finished.earned) })}</p>}
+            <SoldPrepaid items={finished.order.items || []} />
             <BillActions order={finished.order} bill={finished.bill} customerPhone={finished.phone} />
             <TipActions bill={finished.bill} />
             <Button className="w-full" size="xl" onClick={() => setFinished(null)}>{tc('done')}</Button>

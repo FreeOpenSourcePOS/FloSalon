@@ -23,7 +23,8 @@ import { Modal } from '@/components/ui/modal';
 import { Notice } from '@/components/ui/notice';
 import { Select } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ReportBody, useMethodName } from './Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { ReportBody } from './Report';
 
 /** Only the report is on paper, in black on white whatever the theme. */
 const PRINT_STYLE = `@media print {

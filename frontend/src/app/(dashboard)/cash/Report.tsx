@@ -4,20 +4,8 @@ import type { DayEntry, DayReport } from '@shared/cash-day';
 import type { ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { Button } from '@/components/ui/button';
-
-export function useMethodName() {
-  const t = useTranslations('payment');
-  const tp = useTranslations('payments');
-  const tr = useTranslations('receipt');
-  return (method: string) => {
-    if (method === 'cash' || method === 'card' || method === 'wallet') return t(method);
-    if (method === 'prepaid_voucher') return tr('dayVoucher');
-    if (method === 'prepaid_package') return tr('dayPackage');
-    if (method === 'upi') return 'UPI';
-    return method === 'other' || method === 'unknown' ? tp('other') : method;
-  };
-}
 
 /** The report's words are the ones the receipt printer uses. */
 export function useCategoryName() {

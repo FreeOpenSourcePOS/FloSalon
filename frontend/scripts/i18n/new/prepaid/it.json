@@ -1,4 +1,5 @@
 {
+"printVoucher":"Stampa buono",
 "packages":"Pacchetti","memberships":"Abbonamenti","vouchers":"Buoni regalo","renewals":"Rinnovi","search":"Cerca per cliente o codice","client":"Cliente","noClient":"Senza scheda cliente","left":"Restante","validTo":"Valido fino al","empty":"Ancora niente.","expired":"Scaduto","pending":"Non ancora pagato","cancelled":"Annullato","replaced":"Sostituito","usedUp":"Esaurito",
 "sessionsLeft":"{left} sedute rimaste su {total}","price":"Prezzo","boughtBy":"Acquistato da","sharedWith":"Condiviso con","code":"Codice","history":"Cronologia","entryBought":"Acquistato","entryUsed":"Usato","entryGivenBack":"Restituito","entryRefund":"Denaro restituito","entryClosed":"Chiuso","entryAdjust":"Modificato a mano","entryTransfer":"Spostato su un altro codice",
 "sessionsChange":"Sedute: {count}","bill":"Conto {number}","extend":"Proroga","share":"Condividi","giveBack":"Restituisci","adjust":"Correggi","refund":"Rimborsa il non usato","cancel":"Annulla","reissue":"Nuovo codice","check":"Controlla","printCopy":"Stampa copia","newEnd":"Nuovo ultimo giorno",

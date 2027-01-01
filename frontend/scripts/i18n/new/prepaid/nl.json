@@ -1,4 +1,5 @@
 {
+"printVoucher":"Cadeaubon afdrukken",
 "packages":"Pakketten","memberships":"Lidmaatschappen","vouchers":"Cadeaubonnen","renewals":"Verlengingen","search":"Zoek op klant of code","client":"Klant","noClient":"Geen klantkaart","left":"Resteert","validTo":"Geldig tot","empty":"Hier staat nog niets.","expired":"Verlopen","pending":"Nog niet betaald","cancelled":"Geannuleerd","replaced":"Vervangen","usedUp":"Opgebruikt",
 "sessionsLeft":"{left} van {total} sessies over","price":"Prijs","boughtBy":"Gekocht door","sharedWith":"Gedeeld met","code":"Code","history":"Geschiedenis","entryBought":"Gekocht","entryUsed":"Gebruikt","entryGivenBack":"Teruggegeven","entryRefund":"Geld teruggegeven","entryClosed":"Gesloten","entryAdjust":"Handmatig gewijzigd","entryTransfer":"Naar andere code verplaatst",
 "sessionsChange":"Sessies: {count}","bill":"Rekening {number}","extend":"Verlengen","share":"Delen","giveBack":"Teruggeven","adjust":"Aanpassen","refund":"Ongebruikt terugbetalen","cancel":"Annuleren","reissue":"Nieuwe code","check":"Controleren","printCopy":"Kopie afdrukken","newEnd":"Nieuwe laatste dag",

@@ -1,4 +1,5 @@
 {
+"newTicket":"Yeni fiş",
 "openCard":"Müşteri kartı","hasAlert":"Alerji veya sağlık notu","notFound":"Müşteri bulunamadı","more":"Diğer işlemler","since":"Müşteri olduğu tarih","wasErased":"Bu müşterinin bilgileri silindi.",
 "coming":"Yaklaşan","health":"Sağlık","formulas":"Formüller","noVisits":"Henüz ziyaret yok","noComing":"Yaklaşan randevu yok","noFormulas":"Henüz formül yok","olderVisits":"Eski ziyaretleri göster","bought":"Aldıkları: {items}",
 "spent":"Harcama","prepaidUsed":"Ön ödemeden kullanılan","sessionsUsed":"Kullanılan seans","allergy":"Alerji: {text}","healthNote":"Sağlık notu: {text}","alertsFailed":"Alerjiler ve cilt testleri kontrol edilemedi.",

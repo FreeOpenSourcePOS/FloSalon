@@ -1,4 +1,5 @@
 {
+"newTicket":"新しい伝票",
 "openCard":"顧客カード","hasAlert":"アレルギーまたは健康メモ","notFound":"お客様が見つかりません","more":"その他の操作","since":"初回登録","wasErased":"このお客様のデータは消去されました。",
 "coming":"今後の予約","health":"健康","formulas":"カラー配合","noVisits":"来店はまだありません","noComing":"今後の予約はありません","noFormulas":"配合はまだありません","olderVisits":"以前の来店を表示","bought":"購入: {items}",
 "spent":"利用金額","prepaidUsed":"前払いからの利用","sessionsUsed":"利用済み回数","allergy":"アレルギー: {text}","healthNote":"健康メモ: {text}","alertsFailed":"アレルギーとパッチテストを確認できませんでした。",

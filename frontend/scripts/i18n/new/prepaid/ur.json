@@ -1,4 +1,5 @@
 {
+"printVoucher":"واؤچر پرنٹ کریں",
 "packages":"پیکجز","memberships":"ممبرشپس","vouchers":"واؤچرز","renewals":"تجدید","search":"کلائنٹ یا کوڈ سے تلاش کریں","client":"کلائنٹ","noClient":"کوئی کلائنٹ کارڈ نہیں","left":"باقی","validTo":"کب تک کارآمد","empty":"یہاں ابھی کچھ نہیں۔","expired":"میعاد ختم","pending":"ابھی ادائیگی نہیں ہوئی","cancelled":"منسوخ","replaced":"تبدیل شدہ","usedUp":"پورا استعمال ہو چکا",
 "sessionsLeft":"{total} میں سے {left} سیشن باقی","price":"قیمت","boughtBy":"خریدار","sharedWith":"کس کے ساتھ مشترک","code":"کوڈ","history":"تاریخچہ","entryBought":"خریداری","entryUsed":"استعمال","entryGivenBack":"واپس دیا","entryRefund":"رقم واپس","entryClosed":"بند","entryAdjust":"ہاتھ سے تبدیل","entryTransfer":"دوسرے کوڈ پر منتقل",
 "sessionsChange":"سیشن: {count}","bill":"بل {number}","extend":"مدت بڑھائیں","share":"شیئر کریں","giveBack":"واپس دیں","adjust":"درستگی","refund":"غیر استعمال شدہ رقم واپس","cancel":"منسوخ کریں","reissue":"نیا کوڈ","check":"جانچیں","printCopy":"کاپی پرنٹ کریں","newEnd":"نیا آخری دن",

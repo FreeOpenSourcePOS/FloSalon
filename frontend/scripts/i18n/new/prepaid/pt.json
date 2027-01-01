@@ -1,4 +1,5 @@
 {
+"printVoucher":"Imprimir vale",
 "packages":"Pacotes","memberships":"Assinaturas","vouchers":"Vales-presente","renewals":"Renovações","search":"Buscar por cliente ou código","client":"Cliente","noClient":"Sem ficha de cliente","left":"Restante","validTo":"Válido até","empty":"Nada por aqui ainda.","expired":"Vencido","pending":"Ainda não pago","cancelled":"Cancelado","replaced":"Substituído","usedUp":"Esgotado",
 "sessionsLeft":"Restam {left} de {total} sessões","price":"Preço","boughtBy":"Comprado por","sharedWith":"Compartilhado com","code":"Código","history":"Histórico","entryBought":"Comprado","entryUsed":"Usado","entryGivenBack":"Devolvido","entryRefund":"Dinheiro devolvido","entryClosed":"Encerrado","entryAdjust":"Alterado manualmente","entryTransfer":"Movido para outro código",
 "sessionsChange":"Sessões: {count}","bill":"Conta {number}","extend":"Prorrogar","share":"Compartilhar","giveBack":"Devolver","adjust":"Ajustar","refund":"Reembolsar o não usado","cancel":"Cancelar","reissue":"Novo código","check":"Conferir","printCopy":"Imprimir cópia","newEnd":"Novo último dia",

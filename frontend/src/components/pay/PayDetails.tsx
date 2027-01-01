@@ -10,7 +10,7 @@ import { useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 import { useCan } from '@/store/auth';
-import { useMethodName } from '@/app/(dashboard)/cash/Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';

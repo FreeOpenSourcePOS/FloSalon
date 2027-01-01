@@ -1,4 +1,5 @@
 {
+"printVoucher":"भौचर प्रिन्ट गर्नुहोस्",
 "packages":"प्याकेज","memberships":"सदस्यता","vouchers":"भौचर","renewals":"नवीकरण","search":"ग्राहक वा कोडबाट खोज्नुहोस्","client":"ग्राहक","noClient":"ग्राहक कार्ड छैन","left":"बाँकी","validTo":"मान्य अवधि","empty":"यहाँ अहिलेसम्म केही छैन।","expired":"म्याद सकियो","pending":"अझै भुक्तानी भएको छैन","cancelled":"रद्द","replaced":"बदलिएको","usedUp":"सकियो",
 "sessionsLeft":"{total} मध्ये {left} सेसन बाँकी","price":"मूल्य","boughtBy":"किन्ने","sharedWith":"साझा गरिएको","code":"कोड","history":"इतिहास","entryBought":"किनेको","entryUsed":"प्रयोग","entryGivenBack":"फिर्ता दिएको","entryRefund":"पैसा फिर्ता","entryClosed":"बन्द","entryAdjust":"हातले बदलेको","entryTransfer":"अर्को कोडमा सारेको",
 "sessionsChange":"सेसन: {count}","bill":"बिल {number}","extend":"म्याद थप्नुहोस्","share":"साझा गर्नुहोस्","giveBack":"फिर्ता दिनुहोस्","adjust":"मिलाउनुहोस्","refund":"प्रयोग नभएको फिर्ता","cancel":"रद्द गर्नुहोस्","reissue":"नयाँ कोड","check":"जाँच","printCopy":"प्रतिलिपि प्रिन्ट","newEnd":"नयाँ अन्तिम दिन",

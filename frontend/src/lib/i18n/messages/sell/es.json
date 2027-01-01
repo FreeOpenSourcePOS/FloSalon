@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "Quedan {amount} por pagar tras el vale",
   "shelf": "Bonos y vales",
   "package": "Paquete",
   "membership": "Membresía",

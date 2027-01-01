@@ -1,4 +1,5 @@
 {
+"newTicket":"Phiếu mới",
 "openCard":"Hồ sơ khách","hasAlert":"Dị ứng hoặc ghi chú sức khỏe","notFound":"Không tìm thấy khách","more":"Thao tác khác","since":"Khách từ","wasErased":"Dữ liệu của khách này đã bị xóa.",
 "coming":"Sắp tới","health":"Sức khỏe","formulas":"Công thức màu","noVisits":"Chưa có lần ghé nào","noComing":"Không có lịch hẹn sắp tới","noFormulas":"Chưa có công thức","olderVisits":"Xem các lần ghé cũ hơn","bought":"Đã mua: {items}",
 "spent":"Đã chi","prepaidUsed":"Đã dùng từ trả trước","sessionsUsed":"Số buổi đã dùng","allergy":"Dị ứng: {text}","healthNote":"Ghi chú sức khỏe: {text}","alertsFailed":"Không kiểm tra được dị ứng và thử da.",

@@ -19,6 +19,7 @@ import { usePointsPayment } from '@/components/loyalty/usePointsPayment';
 import { ItemStaff, useTicketStaff } from '@/components/pay/ItemStaff';
 import { TipActions } from '@/components/pay/TipActions';
 import { TipField } from '@/components/pay/TipField';
+import { isSale, SoldPrepaid } from '@/components/prepaid/Send';
 import { BillRefunds } from '@/components/refunds/BillRefunds';
 import { BillActions } from '@/components/tickets/BillActions';
 import { BillPayments } from '@/components/tickets/BillPayments';
@@ -40,9 +41,6 @@ import { LiveNote } from '@/components/ui/live-note';
 import { Modal } from '@/components/ui/modal';
 import { Notice } from '@/components/ui/notice';
 import { PageHeader } from '@/components/ui/page-header';
-
-/** A line that sells a package, membership or voucher. One that uses them has a group or a cover. */
-const isSale = (item: OrderItem) => !!item.prepaid_id && item.prepaid_group == null && !item.prepaid_cover;
 
 export default function OrdersPage() {
   return <Suspense><Orders /></Suspense>;
@@ -348,6 +346,7 @@ function Orders() {
               </div>
             )}
 
+            {paid && <SoldPrepaid key={`sold_${selected.id}`} items={items} />}
             {selected.bill && <BillActions key={`actions_${selected.id}`} order={selected} bill={selected.bill} customerPhone={selected.customer?.phone} />}
             {paid && selected.bill && <TipActions key={`tip_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}
             {paid && selected.bill && <BillRefunds key={`refunds_${selected.id}`} bill={selected.bill} onChanged={() => load(true)} />}

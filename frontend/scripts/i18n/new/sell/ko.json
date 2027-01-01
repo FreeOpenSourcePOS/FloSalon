@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "상품권 사용 후 {amount} 결제 필요",
   "shelf": "패키지와 상품권",
   "membership": "멤버십",
   "voucher": "선물 상품권",

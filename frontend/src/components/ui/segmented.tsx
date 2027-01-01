@@ -23,7 +23,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
             option === value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
           )}
         >
-          <input type="radio" name={name} value={option} checked={option === value} onChange={() => onChange(option)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
+          <input type="radio" name={name} value={option} aria-label={text} checked={option === value} onChange={() => onChange(option)} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
           {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
           <span className="whitespace-nowrap leading-tight">{text}</span>
         </label>

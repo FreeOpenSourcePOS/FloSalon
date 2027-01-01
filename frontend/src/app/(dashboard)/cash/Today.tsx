@@ -20,7 +20,8 @@ import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CloseDay } from './CloseDay';
 import { Categories, EntryForm, type EntryKind } from './EntryForm';
-import { Entries, Summary, useMethodName } from './Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { Entries, Summary } from './Report';
 
 type Dialog = EntryKind | 'close' | 'categories' | 'tips';
 

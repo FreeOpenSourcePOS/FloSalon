@@ -1,4 +1,5 @@
 {
+"printVoucher":"ਵਾਊਚਰ ਪ੍ਰਿੰਟ ਕਰੋ",
 "packages":"ਪੈਕੇਜ","memberships":"ਮੈਂਬਰਸ਼ਿਪਾਂ","vouchers":"ਵਾਊਚਰ","renewals":"ਨਵੀਨੀਕਰਨ","search":"ਗਾਹਕ ਜਾਂ ਕੋਡ ਨਾਲ ਖੋਜੋ","client":"ਗਾਹਕ","noClient":"ਕੋਈ ਗਾਹਕ ਕਾਰਡ ਨਹੀਂ","left":"ਬਾਕੀ","validTo":"ਕਦੋਂ ਤੱਕ","empty":"ਇੱਥੇ ਹਾਲੇ ਕੁਝ ਨਹੀਂ।","expired":"ਮਿਆਦ ਖ਼ਤਮ","pending":"ਹਾਲੇ ਭੁਗਤਾਨ ਨਹੀਂ","cancelled":"ਰੱਦ","replaced":"ਬਦਲਿਆ ਗਿਆ","usedUp":"ਪੂਰਾ ਵਰਤਿਆ",
 "sessionsLeft":"{total} ਵਿੱਚੋਂ {left} ਸੈਸ਼ਨ ਬਾਕੀ","price":"ਕੀਮਤ","boughtBy":"ਕਿਸ ਨੇ ਖਰੀਦਿਆ","sharedWith":"ਕਿਸ ਨਾਲ ਸਾਂਝਾ","code":"ਕੋਡ","history":"ਇਤਿਹਾਸ","entryBought":"ਖਰੀਦ","entryUsed":"ਵਰਤੋਂ","entryGivenBack":"ਵਾਪਸ ਦਿੱਤਾ","entryRefund":"ਪੈਸੇ ਵਾਪਸ","entryClosed":"ਬੰਦ","entryAdjust":"ਹੱਥੀਂ ਬਦਲਿਆ","entryTransfer":"ਹੋਰ ਕੋਡ 'ਤੇ ਭੇਜਿਆ",
 "sessionsChange":"ਸੈਸ਼ਨ: {count}","bill":"ਬਿੱਲ {number}","extend":"ਮਿਆਦ ਵਧਾਓ","share":"ਸਾਂਝਾ ਕਰੋ","giveBack":"ਵਾਪਸ ਦਿਓ","adjust":"ਸੋਧੋ","refund":"ਅਣਵਰਤੇ ਦਾ ਰਿਫੰਡ","cancel":"ਰੱਦ ਕਰੋ","reissue":"ਨਵਾਂ ਕੋਡ","check":"ਜਾਂਚੋ","printCopy":"ਕਾਪੀ ਛਾਪੋ","newEnd":"ਨਵਾਂ ਆਖ਼ਰੀ ਦਿਨ",

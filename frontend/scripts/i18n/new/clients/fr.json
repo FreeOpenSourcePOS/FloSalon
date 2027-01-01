@@ -1,4 +1,5 @@
 {
+"newTicket":"Nouveau ticket",
 "openCard":"Fiche client","hasAlert":"Allergie ou note de santé","notFound":"Client introuvable","more":"Autres actions","since":"Client depuis","wasErased":"Les données de ce client ont été effacées.",
 "coming":"À venir","health":"Santé","formulas":"Formules","noVisits":"Aucune visite pour l’instant","noComing":"Aucun rendez-vous à venir","noFormulas":"Aucune formule pour l’instant","olderVisits":"Voir les visites plus anciennes","bought":"Achats : {items}",
 "spent":"Dépensé","prepaidUsed":"Utilisé du prépayé","sessionsUsed":"Séances utilisées","allergy":"Allergie : {text}","healthNote":"Note de santé : {text}","alertsFailed":"Impossible de vérifier les allergies et les tests cutanés.",

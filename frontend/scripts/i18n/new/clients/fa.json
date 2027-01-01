@@ -1,4 +1,5 @@
 {
+"newTicket":"فیش جدید",
 "openCard":"کارت مشتری","hasAlert":"حساسیت یا یادداشت سلامت","notFound":"مشتری پیدا نشد","more":"کارهای دیگر","since":"مشتری از","wasErased":"اطلاعات این مشتری پاک شده است.",
 "coming":"پیش رو","health":"سلامت","formulas":"فرمول‌ها","noVisits":"هنوز مراجعه‌ای نیست","noComing":"نوبتی در پیش نیست","noFormulas":"هنوز فرمولی نیست","olderVisits":"نمایش مراجعه‌های قدیمی‌تر","bought":"خرید: {items}",
 "spent":"هزینه‌شده","prepaidUsed":"استفاده‌شده از پیش‌پرداخت","sessionsUsed":"جلسه‌های استفاده‌شده","allergy":"حساسیت: {text}","healthNote":"یادداشت سلامت: {text}","alertsFailed":"بررسی حساسیت‌ها و تست پوست ممکن نشد.",

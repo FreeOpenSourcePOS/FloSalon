@@ -1,4 +1,5 @@
 {
+"printVoucher":"列印禮券",
 "packages":"套票","memberships":"會員","vouchers":"禮券","renewals":"續約","search":"依顧客或代碼搜尋","client":"顧客","noClient":"無顧客資料卡","left":"剩餘","validTo":"有效至","empty":"目前沒有資料。","expired":"已過期","pending":"尚未付款","cancelled":"已取消","replaced":"已更換","usedUp":"已用完",
 "sessionsLeft":"剩 {left}/{total} 次","price":"價格","boughtBy":"購買人","sharedWith":"共用對象","code":"代碼","history":"紀錄","entryBought":"購買","entryUsed":"使用","entryGivenBack":"退回","entryRefund":"退款","entryClosed":"結束","entryAdjust":"手動修改","entryTransfer":"移至其他代碼",
 "sessionsChange":"次數：{count}","bill":"帳單 {number}","extend":"延期","share":"共用","giveBack":"退回","adjust":"調整","refund":"退還未使用金額","cancel":"取消","reissue":"新代碼","check":"檢查","printCopy":"列印副本","newEnd":"新的最後一天",

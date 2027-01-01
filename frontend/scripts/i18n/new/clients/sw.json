@@ -1,4 +1,5 @@
 {
+"newTicket":"Tiketi mpya",
 "openCard":"Kadi ya mteja","hasAlert":"Mzio au dokezo la afya","notFound":"Mteja hakupatikana","more":"Vitendo zaidi","since":"Mteja tangu","wasErased":"Data ya mteja huyu imefutwa.",
 "coming":"Zijazo","health":"Afya","formulas":"Fomula za rangi","noVisits":"Bado hakuna ziara","noComing":"Hakuna miadi ijayo","noFormulas":"Bado hakuna fomula","olderVisits":"Onyesha ziara za zamani","bought":"Alinunua: {items}",
 "spent":"Alichotumia","prepaidUsed":"Imetumika kutoka malipo ya awali","sessionsUsed":"Vipindi vilivyotumika","allergy":"Mzio: {text}","healthNote":"Dokezo la afya: {text}","alertsFailed":"Mizio na vipimo vya ngozi havikuweza kuangaliwa.",

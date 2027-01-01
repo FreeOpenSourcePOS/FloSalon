@@ -1,4 +1,5 @@
 {
+  "leftAfterVoucher": "使用礼券后还需支付 {amount}",
   "shelf": "套餐与礼券",
   "package": "套餐",
   "membership": "会员卡",

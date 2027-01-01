@@ -15,7 +15,8 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SwitchRow } from '@/components/ui/switch';
-import { useCategoryName, useMethodName } from './Report';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { useCategoryName } from './Report';
 
 export type EntryKind = 'in' | 'out' | 'expense';
 

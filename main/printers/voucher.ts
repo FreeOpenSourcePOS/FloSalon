@@ -103,5 +103,5 @@ export function shareSlip(id: unknown): ShareAnswer {
   const found = [held.customer_id, held.buyer_customer_id]
     .map((client) => (client ? (phone.get(client) as { phone: string | null } | undefined)?.phone : null))
     .find(Boolean);
-  return { text, phone: found ?? null };
+  return { text, phone: found ?? null, holding: held };
 }

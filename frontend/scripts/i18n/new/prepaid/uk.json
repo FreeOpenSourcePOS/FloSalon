@@ -1,4 +1,5 @@
 {
+"printVoucher":"Надрукувати сертифікат",
 "packages":"Абонементи","memberships":"Членства","vouchers":"Сертифікати","renewals":"Поновлення","search":"Пошук за клієнтом або кодом","client":"Клієнт","noClient":"Без картки клієнта","left":"Залишок","validTo":"Дійсний до","empty":"Тут поки нічого немає.","expired":"Прострочений","pending":"Ще не оплачено","cancelled":"Скасовано","replaced":"Замінено","usedUp":"Використано повністю",
 "sessionsLeft":"Залишилось {left} з {total} сеансів","price":"Ціна","boughtBy":"Купив","sharedWith":"Доступно також","code":"Код","history":"Історія","entryBought":"Придбання","entryUsed":"Використання","entryGivenBack":"Повернуто","entryRefund":"Повернення грошей","entryClosed":"Закрито","entryAdjust":"Змінено вручну","entryTransfer":"Перенесено на інший код",
 "sessionsChange":"Сеанси: {count}","bill":"Рахунок {number}","extend":"Продовжити","share":"Поділитися","giveBack":"Повернути","adjust":"Виправити","refund":"Повернути за невикористане","cancel":"Скасувати","reissue":"Новий код","check":"Перевірити","printCopy":"Друк копії","newEnd":"Новий останній день",

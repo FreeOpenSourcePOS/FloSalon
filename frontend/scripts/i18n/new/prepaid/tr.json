@@ -1,4 +1,5 @@
 {
+"printVoucher":"Çeki yazdır",
 "packages":"Paketler","memberships":"Üyelikler","vouchers":"Hediye çekleri","renewals":"Yenilemeler","search":"Müşteri veya koda göre ara","client":"Müşteri","noClient":"Müşteri kartı yok","left":"Kalan","validTo":"Son geçerlilik","empty":"Henüz bir şey yok.","expired":"Süresi doldu","pending":"Henüz ödenmedi","cancelled":"İptal edildi","replaced":"Değiştirildi","usedUp":"Tükendi",
 "sessionsLeft":"{total} seanstan {left} kaldı","price":"Fiyat","boughtBy":"Satın alan","sharedWith":"Paylaşılanlar","code":"Kod","history":"Geçmiş","entryBought":"Satın alındı","entryUsed":"Kullanıldı","entryGivenBack":"Geri verildi","entryRefund":"Para iade edildi","entryClosed":"Kapatıldı","entryAdjust":"Elle değiştirildi","entryTransfer":"Başka koda taşındı",
 "sessionsChange":"Seans: {count}","bill":"Hesap {number}","extend":"Uzat","share":"Paylaş","giveBack":"Geri ver","adjust":"Düzelt","refund":"Kullanılmayanı iade et","cancel":"İptal et","reissue":"Yeni kod","check":"Kontrol et","printCopy":"Kopya yazdır","newEnd":"Yeni son gün",

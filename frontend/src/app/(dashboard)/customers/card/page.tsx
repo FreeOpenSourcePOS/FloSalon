@@ -3,7 +3,7 @@
 /** One client: warnings, visits, what is coming, health and formulas (docs/design/repeat-visits.md 1). */
 import axios from 'axios';
 import {
-  ArrowLeft, Banknote, CalendarDays, CalendarPlus, Check, EllipsisVertical, Gift, History, Merge, Ticket, TicketCheck, Trash2, UserRound,
+  ArrowLeft, Banknote, CalendarDays, CalendarPlus, Check, EllipsisVertical, Gift, History, Merge, ReceiptText, Ticket, TicketCheck, Trash2, UserRound,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -53,6 +53,7 @@ function CardView({ id }: { id: string }) {
   const { date } = useFormat();
   const canList = useCan('records.view-all');
   const canBook = useCan('appointments.manage');
+  const canSell = useCan('orders.use');
   const canMerge = useCan('clients.merge');
   const canErase = useCan('customers.delete');
   const canPrepaid = useCan('prepaid.view');
@@ -146,6 +147,11 @@ function CardView({ id }: { id: string }) {
             {canBook && (
               <Button onClick={() => router.push(`/appointments?book=${encodeURIComponent(client.id)}`)}>
                 <CalendarPlus aria-hidden="true" className="size-4" /> {tcal('book')}
+              </Button>
+            )}
+            {canSell && (
+              <Button variant="outline" onClick={() => router.push(`/pos?client=${encodeURIComponent(client.id)}`)}>
+                <ReceiptText aria-hidden="true" className="size-4" /> {t('newTicket')}
               </Button>
             )}
             {(canMerge || canErase) && (

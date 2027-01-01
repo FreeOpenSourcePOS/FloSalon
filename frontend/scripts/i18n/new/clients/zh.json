@@ -1,4 +1,5 @@
 {
+"newTicket":"新单据",
 "openCard":"客户档案","hasAlert":"过敏或健康备注","notFound":"未找到客户","more":"更多操作","since":"建档日期","wasErased":"该客户的数据已清除。",
 "coming":"即将到来","health":"健康","formulas":"染发配方","noVisits":"暂无到店记录","noComing":"没有即将到来的预约","noFormulas":"暂无配方","olderVisits":"查看更早的记录","bought":"购买：{items}",
 "spent":"消费金额","prepaidUsed":"已用预付金额","sessionsUsed":"已用次数","allergy":"过敏：{text}","healthNote":"健康备注：{text}","alertsFailed":"无法检查过敏和皮肤测试。",

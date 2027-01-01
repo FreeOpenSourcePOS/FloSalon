@@ -1,4 +1,5 @@
 {
+"printVoucher":"Printo kuponin",
 "packages":"Paketa","memberships":"Anëtarësime","vouchers":"Kuponë","renewals":"Rinovime","search":"Kërko sipas klientit ose kodit","client":"Klienti","noClient":"Pa kartë klienti","left":"Mbetur","validTo":"E vlefshme deri","empty":"Ende asgjë këtu.","expired":"Skaduar","pending":"Ende e papaguar","cancelled":"Anuluar","replaced":"Zëvendësuar","usedUp":"Harxhuar",
 "sessionsLeft":"{left} nga {total} seanca të mbetura","price":"Çmimi","boughtBy":"Blerë nga","sharedWith":"Ndarë me","code":"Kodi","history":"Historiku","entryBought":"Blerë","entryUsed":"Përdorur","entryGivenBack":"Kthyer","entryRefund":"Para të kthyera","entryClosed":"Mbyllur","entryAdjust":"Ndryshuar me dorë","entryTransfer":"Kaluar në kod tjetër",
 "sessionsChange":"Seanca: {count}","bill":"Fatura {number}","extend":"Zgjat","share":"Ndaj","giveBack":"Ktheji","adjust":"Rregullo","refund":"Rimburso të papërdorurën","cancel":"Anulo","reissue":"Kod i ri","check":"Kontrollo","printCopy":"Printo kopje","newEnd":"Dita e re e fundit",

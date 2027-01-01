@@ -1,4 +1,5 @@
 {
+"newTicket":"Nuovo scontrino",
 "openCard":"Scheda cliente","hasAlert":"Allergia o nota sulla salute","notFound":"Cliente non trovato","more":"Altre azioni","since":"Cliente dal","wasErased":"I dati di questo cliente sono stati cancellati.",
 "coming":"In arrivo","health":"Salute","formulas":"Formule","noVisits":"Ancora nessuna visita","noComing":"Nessun appuntamento in arrivo","noFormulas":"Ancora nessuna formula","olderVisits":"Mostra visite precedenti","bought":"Acquistato: {items}",
 "spent":"Speso","prepaidUsed":"Usato dal prepagato","sessionsUsed":"Sedute usate","allergy":"Allergia: {text}","healthNote":"Nota sulla salute: {text}","alertsFailed":"Impossibile controllare allergie e patch test.",

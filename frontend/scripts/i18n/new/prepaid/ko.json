@@ -1,4 +1,5 @@
 {
+"printVoucher":"상품권 인쇄",
 "packages":"패키지","memberships":"멤버십","vouchers":"상품권","renewals":"갱신","search":"고객 또는 코드 검색","client":"고객","noClient":"고객 카드 없음","left":"남음","validTo":"유효 기간","empty":"아직 아무것도 없습니다.","expired":"만료","pending":"아직 미결제","cancelled":"취소됨","replaced":"교체됨","usedUp":"모두 사용",
 "sessionsLeft":"{total}회 중 {left}회 남음","price":"가격","boughtBy":"구매자","sharedWith":"함께 쓰는 사람","code":"코드","history":"내역","entryBought":"구매","entryUsed":"사용","entryGivenBack":"되돌림","entryRefund":"환불","entryClosed":"종료","entryAdjust":"직접 변경","entryTransfer":"다른 코드로 이동",
 "sessionsChange":"횟수: {count}","bill":"계산서 {number}","extend":"기간 연장","share":"공유","giveBack":"되돌려주기","adjust":"조정","refund":"미사용분 환불","cancel":"취소","reissue":"새 코드","check":"점검","printCopy":"사본 인쇄","newEnd":"새 마지막 날",

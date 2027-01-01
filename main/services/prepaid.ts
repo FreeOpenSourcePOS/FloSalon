@@ -459,8 +459,10 @@ export function renewals(full: boolean): RenewalsAnswer {
 
 export function holdingEntries(id: unknown, full: boolean): HoldingEntriesAnswer {
   const row = holding(id);
-  const entries = getDatabase().prepare(`SELECT e.*, u.name AS created_by_name, b.bill_number FROM prepaid_entries e
-    LEFT JOIN users u ON u.id = e.created_by LEFT JOIN bills b ON b.id = e.bill_id WHERE e.prepaid_id = ? ORDER BY e.id`)
+  const entries = getDatabase().prepare(`SELECT e.*, u.name AS created_by_name, b.bill_number, i.product_name AS service_name,
+      r.total AS refund_total FROM prepaid_entries e LEFT JOIN users u ON u.id = e.created_by LEFT JOIN bills b ON b.id = e.bill_id
+    LEFT JOIN order_items i ON i.id = e.order_item_id LEFT JOIN refunds r ON r.id = e.refund_id
+    WHERE e.prepaid_id = ? ORDER BY e.id`)
     .all(row.id) as PrepaidEntryView[];
   return { holding: holdingView(row, full), entries };
 }

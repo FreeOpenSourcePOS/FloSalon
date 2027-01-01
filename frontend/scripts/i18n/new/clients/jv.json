@@ -1,4 +1,5 @@
 {
+"newTicket":"Tiket anyar",
 "openCard":"Kertu klien","hasAlert":"Alergi utawa cathetan kesehatan","notFound":"Klien ora ketemu","more":"Tumindak liyane","since":"Dadi klien wiwit","wasErased":"Data klien iki wis dibusak.",
 "coming":"Bakal teka","health":"Kesehatan","formulas":"Formula","noVisits":"Durung ana kunjungan","noComing":"Ora ana janji sing bakal teka","noFormulas":"Durung ana formula","olderVisits":"Tuduhna kunjungan lawas","bought":"Dituku: {items}",
 "spent":"Wis dibayar","prepaidUsed":"Dienggo saka bayar dhisik","sessionsUsed":"Sesi sing dienggo","allergy":"Alergi: {text}","healthNote":"Cathetan kesehatan: {text}","alertsFailed":"Alergi lan tes tempel ora bisa dipriksa.",

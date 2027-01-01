@@ -42,6 +42,7 @@
   "reissue": "Código nuevo",
   "check": "Comprobar",
   "printCopy": "Imprimir copia",
+  "printVoucher": "Imprimir vale",
   "newEnd": "Nuevo último día",
   "extendEffect": "Se podrá usar hasta la nueva fecha. Nada más cambia.",
   "shareEffect": "Todos los de esta lista pueden usar las sesiones.",
