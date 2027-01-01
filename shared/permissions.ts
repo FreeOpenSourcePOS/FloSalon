@@ -58,6 +58,9 @@ export const PERMISSIONS = {
   'records.view-all': COUNTER,
   'catalog.manage': OWNER_MANAGER,
   'reports.view': [...OWNER_MANAGER, 'accountant'],
+  'stock.view': [...OWNER_MANAGER, 'accountant'],
+  /** Purchases, counts, suppliers and changing stock by hand. */
+  'stock.manage': OWNER_MANAGER,
   'staff.manage': OWNER_MANAGER,
   /** Creating, changing or removing owner accounts. */
   'staff.privileged.manage': OWNER,

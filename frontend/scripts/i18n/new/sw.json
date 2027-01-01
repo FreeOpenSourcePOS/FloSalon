@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Alitumia bidhaa saluni",
+  "audit.did.stock.damaged": "Aliondoa bidhaa kwenye hesabu",
+  "audit.did.stock.adjusted": "Alibadilisha bidhaa kwa mkono",
+  "audit.did.stock.purchase_undone": "Alitengua ununuzi",
+  "audit.did.stock.counted": "Alimaliza kuhesabu bidhaa",
+  "audit.field.quantity": "Kiasi",
   "audit.did.plan.saved": "Alihifadhi mpango wa kifurushi au uanachama",
   "audit.did.prepaid.extended": "Alibadilisha tarehe ya mwisho",
   "audit.did.prepaid.adjusted": "Alibadilisha salio kwa mkono",

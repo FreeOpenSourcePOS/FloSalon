@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "సెలూన్‌లో స్టాక్ వాడారు",
+  "audit.did.stock.damaged": "స్టాక్‌ను తొలగించారు",
+  "audit.did.stock.adjusted": "స్టాక్‌ను చేతితో మార్చారు",
+  "audit.did.stock.purchase_undone": "ఒక కొనుగోలును రద్దు చేశారు",
+  "audit.did.stock.counted": "స్టాక్ లెక్కింపు పూర్తి చేశారు",
+  "audit.field.quantity": "పరిమాణం",
   "audit.did.plan.saved": "ప్యాకేజీ లేదా సభ్యత్వ ప్లాన్‌ను సేవ్ చేశారు",
   "audit.did.prepaid.extended": "ముగింపు తేదీ మార్చారు",
   "audit.did.prepaid.adjusted": "బ్యాలెన్స్‌ను చేతితో మార్చారు",

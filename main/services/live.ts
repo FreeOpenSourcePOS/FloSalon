@@ -115,11 +115,15 @@ onDatabaseReplaced(() => closeLive());
  */
 const STALE: [RegExp, readonly LiveTopic[]][] = [
   [/^\/api\/appointments\/(series\/)?check$/, []],
-  [/^\/api\/(bills|refunds|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
+  [/^\/api\/refunds(\/|$)/, ['visits', 'tickets', 'cash', 'stock']],
+  [/^\/api\/(bills|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
   [/^\/api\/cash(\/|$)/, ['cash']],
   // Shown on the calendar and beside it; no money or ticket changes.
   [/^\/api\/(reminders|waitlist)(\/|$)/, ['visits']],
-  [/^\/api\/(appointments|orders|order-items|customers|clients)(\/|$)/, ['visits', 'tickets']],
+  // Checking out and changing a ticket also sell, or put back.
+  [/^\/api\/(appointments|orders|order-items)(\/|$)/, ['visits', 'tickets', 'stock']],
+  [/^\/api\/(customers|clients)(\/|$)/, ['visits', 'tickets']],
+  [/^\/api\/(stock|products)(\/|$)/, ['stock']],
   [/^\/api\/printers\/print-bill(\/|$)/, ['tickets']],
   [/^\/api\/schedule(\/|$)/, ['schedule', 'visits']],
   [/^\/api\/(staff|users|db\/import)(\/|$)/, LIVE_TOPICS],

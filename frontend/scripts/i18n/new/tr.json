@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Salonda stok kullandı",
+  "audit.did.stock.damaged": "Stoktan düştü",
+  "audit.did.stock.adjusted": "Stoğu elle değiştirdi",
+  "audit.did.stock.purchase_undone": "Bir alımı geri aldı",
+  "audit.did.stock.counted": "Stok sayımını bitirdi",
+  "audit.field.quantity": "Miktar",
   "audit.did.plan.saved": "Paket veya üyelik planı kaydetti",
   "audit.did.prepaid.extended": "Bitiş tarihini değiştirdi",
   "audit.did.prepaid.adjusted": "Bakiyeyi elle değiştirdi",

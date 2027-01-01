@@ -392,12 +392,20 @@
         "recorded": "Plaktest vastgelegd",
         "skipped": "Gestart zonder plaktest"
       },
+      "stock": {
+        "used": "Voorraad in de salon gebruikt",
+        "damaged": "Voorraad afgeboekt",
+        "adjusted": "Voorraad handmatig gewijzigd",
+        "purchase_undone": "Inkoop ongedaan gemaakt",
+        "counted": "Voorraadtelling afgerond"
+      },
       "client": {
         "merged": "Twee klanten samengevoegd",
         "erased": "Gegevens van een klant gewist"
       }
     },
     "field": {
+      "quantity": "Aantal",
       "valid_days": "Geldig (dagen)",
       "valid_months": "Geldig (maanden)",
       "includes": "Bevat",

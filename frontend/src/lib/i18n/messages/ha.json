@@ -392,12 +392,20 @@
         "recorded": "An rubuta gwajin fata",
         "skipped": "An fara ba tare da gwajin fata ba"
       },
+      "stock": {
+        "used": "An yi amfani da kaya a salon",
+        "damaged": "An cire kaya daga ajiya",
+        "adjusted": "An canza kaya da hannu",
+        "purchase_undone": "An soke wani sayayya",
+        "counted": "An gama ƙirga kaya"
+      },
       "client": {
         "merged": "An haɗa abokan ciniki biyu",
         "erased": "An goge bayanan abokin ciniki"
       }
     },
     "field": {
+      "quantity": "Adadi",
       "valid_days": "Yana aiki (kwanaki)",
       "valid_months": "Yana aiki (watanni)",
       "includes": "Ya ƙunshi",

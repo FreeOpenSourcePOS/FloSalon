@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "在沙龍使用了庫存",
+  "audit.did.stock.damaged": "報銷了庫存",
+  "audit.did.stock.adjusted": "手動更改了庫存",
+  "audit.did.stock.purchase_undone": "撤銷了一筆進貨",
+  "audit.did.stock.counted": "完成了盤點",
+  "audit.field.quantity": "數量",
   "audit.did.plan.saved": "儲存了套票或會員方案",
   "audit.did.prepaid.extended": "更改了到期日",
   "audit.did.prepaid.adjusted": "手動更改了餘額",

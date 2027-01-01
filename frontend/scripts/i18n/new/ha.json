@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "An yi amfani da kaya a salon",
+  "audit.did.stock.damaged": "An cire kaya daga ajiya",
+  "audit.did.stock.adjusted": "An canza kaya da hannu",
+  "audit.did.stock.purchase_undone": "An soke wani sayayya",
+  "audit.did.stock.counted": "An gama ƙirga kaya",
+  "audit.field.quantity": "Adadi",
   "audit.did.plan.saved": "Ya adana tsarin fakiti ko zama memba",
   "audit.did.prepaid.extended": "Ya canza ranar ƙarewa",
   "audit.did.prepaid.adjusted": "Ya canza ragowa da hannu",

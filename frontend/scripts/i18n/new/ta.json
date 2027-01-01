@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "சலூனில் இருப்பைப் பயன்படுத்தினார்",
+  "audit.did.stock.damaged": "இருப்பைக் கழித்தார்",
+  "audit.did.stock.adjusted": "இருப்பைக் கைமுறையாக மாற்றினார்",
+  "audit.did.stock.purchase_undone": "ஒரு கொள்முதலைத் திரும்பப் பெற்றார்",
+  "audit.did.stock.counted": "இருப்புக் கணக்கெடுப்பை முடித்தார்",
+  "audit.field.quantity": "அளவு",
   "audit.did.plan.saved": "தொகுப்பு அல்லது உறுப்பினர் திட்டத்தைச் சேமித்தார்",
   "audit.did.prepaid.extended": "முடிவுத் தேதியை மாற்றினார்",
   "audit.did.prepaid.adjusted": "இருப்பைக் கையால் மாற்றினார்",

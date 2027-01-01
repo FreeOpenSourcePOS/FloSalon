@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "سیلون میں اسٹاک استعمال کیا",
+  "audit.did.stock.damaged": "اسٹاک خارج کیا",
+  "audit.did.stock.adjusted": "اسٹاک ہاتھ سے بدلا",
+  "audit.did.stock.purchase_undone": "ایک خریداری واپس لی",
+  "audit.did.stock.counted": "اسٹاک کی گنتی مکمل کی",
+  "audit.field.quantity": "مقدار",
   "audit.did.plan.saved": "پیکیج یا ممبرشپ پلان محفوظ کیا",
   "audit.did.prepaid.extended": "اختتامی تاریخ بدلی",
   "audit.did.prepaid.adjusted": "بیلنس ہاتھ سے بدلا",

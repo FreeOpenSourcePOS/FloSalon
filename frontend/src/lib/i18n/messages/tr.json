@@ -392,12 +392,20 @@
         "recorded": "Yama testi kaydetti",
         "skipped": "Yama testi olmadan başlattı"
       },
+      "stock": {
+        "used": "Salonda stok kullandı",
+        "damaged": "Stoktan düştü",
+        "adjusted": "Stoğu elle değiştirdi",
+        "purchase_undone": "Bir alımı geri aldı",
+        "counted": "Stok sayımını bitirdi"
+      },
       "client": {
         "merged": "İki müşteriyi birleştirdi",
         "erased": "Bir müşterinin verilerini sildi"
       }
     },
     "field": {
+      "quantity": "Miktar",
       "valid_days": "Geçerlilik (gün)",
       "valid_months": "Geçerlilik (ay)",
       "includes": "İçerik",

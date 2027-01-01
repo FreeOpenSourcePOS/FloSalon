@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Товар израсходован в салоне",
+  "audit.did.stock.damaged": "Товар списан",
+  "audit.did.stock.adjusted": "Остаток изменён вручную",
+  "audit.did.stock.purchase_undone": "Закупка отменена",
+  "audit.did.stock.counted": "Инвентаризация завершена",
+  "audit.field.quantity": "Количество",
   "audit.did.plan.saved": "Сохранил(а) абонемент или членство",
   "audit.did.prepaid.extended": "Изменил(а) дату окончания",
   "audit.did.prepaid.adjusted": "Изменил(а) остаток вручную",

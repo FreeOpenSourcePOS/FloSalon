@@ -21,6 +21,7 @@ const TABLE = {
   'health.view': 'YYYYY-', 'health.edit': 'YYYY--', 'health.override': 'YY----', 'clients.merge': 'YY----',
   'prepaid.view': 'YYY--Y', 'prepaid.use': 'YYY---', 'prepaid.adjust': 'YY----', 'prepaid.cancel': 'Y-----',
   'prepaid.settings': 'Y-----',
+  'stock.view': 'YY---Y', 'stock.manage': 'YY----',
 };
 
 // Every route of the API under the permission that decides it. 'signed-in' is open to every role, 'owner' is
@@ -40,7 +41,7 @@ const ROUTES = {
   `,
   'catalog.manage': `
     POST /categories | PUT /categories/:id | DELETE /categories/:id
-    POST /products | PUT /products/:id | DELETE /products/:id | POST /products/:id/stock
+    POST /products | PUT /products/:id | DELETE /products/:id
     POST /addon-groups | PUT /addon-groups/:id | DELETE /addon-groups/:id | POST /addon-groups/:groupId/addons
     PUT /addon-groups/:groupId/addons/:addonId | DELETE /addon-groups/:groupId/addons/:addonId
     POST /prepaid/plans | PUT /prepaid/plans/:id
@@ -52,6 +53,14 @@ const ROUTES = {
   'health.view': 'GET /clients/:id/alerts',
   'health.edit': `
     PUT /clients/:id/health | POST /clients/:id/health/withdraw | POST /clients/:id/patch-tests | PUT /clients/patch-tests/:id
+  `,
+  'stock.view': `
+    GET /stock | GET /stock/moves | GET /stock/suppliers | GET /stock/purchases | GET /stock/purchases/:id
+    GET /stock/counts | GET /stock/counts/:id
+  `,
+  'stock.manage': `
+    POST /stock/adjust | POST /stock/suppliers | PUT /stock/suppliers/:id | POST /stock/purchases | POST /stock/purchases/:id/undo
+    POST /stock/counts | PUT /stock/counts/:id/lines/:productId | POST /stock/counts/:id/finish | POST /stock/counts/:id/cancel
   `,
   'clients.merge': 'POST /clients/merge',
   'prepaid.view': 'GET /prepaid | GET /prepaid/:id | GET /prepaid/renewals | GET /prepaid/settings',

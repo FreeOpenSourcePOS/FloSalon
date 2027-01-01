@@ -392,12 +392,20 @@
         "recorded": "记录了斑贴测试",
         "skipped": "未做斑贴测试即开始"
       },
+      "stock": {
+        "used": "在沙龙使用了库存",
+        "damaged": "报损了库存",
+        "adjusted": "手动修改了库存",
+        "purchase_undone": "撤销了一笔进货",
+        "counted": "完成了盘点"
+      },
       "client": {
         "merged": "合并了两位客户",
         "erased": "清除了客户数据"
       }
     },
     "field": {
+      "quantity": "数量",
       "valid_days": "有效期（天）",
       "valid_months": "有效期（月）",
       "includes": "包含",

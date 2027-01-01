@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Përdori stok në sallon",
+  "audit.did.stock.damaged": "Nxori stok nga inventari",
+  "audit.did.stock.adjusted": "Ndryshoi stokun me dorë",
+  "audit.did.stock.purchase_undone": "Zhbëri një blerje",
+  "audit.did.stock.counted": "Përfundoi numërimin e stokut",
+  "audit.field.quantity": "Sasia",
   "audit.did.plan.saved": "Ruajti një plan pakete ose anëtarësie",
   "audit.did.prepaid.extended": "Ndryshoi një datë mbarimi",
   "audit.did.prepaid.adjusted": "Ndryshoi një gjendje me dorë",
