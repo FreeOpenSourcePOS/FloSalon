@@ -1422,8 +1422,6 @@
     "lateCancels": "Kughairi kwa kuchelewa: {count}",
     "call": "Piga simu",
     "whatsapp": "WhatsApp",
-    "reminder": "Tuma kikumbusho kwa WhatsApp",
-    "reminderText": "Kikumbusho: miadi yako ni {date} saa {time}.",
     "openTicket": "Fungua tiketi",
     "action": {
       "arrived": "Weka alama amefika",

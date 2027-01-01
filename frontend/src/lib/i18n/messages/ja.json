@@ -1422,8 +1422,6 @@
     "lateCancels": "直前キャンセル：{count}",
     "call": "電話する",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsAppでリマインダーを送る",
-    "reminderText": "ご予約のお知らせ：{date} {time}",
     "openTicket": "伝票を開く",
     "action": {
       "arrived": "来店済みにする",

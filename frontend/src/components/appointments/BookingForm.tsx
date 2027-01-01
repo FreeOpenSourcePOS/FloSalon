@@ -8,6 +8,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { dayOfLocal, instantOf, localOf, localOnDay } from '@shared/calendar';
+import type { WaitlistEntry } from '@shared/daily-types';
 import { ClientAlerts } from '@/components/clients/ClientAlerts';
 import { useClientByPhone } from '@/components/clients/useClientByPhone';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Segmented } from '@/components/ui/segmented';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { draftFrom, stateFor, type WaitlistDraft } from '@/components/waitlist/booking';
 import api from '@/lib/api';
 import type { Visit } from '@/lib/types';
 import { problemOf, useFailure, type Accept, type PlacedClash } from './api';
@@ -45,17 +47,21 @@ export interface Request {
   groupWith?: Visit;
   /** A client to start a new booking with. */
   client?: FormState['client'];
+  /** Someone booked from the waitlist. */
+  waitlist?: WaitlistEntry;
 }
 
-export function BookingForm({ request, slot, schedule, choices, reload, onSaved }: {
+export function BookingForm({ request, slot, schedule, choices, reload, onSaved, onWaitlist }: {
   request: Request;
   slot: Slot;
   schedule: Schedule;
   choices: Choices;
   reload: () => Promise<void>;
   onSaved: (visit: Visit, addPerson: boolean) => void;
+  onWaitlist: (draft: WaitlistDraft) => void;
 }) {
   const t = useTranslations('calendar');
+  const td = useTranslations('daily');
   const tc = useTranslations('common');
   const tn = useTranslations('nav');
   const failure = useFailure();
@@ -64,6 +70,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
   const [base, setBase] = useState(request.editing);
   const [state, setState] = useState<FormState>(() => (request.editing ? stateOf(request.editing, dayStart)
     : request.copy ? stateOf(request.copy, dayStart, { date: slot.date, time: slot.time })
+    : request.waitlist ? stateFor(request.waitlist, slot.date, slot.time)
       : { ...emptyState(slot.date, slot.time), ...(request.client ? { client: request.client } : {}) }));
   const [person, setPerson] = useState(slot.staffId);
   const [seen, setSeen] = useState(slot.at);
@@ -71,6 +78,8 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
   const [refused, setRefused] = useState<{ key: string; clashes: PlacedClash[] } | null>(null);
   const [theirs, setTheirs] = useState<Visit | null>(null);
   const [saving, setSaving] = useState(false);
+  /** The waitlist entry was booked or closed meanwhile. */
+  const [taken, setTaken] = useState(false);
 
   useEffect(() => {
     if (slot.at === seen) return;
@@ -121,6 +130,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
     const sent = {
       ...requestOf(from, dayStart, timezone),
       ...accept,
+      ...(request.waitlist && !base ? { waitlist_id: request.waitlist.id } : {}),
       ...(request.groupWith && !base ? { group_with: request.groupWith.id, ...(ticketMade ? {} : { one_ticket: oneTicket }) } : {}),
     };
     try {
@@ -134,6 +144,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
       const problem = problemOf(err);
       if (problem?.code === 'clash') setRefused({ key, clashes: problem.clashes });
       else if (problem?.code === 'stale') setTheirs(problem.current);
+      else if (problem?.code === 'waitlist_taken') setTaken(true);
       else toast.error(failure(err));
       setSaving(false);
     }
@@ -144,7 +155,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
     const button = (event.nativeEvent as SubmitEvent).submitter;
     void save({}, button?.getAttribute('value') === 'person');
   };
-  const blocked = saving || nobody || !!theirs;
+  const blocked = saving || nobody || taken || !!theirs;
 
   return (
     <form onSubmit={submit} className="space-y-4">
@@ -182,7 +193,7 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
         <Field label={t('date')} htmlFor="booking_date">
           <Input id="booking_date" type="date" value={state.date} onChange={(e) => set({ date: e.target.value })} required />
         </Field>
-        <Field label={t('time')} htmlFor="booking_time" hint={state.time < dayStart ? t('afterMidnight') : undefined}>
+        <Field label={t('time')} htmlFor="booking_time" hint={state.time && state.time < dayStart ? t('afterMidnight') : undefined}>
           <Input id="booking_time" type="time" value={state.time} onChange={(e) => set({ time: e.target.value })} required />
         </Field>
       </div>
@@ -233,7 +244,12 @@ export function BookingForm({ request, slot, schedule, choices, reload, onSaved 
         </div>
       )}
 
-      {clashes.length > 0 && !theirs ? (
+      {!base && !request.waitlist && (clashes.length > 0 || nobody) && (
+        <Button type="button" variant="outline" onClick={() => onWaitlist(draftFrom(state))}>{td('add')}</Button>
+      )}
+
+      {taken && <p role="alert" className="text-sm font-medium text-destructive">{td('taken')}</p>}
+      {clashes.length > 0 && !theirs && !taken ? (
         <BookOver clashes={clashes} busy={saving} onAccept={(accept) => void save(accept)} />
       ) : (
         <div className="flex flex-wrap gap-2">

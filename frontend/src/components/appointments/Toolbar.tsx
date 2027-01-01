@@ -1,8 +1,9 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, Keyboard, Plus, Printer, UserPlus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Hourglass, Keyboard, Plus, Printer, UserPlus } from 'lucide-react';
 import type { Ref } from 'react';
 import { useTranslations } from 'use-intl';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DateInput } from '@/components/ui/date-input';
 import { IconButton } from '@/components/ui/icon-button';
@@ -10,6 +11,7 @@ import { LiveNote } from '@/components/ui/live-note';
 import { PageHeader } from '@/components/ui/page-header';
 import { Segmented } from '@/components/ui/segmented';
 import { Select } from '@/components/ui/select';
+import { useFormat } from '@/hooks/useFormat';
 import type { Visit } from '@/lib/types';
 import type { ColourBy, Schedule } from './model';
 import { SearchBox } from './SearchBox';
@@ -37,6 +39,9 @@ export function Toolbar(props: {
   onFound: (visit: Visit) => void;
   onPrint: () => void;
   onKeys: () => void;
+  /** How many are waiting, when known. */
+  waiting: number | null;
+  onWaitlist: () => void;
   onWalkIn: () => void;
   onNew: () => void;
 }) {
@@ -44,6 +49,8 @@ export function Toolbar(props: {
   const tn = useTranslations('nav');
   const tc = useTranslations('common');
   const td = useTranslations('dashboard');
+  const tdaily = useTranslations('daily');
+  const { number } = useFormat();
   const views = (props.canManage ? ['day', 'week', 'rooms', 'list'] : ['day', 'week']) as View[];
   const flip = '[&_svg]:rtl:-scale-x-100';
   return (
@@ -53,6 +60,10 @@ export function Toolbar(props: {
         {props.canManage && (
           <>
             <SearchBox inputRef={props.searchRef} onPick={props.onFound} />
+            <Button variant="outline" onClick={props.onWaitlist}>
+              <Hourglass className="size-4" /> {tdaily('waitlist')}
+              {!!props.waiting && <Badge tone="accent">{number(props.waiting)}</Badge>}
+            </Button>
             <Button variant="outline" onClick={props.onWalkIn}><UserPlus className="size-4" /> {t('walkIn')}</Button>
             <Button onClick={props.onNew}><Plus className="size-4" /> {t('new')}</Button>
           </>

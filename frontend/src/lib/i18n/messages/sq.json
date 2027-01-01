@@ -1422,8 +1422,6 @@
     "lateCancels": "Anulime të vonuara: {count}",
     "call": "Telefono",
     "whatsapp": "WhatsApp",
-    "reminder": "Dërgo kujtesë në WhatsApp",
-    "reminderText": "Kujtesë: takimi juaj është më {date} në orën {time}.",
     "openTicket": "Hap biletën",
     "action": {
       "arrived": "Shëno si të mbërritur",

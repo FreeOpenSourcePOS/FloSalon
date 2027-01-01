@@ -1422,8 +1422,6 @@
     "lateCancels": "Huling-minutong kansela: {count}",
     "call": "Tawagan",
     "whatsapp": "WhatsApp",
-    "reminder": "Magpadala ng paalala sa WhatsApp",
-    "reminderText": "Paalala: ang appointment mo ay sa {date}, {time}.",
     "openTicket": "Buksan ang ticket",
     "action": {
       "arrived": "Markahan bilang dumating",

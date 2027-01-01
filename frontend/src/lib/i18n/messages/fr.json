@@ -1422,8 +1422,6 @@
     "lateCancels": "Annulations tardives : {count}",
     "call": "Appeler",
     "whatsapp": "WhatsApp",
-    "reminder": "Envoyer un rappel WhatsApp",
-    "reminderText": "Rappel : votre rendez-vous est le {date} à {time}.",
     "openTicket": "Ouvrir le ticket",
     "action": {
       "arrived": "Marquer comme arrivé",

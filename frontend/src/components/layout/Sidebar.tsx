@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  BellRing,
   CalendarDays,
   LayoutDashboard,
   ShoppingCart,
@@ -38,6 +39,7 @@ const NAV_ITEMS = [
   { href: '/pos', label: 'pos', icon: ShoppingCart },
   { href: '/appointments', label: 'appointments', icon: CalendarDays },
   { href: '/board', label: 'board', icon: SquareKanban },
+  { href: '/reminders', label: 'reminders', icon: BellRing },
   { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
   { href: '/orders', label: 'orders', icon: ClipboardList },
   { href: '/products', label: 'services', icon: Package },
@@ -52,6 +54,7 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const t = useTranslations('nav');
+  const td = useTranslations('daily');
   const pathname = cleanPath(usePathname());
   const { user, tenant, logout } = useAuthStore();
   const [collapsed, setCollapsed] = useState(false);
@@ -74,7 +77,7 @@ export default function Sidebar() {
   const items = NAV_ITEMS.filter((item) => canOpen(item.href, user?.permissions ?? [])).map((item) =>
     item.href === '/settings' && !can('settings.manage')
       ? { href: item.href, label: t('support'), icon: LifeBuoy }
-      : { ...item, label: t(item.label) });
+      : { ...item, label: item.label === 'reminders' ? td('title') : t(item.label) });
 
   const rtl = getLanguageDirection(usePrefsStore((state) => state.language)) === 'rtl';
   const beside = rtl ? 'left' : 'right';

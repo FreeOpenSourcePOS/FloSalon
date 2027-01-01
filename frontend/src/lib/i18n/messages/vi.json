@@ -1422,8 +1422,6 @@
     "lateCancels": "Lần hủy muộn: {count}",
     "call": "Gọi",
     "whatsapp": "WhatsApp",
-    "reminder": "Gửi lời nhắc qua WhatsApp",
-    "reminderText": "Nhắc lịch: bạn có hẹn vào {date} lúc {time}.",
     "openTicket": "Mở phiếu",
     "action": {
       "arrived": "Đánh dấu đã đến",

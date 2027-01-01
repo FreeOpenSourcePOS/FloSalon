@@ -7,7 +7,7 @@ import { OrderInputError, sendOrderError } from '../services/order-totals';
 import { StaleError } from '../services/schedule';
 import { BookingError } from '../services/visit-errors';
 import { listEvents } from '../services/visit-events';
-import { readRow } from '../services/visit-read';
+import { getVisit, readRow } from '../services/visit-read';
 
 const router = Router();
 const manage = requirePermission('appointments.manage');
@@ -40,6 +40,7 @@ router.patch('/:id/status', handle((req) => ({
 })));
 router.post('/:id/checkout', manage, handle((req) => checkOutAppointment(req.params.id, actorId(req)), 201));
 router.post('/check', manage, handle((req) => checkAppointment(req.body)));
-router.get('/:id/events', manage, handle((req) => ({ events: listEvents(readRow(req.params.id).id) })));
+router.get('/:id', manage, handle((req) => ({ appointment: getVisit(req.params.id) })));
+router.get('/:id/events',manage, handle((req) => ({ events: listEvents(readRow(req.params.id).id) })));
 
 export const appointmentRoutes = router;

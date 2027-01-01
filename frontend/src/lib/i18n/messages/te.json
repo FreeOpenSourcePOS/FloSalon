@@ -1422,8 +1422,6 @@
     "lateCancels": "ఆలస్యపు రద్దులు: {count}",
     "call": "కాల్ చేయి",
     "whatsapp": "WhatsApp",
-    "reminder": "WhatsApp రిమైండర్ పంపు",
-    "reminderText": "రిమైండర్: మీ అపాయింట్‌మెంట్ {date}న {time}కు ఉంది.",
     "openTicket": "టికెట్ తెరువు",
     "action": {
       "arrived": "వచ్చినట్లు గుర్తించు",

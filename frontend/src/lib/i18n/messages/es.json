@@ -1422,8 +1422,6 @@
     "lateCancels": "Cancelaciones tardías: {count}",
     "call": "Llamar",
     "whatsapp": "WhatsApp",
-    "reminder": "Enviar recordatorio por WhatsApp",
-    "reminderText": "Recordatorio: tu cita es el {date} a las {time}.",
     "openTicket": "Abrir ticket",
     "action": {
       "arrived": "Marcar llegada",

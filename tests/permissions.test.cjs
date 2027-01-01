@@ -81,7 +81,7 @@ const ROUTES = {
   `,
   'appointments.manage': `
     POST /appointments | PUT /appointments/:id | POST /appointments/:id/checkout | POST /appointments/check
-    GET /appointments/:id/events | POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
+    GET /appointments/:id | GET /appointments/:id/events |POST /appointments/walk-in | POST /appointments/:id/lines/:lineId/undo
     POST /appointments/:id/lines | DELETE /appointments/:id/lines/:lineId | POST /appointments/:id/products | GET /board
     GET /reminders | GET /reminders/follow-ups | POST /reminders/messages | DELETE /reminders/messages/:id
     GET /reminders/settings | PUT /reminders/clients/:id/no-follow-up

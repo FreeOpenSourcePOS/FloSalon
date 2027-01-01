@@ -1422,8 +1422,6 @@
     "lateCancels": "ยกเลิกกะทันหัน: {count}",
     "call": "โทร",
     "whatsapp": "WhatsApp",
-    "reminder": "ส่งข้อความเตือนทาง WhatsApp",
-    "reminderText": "แจ้งเตือน: คุณมีนัด {date} เวลา {time}",
     "openTicket": "เปิดตั๋ว",
     "action": {
       "arrived": "ทำเครื่องหมายว่ามาถึงแล้ว",

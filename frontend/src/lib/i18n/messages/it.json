@@ -1422,8 +1422,6 @@
     "lateCancels": "Disdette tardive: {count}",
     "call": "Chiama",
     "whatsapp": "WhatsApp",
-    "reminder": "Invia promemoria WhatsApp",
-    "reminderText": "Promemoria: il tuo appuntamento è {date} alle {time}.",
     "openTicket": "Apri ticket",
     "action": {
       "arrived": "Segna come arrivato",

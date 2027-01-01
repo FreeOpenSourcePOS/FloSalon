@@ -12,7 +12,7 @@ import type { Grid } from './model';
 import type { useAct } from './useAct';
 import type { Drop } from './useDrag';
 
-export function useMoves(act: ReturnType<typeof useAct>, timezone: string) {
+export function useMoves(act: ReturnType<typeof useAct>, timezone: string, onMoved: (before: Visit, after: Visit) => void) {
   const t = useTranslations('calendar');
   const canOverride = useCan('appointments.override');
 
@@ -36,6 +36,7 @@ export function useMoves(act: ReturnType<typeof useAct>, timezone: string) {
     void act.run(
       (extra) => send({ ...edit, ...extra, version: item.visit.version }),
       (saved) => {
+        onMoved(item.visit, saved);
         const back = undoEdit(item.visit.lines, edit, timezone);
         const undo = () => act.run(() => send({
           ...back,
@@ -43,7 +44,7 @@ export function useMoves(act: ReturnType<typeof useAct>, timezone: string) {
           book_anyway: true,
           // It was there before, so whatever was booked over then may be booked over again.
           ...(canOverride ? { override: { reason: t('undo') } } : {}),
-        }));
+        }), (restored) => onMoved(saved, restored));
         toast((shown) => (
           <span className="flex items-center gap-3">
             {t('moved')}

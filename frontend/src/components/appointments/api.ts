@@ -23,6 +23,7 @@ export type Problem =
   | { code: 'stale'; current: Visit }
   | { code: 'needs_person'; free_people: { id: string; name: string }[] }
   | { code: 'nobody_free' }
+  | { code: 'waitlist_taken' }
   | PatchTestRefusal;
 
 /** A refusal the screen can answer, or null for any other failure. */
@@ -37,10 +38,12 @@ export function useFailure() {
   const t = useTranslations('calendar');
   const tc = useTranslations('common');
   const apiError = useApiError();
+  const td = useTranslations('daily');
   return useCallback((error: unknown) => {
     const problem = problemOf(error);
     if (problem?.code === 'stale') return t('changedElsewhere');
     if (problem?.code === 'nobody_free') return t('nobodyFree');
+    if (problem?.code === 'waitlist_taken') return td('taken');
     return apiError(error, tc('saveFailed'));
-  }, [t, tc, apiError]);
+  }, [t, tc, td, apiError]);
 }

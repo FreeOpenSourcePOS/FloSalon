@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgePercent, Clock, DatabaseBackup, Gift, HandCoins, Layers, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Clock, DatabaseBackup, Gift, HandCoins, Layers, LifeBuoy, MessageSquareText, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -14,6 +14,7 @@ import CommissionTab from '@/components/settings/CommissionTab';
 import DiscountsTab from '@/components/settings/DiscountsTab';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
+import MessagesTab from '@/components/settings/MessagesTab';
 import PrepaidPlansTab from '@/components/settings/PrepaidPlansTab';
 import PrintersTab from '@/components/settings/PrintersTab';
 import ScheduleTab from '@/components/settings/ScheduleTab';
@@ -28,6 +29,7 @@ const TABS = [
   { key: 'tax', icon: Percent,permission: 'tax.manage', Panel: TaxTab },
   { key: 'prepaid', icon: Layers, permission: 'catalog.manage', Panel: PrepaidPlansTab },
   { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
+  { key: 'messages', icon: MessageSquareText, permission: 'settings.manage', Panel: MessagesTab },
   { key: 'discounts', icon: BadgePercent, permission: 'settings.manage', Panel: DiscountsTab },
   { key: 'commission', icon: HandCoins, permission: 'pay.manage', Panel: CommissionTab },
   { key: 'printers', icon: Printer, permission: 'printers.manage', Panel: PrintersTab },
@@ -43,7 +45,9 @@ export default function SettingsPage() {
 function Settings() {
   const t = useTranslations('settings');
   const ts = useTranslations('sell.plans');
-  const label = (key: (typeof TABS)[number]['key']) => (key === 'prepaid' ? ts('title') : t(`tabs.${key}`));
+  const tm = useTranslations('daily');
+  const label = (key: (typeof TABS)[number]['key']) =>
+    (key === 'prepaid' ? ts('title') : key === 'messages' ? tm('messages') : t(`tabs.${key}`));
   const permissions = useAuthStore((state) => state.user?.permissions) ?? [];
   const tabs = TABS.filter((entry) => permissions.includes(entry.permission));
   // Other places open a tab with ?tab=<key>.
