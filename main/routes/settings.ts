@@ -3,6 +3,7 @@ import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now,
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
 import { requirePermission } from '../services/authorization';
+import { loyaltySettings } from '../services/loyalty';
 import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
 import { isNetworkAccessOn, setNetworkAccess } from '../services/network-access';
 import { MDNS_HOST, lanAddresses } from '../security/local-network';
@@ -52,10 +53,7 @@ function taxShape(s: Record<string, string>) {
     // Composition is an Indian scheme, so it is not offered or reported anywhere else.
     tax_scheme:           (s.country || 'IN') === 'IN' ? s.tax_scheme || 'regular' : 'regular',
     country:              s.country         || 'IN',
-    loyalty_enabled:      s.loyalty_enabled === 'true',
-    loyalty_expiry_days:  parseInt(s.loyalty_expiry_days  || '365'),
-    loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-    loyalty_redeem_value: parseFloat(s.loyalty_redeem_value || '0.25'),
+    ...loyaltySettings(),
   };
 }
 
@@ -123,32 +121,22 @@ router.put('/tax', (req: Request, res: Response) => {
   }
 });
 
-router.get('/loyalty', (req: Request, res: Response) => {
-  try {
-    const s = getAllSettings(getDatabase());
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
+router.get('/loyalty', (_req: Request, res: Response) => {
+  res.json(loyaltySettings());
 });
 
 router.put('/loyalty', (req: Request, res: Response) => {
   try {
     const { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value } = req.body;
-    const db = getDatabase();
-    upsertSettings(db, { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value });
-    const s = getAllSettings(db);
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
+    const given = (value: unknown, ok: (number: number) => boolean) =>
+      value === undefined || (value !== '' && value !== null && Number.isFinite(Number(value)) && ok(Number(value)));
+    if (!given(loyalty_points_per_rs, (n) => n >= 0)) return res.status(400).json({ error: 'Points earned must be zero or more' });
+    if (!given(loyalty_redeem_value, (n) => n > 0)) return res.status(400).json({ error: 'The value of a point must be more than zero' });
+    if (!given(loyalty_expiry_days, (n) => Number.isInteger(n) && n >= 0 && n <= 36500)) {
+      return res.status(400).json({ error: 'Enter whole days, or 0 for never' });
+    }
+    upsertSettings(getDatabase(), { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value });
+    res.json(loyaltySettings());
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

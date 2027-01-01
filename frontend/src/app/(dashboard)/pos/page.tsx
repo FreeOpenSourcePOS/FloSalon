@@ -15,6 +15,7 @@ import { offers, termsFor } from '@/lib/staff';
 import type { Bill, CartLine, Category, Customer, Order, Product, StaffMember } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useAuthStore, useCan } from '@/store/auth';
+import { usePointsPayment } from '@/components/loyalty/usePointsPayment';
 import { PhoneInput } from '@/components/PhoneInput';
 import { categoryTint, ProductTile } from '@/components/pos/ProductTile';
 import { TicketLine } from '@/components/pos/TicketLine';
@@ -73,6 +74,7 @@ export default function PosPage() {
   const [discountReason, setDiscountReason] = useState('');
   const approval = useApproval();
   const td = useTranslations('discounts');
+  const tl = useTranslations('loyalty');
   const [phone, setPhone] = useState('');
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [customerName, setCustomerName] = useState('');
@@ -80,7 +82,7 @@ export default function PosPage() {
   const [cash, setCash] = useState('');
   const [tax, setTax] = useState<TaxSummary | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
-  const [finished, setFinished] = useState<{ order: Order; bill: Bill; phone: string | null; change: number } | null>(null);
+  const [finished, setFinished] = useState<{ order: Order; bill: Bill; phone: string | null; change: number; earned: number } | null>(null);
 
   const loadData = useCallback(async () => {
     try {
@@ -206,6 +208,8 @@ export default function PosPage() {
   const total = tax?.total ?? subtotal - discountAmount;
   const payingCash = canBill && paymentMethod === 'cash';
   const cashShort = payingCash && cash !== '' && Number(cash) < total;
+  const points = usePointsPayment(canBill && paymentMethod === 'wallet' && cart.length > 0 ? customer?.id : undefined, total);
+  const pointsShort = canBill && paymentMethod === 'wallet' && points.amount <= 0 && total > 0;
   // A service nobody on the staff does can still be sold.
   const missingStylist = cart.some((l) => l.product.kind === 'service' && !l.stylist_id && stylistsFor(l.product).length > 0);
 
@@ -270,12 +274,13 @@ export default function PosPage() {
         const { data: billRes } = await api.post('/bills/generate', { order_id: order.id });
         const { data: paidRes } = await api.post(`/bills/${billRes.bill.id}/payment`, {
           // The API records at most the balance and says how much change to give back.
-          method: paymentMethod, amount: payingCash && cash !== '' ? Number(cash) : billRes.bill.balance,
+          method: paymentMethod,
+          amount: payingCash && cash !== '' ? Number(cash) : paymentMethod === 'wallet' ? Math.min(billRes.bill.balance, points.amount) : billRes.bill.balance,
         });
         if (paidRes.bill.payment_status === 'paid') {
           autoPrint(billRes.bill.id);
           setFinished({
-            order, bill: paidRes.bill, phone: e164, change: paidRes.change ?? 0,
+            order, bill: paidRes.bill, phone: e164, change: paidRes.change ?? 0, earned: paidRes.points_earned ?? 0,
           });
         } else {
           toast(t('savedUnpaid', { number: order.order_number }), { duration: 8000 });
@@ -441,9 +446,10 @@ export default function PosPage() {
 
           {canBill && <PaymentMethodSelect value={paymentMethod} onChange={setPaymentMethod} allowWallet={!!customer} />}
           {payingCash && cart.length > 0 && <CashFields id="pos_cash" due={total} value={cash} onChange={setCash} />}
+          {points.note}
         </div>
         <div className="sticky bottom-0 shrink-0 bg-card px-4 pb-4">
-          <Button className="w-full tabular-nums" size="xl" disabled={cart.length === 0 || checkingOut || cashShort || (canBill && !tax)} onClick={submit}>
+          <Button className="w-full tabular-nums" size="xl" disabled={cart.length === 0 || checkingOut || cashShort || pointsShort || (canBill && !tax)} onClick={submit}>
             {checkingOut ? t('processing') : canBill ? t('checkout') : t('saveTicket')}
           </Button>
         </div>
@@ -467,6 +473,7 @@ export default function PosPage() {
             {finished.change > 0 && (
               <p className="rounded-xl bg-accent p-3 text-center text-lg font-semibold tabular-nums text-accent-foreground">{tp('change', { amount: money(finished.change) })}</p>
             )}
+            {finished.earned > 0 && <p className="text-center text-sm font-medium tabular-nums">{tl('earned', { points: number(finished.earned) })}</p>}
             <BillActions order={finished.order} bill={finished.bill} customerPhone={finished.phone} />
             <Button className="w-full" size="xl" onClick={() => setFinished(null)}>{tc('done')}</Button>
           </div>
