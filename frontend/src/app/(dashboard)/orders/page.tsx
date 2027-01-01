@@ -12,6 +12,7 @@ import api from '@/lib/api';
 import type { Order } from '@/lib/types';
 import { cn, requestId } from '@/lib/utils';
 import { useCan } from '@/store/auth';
+import { usePointsPayment } from '@/components/loyalty/usePointsPayment';
 import { BillRefunds } from '@/components/refunds/BillRefunds';
 import { BillActions } from '@/components/tickets/BillActions';
 import { BillPayments } from '@/components/tickets/BillPayments';
@@ -37,6 +38,7 @@ function Orders() {
   const t = useTranslations('orders');
   const tc = useTranslations('common');
   const tp = useTranslations('payment');
+  const tl = useTranslations('loyalty');
   const apiError = useApiError();
   const { money, number, dateTime } = useFormat();
   const canBill = useCan('bills.manage');
@@ -115,9 +117,11 @@ function Orders() {
     // The API records at most the balance and says how much change to give back.
     paymentRequest.current ||= requestId();
     const { data: paidRes } = await api.post(`/bills/${data.bill.id}/payment`, {
-      method, amount: method === 'cash' && cash !== '' ? Number(cash) : data.bill.balance, client_request_id: paymentRequest.current,
+      method, client_request_id: paymentRequest.current,
+      amount: method === 'cash' && cash !== '' ? Number(cash) : method === 'wallet' ? Math.min(data.bill.balance, points.amount) : data.bill.balance,
     });
     paymentRequest.current = '';
+    if (paidRes.points_earned > 0) toast(tl('earned', { points: number(paidRes.points_earned) }));
     if (paidRes.change > 0) toast(tp('change', { amount: money(paidRes.change) }), { duration: 15_000 });
   }, t('paymentRecorded'));
 
@@ -126,6 +130,7 @@ function Orders() {
   const cashShort = method === 'cash' && cash !== '' && Number(cash) < due;
   const paid = selected?.bill?.payment_status === 'paid';
   const hasPayments = paid || (selected?.bill?.paid_amount ?? 0) > 0;
+  const points = usePointsPayment(method === 'wallet' && canBill && isOpen && !paid ? selected?.customer?.id : undefined, due);
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
@@ -193,7 +198,8 @@ function Orders() {
                   <PaymentMethodSelect value={method} onChange={setMethod} allowWallet={!!selected.customer} />
                 </Field>
                 {method === 'cash' && <CashFields id="order_cash" due={due} value={cash} onChange={setCash} />}
-                <Button size="xl" className="w-full" onClick={() => takePayment(selected)} disabled={busy || cashShort}>{t('takePayment')}</Button>
+                {points.note}
+                <Button size="xl" className="w-full" onClick={() => takePayment(selected)} disabled={busy || cashShort || (method === 'wallet' && points.amount <= 0)}>{t('takePayment')}</Button>
               </div>
             )}
 

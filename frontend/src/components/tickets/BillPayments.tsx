@@ -77,7 +77,7 @@ export function BillPayments({ bill, onChanged }: { bill: Bill; onChanged: () =>
               {row.amount > 0 && money(row.amount)}
               {row.tip > 0 && <span className="block text-xs text-muted-foreground">{t('tip', { amount: money(row.tip) })}</span>}
             </span>
-            {canCorrect && row.method !== 'wallet' && (
+            {canCorrect && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -105,7 +105,9 @@ function CorrectForm({ bill, row, methodName, onClose, onSaved }: {
   const tc = useTranslations('common');
   const apiError = useApiError();
   const country = useAuthStore((state) => state.tenant?.country);
-  const methods = ['cash', 'card', ...(country === 'IN' ? ['upi'] : [])].filter((method) => method !== row.method);
+  // Points need a client, and never pay a tip.
+  const methods = ['cash', 'card', ...(country === 'IN' ? ['upi'] : []), ...(bill.customer_id && !row.tip ? ['wallet'] : [])]
+    .filter((method) => method !== row.method);
   const [choice, setChoice] = useState(methods[0]);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);

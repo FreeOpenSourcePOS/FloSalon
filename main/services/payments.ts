@@ -5,7 +5,7 @@
 import type { Payment, PaymentKind } from '../../shared/money-types';
 import { getDatabase, now, withTxn } from '../db';
 import { audit } from './audit';
-import { redeemPoints } from './loyalty';
+import { earningBase, pointsEarned, redeemPoints, reearnPoints, undoRedeem } from './loyalty';
 import { completeOrder, fromMinorUnits, OrderInputError, toMinorUnits } from './order-totals';
 import { storeContext } from './store-context';
 
@@ -74,7 +74,7 @@ const isMethod = (value: unknown): value is string => typeof value === 'string' 
  * Takes a payment. Cash handed over settles the bill first, then the tip, and the rest is change; with another
  * method `amount` settles the bill and the tip comes on top.
  */
-export function payBill(billId: unknown, userId: string, body: any): { bill: any; change?: number } {
+export function payBill(billId: unknown, userId: string, body: any): { bill: any; change?: number; points_earned?: number } {
   const { method, amount, transaction_id, notes } = body;
   if (!isMethod(method)) throw new OrderInputError('Payment method is required');
 
@@ -121,7 +121,10 @@ export function payBill(billId: unknown, userId: string, body: any): { bill: any
     // After the row, so that what follows from a paid bill can read every payment.
     if (status === 'paid') completeOrder(bill.order_id);
 
-    return { bill: billOf(bill.id), ...(cash ? { change: fromMinorUnits(tendered - applied - tipped) } : {}) };
+    return {
+      bill: billOf(bill.id), ...(cash ? { change: fromMinorUnits(tendered - applied - tipped) } : {}),
+      ...(status === 'paid' ? { points_earned: pointsEarned(bill.id) } : {}),
+    };
   });
 }
 
@@ -170,7 +173,7 @@ export function correctPayment(billId: unknown, paymentId: unknown, userId: stri
       throw new OrderInputError('This payment has already been corrected', 409);
     }
     if (!row.stands) throw new OrderInputError('This payment cannot be corrected');
-    if (row.method === 'wallet' || method === 'wallet') throw new OrderInputError('A points payment cannot be corrected');
+    if (method === 'wallet' && row.tip > 0) throw new OrderInputError('A tip cannot be paid with points');
     if (method === row.method) throw new OrderInputError('Choose another payment method');
     if (remove && bill.payment_status === 'paid') throw new OrderInputError('A paid bill needs a refund instead', 409);
     // What was refunded by a method cannot be moved or removed.
@@ -180,9 +183,15 @@ export function correctPayment(billId: unknown, paymentId: unknown, userId: stri
       throw new OrderInputError('This payment has been refunded', 409);
     }
 
+    const points = row.method === 'wallet' || method === 'wallet';
+    const earnedOn = points ? earningBase(bill.id) : 0;
+    if (row.method === 'wallet') undoRedeem(bill.id, row.amount);
+    if (method === 'wallet') redeemPoints(bill.customer_id, bill.id, row.amount);
     const shared = { billId: bill.id, kind: 'correction' as const, userId, note: reason, day: row };
     addPayment({ ...shared, method: row.method, amount: -row.amount, tip: -row.tip, clientRequestId: `correct:${row.id}` });
     if (method) addPayment({ ...shared, method, amount: row.amount, tip: row.tip, clientRequestId: `instead:${row.id}` });
+
+    if (points) reearnPoints(bill.id, earnedOn);
 
     const details = detailsOf(bill);
     const index = details.findIndex((entry) => entry?.method === row.method && toMinorUnits(Number(entry.amount) || 0) === toMinorUnits(row.amount));

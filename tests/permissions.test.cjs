@@ -111,7 +111,7 @@ test('each new route admits who may use it', async () => {
     ['POST', '/pay/payouts', 'tips.payout'], ['PUT', '/discounts/limits', 'settings.manage', 400],
     ['GET', '/audit', 'audit.view'], ['GET', '/audit/export', 'audit.view'], ['GET', '/reports/register', 'reports.view'],
     ['POST', '/bills/1/tip', 'bills.manage', 400], ['POST', '/bills/1/payments/1/correct', 'payments.correct', 400],
-    ['POST', '/customers/x/points', 'payments.correct'],
+    ['POST', '/customers/x/points', 'payments.correct', 400],
   ];
   // Stubs answer 501; a built route refuses the empty body.
   for (const [method, route, permission, admitted = 501] of routes) {
