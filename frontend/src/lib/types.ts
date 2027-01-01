@@ -121,6 +121,8 @@ export interface Order {
   customer?: Customer | null;
   stylist?: { id: string; name: string; role: string } | null;
   bill?: Bill | null;
+  /** Money given back: all of the bill, or part of it. */
+  refund?: 'full' | 'part' | null;
 }
 
 export interface Bill {
