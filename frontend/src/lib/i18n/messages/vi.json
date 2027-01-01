@@ -289,7 +289,18 @@
         "created": "Hoàn tiền hóa đơn"
       },
       "tip": {
-        "added": "Thêm tiền boa"
+        "added": "Thêm tiền boa",
+        "split": "Đã đổi cách chia tiền tip"
+      },
+      "commission": {
+        "base": "Đã đổi cơ sở tính hoa hồng",
+        "rule": "Đã đặt quy tắc hoa hồng",
+        "rule_removed": "Đã xóa quy tắc hoa hồng"
+      },
+      "pay": {
+        "adjusted": "Đã thêm khoản điều chỉnh lương",
+        "payout": "Đã đánh dấu là đã trả lương",
+        "payout_cancelled": "Đã hủy lần chi trả"
       },
       "points": {
         "adjusted": "Đổi điểm thủ công",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Điểm cho mỗi 1 đã chi",
       "loyalty_redeem_value": "Giá trị của một điểm",
       "enabled": "Cho phép",
-      "all": "Mọi điện thoại"
+      "all": "Mọi điện thoại",
+      "shares": "Chia tiền tip",
+      "base": "Tính phần trăm trên",
+      "staff": "Ai",
+      "target": "Loại",
+      "item": "Tên",
+      "commission": "Hoa hồng"
     },
     "value": {
       "yes": "Có",
@@ -406,7 +423,15 @@
       "percentage": "Phần trăm",
       "fixed": "Số tiền cố định",
       "regular": "Thông thường",
-      "composition": "Khoán (Composition)"
+      "composition": "Khoán (Composition)",
+      "everyone": "Mọi người",
+      "item": "Một dịch vụ hoặc sản phẩm",
+      "category": "Một danh mục",
+      "services": "Tất cả dịch vụ",
+      "products": "Tất cả sản phẩm",
+      "after_discount": "Giá sau giảm",
+      "before_discount": "Giá trước giảm",
+      "each": "{amount} mỗi mục"
     }
   },
   "region": {

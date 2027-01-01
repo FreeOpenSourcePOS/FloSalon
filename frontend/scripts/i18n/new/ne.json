@@ -836,5 +836,13 @@
   "pay.targetCategory": "एउटा वर्ग",
   "pay.targetServices": "सबै सेवा",
   "pay.targetProducts": "सबै सामान",
-  "pay.fixedAmount": "निश्चित रकम"
+  "pay.fixedAmount": "निश्चित रकम",
+  "audit.did.tip.split": "टिपको बाँडफाँड बदलियो",
+  "audit.did.commission.base": "कमिसन केमा गन्ने भन्ने बदलियो",
+  "audit.did.commission.rule": "कमिसन नियम तोकियो",
+  "audit.did.commission.rule_removed": "कमिसन नियम हटाइयो",
+  "audit.did.pay.adjusted": "पारिश्रमिकमा समायोजन थपियो",
+  "audit.did.pay.payout": "पारिश्रमिक भुक्तानी भएको चिन्ह लगाइयो",
+  "audit.did.pay.payout_cancelled": "भुक्तानी रद्द गरियो",
+  "audit.field.shares": "टिपको बाँडफाँड"
 }

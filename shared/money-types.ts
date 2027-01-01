@@ -11,6 +11,20 @@ export const COMMISSION_TARGETS = ['item', 'category', 'services', 'products'] a
 export const COMMISSION_KINDS = ['percent', 'fixed'] as const;
 export const COMMISSION_BASES = ['after_discount', 'before_discount'] as const;
 
+/** Every action of the activity log. Each needs an `audit.did.*` text. */
+export const AUDIT_ACTIONS = [
+  'discount.set', 'discount_limits.change', 'price.changed', 'price.catalogue', 'price.addon',
+  'payment.corrected', 'payment.removed', 'refund.created', 'tip.added', 'tip.split', 'points.adjusted', 'points.checked',
+  'ticket.cancelled', 'line.cancelled', 'line.restored',
+  'cash.opened', 'cash.closed', 'cash.reopened', 'cash.in', 'cash.out', 'cash.expense', 'cash.voided',
+  'commission.base', 'commission.rule', 'commission.rule_removed', 'pay.adjusted', 'pay.payout', 'pay.payout_cancelled',
+  'approval.wrong_pin', 'staff.added', 'staff.changed', 'staff.deleted', 'staff.left', 'staff.returned',
+  'signin.given', 'signin.changed', 'signin.removed', 'signin.failed', 'password.changed', 'password.recovered', 'recovery_pin.set',
+  'settings.tax', 'settings.loyalty', 'tax.pack', 'network.access', 'phone.paired', 'phone.revoked',
+  'database.export', 'database.import', 'database.backup', 'database.download', 'database.restore',
+] as const;
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+
 /** `cash_day_id` of payments from before day opening existed, so that no day picks them up. */
 export const BEFORE_CASH_DAYS = 'before';
 

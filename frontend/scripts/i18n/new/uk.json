@@ -841,5 +841,13 @@
   "pay.targetCategory": "Категорія",
   "pay.targetServices": "Усі послуги",
   "pay.targetProducts": "Усі товари",
-  "pay.fixedAmount": "Фіксована сума"
+  "pay.fixedAmount": "Фіксована сума",
+  "audit.did.tip.split": "Розподіл чайових змінено",
+  "audit.did.commission.base": "Змінено, з чого рахується комісія",
+  "audit.did.commission.rule": "Задано правило комісії",
+  "audit.did.commission.rule_removed": "Правило комісії видалено",
+  "audit.did.pay.adjusted": "Додано коригування оплати",
+  "audit.did.pay.payout": "Оплату позначено як виплачену",
+  "audit.did.pay.payout_cancelled": "Виплату скасовано",
+  "audit.field.shares": "Розподіл чайових"
 }

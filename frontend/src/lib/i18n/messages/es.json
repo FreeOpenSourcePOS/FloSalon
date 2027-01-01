@@ -289,7 +289,18 @@
         "created": "Reembolsó una factura"
       },
       "tip": {
-        "added": "Añadió una propina"
+        "added": "Añadió una propina",
+        "split": "Reparto de propina cambiado"
+      },
+      "commission": {
+        "base": "Base de cálculo de la comisión cambiada",
+        "rule": "Regla de comisión definida",
+        "rule_removed": "Regla de comisión eliminada"
+      },
+      "pay": {
+        "adjusted": "Ajuste de pago añadido",
+        "payout": "Pago marcado como pagado",
+        "payout_cancelled": "Pago anulado"
       },
       "points": {
         "adjusted": "Cambió puntos a mano",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Puntos ganados por cada 1 gastado",
       "loyalty_redeem_value": "Valor de un punto",
       "enabled": "Permitido",
-      "all": "Todos los teléfonos"
+      "all": "Todos los teléfonos",
+      "shares": "Reparto de propina",
+      "base": "Calcular el porcentaje sobre",
+      "staff": "Quién",
+      "target": "Qué",
+      "item": "Nombre",
+      "commission": "Comisión"
     },
     "value": {
       "yes": "Sí",
@@ -406,7 +423,15 @@
       "percentage": "Porcentaje",
       "fixed": "Importe fijo",
       "regular": "Regular",
-      "composition": "Composición"
+      "composition": "Composición",
+      "everyone": "Todos",
+      "item": "Un servicio o producto",
+      "category": "Una categoría",
+      "services": "Todos los servicios",
+      "products": "Todos los productos",
+      "after_discount": "Precio con descuento",
+      "before_discount": "Precio sin descuento",
+      "each": "{amount} cada uno"
     }
   },
   "region": {

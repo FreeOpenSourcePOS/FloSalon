@@ -836,5 +836,13 @@
   "pay.targetCategory": "Satu kategori",
   "pay.targetServices": "Semua layanan",
   "pay.targetProducts": "Semua produk",
-  "pay.fixedAmount": "Jumlah tetap"
+  "pay.fixedAmount": "Jumlah tetap",
+  "audit.did.tip.split": "Pembagian tip diubah",
+  "audit.did.commission.base": "Dasar perhitungan komisi diubah",
+  "audit.did.commission.rule": "Aturan komisi ditetapkan",
+  "audit.did.commission.rule_removed": "Aturan komisi dihapus",
+  "audit.did.pay.adjusted": "Penyesuaian bayaran ditambahkan",
+  "audit.did.pay.payout": "Bayaran ditandai sudah dibayar",
+  "audit.did.pay.payout_cancelled": "Pembayaran dibatalkan",
+  "audit.field.shares": "Pembagian tip"
 }

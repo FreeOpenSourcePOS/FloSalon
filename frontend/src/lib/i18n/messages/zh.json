@@ -289,7 +289,18 @@
         "created": "账单退款"
       },
       "tip": {
-        "added": "添加了小费"
+        "added": "添加了小费",
+        "split": "更改了小费分配"
+      },
+      "commission": {
+        "base": "更改了提成计算基数",
+        "rule": "设置了提成规则",
+        "rule_removed": "删除了提成规则"
+      },
+      "pay": {
+        "adjusted": "添加了薪酬调整",
+        "payout": "将薪酬标记为已支付",
+        "payout_cancelled": "取消了付款"
       },
       "points": {
         "adjusted": "手动修改积分",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "每消费 1 获得积分",
       "loyalty_redeem_value": "每个积分的价值",
       "enabled": "允许",
-      "all": "所有手机"
+      "all": "所有手机",
+      "shares": "小费分配",
+      "base": "按什么计算百分比",
+      "staff": "对象",
+      "target": "类型",
+      "item": "姓名",
+      "commission": "提成"
     },
     "value": {
       "yes": "是",
@@ -406,7 +423,15 @@
       "percentage": "百分比",
       "fixed": "固定金额",
       "regular": "常规",
-      "composition": "综合（Composition）"
+      "composition": "综合（Composition）",
+      "everyone": "所有人",
+      "item": "单个服务或商品",
+      "category": "某个类别",
+      "services": "全部服务",
+      "products": "全部商品",
+      "after_discount": "折后价",
+      "before_discount": "折前价",
+      "each": "每件 {amount}"
     }
   },
   "region": {

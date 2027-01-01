@@ -39,7 +39,7 @@ export default function ActivityLogPage() {
   const pager = useTranslations('calendar');
   const apiError = useApiError();
   const { money, number, dateTime } = useFormat();
-  const { actionName, role, changes } = useDescribe();
+  const { actionName, role, changes, reason } = useDescribe();
   const [filters, setFilters] = useState(NO_FILTERS);
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
@@ -82,7 +82,7 @@ export default function ActivityLogPage() {
         const list = changes(entry);
         return [
           dateTime(entry.at), entry.user_name, entry.role && role(entry.role), actionName(entry.action), entry.subject,
-          entry.amount, entry.reason, entry.approver, side(list, 'before'), side(list, 'after'),
+          entry.amount, reason(entry), entry.approver, side(list, 'before'), side(list, 'after'),
         ];
       });
       const heading = [t('time'), t('person'), t('role'), t('what'), t('record'), t('amount'), t('reason'), t('approver'), t('before'), t('after')];
@@ -165,7 +165,7 @@ export default function ActivityLogPage() {
               <td className="whitespace-nowrap text-end tabular-nums">{entry.amount === null ? '' : money(entry.amount)}</td>
               <td className="min-w-56 break-words">
                 {changes(entry).map((change) => <p key={change.key}><bdi>{text(change)}</bdi></p>)}
-                {entry.reason && <p className="text-muted-foreground">{t('reason')}: <bdi>{entry.reason}</bdi></p>}
+                {entry.reason && <p className="text-muted-foreground">{t('reason')}: <bdi>{reason(entry)}</bdi></p>}
                 {entry.approver && <p className="text-muted-foreground">{t('approver')}: <bdi>{entry.approver}</bdi></p>}
               </td>
             </tr>

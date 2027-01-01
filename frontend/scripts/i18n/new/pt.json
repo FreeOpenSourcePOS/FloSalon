@@ -837,5 +837,13 @@
   "pay.targetCategory": "Uma categoria",
   "pay.targetServices": "Todos os serviços",
   "pay.targetProducts": "Todos os produtos",
-  "pay.fixedAmount": "Valor fixo"
+  "pay.fixedAmount": "Valor fixo",
+  "audit.did.tip.split": "Divisão da gorjeta alterada",
+  "audit.did.commission.base": "Base de cálculo da comissão alterada",
+  "audit.did.commission.rule": "Regra de comissão definida",
+  "audit.did.commission.rule_removed": "Regra de comissão removida",
+  "audit.did.pay.adjusted": "Ajuste de pagamento adicionado",
+  "audit.did.pay.payout": "Pagamento marcado como pago",
+  "audit.did.pay.payout_cancelled": "Pagamento cancelado",
+  "audit.field.shares": "Divisão da gorjeta"
 }

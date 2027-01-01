@@ -289,7 +289,18 @@
         "created": "بل کی رقم واپس کی"
       },
       "tip": {
-        "added": "ٹپ شامل کی"
+        "added": "ٹپ شامل کی",
+        "split": "ٹپ کی تقسیم بدلی"
+      },
+      "commission": {
+        "base": "کمیشن کس پر گنا جائے، یہ بدلا",
+        "rule": "کمیشن کا اصول مقرر کیا",
+        "rule_removed": "کمیشن کا اصول ہٹایا"
+      },
+      "pay": {
+        "adjusted": "تنخواہ میں ردوبدل شامل کیا",
+        "payout": "تنخواہ کو ادا شدہ نشان زد کیا",
+        "payout_cancelled": "ادائیگی منسوخ کی"
       },
       "points": {
         "adjusted": "پوائنٹس ہاتھ سے بدلے",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "ہر 1 خرچ پر پوائنٹس",
       "loyalty_redeem_value": "ایک پوائنٹ کی قیمت",
       "enabled": "اجازت ہے",
-      "all": "تمام فون"
+      "all": "تمام فون",
+      "shares": "ٹپ کی تقسیم",
+      "base": "فیصد کس پر گنیں",
+      "staff": "کون",
+      "target": "کیا",
+      "item": "نام",
+      "commission": "کمیشن"
     },
     "value": {
       "yes": "ہاں",
@@ -406,7 +423,15 @@
       "percentage": "فیصد",
       "fixed": "مقررہ رقم",
       "regular": "عام",
-      "composition": "کمپوزیشن"
+      "composition": "کمپوزیشن",
+      "everyone": "سب",
+      "item": "ایک سروس یا پروڈکٹ",
+      "category": "ایک زمرہ",
+      "services": "تمام سروسز",
+      "products": "تمام مصنوعات",
+      "after_discount": "رعایت کے بعد قیمت",
+      "before_discount": "رعایت سے پہلے قیمت",
+      "each": "{amount} فی عدد"
     }
   },
   "region": {

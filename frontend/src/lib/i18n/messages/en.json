@@ -289,7 +289,18 @@
         "created": "Refunded a bill"
       },
       "tip": {
-        "added": "Added a tip"
+        "added": "Added a tip",
+        "split": "Changed a tip split"
+      },
+      "commission": {
+        "base": "Changed what commission is counted on",
+        "rule": "Set a commission rule",
+        "rule_removed": "Removed a commission rule"
+      },
+      "pay": {
+        "adjusted": "Added a pay adjustment",
+        "payout": "Marked pay as paid",
+        "payout_cancelled": "Cancelled a payout"
       },
       "points": {
         "adjusted": "Changed points by hand",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Points earned per 1 spent",
       "loyalty_redeem_value": "Value of one point",
       "enabled": "Allowed",
-      "all": "All phones"
+      "all": "All phones",
+      "shares": "Tip split",
+      "base": "Count percent on",
+      "staff": "Who",
+      "target": "What",
+      "item": "Name",
+      "commission": "Commission"
     },
     "value": {
       "yes": "Yes",
@@ -406,7 +423,15 @@
       "percentage": "Percent",
       "fixed": "Fixed amount",
       "regular": "Regular",
-      "composition": "Composition"
+      "composition": "Composition",
+      "everyone": "Everyone",
+      "item": "One service or product",
+      "category": "A category",
+      "services": "All services",
+      "products": "All products",
+      "after_discount": "Price after discount",
+      "before_discount": "Price before discount",
+      "each": "{amount} each"
     }
   },
   "region": {

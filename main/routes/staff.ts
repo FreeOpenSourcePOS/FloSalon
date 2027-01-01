@@ -12,6 +12,7 @@ import { audit, auditChange } from '../services/audit';
 import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
 import { applyMoves, PEOPLE, planMoves, upcomingLines } from '../services/staff';
 import { storeContext, todayBounds } from '../services/store-context';
+import type { AuditAction } from '../../shared/money-types';
 import { ROLE_KEYS, isRole } from '../../shared/permissions';
 import { PASSWORD_POLICY_MESSAGE, validatePassword } from '../../shared/password-policy';
 
@@ -69,7 +70,7 @@ function logged(id: string): Record<string, unknown> {
   };
 }
 
-const entry = (req: Request, id: string, action: string) => ({ userId: actorId(req), action, entity: 'user', entityId: id });
+const entry = (req: Request, id: string, action: AuditAction) => ({ userId: actorId(req), action, entity: 'user', entityId: id });
 
 function logChange(req: Request, id: string, before: Record<string, unknown>): void {
   auditChange(entry(req, id, 'staff.changed'), before, logged(id), String(before.name));

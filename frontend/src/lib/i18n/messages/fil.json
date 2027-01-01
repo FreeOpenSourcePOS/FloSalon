@@ -289,7 +289,18 @@
         "created": "Nag-refund ng bill"
       },
       "tip": {
-        "added": "Nagdagdag ng tip"
+        "added": "Nagdagdag ng tip",
+        "split": "Binago ang hati ng tip"
+      },
+      "commission": {
+        "base": "Binago ang pinagbabatayan ng komisyon",
+        "rule": "Nagtakda ng tuntunin sa komisyon",
+        "rule_removed": "Nag-alis ng tuntunin sa komisyon"
+      },
+      "pay": {
+        "adjusted": "Nagdagdag ng pagsasaayos sa bayad",
+        "payout": "Minarkahang bayad na ang sahod",
+        "payout_cancelled": "Kinansela ang payout"
       },
       "points": {
         "adjusted": "Manu-manong nagbago ng puntos",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Puntos sa bawat 1 nagastos",
       "loyalty_redeem_value": "Halaga ng isang puntos",
       "enabled": "Pinapayagan",
-      "all": "Lahat ng telepono"
+      "all": "Lahat ng telepono",
+      "shares": "Hati ng tip",
+      "base": "Bilangin ang porsiyento mula sa",
+      "staff": "Sino",
+      "target": "Ano",
+      "item": "Pangalan",
+      "commission": "Komisyon"
     },
     "value": {
       "yes": "Oo",
@@ -406,7 +423,15 @@
       "percentage": "Porsiyento",
       "fixed": "Takdang halaga",
       "regular": "Regular",
-      "composition": "Composition"
+      "composition": "Composition",
+      "everyone": "Lahat",
+      "item": "Isang serbisyo o produkto",
+      "category": "Isang kategorya",
+      "services": "Lahat ng serbisyo",
+      "products": "Lahat ng produkto",
+      "after_discount": "Presyo matapos ang diskwento",
+      "before_discount": "Presyo bago ang diskwento",
+      "each": "{amount} bawat isa"
     }
   },
   "region": {

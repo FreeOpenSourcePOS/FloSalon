@@ -836,5 +836,13 @@
   "pay.targetCategory": "Një kategori",
   "pay.targetServices": "Të gjitha shërbimet",
   "pay.targetProducts": "Të gjitha produktet",
-  "pay.fixedAmount": "Shumë fikse"
+  "pay.fixedAmount": "Shumë fikse",
+  "audit.did.tip.split": "U ndryshua ndarja e bakshishit",
+  "audit.did.commission.base": "U ndryshua baza e llogaritjes së komisionit",
+  "audit.did.commission.rule": "U vendos një rregull komisioni",
+  "audit.did.commission.rule_removed": "U hoq një rregull komisioni",
+  "audit.did.pay.adjusted": "U shtua një rregullim page",
+  "audit.did.pay.payout": "Paga u shënua si e paguar",
+  "audit.did.pay.payout_cancelled": "Pagesa u anulua",
+  "audit.field.shares": "Ndarja e bakshishit"
 }

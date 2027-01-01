@@ -1,12 +1,12 @@
 /** The activity log (docs/design/money.md 9). Rows are only ever added. */
 import { randomUUID } from 'node:crypto';
-import type { AuditEntry } from '../../shared/money-types';
+import type { AuditAction, AuditEntry } from '../../shared/money-types';
 import { getDatabase, now } from '../db';
 import { diffForAudit, redactForAudit } from '../lib/audit-redaction';
 
 export interface AuditInput {
   userId?: string | null;
-  action: string;
+  action: AuditAction;
   entity: string;
   entityId?: string | number | null;
   amount?: number | null;

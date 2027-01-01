@@ -836,5 +836,13 @@
   "pay.targetCategory": "ஒரு வகை",
   "pay.targetServices": "அனைத்துச் சேவைகள்",
   "pay.targetProducts": "அனைத்துப் பொருட்கள்",
-  "pay.fixedAmount": "நிலையான தொகை"
+  "pay.fixedAmount": "நிலையான தொகை",
+  "audit.did.tip.split": "டிப்ஸ் பங்கீடு மாற்றப்பட்டது",
+  "audit.did.commission.base": "கமிஷன் எதன் மீது கணக்கிடப்படும் என்பது மாற்றப்பட்டது",
+  "audit.did.commission.rule": "கமிஷன் விதி அமைக்கப்பட்டது",
+  "audit.did.commission.rule_removed": "கமிஷன் விதி நீக்கப்பட்டது",
+  "audit.did.pay.adjusted": "ஊதியச் சரிசெய்தல் சேர்க்கப்பட்டது",
+  "audit.did.pay.payout": "ஊதியம் செலுத்தப்பட்டதாகக் குறிக்கப்பட்டது",
+  "audit.did.pay.payout_cancelled": "பணப்பட்டுவாடா ரத்து செய்யப்பட்டது",
+  "audit.field.shares": "டிப்ஸ் பங்கீடு"
 }

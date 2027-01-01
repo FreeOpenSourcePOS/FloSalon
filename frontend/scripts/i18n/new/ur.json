@@ -836,5 +836,13 @@
   "pay.targetCategory": "ایک زمرہ",
   "pay.targetServices": "تمام سروسز",
   "pay.targetProducts": "تمام مصنوعات",
-  "pay.fixedAmount": "مقررہ رقم"
+  "pay.fixedAmount": "مقررہ رقم",
+  "audit.did.tip.split": "ٹپ کی تقسیم بدلی",
+  "audit.did.commission.base": "کمیشن کس پر گنا جائے، یہ بدلا",
+  "audit.did.commission.rule": "کمیشن کا اصول مقرر کیا",
+  "audit.did.commission.rule_removed": "کمیشن کا اصول ہٹایا",
+  "audit.did.pay.adjusted": "تنخواہ میں ردوبدل شامل کیا",
+  "audit.did.pay.payout": "تنخواہ کو ادا شدہ نشان زد کیا",
+  "audit.did.pay.payout_cancelled": "ادائیگی منسوخ کی",
+  "audit.field.shares": "ٹپ کی تقسیم"
 }

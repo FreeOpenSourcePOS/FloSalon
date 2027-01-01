@@ -289,7 +289,18 @@
         "created": "Facture remboursée"
       },
       "tip": {
-        "added": "Pourboire ajouté"
+        "added": "Pourboire ajouté",
+        "split": "Répartition du pourboire modifiée"
+      },
+      "commission": {
+        "base": "Base de calcul de la commission modifiée",
+        "rule": "Règle de commission définie",
+        "rule_removed": "Règle de commission supprimée"
+      },
+      "pay": {
+        "adjusted": "Ajustement de paie ajouté",
+        "payout": "Paie marquée comme versée",
+        "payout_cancelled": "Versement annulé"
       },
       "points": {
         "adjusted": "Points modifiés à la main",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Points gagnés par 1 dépensé",
       "loyalty_redeem_value": "Valeur d’un point",
       "enabled": "Autorisé",
-      "all": "Tous les téléphones"
+      "all": "Tous les téléphones",
+      "shares": "Répartition du pourboire",
+      "base": "Calculer le pourcentage sur",
+      "staff": "Qui",
+      "target": "Quoi",
+      "item": "Nom",
+      "commission": "Commission"
     },
     "value": {
       "yes": "Oui",
@@ -406,7 +423,15 @@
       "percentage": "Pourcentage",
       "fixed": "Montant fixe",
       "regular": "Normal",
-      "composition": "Forfaitaire (Composition)"
+      "composition": "Forfaitaire (Composition)",
+      "everyone": "Tout le monde",
+      "item": "Un service ou un produit",
+      "category": "Une catégorie",
+      "services": "Tous les services",
+      "products": "Tous les produits",
+      "after_discount": "Prix après remise",
+      "before_discount": "Prix avant remise",
+      "each": "{amount} par unité"
     }
   },
   "region": {

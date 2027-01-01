@@ -289,7 +289,18 @@
         "created": "Alirejesha pesa za bili"
       },
       "tip": {
-        "added": "Aliongeza bakshishi"
+        "added": "Aliongeza bakshishi",
+        "split": "Mgawanyo wa bakshishi umebadilishwa"
+      },
+      "commission": {
+        "base": "Msingi wa kukokotoa kamisheni umebadilishwa",
+        "rule": "Kanuni ya kamisheni imewekwa",
+        "rule_removed": "Kanuni ya kamisheni imeondolewa"
+      },
+      "pay": {
+        "adjusted": "Marekebisho ya malipo yameongezwa",
+        "payout": "Malipo yamewekwa alama kuwa yamelipwa",
+        "payout_cancelled": "Malipo yameghairiwa"
       },
       "points": {
         "adjusted": "Alibadilisha pointi kwa mkono",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Pointi kwa kila 1 inayotumika",
       "loyalty_redeem_value": "Thamani ya pointi moja",
       "enabled": "Imeruhusiwa",
-      "all": "Simu zote"
+      "all": "Simu zote",
+      "shares": "Mgawanyo wa bakshishi",
+      "base": "Hesabu asilimia kwa",
+      "staff": "Nani",
+      "target": "Nini",
+      "item": "Jina",
+      "commission": "Kamisheni"
     },
     "value": {
       "yes": "Ndiyo",
@@ -406,7 +423,15 @@
       "percentage": "Asilimia",
       "fixed": "Kiasi maalum",
       "regular": "Kawaida",
-      "composition": "Rahisi (Composition)"
+      "composition": "Rahisi (Composition)",
+      "everyone": "Kila mtu",
+      "item": "Huduma au bidhaa moja",
+      "category": "Aina moja",
+      "services": "Huduma zote",
+      "products": "Bidhaa zote",
+      "after_discount": "Bei baada ya punguzo",
+      "before_discount": "Bei kabla ya punguzo",
+      "each": "{amount} kila kimoja"
     }
   },
   "region": {

@@ -836,5 +836,13 @@
   "pay.targetCategory": "カテゴリー",
   "pay.targetServices": "すべてのサービス",
   "pay.targetProducts": "すべての商品",
-  "pay.fixedAmount": "定額"
+  "pay.fixedAmount": "定額",
+  "audit.did.tip.split": "チップの分配を変更",
+  "audit.did.commission.base": "歩合の計算基準を変更",
+  "audit.did.commission.rule": "歩合ルールを設定",
+  "audit.did.commission.rule_removed": "歩合ルールを削除",
+  "audit.did.pay.adjusted": "報酬の調整を追加",
+  "audit.did.pay.payout": "報酬を支払済みにした",
+  "audit.did.pay.payout_cancelled": "支払いを取り消し",
+  "audit.field.shares": "チップの分配"
 }

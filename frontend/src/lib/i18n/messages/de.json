@@ -289,7 +289,18 @@
         "created": "Rechnung erstattet"
       },
       "tip": {
-        "added": "Trinkgeld hinzugefügt"
+        "added": "Trinkgeld hinzugefügt",
+        "split": "Trinkgeldaufteilung geändert"
+      },
+      "commission": {
+        "base": "Berechnungsgrundlage der Provision geändert",
+        "rule": "Provisionsregel festgelegt",
+        "rule_removed": "Provisionsregel entfernt"
+      },
+      "pay": {
+        "adjusted": "Vergütungskorrektur hinzugefügt",
+        "payout": "Vergütung als bezahlt markiert",
+        "payout_cancelled": "Auszahlung storniert"
       },
       "points": {
         "adjusted": "Punkte von Hand geändert",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Punkte je 1 Umsatz",
       "loyalty_redeem_value": "Wert eines Punktes",
       "enabled": "Erlaubt",
-      "all": "Alle Telefone"
+      "all": "Alle Telefone",
+      "shares": "Trinkgeldaufteilung",
+      "base": "Prozent berechnen auf",
+      "staff": "Wer",
+      "target": "Was",
+      "item": "Name",
+      "commission": "Provision"
     },
     "value": {
       "yes": "Ja",
@@ -406,7 +423,15 @@
       "percentage": "Prozent",
       "fixed": "Fester Betrag",
       "regular": "Regulär",
-      "composition": "Pauschal (Composition)"
+      "composition": "Pauschal (Composition)",
+      "everyone": "Alle",
+      "item": "Eine Leistung oder ein Produkt",
+      "category": "Eine Kategorie",
+      "services": "Alle Leistungen",
+      "products": "Alle Produkte",
+      "after_discount": "Preis nach Rabatt",
+      "before_discount": "Preis vor Rabatt",
+      "each": "{amount} je Stück"
     }
   },
   "region": {
