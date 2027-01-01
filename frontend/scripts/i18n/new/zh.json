@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "在沙龙使用了库存",
+  "audit.did.stock.damaged": "报损了库存",
+  "audit.did.stock.adjusted": "手动修改了库存",
+  "audit.did.stock.purchase_undone": "撤销了一笔进货",
+  "audit.did.stock.counted": "完成了盘点",
+  "audit.field.quantity": "数量",
   "audit.did.plan.saved": "保存了套餐或会员方案",
   "audit.did.prepaid.extended": "更改了到期日",
   "audit.did.prepaid.adjusted": "手动更改了余额",

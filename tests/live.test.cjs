@@ -8,7 +8,7 @@ const { startApp } = require('./helpers/app.cjs');
 const server = require('../dist/main/server');
 const { LIVE_LIMITS, attachLive, closeLive, publish } = require('../dist/main/services/live');
 
-const TOPICS = ['visits', 'tickets', 'schedule', 'staff', 'cash'];
+const TOPICS = ['visits', 'tickets', 'schedule', 'staff', 'cash', 'stock'];
 const DEFAULTS = { ...LIVE_LIMITS };
 // Nothing here may hang, so every wait has a limit.
 const options = { timeout: 30_000 };
@@ -103,6 +103,16 @@ test('a saved change is told to everyone signed in, without any data', options, 
 
   publish(['schedule'], '2026-12-31');
   assert.deepEqual(await clients[0].next(), { type: 'changed', topics: ['schedule'], business_date: '2026-12-31' });
+});
+
+test('whatever can move stock says so', options, async () => {
+  const client = await join();
+  const product = (await app.call('POST', '/products', { name: 'Serum', price: 10, kind: 'retail', track_inventory: true, stock_quantity: 3 })).body.product;
+  assert.deepEqual((await client.next()).topics, ['stock']);
+  assert.equal((await app.call('POST', '/stock/adjust', { product_id: product.id, change: 1, reason: 'adjust' })).status, 201);
+  assert.deepEqual((await client.next()).topics, ['stock']);
+  assert.equal((await app.call('POST', '/orders', { items: [{ product_id: product.id }] })).status, 201);
+  assert.deepEqual((await client.next()).topics, ['visits', 'tickets', 'stock']);
 });
 
 test('a refused, rolled-back or read-only request publishes nothing', options, async () => {

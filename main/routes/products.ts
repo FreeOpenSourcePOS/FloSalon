@@ -3,7 +3,9 @@ import { v4 as uuidv4 } from 'uuid';
 import { getDatabase, now, withTxn } from '../db';
 import { auditChange } from '../services/audit';
 import type { AuthedRequest } from '../services/authorization';
+import { moveStock } from '../services/stock';
 import { getActivePack } from '../services/tax-packs';
+import { STOCK_LIMITS } from '../../shared/stock-types';
 
 const router = Router();
 
@@ -31,6 +33,20 @@ function validTaxCategory(id: unknown, current?: unknown): boolean {
   if (typeof id !== 'string') return false;
   const pack = getActivePack();
   return !pack || pack.categories.some((category) => category.id === id);
+}
+
+/** A quantity typed on the product form, which the opening row takes. */
+function validQuantity(value: unknown): boolean {
+  if (value === undefined || value === null || value === '') return true;
+  const quantity = Number(value);
+  return Number.isFinite(quantity) && quantity >= 0 && quantity <= STOCK_LIMITS.maxQuantity;
+}
+const BAD_QUANTITY = `Stock is a number from 0 to ${STOCK_LIMITS.maxQuantity}`;
+
+/** Brings a newly tracked product to `quantity`. Call inside a transaction. */
+function openStock(productId: string, quantity: number, userId: string): void {
+  const { held } = getDatabase().prepare('SELECT COALESCE(stock_quantity, 0) AS held FROM products WHERE id = ?').get(productId) as { held: number };
+  moveStock({ productId, change: quantity - held, reason: 'opening', userId });
 }
 
 router.param('id', (_req, res, next, id) => {
@@ -108,18 +124,21 @@ router.post('/', (req: Request, res: Response) => {
     const timing = timingProblem(req.body);
     if (timing) return res.status(400).json({ error: timing });
 
+    if (track_inventory && !validQuantity(stock_quantity)) return res.status(400).json({ error: BAD_QUANTITY });
+
     const db = getDatabase();
     const id = uuidv4();
+    withTxn(() => {
     db.prepare(`
       INSERT INTO products (id, category_id, name, sku, description, price, cost,
         tax_type, tax_rate, track_inventory, stock_quantity, low_stock_threshold,
         is_active, sort_order, cb_percent, tags, kind, service_duration_minutes, tax_category_id, hsn_sac,
         processing_minutes, finishing_minutes, cleanup_minutes, resource_group, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       id, category_id || null, name, sku || null, description || null, price, cost_price || 0,
       tax_type || 'none', tax_rate || 0,
-      track_inventory ? 1 : 0, stock_quantity || 0, low_stock_threshold || 0,
+      track_inventory ? 1 : 0, low_stock_threshold || 0,
       is_active !== false ? 1 : 0,
       sort_order || 0, cb_percent || 0, JSON.stringify(tags || []),
       kind || 'service', service_duration_minutes || 0, tax_category_id || null, hsn_sac || null,
@@ -131,6 +150,8 @@ router.post('/', (req: Request, res: Response) => {
       const insertAgp = db.prepare('INSERT INTO addon_group_product (addon_group_id, product_id) VALUES (?, ?)');
       for (const agId of addon_group_ids) insertAgp.run(agId, id);
     }
+    if (track_inventory) openStock(id, Number(stock_quantity) || 0, (req as AuthedRequest).user!.userId);
+    });
 
     res.status(201).json({ product: db.prepare('SELECT * FROM products WHERE id = ?').get(id) });
   } catch (error: any) {
@@ -155,6 +176,13 @@ router.put('/:id', (req: Request, res: Response) => {
     if (!validHsnSac(hsn_sac)) return res.status(400).json({ error: BAD_HSN_SAC });
     const timing = timingProblem(req.body, (product as any).resource_group);
     if (timing) return res.status(400).json({ error: timing });
+    // Once tracked, the quantity changes only with what happens to the stock: this form may be older than the last sale.
+    const tracking = track_inventory === undefined || track_inventory === null ? null : Number(!!track_inventory);
+    const opens = tracking === 1 && !(product as any).track_inventory
+      && stock_quantity !== undefined && stock_quantity !== null && stock_quantity !== '';
+    if (opens && Number(stock_quantity) !== (product as any).stock_quantity && !validQuantity(stock_quantity)) {
+      return res.status(400).json({ error: BAD_QUANTITY });
+    }
 
     withTxn(() => {
     db.prepare(`
@@ -163,7 +191,7 @@ router.put('/:id', (req: Request, res: Response) => {
         sku = COALESCE(?, sku), description = COALESCE(?, description), price = COALESCE(?, price),
         cost = COALESCE(?, cost), tax_type = COALESCE(?, tax_type), tax_rate = COALESCE(?, tax_rate),
         track_inventory = COALESCE(?, track_inventory),
-        stock_quantity = COALESCE(?, stock_quantity), low_stock_threshold = COALESCE(?, low_stock_threshold),
+        low_stock_threshold = COALESCE(?, low_stock_threshold),
         is_active = COALESCE(?, is_active), sort_order = COALESCE(?, sort_order),
         cb_percent = COALESCE(?, cb_percent), tags = COALESCE(?, tags),
         kind = COALESCE(?, kind), service_duration_minutes = COALESCE(?, service_duration_minutes),
@@ -177,8 +205,8 @@ router.put('/:id', (req: Request, res: Response) => {
     `).run(
       category_id !== undefined ? 1 : 0, category_id || null, name, sku, description, price, cost_price,
       tax_type, tax_rate,
-      track_inventory ? 1 : track_inventory === 0 ? 0 : null,
-      stock_quantity, low_stock_threshold,
+      tracking,
+      low_stock_threshold,
       is_active !== undefined ? (is_active ? 1 : 0) : null,
       sort_order, cb_percent,
       tags ? JSON.stringify(tags) : null,
@@ -189,6 +217,7 @@ router.put('/:id', (req: Request, res: Response) => {
       resource_group !== undefined ? 1 : 0, resource_group || null,
       now(), req.params.id
     );
+    if (opens) openStock(String(req.params.id), Number(stock_quantity), (req as AuthedRequest).user!.userId);
     const saved = db.prepare('SELECT name, price FROM products WHERE id = ?').get(req.params.id) as { name: string; price: number };
     auditChange({ userId: (req as AuthedRequest).user!.userId, action: 'price.catalogue', entity: 'product', entityId: String(req.params.id) },
       { price: (product as any).price }, { price: saved.price }, saved.name);
@@ -216,28 +245,6 @@ router.delete('/:id', (req: Request, res: Response) => {
     }
     db.prepare('UPDATE products SET deleted_at = ? WHERE id = ?').run(now(), req.params.id);
     res.json({ message: 'Product deleted' });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post('/:id/stock', (req: Request, res: Response) => {
-  try {
-    const { action, quantity } = req.body;
-    if (!action || quantity === undefined) return res.status(400).json({ error: 'Action and quantity are required' });
-    if (!['set', 'increase', 'decrease'].includes(action)) return res.status(400).json({ error: 'Invalid action. Use: set, increase, decrease' });
-
-    const db = getDatabase();
-    const product = db.prepare('SELECT * FROM products WHERE id = ? AND deleted_at IS NULL').get(req.params.id) as any;
-    if (!product) return res.status(404).json({ error: 'Product not found' });
-
-    let newQuantity = 0;
-    if (action === 'set') newQuantity = quantity;
-    else if (action === 'increase') newQuantity = product.stock_quantity + quantity;
-    else { newQuantity = product.stock_quantity - quantity; if (newQuantity < 0) return res.status(400).json({ error: 'Insufficient stock' }); }
-
-    db.prepare('UPDATE products SET stock_quantity = ?, updated_at = ? WHERE id = ?').run(newQuantity, now(), req.params.id);
-    res.json({ product: db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id) });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

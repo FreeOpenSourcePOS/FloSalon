@@ -392,12 +392,20 @@
         "recorded": "Patch-Test erfasst",
         "skipped": "Ohne Patch-Test begonnen"
       },
+      "stock": {
+        "used": "Bestand im Salon verbraucht",
+        "damaged": "Bestand ausgebucht",
+        "adjusted": "Bestand von Hand geändert",
+        "purchase_undone": "Einkauf rückgängig gemacht",
+        "counted": "Inventur abgeschlossen"
+      },
       "client": {
         "merged": "Zwei Kunden zusammengeführt",
         "erased": "Kundendaten gelöscht"
       }
     },
     "field": {
+      "quantity": "Menge",
       "valid_days": "Gültig (Tage)",
       "valid_months": "Gültig (Monate)",
       "includes": "Enthält",

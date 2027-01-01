@@ -392,12 +392,20 @@
         "recorded": "Registró una prueba de parche",
         "skipped": "Empezó sin prueba de parche"
       },
+      "stock": {
+        "used": "Usó existencias en el salón",
+        "damaged": "Dio de baja existencias",
+        "adjusted": "Cambió las existencias a mano",
+        "purchase_undone": "Deshizo una compra",
+        "counted": "Terminó un recuento de existencias"
+      },
       "client": {
         "merged": "Unió dos clientes",
         "erased": "Borró los datos de un cliente"
       }
     },
     "field": {
+      "quantity": "Cantidad",
       "valid_days": "Válido (días)",
       "valid_months": "Válido (meses)",
       "includes": "Incluye",

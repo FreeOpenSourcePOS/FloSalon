@@ -354,7 +354,7 @@ export function createRefund(userId: string, body: any, { prepaid = false } = {}
       const gone = !item.kind || !!item.deleted_at;
       if (restock && gone) skipped.push(item.product_name);
       const restocked = restock && !gone && !!item.track_inventory;
-      if (restocked) returnStock(item.product_id, quantity);
+      if (restocked) returnStock(item.product_id, quantity, { orderId: bill.order_id, refundId: id, userId });
       insert.run(id, line.id, quantity, money(amount), money(amount - lineTax), money(lineTax), inMoney(tax), restocked ? 1 : 0);
     }
 

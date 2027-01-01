@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Nganggo stok ing salon",
+  "audit.did.stock.damaged": "Mbusak stok",
+  "audit.did.stock.adjusted": "Ngganti stok kanthi manual",
+  "audit.did.stock.purchase_undone": "Mbatalake tuku",
+  "audit.did.stock.counted": "Ngrampungake ngetung stok",
+  "audit.field.quantity": "Cacah",
   "audit.did.plan.saved": "Nyimpen paket utawa keanggotaan",
   "audit.did.prepaid.extended": "Ngganti tanggal pungkasan",
   "audit.did.prepaid.adjusted": "Ngganti saldo kanthi manual",

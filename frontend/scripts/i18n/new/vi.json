@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Đã dùng hàng tồn tại salon",
+  "audit.did.stock.damaged": "Đã loại bỏ hàng tồn",
+  "audit.did.stock.adjusted": "Đã sửa tồn kho thủ công",
+  "audit.did.stock.purchase_undone": "Đã hoàn tác một lần nhập hàng",
+  "audit.did.stock.counted": "Đã hoàn tất kiểm kho",
+  "audit.field.quantity": "Số lượng",
   "audit.did.plan.saved": "Đã lưu gói hoặc thẻ thành viên",
   "audit.did.prepaid.extended": "Đã đổi ngày kết thúc",
   "audit.did.prepaid.adjusted": "Đã sửa số dư bằng tay",

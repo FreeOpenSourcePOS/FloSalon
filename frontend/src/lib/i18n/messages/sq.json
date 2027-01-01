@@ -392,12 +392,20 @@
         "recorded": "Regjistroi një test lëkure",
         "skipped": "Filloi pa test lëkure"
       },
+      "stock": {
+        "used": "Përdori stok në sallon",
+        "damaged": "Nxori stok nga inventari",
+        "adjusted": "Ndryshoi stokun me dorë",
+        "purchase_undone": "Zhbëri një blerje",
+        "counted": "Përfundoi numërimin e stokut"
+      },
       "client": {
         "merged": "Bashkoi dy klientë",
         "erased": "Fshiu të dhënat e një klienti"
       }
     },
     "field": {
+      "quantity": "Sasia",
       "valid_days": "Vlen (ditë)",
       "valid_months": "Vlen (muaj)",
       "includes": "Përfshin",

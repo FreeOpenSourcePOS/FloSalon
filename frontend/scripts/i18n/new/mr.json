@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "सलूनमध्ये स्टॉक वापरला",
+  "audit.did.stock.damaged": "स्टॉक रद्द केला",
+  "audit.did.stock.adjusted": "स्टॉक हाताने बदलला",
+  "audit.did.stock.purchase_undone": "एक खरेदी मागे घेतली",
+  "audit.did.stock.counted": "स्टॉक मोजणी पूर्ण केली",
+  "audit.field.quantity": "प्रमाण",
   "audit.did.plan.saved": "पॅकेज किंवा सदस्यत्व योजना जतन केली",
   "audit.did.prepaid.extended": "समाप्ती तारीख बदलली",
   "audit.did.prepaid.adjusted": "हाताने शिल्लक बदलली",

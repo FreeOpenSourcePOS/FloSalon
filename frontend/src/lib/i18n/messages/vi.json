@@ -392,12 +392,20 @@
         "recorded": "Đã ghi thử dị ứng",
         "skipped": "Đã bắt đầu khi chưa thử dị ứng"
       },
+      "stock": {
+        "used": "Đã dùng hàng tồn tại salon",
+        "damaged": "Đã loại bỏ hàng tồn",
+        "adjusted": "Đã sửa tồn kho thủ công",
+        "purchase_undone": "Đã hoàn tác một lần nhập hàng",
+        "counted": "Đã hoàn tất kiểm kho"
+      },
       "client": {
         "merged": "Đã gộp hai khách hàng",
         "erased": "Đã xóa dữ liệu khách hàng"
       }
     },
     "field": {
+      "quantity": "Số lượng",
       "valid_days": "Hiệu lực (ngày)",
       "valid_months": "Hiệu lực (tháng)",
       "includes": "Bao gồm",

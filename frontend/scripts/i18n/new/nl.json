@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Voorraad in de salon gebruikt",
+  "audit.did.stock.damaged": "Voorraad afgeboekt",
+  "audit.did.stock.adjusted": "Voorraad handmatig gewijzigd",
+  "audit.did.stock.purchase_undone": "Inkoop ongedaan gemaakt",
+  "audit.did.stock.counted": "Voorraadtelling afgerond",
+  "audit.field.quantity": "Aantal",
   "audit.did.plan.saved": "Pakket- of lidmaatschapsplan opgeslagen",
   "audit.did.prepaid.extended": "Einddatum gewijzigd",
   "audit.did.prepaid.adjusted": "Saldo met de hand gewijzigd",

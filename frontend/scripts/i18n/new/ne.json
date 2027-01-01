@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "सैलुनमा स्टक प्रयोग गर्नुभयो",
+  "audit.did.stock.damaged": "स्टक हटाउनुभयो",
+  "audit.did.stock.adjusted": "हातले स्टक बदल्नुभयो",
+  "audit.did.stock.purchase_undone": "एउटा खरिद फिर्ता गर्नुभयो",
+  "audit.did.stock.counted": "स्टक गन्ती सक्नुभयो",
+  "audit.field.quantity": "परिमाण",
   "audit.did.plan.saved": "प्याकेज वा सदस्यता योजना सुरक्षित गर्नुभयो",
   "audit.did.prepaid.extended": "अन्त्य मिति बदल्नुभयो",
   "audit.did.prepaid.adjusted": "हातले ब्यालेन्स बदल्नुभयो",

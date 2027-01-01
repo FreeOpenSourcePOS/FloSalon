@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Memakai stok di salon",
+  "audit.did.stock.damaged": "Menghapus stok",
+  "audit.did.stock.adjusted": "Mengubah stok secara manual",
+  "audit.did.stock.purchase_undone": "Membatalkan pembelian",
+  "audit.did.stock.counted": "Menyelesaikan hitung stok",
+  "audit.field.quantity": "Jumlah",
   "audit.did.plan.saved": "Menyimpan paket atau keanggotaan",
   "audit.did.prepaid.extended": "Mengubah tanggal berakhir",
   "audit.did.prepaid.adjusted": "Mengubah saldo secara manual",

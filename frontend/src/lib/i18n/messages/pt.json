@@ -392,12 +392,20 @@
         "recorded": "Registrou um teste de contato",
         "skipped": "Começou sem teste de contato"
       },
+      "stock": {
+        "used": "Usou estoque no salão",
+        "damaged": "Deu baixa no estoque",
+        "adjusted": "Alterou o estoque manualmente",
+        "purchase_undone": "Desfez uma compra",
+        "counted": "Concluiu uma contagem de estoque"
+      },
       "client": {
         "merged": "Uniu dois clientes",
         "erased": "Apagou os dados de um cliente"
       }
     },
     "field": {
+      "quantity": "Quantidade",
       "valid_days": "Válido (dias)",
       "valid_months": "Válido (meses)",
       "includes": "Inclui",

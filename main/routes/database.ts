@@ -9,6 +9,7 @@ import { insertOldAppointments } from '../services/appointment-lines';
 import { audit, auditRow, insertAuditRows } from '../services/audit';
 import type { AuthedRequest } from '../services/authorization';
 import { backfillMoney } from '../services/money-backfill';
+import { STOCK_TABLES, writeOpeningStock } from '../services/schema-v12';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { markBackupSaved } from '../services/backups';
 import * as path from 'path';
@@ -27,6 +28,7 @@ const IMPORT_ORDER = [
   'cash_days', 'cash_day_reports', 'expense_categories', 'payouts', 'cash_movements', 'refunds', 'refund_lines',
   'payments', 'tip_entries', 'order_item_staff', 'commission_rules', 'commission_entries',
   'prepaid_plans', 'prepaid', 'prepaid_people', 'prepaid_entries', 'waitlist', 'client_messages',
+  'suppliers', 'stock_purchases', 'stock_purchase_lines', 'stock_counts', 'stock_count_lines', 'stock_moves',
 ];
 /** The money rows of v9, apart from the log. They point at tickets and bills, which an older file replaces. */
 const MONEY_TABLES = [
@@ -148,6 +150,8 @@ router.post('/import', async (req: Request, res: Response) => {
       }
       if (!(importSchemaVersion >= 10)) for (const table of REPEAT_TABLES) db.exec(`DELETE FROM ${table}`);
       if (!(importSchemaVersion >= 11)) for (const table of DAILY_TABLES) db.exec(`DELETE FROM ${table}`);
+      const beforeStock = !(importSchemaVersion >= 12);
+      if (beforeStock) for (const table of STOCK_TABLES) db.exec(`DELETE FROM ${table}`);
       const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
       for (const tableName of ordered) {
         const rows = importData[tableName];
@@ -202,6 +206,7 @@ router.post('/import', async (req: Request, res: Response) => {
       if (legacy) convertOldImport(db, importData);
       else addMissingStaff();
       if (beforeMoney) backfillMoney(db);
+      if (beforeStock) writeOpeningStock(db);
 
       const keepPin = db.prepare('UPDATE users SET recovery_pin_hash = ? WHERE id = ?');
       for (const { id, hash } of pins) keepPin.run(hash, id);

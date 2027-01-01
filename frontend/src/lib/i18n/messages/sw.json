@@ -392,12 +392,20 @@
         "recorded": "Alirekodi jaribio la ngozi",
         "skipped": "Alianza bila jaribio la ngozi"
       },
+      "stock": {
+        "used": "Alitumia bidhaa saluni",
+        "damaged": "Aliondoa bidhaa kwenye hesabu",
+        "adjusted": "Alibadilisha bidhaa kwa mkono",
+        "purchase_undone": "Alitengua ununuzi",
+        "counted": "Alimaliza kuhesabu bidhaa"
+      },
       "client": {
         "merged": "Aliunganisha wateja wawili",
         "erased": "Alifuta data ya mteja"
       }
     },
     "field": {
+      "quantity": "Kiasi",
       "valid_days": "Inatumika (siku)",
       "valid_months": "Inatumika (miezi)",
       "includes": "Inajumuisha",

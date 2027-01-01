@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Usó existencias en el salón",
+  "audit.did.stock.damaged": "Dio de baja existencias",
+  "audit.did.stock.adjusted": "Cambió las existencias a mano",
+  "audit.did.stock.purchase_undone": "Deshizo una compra",
+  "audit.did.stock.counted": "Terminó un recuento de existencias",
+  "audit.field.quantity": "Cantidad",
   "audit.did.plan.saved": "Guardó un plan de paquete o membresía",
   "audit.did.prepaid.extended": "Cambió una fecha de fin",
   "audit.did.prepaid.adjusted": "Cambió un saldo a mano",

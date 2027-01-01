@@ -392,12 +392,20 @@
         "recorded": "Nagtala ng patch test",
         "skipped": "Nagsimula nang walang patch test"
       },
+      "stock": {
+        "used": "Gumamit ng stock sa salon",
+        "damaged": "Nag-alis ng stock",
+        "adjusted": "Mano-manong binago ang stock",
+        "purchase_undone": "Binawi ang isang pagbili",
+        "counted": "Tinapos ang pagbibilang ng stock"
+      },
       "client": {
         "merged": "Pinagsama ang dalawang kliyente",
         "erased": "Binura ang datos ng kliyente"
       }
     },
     "field": {
+      "quantity": "Dami",
       "valid_days": "Balido (araw)",
       "valid_months": "Balido (buwan)",
       "includes": "Kasama",

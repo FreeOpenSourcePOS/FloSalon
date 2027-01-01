@@ -392,12 +392,20 @@
         "recorded": "Recorded a patch test",
         "skipped": "Started without a patch test"
       },
+      "stock": {
+        "used": "Used stock in the salon",
+        "damaged": "Wrote off stock",
+        "adjusted": "Changed stock by hand",
+        "purchase_undone": "Undid a purchase",
+        "counted": "Finished a stock count"
+      },
       "client": {
         "merged": "Merged two clients",
         "erased": "Erased a client"
       }
     },
     "field": {
+      "quantity": "Quantity",
       "valid_days": "Valid for (days)",
       "valid_months": "Valid for (months)",
       "includes": "Includes",

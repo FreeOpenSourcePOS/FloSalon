@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Gumamit ng stock sa salon",
+  "audit.did.stock.damaged": "Nag-alis ng stock",
+  "audit.did.stock.adjusted": "Mano-manong binago ang stock",
+  "audit.did.stock.purchase_undone": "Binawi ang isang pagbili",
+  "audit.did.stock.counted": "Tinapos ang pagbibilang ng stock",
+  "audit.field.quantity": "Dami",
   "audit.did.plan.saved": "Nag-save ng plano ng package o membership",
   "audit.did.prepaid.extended": "Nagbago ng petsa ng pagtatapos",
   "audit.did.prepaid.adjusted": "Nagbago ng balanse nang mano-mano",

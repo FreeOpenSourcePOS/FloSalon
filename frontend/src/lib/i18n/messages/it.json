@@ -392,12 +392,20 @@
         "recorded": "Patch test registrato",
         "skipped": "Iniziato senza patch test"
       },
+      "stock": {
+        "used": "Ha usato scorte in salone",
+        "damaged": "Ha scaricato scorte",
+        "adjusted": "Ha modificato le scorte a mano",
+        "purchase_undone": "Ha annullato un acquisto",
+        "counted": "Ha concluso un inventario"
+      },
       "client": {
         "merged": "Due clienti uniti",
         "erased": "Dati di un cliente cancellati"
       }
     },
     "field": {
+      "quantity": "Quantità",
       "valid_days": "Validità (giorni)",
       "valid_months": "Validità (mesi)",
       "includes": "Comprende",

@@ -392,12 +392,20 @@
         "recorded": "Test cutané enregistré",
         "skipped": "Commencé sans test cutané"
       },
+      "stock": {
+        "used": "Stock utilisé au salon",
+        "damaged": "Stock sorti comme perdu",
+        "adjusted": "Stock modifié à la main",
+        "purchase_undone": "Achat annulé",
+        "counted": "Inventaire terminé"
+      },
       "client": {
         "merged": "Deux clients fusionnés",
         "erased": "Données d’un client effacées"
       }
     },
     "field": {
+      "quantity": "Quantité",
       "valid_days": "Validité (jours)",
       "valid_months": "Validité (mois)",
       "includes": "Comprend",

@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "ใช้สต็อกในร้าน",
+  "audit.did.stock.damaged": "ตัดสต็อกออก",
+  "audit.did.stock.adjusted": "แก้ไขสต็อกด้วยตนเอง",
+  "audit.did.stock.purchase_undone": "ยกเลิกการซื้อ",
+  "audit.did.stock.counted": "นับสต็อกเสร็จแล้ว",
+  "audit.field.quantity": "จำนวน",
   "audit.did.plan.saved": "บันทึกแพ็กเกจหรือสมาชิก",
   "audit.did.prepaid.extended": "เปลี่ยนวันสิ้นสุด",
   "audit.did.prepaid.adjusted": "แก้ยอดคงเหลือด้วยมือ",
