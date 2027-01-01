@@ -293,7 +293,13 @@
     "noData": "Data durung cukup",
     "changeVsLastWeek": "{percent}% dibandhingake dina sing padha minggu kepungkur",
     "newVsLastWeek": "Anyar dibandhingake dina sing padha minggu kepungkur",
-    "sameAsLastWeek": "Ora ana owah-owahan dibandhingake dina sing padha minggu kepungkur"
+    "sameAsLastWeek": "Ora ana owah-owahan dibandhingake dina sing padha minggu kepungkur",
+    "refunds": "Dhuwit dibalekake: {amount}",
+    "register": "Tagihan lan nota kredit",
+    "showList": "Tuduhna daftar",
+    "hideList": "Dhelikna daftar",
+    "noBills": "Ora ana tagihan utawa nota kredit ing wektu iki",
+    "taxKept": "Pajak ora dikurangi"
   },
   "customers": {
     "title": "Pelanggan",

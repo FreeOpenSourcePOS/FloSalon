@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "परतावे: {amount}",
+  "dashboard.register": "बिले आणि क्रेडिट नोट",
+  "dashboard.showList": "यादी दाखवा",
+  "dashboard.hideList": "यादी लपवा",
+  "dashboard.noBills": "या कालावधीत कोणतेही बिल किंवा क्रेडिट नोट नाही",
+  "dashboard.taxKept": "कर कमी झाला नाही",
   "discounts.title": "सूट किंवा किंमत",
   "discounts.discount": "सूट",
   "discounts.itemPrice": "आयटमची किंमत",

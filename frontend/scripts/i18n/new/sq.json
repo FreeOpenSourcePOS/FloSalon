@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Rimbursime: {amount}",
+  "dashboard.register": "Faturat dhe notat e kreditit",
+  "dashboard.showList": "Shfaq listën",
+  "dashboard.hideList": "Fshih listën",
+  "dashboard.noBills": "Nuk ka fatura apo nota krediti në këtë periudhë",
+  "dashboard.taxKept": "Tatimi nuk u ul",
   "discounts.title": "Zbritje ose çmim",
   "discounts.discount": "Zbritje",
   "discounts.itemPrice": "Çmimi i artikullit",

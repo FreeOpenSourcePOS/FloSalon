@@ -293,7 +293,13 @@
     "noData": "Henüz yeterli veri yok",
     "changeVsLastWeek": "Geçen haftanın aynı gününe göre {percent}%",
     "newVsLastWeek": "Geçen haftanın aynı gününe göre yeni",
-    "sameAsLastWeek": "Geçen haftanın aynı gününe göre değişiklik yok"
+    "sameAsLastWeek": "Geçen haftanın aynı gününe göre değişiklik yok",
+    "refunds": "İadeler: {amount}",
+    "register": "Adisyonlar ve iade faturaları",
+    "showList": "Listeyi göster",
+    "hideList": "Listeyi gizle",
+    "noBills": "Bu dönemde adisyon veya iade faturası yok",
+    "taxKept": "Vergi düşülmedi"
   },
   "customers": {
     "title": "Müşteriler",

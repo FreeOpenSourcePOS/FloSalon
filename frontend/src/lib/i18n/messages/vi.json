@@ -293,7 +293,13 @@
     "noData": "Chưa đủ dữ liệu",
     "changeVsLastWeek": "{percent}% so với cùng ngày tuần trước",
     "newVsLastWeek": "Mới so với cùng ngày tuần trước",
-    "sameAsLastWeek": "Không đổi so với cùng ngày tuần trước"
+    "sameAsLastWeek": "Không đổi so với cùng ngày tuần trước",
+    "refunds": "Hoàn tiền: {amount}",
+    "register": "Hóa đơn và phiếu ghi có",
+    "showList": "Hiện danh sách",
+    "hideList": "Ẩn danh sách",
+    "noBills": "Không có hóa đơn hay phiếu ghi có trong kỳ này",
+    "taxKept": "Thuế không giảm"
   },
   "customers": {
     "title": "Khách hàng",

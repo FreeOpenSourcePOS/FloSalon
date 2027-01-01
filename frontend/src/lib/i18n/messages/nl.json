@@ -293,7 +293,13 @@
     "noData": "Nog niet genoeg gegevens",
     "changeVsLastWeek": "{percent}% versus dezelfde dag vorige week",
     "newVsLastWeek": "Nieuw versus dezelfde dag vorige week",
-    "sameAsLastWeek": "Geen verandering ten opzichte van dezelfde dag vorige week"
+    "sameAsLastWeek": "Geen verandering ten opzichte van dezelfde dag vorige week",
+    "refunds": "Terugbetalingen: {amount}",
+    "register": "Rekeningen en creditnota's",
+    "showList": "Lijst tonen",
+    "hideList": "Lijst verbergen",
+    "noBills": "Geen rekeningen of creditnota's in deze periode",
+    "taxKept": "Belasting niet verlaagd"
   },
   "customers": {
     "title": "Klanten",

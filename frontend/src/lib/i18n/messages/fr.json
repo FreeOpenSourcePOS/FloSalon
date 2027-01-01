@@ -293,7 +293,13 @@
     "noData": "Pas encore assez de données",
     "changeVsLastWeek": "{percent} % par rapport au même jour la semaine dernière",
     "newVsLastWeek": "Nouveau par rapport au même jour la semaine dernière",
-    "sameAsLastWeek": "Aucun changement par rapport au même jour la semaine dernière"
+    "sameAsLastWeek": "Aucun changement par rapport au même jour la semaine dernière",
+    "refunds": "Remboursements : {amount}",
+    "register": "Factures et avoirs",
+    "showList": "Afficher la liste",
+    "hideList": "Masquer la liste",
+    "noBills": "Aucune facture ni aucun avoir sur cette période",
+    "taxKept": "Taxe non réduite"
   },
   "customers": {
     "title": "Clients",

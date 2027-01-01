@@ -293,7 +293,13 @@
     "noData": "Babu isassun bayanai tukuna",
     "changeVsLastWeek": "{percent}% idan aka kwatanta da irin wannan ranar a makon jiya",
     "newVsLastWeek": "Sabo idan aka kwatanta da irin wannan ranar a makon jiya",
-    "sameAsLastWeek": "Babu sauyi idan aka kwatanta da irin wannan ranar a makon jiya"
+    "sameAsLastWeek": "Babu sauyi idan aka kwatanta da irin wannan ranar a makon jiya",
+    "refunds": "Kuɗin da aka mayar: {amount}",
+    "register": "Bil da takardun rage kuɗi",
+    "showList": "Nuna jeri",
+    "hideList": "Ɓoye jeri",
+    "noBills": "Babu bil ko takardar rage kuɗi a wannan lokaci",
+    "taxKept": "Ba a rage haraji ba"
   },
   "customers": {
     "title": "Abokan ciniki",

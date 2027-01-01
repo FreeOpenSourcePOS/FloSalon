@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Hoàn tiền: {amount}",
+  "dashboard.register": "Hóa đơn và phiếu ghi có",
+  "dashboard.showList": "Hiện danh sách",
+  "dashboard.hideList": "Ẩn danh sách",
+  "dashboard.noBills": "Không có hóa đơn hay phiếu ghi có trong kỳ này",
+  "dashboard.taxKept": "Thuế không giảm",
   "discounts.title": "Giảm giá hoặc giá",
   "discounts.discount": "Giảm giá",
   "discounts.itemPrice": "Giá mục",

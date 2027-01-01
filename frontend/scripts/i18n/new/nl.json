@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Terugbetalingen: {amount}",
+  "dashboard.register": "Rekeningen en creditnota's",
+  "dashboard.showList": "Lijst tonen",
+  "dashboard.hideList": "Lijst verbergen",
+  "dashboard.noBills": "Geen rekeningen of creditnota's in deze periode",
+  "dashboard.taxKept": "Belasting niet verlaagd",
   "discounts.title": "Korting of prijs",
   "discounts.discount": "Korting",
   "discounts.itemPrice": "Prijs van artikel",

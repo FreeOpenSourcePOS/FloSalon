@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "환불: {amount}",
+  "dashboard.register": "청구서 및 환불 전표",
+  "dashboard.showList": "목록 보기",
+  "dashboard.hideList": "목록 숨기기",
+  "dashboard.noBills": "이 기간에는 청구서나 환불 전표가 없습니다",
+  "dashboard.taxKept": "세금 감액 안 됨",
   "discounts.title": "할인 또는 가격",
   "discounts.discount": "할인",
   "discounts.itemPrice": "항목 가격",

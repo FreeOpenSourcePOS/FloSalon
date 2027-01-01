@@ -293,7 +293,13 @@
     "noData": "Data belum cukup",
     "changeVsLastWeek": "{percent}% dibandingkan hari yang sama minggu lalu",
     "newVsLastWeek": "Baru dibandingkan hari yang sama minggu lalu",
-    "sameAsLastWeek": "Tidak ada perubahan dibandingkan hari yang sama minggu lalu"
+    "sameAsLastWeek": "Tidak ada perubahan dibandingkan hari yang sama minggu lalu",
+    "refunds": "Pengembalian dana: {amount}",
+    "register": "Tagihan dan nota kredit",
+    "showList": "Tampilkan daftar",
+    "hideList": "Sembunyikan daftar",
+    "noBills": "Tidak ada tagihan atau nota kredit pada periode ini",
+    "taxKept": "Pajak tidak dikurangi"
   },
   "customers": {
     "title": "Pelanggan",

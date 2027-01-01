@@ -293,7 +293,13 @@
     "noData": "Hindi pa sapat ang data",
     "changeVsLastWeek": "{percent}% kumpara sa parehong araw noong nakaraang linggo",
     "newVsLastWeek": "Bago kumpara sa parehong araw noong nakaraang linggo",
-    "sameAsLastWeek": "Walang pagbabago kumpara sa parehong araw noong nakaraang linggo"
+    "sameAsLastWeek": "Walang pagbabago kumpara sa parehong araw noong nakaraang linggo",
+    "refunds": "Mga refund: {amount}",
+    "register": "Mga bill at credit note",
+    "showList": "Ipakita ang listahan",
+    "hideList": "Itago ang listahan",
+    "noBills": "Walang bill o credit note sa panahong ito",
+    "taxKept": "Hindi ibinaba ang buwis"
   },
   "customers": {
     "title": "Mga Customer",

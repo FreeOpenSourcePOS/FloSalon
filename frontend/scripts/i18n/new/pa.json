@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "ਰਿਫੰਡ: {amount}",
+  "dashboard.register": "ਬਿੱਲ ਅਤੇ ਕ੍ਰੈਡਿਟ ਨੋਟ",
+  "dashboard.showList": "ਸੂਚੀ ਵਿਖਾਓ",
+  "dashboard.hideList": "ਸੂਚੀ ਲੁਕਾਓ",
+  "dashboard.noBills": "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਬਿੱਲ ਜਾਂ ਕ੍ਰੈਡਿਟ ਨੋਟ ਨਹੀਂ",
+  "dashboard.taxKept": "ਟੈਕਸ ਨਹੀਂ ਘਟਿਆ",
   "discounts.title": "ਛੋਟ ਜਾਂ ਕੀਮਤ",
   "discounts.discount": "ਛੋਟ",
   "discounts.itemPrice": "ਆਈਟਮ ਦੀ ਕੀਮਤ",

@@ -293,7 +293,13 @@
     "noData": "Nuk ka ende të dhëna të mjaftueshme",
     "changeVsLastWeek": "{percent}% kundrejt të njëjtës ditë të javës së kaluar",
     "newVsLastWeek": "E re kundrejt të njëjtës ditë javën e kaluar",
-    "sameAsLastWeek": "Asnjë ndryshim krahasuar me të njëjtën ditë të javës së kaluar"
+    "sameAsLastWeek": "Asnjë ndryshim krahasuar me të njëjtën ditë të javës së kaluar",
+    "refunds": "Rimbursime: {amount}",
+    "register": "Faturat dhe notat e kreditit",
+    "showList": "Shfaq listën",
+    "hideList": "Fshih listën",
+    "noBills": "Nuk ka fatura apo nota krediti në këtë periudhë",
+    "taxKept": "Tatimi nuk u ul"
   },
   "customers": {
     "title": "Klientët",

@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "เงินคืน: {amount}",
+  "dashboard.register": "บิลและใบลดหนี้",
+  "dashboard.showList": "แสดงรายการ",
+  "dashboard.hideList": "ซ่อนรายการ",
+  "dashboard.noBills": "ไม่มีบิลหรือใบลดหนี้ในช่วงเวลานี้",
+  "dashboard.taxKept": "ภาษีไม่ถูกลด",
   "discounts.title": "ส่วนลดหรือราคา",
   "discounts.discount": "ส่วนลด",
   "discounts.itemPrice": "ราคารายการ",

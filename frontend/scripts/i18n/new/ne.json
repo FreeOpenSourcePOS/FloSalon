@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "फिर्ता: {amount}",
+  "dashboard.register": "बिल र क्रेडिट नोट",
+  "dashboard.showList": "सूची देखाउनुहोस्",
+  "dashboard.hideList": "सूची लुकाउनुहोस्",
+  "dashboard.noBills": "यस अवधिमा कुनै बिल वा क्रेडिट नोट छैन",
+  "dashboard.taxKept": "कर घटाइएन",
   "discounts.title": "छुट वा मूल्य",
   "discounts.discount": "छुट",
   "discounts.itemPrice": "वस्तुको मूल्य",

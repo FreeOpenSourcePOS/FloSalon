@@ -293,7 +293,13 @@
     "noData": "데이터가 아직 부족합니다",
     "changeVsLastWeek": "지난주 같은 요일 대비 {percent}%",
     "newVsLastWeek": "지난주 같은 요일 대비 신규",
-    "sameAsLastWeek": "지난주 같은 요일 대비 변화 없음"
+    "sameAsLastWeek": "지난주 같은 요일 대비 변화 없음",
+    "refunds": "환불: {amount}",
+    "register": "청구서 및 환불 전표",
+    "showList": "목록 보기",
+    "hideList": "목록 숨기기",
+    "noBills": "이 기간에는 청구서나 환불 전표가 없습니다",
+    "taxKept": "세금 감액 안 됨"
   },
   "customers": {
     "title": "고객",

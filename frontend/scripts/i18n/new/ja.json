@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "返金：{amount}",
+  "dashboard.register": "会計伝票と返金伝票",
+  "dashboard.showList": "一覧を表示",
+  "dashboard.hideList": "一覧を隠す",
+  "dashboard.noBills": "この期間の会計伝票・返金伝票はありません",
+  "dashboard.taxKept": "税額は減額されません",
   "discounts.title": "割引・価格",
   "discounts.discount": "割引",
   "discounts.itemPrice": "品目の価格",

@@ -293,7 +293,13 @@
     "noData": "Not enough data yet",
     "changeVsLastWeek": "{percent}% vs same day last week",
     "newVsLastWeek": "New vs same day last week",
-    "sameAsLastWeek": "No change vs same day last week"
+    "sameAsLastWeek": "No change vs same day last week",
+    "refunds": "Refunds: {amount}",
+    "register": "Bills and credit notes",
+    "showList": "Show list",
+    "hideList": "Hide list",
+    "noBills": "No bills or credit notes in this period",
+    "taxKept": "Tax not lowered"
   },
   "customers": {
     "title": "Customers",

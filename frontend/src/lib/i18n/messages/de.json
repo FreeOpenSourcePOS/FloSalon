@@ -293,7 +293,13 @@
     "noData": "Noch nicht genügend Daten vorhanden",
     "changeVsLastWeek": "{percent} % gegenüber demselben Wochentag der letzten Woche",
     "newVsLastWeek": "Neu gegenüber demselben Wochentag der letzten Woche",
-    "sameAsLastWeek": "Keine Änderung gegenüber demselben Wochentag der letzten Woche"
+    "sameAsLastWeek": "Keine Änderung gegenüber demselben Wochentag der letzten Woche",
+    "refunds": "Erstattungen: {amount}",
+    "register": "Rechnungen und Gutschriften",
+    "showList": "Liste anzeigen",
+    "hideList": "Liste ausblenden",
+    "noBills": "Keine Rechnungen oder Gutschriften in diesem Zeitraum",
+    "taxKept": "Steuer nicht gemindert"
   },
   "customers": {
     "title": "Kunden",

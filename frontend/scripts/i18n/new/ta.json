@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "பணத் திருப்பங்கள்: {amount}",
+  "dashboard.register": "பில்கள் மற்றும் கிரெடிட் நோட்டுகள்",
+  "dashboard.showList": "பட்டியலைக் காட்டு",
+  "dashboard.hideList": "பட்டியலை மறை",
+  "dashboard.noBills": "இந்தக் காலத்தில் பில்களோ கிரெடிட் நோட்டுகளோ இல்லை",
+  "dashboard.taxKept": "வரி குறைக்கப்படவில்லை",
   "discounts.title": "தள்ளுபடி அல்லது விலை",
   "discounts.discount": "தள்ளுபடி",
   "discounts.itemPrice": "பொருளின் விலை",

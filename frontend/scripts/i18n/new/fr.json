@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Remboursements : {amount}",
+  "dashboard.register": "Factures et avoirs",
+  "dashboard.showList": "Afficher la liste",
+  "dashboard.hideList": "Masquer la liste",
+  "dashboard.noBills": "Aucune facture ni aucun avoir sur cette période",
+  "dashboard.taxKept": "Taxe non réduite",
   "discounts.title": "Remise ou prix",
   "discounts.discount": "Remise",
   "discounts.itemPrice": "Prix de l’article",

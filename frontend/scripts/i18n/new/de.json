@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "Erstattungen: {amount}",
+  "dashboard.register": "Rechnungen und Gutschriften",
+  "dashboard.showList": "Liste anzeigen",
+  "dashboard.hideList": "Liste ausblenden",
+  "dashboard.noBills": "Keine Rechnungen oder Gutschriften in diesem Zeitraum",
+  "dashboard.taxKept": "Steuer nicht gemindert",
   "discounts.title": "Rabatt oder Preis",
   "discounts.discount": "Rabatt",
   "discounts.itemPrice": "Preis der Position",

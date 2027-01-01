@@ -1,4 +1,10 @@
 {
+  "dashboard.refunds": "రీఫండ్‌లు: {amount}",
+  "dashboard.register": "బిల్లులు మరియు క్రెడిట్ నోట్‌లు",
+  "dashboard.showList": "జాబితా చూపు",
+  "dashboard.hideList": "జాబితా దాచు",
+  "dashboard.noBills": "ఈ వ్యవధిలో బిల్లులు లేదా క్రెడిట్ నోట్‌లు లేవు",
+  "dashboard.taxKept": "పన్ను తగ్గలేదు",
   "discounts.title": "డిస్కౌంట్ లేదా ధర",
   "discounts.discount": "డిస్కౌంట్",
   "discounts.itemPrice": "ఐటమ్ ధర",
