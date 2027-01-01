@@ -289,7 +289,18 @@
         "created": "صورتحسابی را بازپرداخت کرد"
       },
       "tip": {
-        "added": "انعام اضافه کرد"
+        "added": "انعام اضافه کرد",
+        "split": "تقسیم انعام تغییر کرد"
+      },
+      "commission": {
+        "base": "مبنای محاسبه پورسانت تغییر کرد",
+        "rule": "قانون پورسانت تعیین شد",
+        "rule_removed": "قانون پورسانت حذف شد"
+      },
+      "pay": {
+        "adjusted": "اصلاحیه دستمزد اضافه شد",
+        "payout": "دستمزد پرداخت‌شده علامت خورد",
+        "payout_cancelled": "پرداخت لغو شد"
       },
       "points": {
         "adjusted": "امتیازها را دستی تغییر داد",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "امتیاز به ازای هر ۱ خرید",
       "loyalty_redeem_value": "ارزش هر امتیاز",
       "enabled": "مجاز",
-      "all": "همهٔ تلفن‌ها"
+      "all": "همهٔ تلفن‌ها",
+      "shares": "تقسیم انعام",
+      "base": "درصد محاسبه شود بر",
+      "staff": "چه کسی",
+      "target": "چه چیزی",
+      "item": "نام",
+      "commission": "پورسانت"
     },
     "value": {
       "yes": "بله",
@@ -406,7 +423,15 @@
       "percentage": "درصد",
       "fixed": "مبلغ ثابت",
       "regular": "عادی",
-      "composition": "مقطوع (Composition)"
+      "composition": "مقطوع (Composition)",
+      "everyone": "همه",
+      "item": "یک خدمت یا محصول",
+      "category": "یک دسته",
+      "services": "همه خدمات",
+      "products": "همه محصولات",
+      "after_discount": "قیمت پس از تخفیف",
+      "before_discount": "قیمت پیش از تخفیف",
+      "each": "{amount} برای هر عدد"
     }
   },
   "region": {

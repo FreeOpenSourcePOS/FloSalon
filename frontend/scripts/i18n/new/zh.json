@@ -836,5 +836,13 @@
   "pay.targetCategory": "某个类别",
   "pay.targetServices": "全部服务",
   "pay.targetProducts": "全部商品",
-  "pay.fixedAmount": "固定金额"
+  "pay.fixedAmount": "固定金额",
+  "audit.did.tip.split": "更改了小费分配",
+  "audit.did.commission.base": "更改了提成计算基数",
+  "audit.did.commission.rule": "设置了提成规则",
+  "audit.did.commission.rule_removed": "删除了提成规则",
+  "audit.did.pay.adjusted": "添加了薪酬调整",
+  "audit.did.pay.payout": "将薪酬标记为已支付",
+  "audit.did.pay.payout_cancelled": "取消了付款",
+  "audit.field.shares": "小费分配"
 }

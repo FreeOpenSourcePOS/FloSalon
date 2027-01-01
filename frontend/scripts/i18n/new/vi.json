@@ -836,5 +836,13 @@
   "pay.targetCategory": "Một danh mục",
   "pay.targetServices": "Tất cả dịch vụ",
   "pay.targetProducts": "Tất cả sản phẩm",
-  "pay.fixedAmount": "Số tiền cố định"
+  "pay.fixedAmount": "Số tiền cố định",
+  "audit.did.tip.split": "Đã đổi cách chia tiền tip",
+  "audit.did.commission.base": "Đã đổi cơ sở tính hoa hồng",
+  "audit.did.commission.rule": "Đã đặt quy tắc hoa hồng",
+  "audit.did.commission.rule_removed": "Đã xóa quy tắc hoa hồng",
+  "audit.did.pay.adjusted": "Đã thêm khoản điều chỉnh lương",
+  "audit.did.pay.payout": "Đã đánh dấu là đã trả lương",
+  "audit.did.pay.payout_cancelled": "Đã hủy lần chi trả",
+  "audit.field.shares": "Chia tiền tip"
 }

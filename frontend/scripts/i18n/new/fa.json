@@ -836,5 +836,13 @@
   "pay.targetCategory": "یک دسته",
   "pay.targetServices": "همه خدمات",
   "pay.targetProducts": "همه محصولات",
-  "pay.fixedAmount": "مبلغ ثابت"
+  "pay.fixedAmount": "مبلغ ثابت",
+  "audit.did.tip.split": "تقسیم انعام تغییر کرد",
+  "audit.did.commission.base": "مبنای محاسبه پورسانت تغییر کرد",
+  "audit.did.commission.rule": "قانون پورسانت تعیین شد",
+  "audit.did.commission.rule_removed": "قانون پورسانت حذف شد",
+  "audit.did.pay.adjusted": "اصلاحیه دستمزد اضافه شد",
+  "audit.did.pay.payout": "دستمزد پرداخت‌شده علامت خورد",
+  "audit.did.pay.payout_cancelled": "پرداخت لغو شد",
+  "audit.field.shares": "تقسیم انعام"
 }

@@ -836,5 +836,13 @@
   "pay.targetCategory": "Aina moja",
   "pay.targetServices": "Huduma zote",
   "pay.targetProducts": "Bidhaa zote",
-  "pay.fixedAmount": "Kiasi maalum"
+  "pay.fixedAmount": "Kiasi maalum",
+  "audit.did.tip.split": "Mgawanyo wa bakshishi umebadilishwa",
+  "audit.did.commission.base": "Msingi wa kukokotoa kamisheni umebadilishwa",
+  "audit.did.commission.rule": "Kanuni ya kamisheni imewekwa",
+  "audit.did.commission.rule_removed": "Kanuni ya kamisheni imeondolewa",
+  "audit.did.pay.adjusted": "Marekebisho ya malipo yameongezwa",
+  "audit.did.pay.payout": "Malipo yamewekwa alama kuwa yamelipwa",
+  "audit.did.pay.payout_cancelled": "Malipo yameghairiwa",
+  "audit.field.shares": "Mgawanyo wa bakshishi"
 }

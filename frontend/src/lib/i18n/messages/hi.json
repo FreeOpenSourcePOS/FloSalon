@@ -289,7 +289,18 @@
         "created": "बिल का रिफ़ंड किया"
       },
       "tip": {
-        "added": "टिप जोड़ी"
+        "added": "टिप जोड़ी",
+        "split": "टिप का बँटवारा बदला"
+      },
+      "commission": {
+        "base": "कमीशन किस पर गिना जाए, यह बदला",
+        "rule": "कमीशन का नियम तय किया",
+        "rule_removed": "कमीशन का नियम हटाया"
+      },
+      "pay": {
+        "adjusted": "वेतन में समायोजन जोड़ा",
+        "payout": "वेतन को भुगतान किया हुआ चिह्नित किया",
+        "payout_cancelled": "भुगतान रद्द किया"
       },
       "points": {
         "adjusted": "पॉइंट हाथ से बदले",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "हर 1 खर्च पर पॉइंट",
       "loyalty_redeem_value": "एक पॉइंट का मूल्य",
       "enabled": "अनुमति है",
-      "all": "सभी फ़ोन"
+      "all": "सभी फ़ोन",
+      "shares": "टिप का बँटवारा",
+      "base": "प्रतिशत किस पर गिनें",
+      "staff": "कौन",
+      "target": "क्या",
+      "item": "नाम",
+      "commission": "कमीशन"
     },
     "value": {
       "yes": "हाँ",
@@ -406,7 +423,15 @@
       "percentage": "प्रतिशत",
       "fixed": "तय रकम",
       "regular": "नियमित",
-      "composition": "कंपोज़िशन"
+      "composition": "कंपोज़िशन",
+      "everyone": "सभी",
+      "item": "एक सेवा या उत्पाद",
+      "category": "एक श्रेणी",
+      "services": "सभी सेवाएँ",
+      "products": "सभी उत्पाद",
+      "after_discount": "छूट के बाद की कीमत",
+      "before_discount": "छूट से पहले की कीमत",
+      "each": "{amount} प्रति नग"
     }
   },
   "region": {

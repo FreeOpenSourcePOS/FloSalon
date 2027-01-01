@@ -289,7 +289,18 @@
         "created": "계산서 환불"
       },
       "tip": {
-        "added": "팁 추가"
+        "added": "팁 추가",
+        "split": "팁 분배 변경"
+      },
+      "commission": {
+        "base": "수수료 계산 기준 변경",
+        "rule": "수수료 규칙 설정",
+        "rule_removed": "수수료 규칙 삭제"
+      },
+      "pay": {
+        "adjusted": "급여 조정 추가",
+        "payout": "급여를 지급 완료로 표시",
+        "payout_cancelled": "지급 취소"
       },
       "points": {
         "adjusted": "포인트 직접 변경",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "1을 쓸 때 적립 포인트",
       "loyalty_redeem_value": "1포인트의 가치",
       "enabled": "허용",
-      "all": "모든 휴대폰"
+      "all": "모든 휴대폰",
+      "shares": "팁 분배",
+      "base": "비율 계산 기준",
+      "staff": "대상자",
+      "target": "항목",
+      "item": "이름",
+      "commission": "수수료"
     },
     "value": {
       "yes": "예",
@@ -406,7 +423,15 @@
       "percentage": "퍼센트",
       "fixed": "정액",
       "regular": "일반",
-      "composition": "간이(Composition)"
+      "composition": "간이(Composition)",
+      "everyone": "모두",
+      "item": "서비스 또는 상품 하나",
+      "category": "카테고리",
+      "services": "모든 서비스",
+      "products": "모든 상품",
+      "after_discount": "할인 후 가격",
+      "before_discount": "할인 전 가격",
+      "each": "개당 {amount}"
     }
   },
   "region": {

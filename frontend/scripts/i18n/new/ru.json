@@ -839,5 +839,13 @@
   "pay.targetCategory": "Категория",
   "pay.targetServices": "Все услуги",
   "pay.targetProducts": "Все товары",
-  "pay.fixedAmount": "Фиксированная сумма"
+  "pay.fixedAmount": "Фиксированная сумма",
+  "audit.did.tip.split": "Распределение чаевых изменено",
+  "audit.did.commission.base": "Изменено, с чего считается комиссия",
+  "audit.did.commission.rule": "Задано правило комиссии",
+  "audit.did.commission.rule_removed": "Правило комиссии удалено",
+  "audit.did.pay.adjusted": "Добавлена корректировка оплаты",
+  "audit.did.pay.payout": "Оплата отмечена как выплаченная",
+  "audit.did.pay.payout_cancelled": "Выплата отменена",
+  "audit.field.shares": "Распределение чаевых"
 }

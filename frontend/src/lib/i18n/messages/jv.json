@@ -289,7 +289,18 @@
         "created": "Mbalekake dhuwit tagihan"
       },
       "tip": {
-        "added": "Nambah tip"
+        "added": "Nambah tip",
+        "split": "Ngganti pambagéan tip"
+      },
+      "commission": {
+        "base": "Ngganti dhasar étungan komisi",
+        "rule": "Nyetel aturan komisi",
+        "rule_removed": "Mbusak aturan komisi"
+      },
+      "pay": {
+        "adjusted": "Nambah panyesuaian bayaran",
+        "payout": "Nandhani bayaran wis dibayar",
+        "payout_cancelled": "Mbatalaké pambayaran"
       },
       "points": {
         "adjusted": "Ngowahi poin kanthi manual",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Poin saben 1 sing dibelanjakake",
       "loyalty_redeem_value": "Regane siji poin",
       "enabled": "Diidini",
-      "all": "Kabeh ponsel"
+      "all": "Kabeh ponsel",
+      "shares": "Pambagéan tip",
+      "base": "Étung persen saka",
+      "staff": "Sapa",
+      "target": "Apa",
+      "item": "Jeneng",
+      "commission": "Komisi"
     },
     "value": {
       "yes": "Iya",
@@ -406,7 +423,15 @@
       "percentage": "Persen",
       "fixed": "Jumlah tetep",
       "regular": "Reguler",
-      "composition": "Komposisi"
+      "composition": "Komposisi",
+      "everyone": "Kabeh wong",
+      "item": "Siji layanan utawa produk",
+      "category": "Siji kategori",
+      "services": "Kabèh layanan",
+      "products": "Kabèh produk",
+      "after_discount": "Rega sawisé diskon",
+      "before_discount": "Rega sadurungé diskon",
+      "each": "{amount} saben siji"
     }
   },
   "region": {

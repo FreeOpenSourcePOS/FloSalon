@@ -289,7 +289,18 @@
         "created": "An mayar da kuɗin lissafi"
       },
       "tip": {
-        "added": "An ƙara kyauta"
+        "added": "An ƙara kyauta",
+        "split": "An canja rabon tip"
+      },
+      "commission": {
+        "base": "An canja abin da ake lissafa kwamisho a kai",
+        "rule": "An saita ƙa'idar kwamisho",
+        "rule_removed": "An cire ƙa'idar kwamisho"
+      },
+      "pay": {
+        "adjusted": "An ƙara gyaran albashi",
+        "payout": "An yi alamar cewa an biya albashi",
+        "payout_cancelled": "An soke biyan kuɗi"
       },
       "points": {
         "adjusted": "An canza maki da hannu",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Maki ga kowane 1 da aka kashe",
       "loyalty_redeem_value": "Darajar maki ɗaya",
       "enabled": "An yarda",
-      "all": "Duk wayoyi"
+      "all": "Duk wayoyi",
+      "shares": "Rabon tip",
+      "base": "Ƙididdige kashi daga",
+      "staff": "Wa",
+      "target": "Me",
+      "item": "Suna",
+      "commission": "Kwamisho"
     },
     "value": {
       "yes": "Eh",
@@ -406,7 +423,15 @@
       "percentage": "Kashi cikin ɗari",
       "fixed": "Adadi tsayayye",
       "regular": "Na yau da kullum",
-      "composition": "Mai sauƙi (Composition)"
+      "composition": "Mai sauƙi (Composition)",
+      "everyone": "Kowa",
+      "item": "Sabis ko kaya ɗaya",
+      "category": "Rukuni ɗaya",
+      "services": "Duk ayyuka",
+      "products": "Duk kayayyaki",
+      "after_discount": "Farashi bayan ragi",
+      "before_discount": "Farashi kafin ragi",
+      "each": "{amount} kowanne"
     }
   },
   "region": {

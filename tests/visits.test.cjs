@@ -96,18 +96,17 @@ test('a walk-in for anyone gets the price of whoever takes it, also before the s
 });
 
 test('tokens count again on each business day, also past midnight', async () => {
+  // A business day may start before noon only, so the salon moves to where it is five in the morning.
+  const ahead = ((5 - new Date().getUTCHours() + 36) % 24) - 12;
+  set({ timezone: `Etc/GMT${ahead > 0 ? '-' : '+'}${Math.abs(ahead)}` });
   const before = await walkIn([line('prod-1', mina)]);
-  // A business day that starts an hour from now: this moment still belongs to yesterday.
-  const local = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-    .format(new Date(Date.now() + 60 * 60_000));
-  const hour = Number(local.slice(0, 2));
-  if (hour === 0) return; // In the last hour of the day there is no later start to set.
-  set({ business_day_start_time: local });
+  set({ business_day_start_time: '07:00' }); // This moment still belongs to yesterday.
   const night = await walkIn([line('prod-1', mina)]);
   assert.ok(night.business_date < before.business_date);
   assert.equal(night.token, 1);
   set({ business_day_start_time: '00:00' });
   assert.equal((await walkIn([line('prod-1', mina)])).token, before.token + 1);
+  set({ timezone: 'Asia/Kolkata' });
 });
 
 test('start makes the ticket, asks who for "any", and repeats succeed', async () => {

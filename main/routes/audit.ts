@@ -14,6 +14,8 @@ const ENTRIES = `(SELECT a.*, a.rowid AS row, (SELECT name FROM users WHERE id =
       WHEN 'order' THEN (SELECT order_number FROM orders WHERE id = a.entity_id)
       WHEN 'order_item' THEN (SELECT i.product_name || ' · ' || o.order_number FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.id = a.entity_id)
       WHEN 'customer' THEN (SELECT name FROM customers WHERE id = a.entity_id)
+      WHEN 'staff' THEN (SELECT name FROM staff WHERE id = a.entity_id)
+      WHEN 'payout' THEN (SELECT s.name FROM payouts p JOIN staff s ON s.id = p.staff_id WHERE p.id = a.entity_id)
       WHEN 'user' THEN COALESCE((SELECT name FROM staff WHERE id = a.entity_id), (SELECT name FROM users WHERE id = a.entity_id))
       WHEN 'refund' THEN (SELECT number FROM refunds WHERE id = a.entity_id)
       WHEN 'product' THEN (SELECT name FROM products WHERE id = a.entity_id)

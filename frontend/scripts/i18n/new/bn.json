@@ -836,5 +836,13 @@
   "pay.targetCategory": "একটি বিভাগ",
   "pay.targetServices": "সব সেবা",
   "pay.targetProducts": "সব পণ্য",
-  "pay.fixedAmount": "নির্দিষ্ট অঙ্ক"
+  "pay.fixedAmount": "নির্দিষ্ট অঙ্ক",
+  "audit.did.tip.split": "টিপ ভাগ বদলানো হয়েছে",
+  "audit.did.commission.base": "কমিশন কিসের ওপর গণনা হবে তা বদলানো হয়েছে",
+  "audit.did.commission.rule": "কমিশনের নিয়ম ঠিক করা হয়েছে",
+  "audit.did.commission.rule_removed": "কমিশনের নিয়ম সরানো হয়েছে",
+  "audit.did.pay.adjusted": "পারিশ্রমিকে সমন্বয় যোগ করা হয়েছে",
+  "audit.did.pay.payout": "পারিশ্রমিক পরিশোধিত চিহ্নিত করা হয়েছে",
+  "audit.did.pay.payout_cancelled": "পরিশোধ বাতিল করা হয়েছে",
+  "audit.field.shares": "টিপ ভাগ"
 }

@@ -836,5 +836,13 @@
   "pay.targetCategory": "Bir kategori",
   "pay.targetServices": "Tüm hizmetler",
   "pay.targetProducts": "Tüm ürünler",
-  "pay.fixedAmount": "Sabit tutar"
+  "pay.fixedAmount": "Sabit tutar",
+  "audit.did.tip.split": "Bahşiş paylaşımı değiştirildi",
+  "audit.did.commission.base": "Komisyonun hesaplandığı tutar değiştirildi",
+  "audit.did.commission.rule": "Komisyon kuralı belirlendi",
+  "audit.did.commission.rule_removed": "Komisyon kuralı kaldırıldı",
+  "audit.did.pay.adjusted": "Ödeme düzeltmesi eklendi",
+  "audit.did.pay.payout": "Ücret ödendi olarak işaretlendi",
+  "audit.did.pay.payout_cancelled": "Ödeme iptal edildi",
+  "audit.field.shares": "Bahşiş paylaşımı"
 }

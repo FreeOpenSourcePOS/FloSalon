@@ -289,7 +289,18 @@
         "created": "Fatura iade edildi"
       },
       "tip": {
-        "added": "Bahşiş eklendi"
+        "added": "Bahşiş eklendi",
+        "split": "Bahşiş paylaşımı değiştirildi"
+      },
+      "commission": {
+        "base": "Komisyonun hesaplandığı tutar değiştirildi",
+        "rule": "Komisyon kuralı belirlendi",
+        "rule_removed": "Komisyon kuralı kaldırıldı"
+      },
+      "pay": {
+        "adjusted": "Ödeme düzeltmesi eklendi",
+        "payout": "Ücret ödendi olarak işaretlendi",
+        "payout_cancelled": "Ödeme iptal edildi"
       },
       "points": {
         "adjusted": "Puanlar elle değiştirildi",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "Harcanan her 1 için puan",
       "loyalty_redeem_value": "Bir puanın değeri",
       "enabled": "İzin verildi",
-      "all": "Tüm telefonlar"
+      "all": "Tüm telefonlar",
+      "shares": "Bahşiş paylaşımı",
+      "base": "Yüzdenin hesaplandığı tutar",
+      "staff": "Kime",
+      "target": "Ne",
+      "item": "Ad",
+      "commission": "Komisyon"
     },
     "value": {
       "yes": "Evet",
@@ -406,7 +423,15 @@
       "percentage": "Yüzde",
       "fixed": "Sabit tutar",
       "regular": "Normal",
-      "composition": "Götürü (Composition)"
+      "composition": "Götürü (Composition)",
+      "everyone": "Herkes",
+      "item": "Tek bir hizmet veya ürün",
+      "category": "Bir kategori",
+      "services": "Tüm hizmetler",
+      "products": "Tüm ürünler",
+      "after_discount": "İndirimli fiyat",
+      "before_discount": "İndirimsiz fiyat",
+      "each": "Adet başı {amount}"
     }
   },
   "region": {

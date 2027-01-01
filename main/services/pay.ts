@@ -147,13 +147,25 @@ export function savePayRules(userId: string, body: any): PayRules {
       const rule = db.prepare('SELECT * FROM commission_rules WHERE id = ?').get(body.remove) as CommissionRule | undefined;
       if (rule) {
         db.prepare('DELETE FROM commission_rules WHERE id = ?').run(rule.id);
-        audit({ userId, action: 'commission.rule_removed', entity: 'commission_rule', entityId: rule.id, before: rule });
+        audit({ userId, action: 'commission.rule_removed', entity: 'commission_rule', entityId: rule.id, before: loggedRule(rule) });
       }
     } else {
       saveRule(userId, body?.rule ?? {});
     }
     return payRules();
   });
+}
+
+/** A rule as the activity log keeps it: with names, which last longer than ids. An empty `staff` is everyone. */
+function loggedRule(rule: Pick<CommissionRule, 'staff_id' | 'target' | 'target_id' | 'kind' | 'value'>) {
+  const table = rule.target === 'item' ? 'products' : 'categories';
+  const item = rule.target_id
+    ? (getDatabase().prepare(`SELECT name FROM ${table} WHERE id = ?`).get(rule.target_id) as { name: string } | undefined)?.name
+    : undefined;
+  return {
+    staff: rule.staff_id ? personName(rule.staff_id) : '', target: rule.target, ...(item ? { item } : {}),
+    commission: { kind: rule.kind, value: rule.value },
+  };
 }
 
 function saveRule(userId: string, input: any): void {
@@ -175,8 +187,8 @@ function saveRule(userId: string, input: any): void {
     : Number(db.prepare('INSERT INTO commission_rules (staff_id, target, target_id, kind, value, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
       .run(staffId, target, targetId, kind, value, now()).lastInsertRowid);
   audit({
-    userId, action: 'commission.rule', entity: 'commission_rule', entityId: id, before,
-    after: { staff_id: staffId, target, target_id: targetId, kind, value },
+    userId, action: 'commission.rule', entity: 'commission_rule', entityId: id, before: before && loggedRule(before),
+    after: loggedRule({ staff_id: staffId, target, target_id: targetId, kind, value }),
   });
 }
 
@@ -248,7 +260,7 @@ export function createPayout(userId: string, body: any): { payout: Payout } {
     lock('commission_entries', rows.entries);
     lock('tip_entries', rows.tips);
     if (fromDrawer) addCashEntry({ kind: 'payout', amount: due.total, userId, note: name, payoutId: id });
-    audit({ userId, action: 'pay.payout', entity: 'payout', entityId: id, amount: due.total, after: { staff_id: body.staff_id, method: body.method } });
+    audit({ userId, action: 'pay.payout', entity: 'payout', entityId: id, amount: due.total, after: { method: body.method } });
     return { payout: payoutById(id)! };
   });
 }

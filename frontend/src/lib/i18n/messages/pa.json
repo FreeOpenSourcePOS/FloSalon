@@ -289,7 +289,18 @@
         "created": "ਬਿੱਲ ਦੀ ਰਕਮ ਵਾਪਸ ਕੀਤੀ"
       },
       "tip": {
-        "added": "ਟਿਪ ਜੋੜੀ"
+        "added": "ਟਿਪ ਜੋੜੀ",
+        "split": "ਟਿੱਪ ਦੀ ਵੰਡ ਬਦਲੀ"
+      },
+      "commission": {
+        "base": "ਕਮਿਸ਼ਨ ਕਿਸ ਉੱਤੇ ਗਿਣਿਆ ਜਾਵੇ, ਇਹ ਬਦਲਿਆ",
+        "rule": "ਕਮਿਸ਼ਨ ਨਿਯਮ ਤੈਅ ਕੀਤਾ",
+        "rule_removed": "ਕਮਿਸ਼ਨ ਨਿਯਮ ਹਟਾਇਆ"
+      },
+      "pay": {
+        "adjusted": "ਤਨਖਾਹ ਵਿੱਚ ਸੋਧ ਜੋੜੀ",
+        "payout": "ਤਨਖਾਹ ਅਦਾ ਕੀਤੀ ਵਜੋਂ ਦਰਜ ਕੀਤੀ",
+        "payout_cancelled": "ਭੁਗਤਾਨ ਰੱਦ ਕੀਤਾ"
       },
       "points": {
         "adjusted": "ਪੁਆਇੰਟ ਹੱਥੀਂ ਬਦਲੇ",
@@ -395,7 +406,13 @@
       "loyalty_points_per_rs": "ਹਰ 1 ਖਰਚ 'ਤੇ ਪੁਆਇੰਟ",
       "loyalty_redeem_value": "ਇੱਕ ਪੁਆਇੰਟ ਦੀ ਕੀਮਤ",
       "enabled": "ਇਜਾਜ਼ਤ ਹੈ",
-      "all": "ਸਾਰੇ ਫ਼ੋਨ"
+      "all": "ਸਾਰੇ ਫ਼ੋਨ",
+      "shares": "ਟਿੱਪ ਦੀ ਵੰਡ",
+      "base": "ਪ੍ਰਤੀਸ਼ਤ ਕਿਸ 'ਤੇ ਗਿਣੀਏ",
+      "staff": "ਕੌਣ",
+      "target": "ਕੀ",
+      "item": "ਨਾਮ",
+      "commission": "ਕਮਿਸ਼ਨ"
     },
     "value": {
       "yes": "ਹਾਂ",
@@ -406,7 +423,15 @@
       "percentage": "ਪ੍ਰਤੀਸ਼ਤ",
       "fixed": "ਤੈਅ ਰਕਮ",
       "regular": "ਨਿਯਮਤ",
-      "composition": "ਕੰਪੋਜ਼ੀਸ਼ਨ"
+      "composition": "ਕੰਪੋਜ਼ੀਸ਼ਨ",
+      "everyone": "ਸਾਰੇ",
+      "item": "ਇੱਕ ਸੇਵਾ ਜਾਂ ਉਤਪਾਦ",
+      "category": "ਇੱਕ ਸ਼੍ਰੇਣੀ",
+      "services": "ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ",
+      "products": "ਸਾਰੇ ਉਤਪਾਦ",
+      "after_discount": "ਛੋਟ ਤੋਂ ਬਾਅਦ ਕੀਮਤ",
+      "before_discount": "ਛੋਟ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ",
+      "each": "ਹਰੇਕ {amount}"
     }
   },
   "region": {

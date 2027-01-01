@@ -185,7 +185,7 @@ export function openDay(userId: string, body: any): CurrentDay {
 const EXPENSE_METHODS = ['cash', 'card', 'upi', 'other'];
 
 export function addMovement(userId: string, body: any): { movement: CashMovement } {
-  const { kind } = body;
+  const kind = body.kind as 'in' | 'out' | 'expense';
   if (!['in', 'out', 'expense'].includes(kind)) throw new OrderInputError('Unknown kind of entry');
   const requestId = body.client_request_id ?? null;
   if (requestId !== null && (typeof requestId !== 'string' || !/^[\w-]{1,64}$/.test(requestId))) throw new OrderInputError('Invalid request id');

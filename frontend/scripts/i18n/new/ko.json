@@ -836,5 +836,13 @@
   "pay.targetCategory": "카테고리",
   "pay.targetServices": "모든 서비스",
   "pay.targetProducts": "모든 상품",
-  "pay.fixedAmount": "정액"
+  "pay.fixedAmount": "정액",
+  "audit.did.tip.split": "팁 분배 변경",
+  "audit.did.commission.base": "수수료 계산 기준 변경",
+  "audit.did.commission.rule": "수수료 규칙 설정",
+  "audit.did.commission.rule_removed": "수수료 규칙 삭제",
+  "audit.did.pay.adjusted": "급여 조정 추가",
+  "audit.did.pay.payout": "급여를 지급 완료로 표시",
+  "audit.did.pay.payout_cancelled": "지급 취소",
+  "audit.field.shares": "팁 분배"
 }
