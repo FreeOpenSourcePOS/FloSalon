@@ -109,12 +109,18 @@ test('only one of two people can book an entry', async () => {
   assert.deepEqual([booked.status, booked.appointment_id], ['booked', appointment.id]);
   assert.equal((await app.call('POST', `/waitlist/${wanted.id}/close`, { version: booked.version })).status, 409);
 
-  // Ignored when a visit is changed, and it stays booked when the visit is cancelled.
+  const linked = (await list()).find((row) => row.id === wanted.id);
+  assert.equal(linked.can_reopen, false);
+  assert.equal((await app.call('POST', `/waitlist/${wanted.id}/reopen`, { version: linked.version })).status, 409);
+  assert.equal((await list()).find((row) => row.id === wanted.id).appointment_id, appointment.id);
+  // Ignored when a visit is changed, and it stays booked when the visit is cancelled, but may be reopened then.
   const other = await entry({});
   ok(await app.call('PUT', `/appointments/${appointment.id}`, { version: 1, notes: 'x', waitlist_id: other.id }));
   assert.equal((await list()).find((row) => row.id === other.id).status, 'waiting');
   ok(await app.call('PATCH', `/appointments/${appointment.id}/status`, { status: 'cancelled', reason: 'client_cancelled', version: 2 }));
-  assert.equal((await list()).find((row) => row.id === wanted.id).status, 'booked');
+  const after = (await list()).find((row) => row.id === wanted.id);
+  assert.deepEqual([after.status, after.can_reopen], ['booked', true]);
+  assert.equal(ok(await app.call('POST', `/waitlist/${wanted.id}/reopen`, { version: after.version })).entry.status, 'waiting');
 });
 
 test('openings keep to the dates, times, person and leave', async () => {
@@ -173,7 +179,12 @@ test('who fits a time that came free', async () => {
   // Nobody is offered the time of someone who does not do the service.
   sql('INSERT INTO staff_services (staff_id, product_id, offered) VALUES (?, ?, 0)').run(mina, 'prod-1');
   assert.deepEqual(await match('10:00', 60, mina), []);
+  // Without a person, the wanted one must do it, or somebody for those who want anyone.
+  assert.deepEqual(await match('10:00', 60), [anyone.id, wantsRavi.id]);
+  sql('INSERT INTO staff_services (staff_id, product_id, offered) VALUES (?, ?, 0)').run(ravi, 'prod-1');
+  assert.deepEqual(await match('10:00', 60), []);
   sql('DELETE FROM staff_services').run();
+  assert.deepEqual(await match('10:00', 60, 'nobody'), []);
   // A start that has passed counts from now.
   assert.deepEqual(ok(await app.call('GET', `/waitlist/matches?starts_at=${at(day(-1), '10:00')}&minutes=60`)).entries, []);
   for (const query of ['minutes=30', `starts_at=${at(day(10), '10:00')}`, `starts_at=${day(10)}T10:00&minutes=30`,

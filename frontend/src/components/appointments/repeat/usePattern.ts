@@ -7,13 +7,14 @@ import type { Schedule } from '../model';
 const within = (text: string, min: number, max: number) =>
   Number.isInteger(Number(text)) && Number(text) >= min && Number(text) <= max;
 
-/** With `added`, the number typed is of appointments to add to those there are, not of all of them. */
-export function usePattern(schedule: Schedule, added = false) {
+/** With `existing`, the size of a series, the number typed is of appointments to add to it, not of all of them. */
+export function usePattern(schedule: Schedule, existing = 0) {
+  const added = existing > 0;
   const [weeks, setWeeks] = useState('1');
-  const [count, setCount] = useState(added ? '3' : '4');
   const [today] = useState(() => dayOfLocal(localOf(Date.now(), schedule.timezone), schedule.business_day_start).date);
   const extra = added ? 1 : 0;
-  const limits = { min: REPEAT_LIMITS.minCount - extra, max: REPEAT_LIMITS.maxCount - extra };
+  const limits = { min: REPEAT_LIMITS.minCount - extra, max: REPEAT_LIMITS.maxCount - existing };
+  const [count, setCount] = useState(added ? String(Math.min(3, limits.max)) : '4');
   const rule: RepeatRequest | null = within(weeks, 1, REPEAT_LIMITS.maxWeeks) && within(count, limits.min, limits.max)
     ? { every_weeks: Number(weeks), count: Number(count) + extra }
     : null;

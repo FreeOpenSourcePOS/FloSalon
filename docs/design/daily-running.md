@@ -43,7 +43,7 @@ Settings, tab **Messages** (`settings.manage`): reminder, follow-up and waitlist
 | Item | Rule |
 |---|---|
 | Pattern | Every 1 to 26 weeks, 2 to 26 visits in all, the last at most 2 years ahead. Same weekday and wall time, whatever the clocks do |
-| Where | "Repeat" in the booking form, and "Repeat" on a saved visit that is not cancelled or a no-show |
+| Where | "Repeat" in the booking form, and "Repeat" on a saved visit that is not cancelled or a no-show. Dates that have passed are left out, and added visits count towards the 26 |
 | Not with | Group bookings. Joining a group from a series visit is allowed and concerns that visit alone |
 | Each visit | A normal visit of its own, linked by `appointments.series_id`. Everything else (board, tickets, reports, reminders) needs no change |
 | People | "Any" is picked anew for each date. A named person stays |
@@ -109,7 +109,7 @@ Schema 11, additions only: `appointments.series_id`, `appointment_series`, `wait
 | POST `/appointments/:id/series/cancel` `{ version, reason, note }` | `{ appointment, series: SeriesResult }` | `appointments.manage` |
 | GET `/waitlist` | `{ entries: WaitlistEntry[], today }` | `appointments.manage` |
 | POST `/waitlist`, PUT `/waitlist/:id` | `{ entry }` | `appointments.manage` |
-| POST `/waitlist/:id/close`, `/reopen` `{ version }` | `{ entry }` | `appointments.manage` |
+| POST `/waitlist/:id/close`, `/reopen` `{ version }`. A booked entry reopens only when its appointment was cancelled or missed | `{ entry }` | `appointments.manage` |
 | GET `/waitlist/:id/openings` | `{ openings: Opening[] }` | `appointments.manage` |
 | GET `/waitlist/matches?starts_at=&minutes=&staff_id=` | `{ entries }` | `appointments.manage` |
 

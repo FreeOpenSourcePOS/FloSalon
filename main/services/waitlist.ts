@@ -28,6 +28,8 @@ const MAX_NOTE = 500;
 
 interface Row {
   id: string;
+  /** 1 when it was booked and that appointment still stands. */
+  has_visit: number;
   version: number;
   customer_id: string | null;
   customer_name: string;
@@ -47,7 +49,8 @@ interface Row {
 /** Name and phone come from the client card while it exists, else from the copy in the entry. */
 const SELECT = `SELECT w.id, w.version, c.id AS customer_id, COALESCE(c.name, w.customer_name) AS customer_name,
     CASE WHEN c.id IS NULL THEN w.customer_phone ELSE c.phone END AS customer_phone, w.service_ids, w.staff_id,
-    w.date_from, w.date_to, w.time_from, w.time_to, w.note, w.status, w.appointment_id, w.created_at
+    w.date_from, w.date_to, w.time_from, w.time_to, w.note, w.status, w.appointment_id, w.created_at,
+    EXISTS (SELECT 1 FROM appointments a WHERE a.id = w.appointment_id AND a.status NOT IN ('cancelled', 'no_show')) AS has_visit
   FROM waitlist w LEFT JOIN customers c ON c.id = w.customer_id`;
 
 const readEntry = (id: string): Row =>
@@ -78,10 +81,11 @@ function present(rows: Row[]): WaitlistEntry[] {
     .map((row) => [row.id, row.name]));
   const messages = newestMessages('waitlist', 'waitlist_id', rows.map((row) => row.id));
   const { today } = storeContext();
-  return rows.map(({ service_ids, ...row }) => ({
+  return rows.map(({ service_ids, has_visit, ...row }) => ({
     ...row,
     services: idsOf({ service_ids }).map((id) => ({ id, name: services.get(id)?.name ?? '', available: !!services.get(id)?.available })),
     staff_name: (row.staff_id && staff.get(row.staff_id)) || null,
+    can_reopen: row.status !== 'waiting' && !has_visit,
     passed: row.status === 'waiting' && row.date_to < today,
     message: messages.get(row.id) ?? null,
   }));
@@ -186,6 +190,7 @@ function setStatus(id: string, input: unknown, status: 'waiting' | 'closed') {
     if (row.status === status) return;
     requireVersion(row, input);
     if (status === 'closed' && row.status === 'booked') fail('This entry is already booked', 409);
+    if (status === 'waiting' && row.has_visit) fail('Cancel the appointment before putting this client back on the waitlist', 409);
     getDatabase().prepare('UPDATE waitlist SET status = ?, appointment_id = NULL, version = version + 1, updated_at = ? WHERE id = ?')
       .run(status, now(), id);
   });
@@ -336,19 +341,21 @@ export function matchesFor(query: Record<string, unknown>): { entries: WaitlistE
     ORDER BY w.created_at, w.rowid`).all(staffId, staffId) as Row[];
   const services = servicesOf(rows.flatMap(idsOf));
   const data = scheduleData(ctx.today, ctx.today);
-  const person = data.staff.find((one) => one.id === staffId);
+  const able = data.staff.filter((one) => one.does_services && !one.left_on);
   const own = new Map((db.prepare(`SELECT staff_id, product_id, duration_minutes FROM staff_services
     WHERE offered = 1 AND duration_minutes IS NOT NULL`).all() as { staff_id: string; product_id: string; duration_minutes: number }[])
     .map((row) => [`${row.staff_id}|${row.product_id}`, row.duration_minutes]));
 
   const fits = rows.filter((entry) => {
     const ids = idsOf(entry);
-    if (!ids.every((id) => services.get(id)?.available && (!person || canDoService(person, id, data)))) return false;
+    const wanted = staffId ?? entry.staff_id;
+    const people = wanted ? able.filter((one) => one.id === wanted) : able;
+    if (!ids.every((id) => services.get(id)?.available && people.some((one) => canDoService(one, id, data)))) return false;
     const start = firstStart(entry, from, ctx.timezone);
     if (start === null) return false;
     const date = dateOf(new Date(start).toISOString(), settings);
     return date >= entry.date_from && date <= entry.date_to
-      && start + clientTime(ids, staffId ?? entry.staff_id, services, own) * MINUTE_MS <= until;
+      && start + clientTime(ids, wanted, services, own) * MINUTE_MS <= until;
   });
   return { entries: present(fits) };
 }

@@ -10,6 +10,7 @@ import { Contact, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
+import { REPEAT_LIMITS } from '@shared/daily-types';
 import { statusRefusal } from '@shared/scheduling';
 import type { VisitStatus } from '@shared/scheduling-types';
 import { AlertNote } from '@/components/clients/ClientAlerts';
@@ -231,7 +232,7 @@ export function VisitPanel({ visit, schedule, choices, reload, onEdit, onBookAga
         {canManage && status === 'done' && <Button variant="outline" size="sm" onClick={onBookAgain}>{t('action.again')}</Button>}
         {canManage && !gone && visit.stage !== 'paid' && <Button variant="outline" size="sm" onClick={onEdit}>{tc('edit')}</Button>}
         {canManage && !gone && <Button variant="outline" size="sm" onClick={onAddPerson}>{t('addPerson')}</Button>}
-        {canManage && !gone && !visit.group_id && (
+        {canManage && !gone && !visit.group_id && (visit.series?.total ?? 0) < REPEAT_LIMITS.maxCount && (
           <Button variant="outline" size="sm" onClick={() => setRepeating(true)}>{tr(visit.series ? 'addMore' : 'title')}</Button>
         )}
         {canManage && phone && (status === 'booked' || status === 'confirmed') && (

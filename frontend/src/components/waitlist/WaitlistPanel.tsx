@@ -173,7 +173,7 @@ function Entry({ entry, text, today, revision, fits, open, dayStart, onOpen, onB
         {entry.appointment_id && (
           <Button size="sm" variant="outline" onClick={() => onShowVisit(entry.appointment_id!)}>{t('openVisit')}</Button>
         )}
-        {!waiting && <Button size="sm" variant="outline" disabled={busy} onClick={() => void setStatus('reopen')}>{tcal('action.reopen')}</Button>}
+        {entry.can_reopen && <Button size="sm" variant="outline" disabled={busy} onClick={() => void setStatus('reopen')}>{tcal('action.reopen')}</Button>}
       </div>
 
       {open && waiting && !entry.passed && (

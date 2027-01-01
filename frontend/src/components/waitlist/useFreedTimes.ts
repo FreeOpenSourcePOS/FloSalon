@@ -12,7 +12,14 @@ export function useFreedTimes(canManage: boolean) {
 
   const check = useCallback((before: Visit, after: Visit) => {
     const times = canManage ? freedTimes(before, after) : [];
-    if (!times.length) return;
+    if (!times.length) {
+      // Moved without giving a free time back, it may now take the one that was offered.
+      if (before.starts_at !== after.starts_at) {
+        latest.current += 1;
+        setIds([]);
+      }
+      return;
+    }
     const asked = ++latest.current;
     void Promise.all(times.map((params) => api.get<{ entries: WaitlistEntry[] }>('/waitlist/matches', { params })))
       .then((answers) => {

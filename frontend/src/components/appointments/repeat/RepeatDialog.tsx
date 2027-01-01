@@ -29,8 +29,8 @@ function RepeatForm({ visit, schedule, reload, onClose, busy, setBusy }: Props &
   const tc = useTranslations('common');
   const failure = useFailure();
   const { number } = useFormat();
-  const pattern = usePattern(schedule, !!visit.series);
-  // Added ones follow the last of the series, so counted from this one it is the earliest the last one can be.
+  const pattern = usePattern(schedule, visit.series?.total);
+  // Added ones follow the last of the series, and dates that have passed are left out: this is the earliest the last one can be.
   const { last, beyond } = pattern.reach(visit.business_date);
   const series = useSeries(pattern.rule && !beyond ? { id: visit.id, repeat: pattern.rule } : null);
   const off = busy || !series.ready || !series.kept;
@@ -52,7 +52,7 @@ function RepeatForm({ visit, schedule, reload, onClose, busy, setBusy }: Props &
 
   return (
     <form onSubmit={(event) => void submit(event)} className="space-y-3 text-sm">
-      <PatternFields pattern={pattern} last={pattern.added ? series.dates?.at(-1)?.date : last} beyond={beyond} />
+      <PatternFields pattern={pattern} last={series.dates?.at(-1)?.date ?? (pattern.added ? undefined : last)} beyond={beyond} />
       <SeriesDates series={series} mode="add" />
       <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" variant="outline" disabled={busy} onClick={onClose}>{tc('close')}</Button>

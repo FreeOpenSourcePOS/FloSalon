@@ -125,6 +125,9 @@ function planRepeat(row: VisitRow, input: unknown) {
   if (row.group_id) fail('A group booking cannot be repeated', 409);
   const repeat = readRepeat(input);
   const inSeries = row.series_id ? readSeries([row.series_id]).filter((visit) => visit.status !== 'cancelled') : [];
+  if (Math.max(inSeries.length, 1) + repeat.count - 1 > REPEAT_LIMITS.maxCount) {
+    fail(`A series can have at most ${REPEAT_LIMITS.maxCount} appointments`);
+  }
   const last = inSeries[inSeries.length - 1]?.starts_at ?? row.starts_at;
   const body = copyOf(row, readLines([row.id]).get(row.id)!);
   return { repeat, choice: readChoice(repeat), plans: checkLimit(savedDates(body, last, repeat)) };

@@ -82,10 +82,17 @@ export function copyOf(row: VisitRow, lines: StoredLine[]) {
   };
 }
 
-/** Copies after the series' last visit. That one may have been moved to another weekday: its week counts. */
+/**
+ * Copies after the series' last visit. That one may have been moved to another weekday: its week counts.
+ * Steps that have passed are left out, so that repeating an old visit books nothing in the past.
+ */
 export function savedDates(body: ReturnType<typeof copyOf>, last: string, repeat: RepeatRequest): Plan[] {
   const lastDate = wallDate(localTime(last, storeContext().timezone));
-  return copies(body, Math.round(daysBetween(wallDate(startWall(body)), lastDate) / 7), repeat);
+  const start = startWall(body);
+  const now = localTime(new Date().toISOString(), storeContext().timezone);
+  let weeks = Math.round(daysBetween(wallDate(start), lastDate) / 7);
+  while (shiftWall(start, 7 * (weeks + repeat.every_weeks)) <= now) weeks += repeat.every_weeks;
+  return copies(body, weeks, repeat);
 }
 
 interface Change {

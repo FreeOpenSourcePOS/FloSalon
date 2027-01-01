@@ -201,6 +201,21 @@ test('a saved visit is repeated as it is, at the prices of today, and joins its 
   assert.deepEqual([joined.appointment.version, joined.appointment.series.total], [2, 5]);
 });
 
+test('an old visit is repeated from now on, in its own rhythm', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const day = (ahead) => new Date(Date.parse(today) + ahead * 86_400_000).toISOString().slice(0, 10);
+  const old = await book({ starts_at: `${day(-31)}T10:00` });
+  const dates = await check({ id: old.id, repeat: { every_weeks: 2, count: 4 } });
+  assert.deepEqual(dates.map((date) => date.date), [day(11), day(25), day(39)]);
+});
+
+test('added visits count towards the limit of a series', async () => {
+  const first = (await book({ repeat: weekly(24) }));
+  refused(await repeat(first.id, weekly(4)), 400, /at most 26/);
+  assert.equal(ok(await repeat(first.id, weekly(3))).appointment.series.total, 26);
+  refused(await repeat(first.id, weekly(2)), 400, /at most 26/);
+});
+
 test('cancelled visits, no-shows and groups are not repeated', async () => {
   const first = await book();
   const guest = await book({ customer_name: 'Nia', lines: [line(ravi)], group_with: first.id });

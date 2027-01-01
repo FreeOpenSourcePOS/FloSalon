@@ -216,6 +216,8 @@ export interface WaitlistEntry {
   /** Still waiting, but the last date has passed. */
   passed: boolean;
   appointment_id: string | null;
+  /** Closed, or booked with an appointment that was cancelled or missed. */
+  can_reopen: boolean;
   created_at: string;
   /** The newest offer. */
   message: ClientMessage | null;
