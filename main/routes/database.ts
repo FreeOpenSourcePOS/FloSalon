@@ -5,11 +5,17 @@ import {
   tenantBusinessDayStartTime,
 } from '../db';
 import { insertOldAppointments } from '../services/appointment-lines';
+import { audit, auditRow, insertAuditRows } from '../services/audit';
+import type { AuthedRequest } from '../services/authorization';
+import { backfillMoney } from '../services/money-backfill';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { markBackupSaved } from '../services/backups';
 import * as path from 'path';
 
 const router = Router();
+
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+const logData = (req: Request, action: string) => audit({ userId: userOf(req), action, entity: 'database' });
 
 /** Neither sessions that were ended nor screen pairings travel in a file. */
 const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
@@ -17,6 +23,13 @@ const NOT_EXPORTED = ['revoked_sessions', 'display_tokens'];
 const IMPORT_ORDER = [
   'staff', 'staff_services', 'resources', 'opening_hours', 'shift_patterns', 'shift_changes', 'time_blocks',
   'appointment_groups', 'appointments', 'appointment_services', 'visit_events',
+  'cash_days', 'cash_day_reports', 'expense_categories', 'payouts', 'cash_movements', 'refunds', 'refund_lines',
+  'payments', 'tip_entries', 'order_item_staff', 'commission_rules', 'commission_entries',
+];
+/** The money rows of v9, apart from the log. They point at tickets and bills, which an older file replaces. */
+const MONEY_TABLES = [
+  'payments', 'refunds', 'refund_lines', 'cash_days', 'cash_day_reports', 'cash_movements', 'order_item_staff',
+  'commission_rules', 'commission_entries', 'tip_entries', 'payouts',
 ];
 
 /**
@@ -44,6 +57,8 @@ router.get('/export', (req: Request, res: Response) => {
   try {
     const db = getDatabase();
     
+    // Written first, so that the file itself says it was taken.
+    logData(req, 'database.export');
     const tables = db.prepare(`
       SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_flo_meta'
     `).all() as { name: string }[];
@@ -105,6 +120,9 @@ router.post('/import', async (req: Request, res: Response) => {
       console.log(`[DB Import] Version mismatch: import v${importSchemaVersion} vs current v${SCHEMA_VERSION}. Using data-only merge.`);
     }
 
+    // Read now: the file replaces the users this names.
+    const imported = auditRow({ userId: userOf(req), action: 'database.import', entity: 'database' });
+
     db.exec('BEGIN IMMEDIATE');
     // Tables are replaced one at a time, so links between them are checked at the end.
     db.pragma('defer_foreign_keys = ON');
@@ -113,6 +131,12 @@ router.post('/import', async (req: Request, res: Response) => {
       // Exports do not carry recovery PINs, so the ones here are kept.
       const pins = db.prepare('SELECT id, recovery_pin_hash AS hash FROM users WHERE recovery_pin_hash IS NOT NULL').all() as { id: string; hash: string }[];
       const legacy = !(importSchemaVersion >= 8);
+      const beforeMoney = !(importSchemaVersion >= 9);
+      if (beforeMoney) {
+        for (const table of MONEY_TABLES) db.exec(`DELETE FROM ${table}`);
+        db.exec('DELETE FROM expense_categories WHERE key IS NULL');
+        if (Array.isArray(importData.loyalty_ledger)) db.exec('DELETE FROM loyalty_ledger');
+      }
       const ordered = [...importedTables].sort((a, b) => IMPORT_ORDER.indexOf(a) - IMPORT_ORDER.indexOf(b));
       for (const tableName of ordered) {
         const rows = importData[tableName];
@@ -124,6 +148,11 @@ router.post('/import', async (req: Request, res: Response) => {
           const keys = db.prepare('SELECT key FROM settings').all() as { key: string }[];
           const remove = db.prepare('DELETE FROM settings WHERE key = ?');
           for (const { key } of keys) if (!isInternalSettingKey(key)) remove.run(key);
+        }
+        // The activity log is only ever added to.
+        if (tableName === 'audit_log') {
+          insertAuditRows(rows);
+          continue;
         }
         const currentCols = getTableColumns(db, tableName);
         if (rows.length === 0) {
@@ -161,6 +190,7 @@ router.post('/import', async (req: Request, res: Response) => {
       
       if (legacy) convertOldImport(db, importData);
       else addMissingStaff();
+      if (beforeMoney) backfillMoney(db);
 
       const keepPin = db.prepare('UPDATE users SET recovery_pin_hash = ? WHERE id = ?');
       for (const { id, hash } of pins) keepPin.run(hash, id);
@@ -171,6 +201,7 @@ router.post('/import', async (req: Request, res: Response) => {
         return res.status(400).json({ error: 'The file has no active owner, so nothing was imported' });
       }
 
+      insertAuditRows([imported]);
       db.exec('COMMIT');
       res.json({ 
         success: true, 
@@ -203,6 +234,7 @@ function getTableColumns(db: Database.Database, tableName: string): string[] {
 
 router.get('/backup', async (req: Request, res: Response) => {
   try {
+    logData(req, 'database.backup');
     const { path: backupPath, schemaVersion } = await createBackup();
     res.json({ 
       success: true, 
@@ -221,6 +253,7 @@ router.get('/download', async (req: Request, res: Response) => {
   let folder: string | undefined;
   const clean = () => { if (folder) void removeTempFolder(folder); };
   try {
+    logData(req, 'database.download');
     folder = createTempFolder('download');
     const file = path.join(folder, 'download.db');
     await createBackup(file);

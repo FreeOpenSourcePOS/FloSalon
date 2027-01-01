@@ -115,7 +115,9 @@ onDatabaseReplaced(() => closeLive());
  */
 const STALE: [RegExp, readonly LiveTopic[]][] = [
   [/^\/api\/appointments\/check$/, []],
-  [/^\/api\/(appointments|orders|order-items|bills|customers)(\/|$)/, ['visits', 'tickets']],
+  [/^\/api\/(bills|refunds|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
+  [/^\/api\/cash(\/|$)/, ['cash']],
+  [/^\/api\/(appointments|orders|order-items|customers)(\/|$)/, ['visits', 'tickets']],
   [/^\/api\/printers\/print-bill(\/|$)/, ['tickets']],
   [/^\/api\/schedule(\/|$)/, ['schedule', 'visits']],
   [/^\/api\/(staff|users|db\/import)(\/|$)/, LIVE_TOPICS],

@@ -19,7 +19,7 @@ export const PEOPLE = `(
   FROM staff s LEFT JOIN users u ON u.id = s.id
   UNION ALL
   SELECT id, name, email, phone, phone_country_code, phone, role, category_ids, pin, is_active,
-    is_active, role = 'stylist', NULL, NULL, NULL, 1, created_at, updated_at
+    is_active, role IN ('stylist', 'assistant'), NULL, NULL, NULL, 1, created_at, updated_at
   FROM users WHERE id NOT IN (SELECT id FROM staff))`;
 
 /** The person's own price and length for a service; null where the service's own apply. */

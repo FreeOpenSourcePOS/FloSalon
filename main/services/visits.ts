@@ -301,10 +301,10 @@ export function removeService(visitId: string, lineId: string, input: unknown, u
       const db = getDatabase();
       db.prepare("UPDATE appointment_services SET status = 'removed' WHERE id = ?").run(lineId);
       if (orderId !== undefined) {
-        markItem(orderId, line.order_item_id!, true);
+        markItem(orderId, line.order_item_id!, true, userId);
         // A ticket with nothing left on it is not kept open.
         if (!db.prepare("SELECT 1 FROM order_items WHERE order_id = ? AND status != 'cancelled'").get(orderId) && !hasPayments(orderId)) {
-          cancelTicket(orderId, reason, now());
+          cancelTicket(orderId, userId, reason, now());
           releaseTicket(orderId);
         }
       }

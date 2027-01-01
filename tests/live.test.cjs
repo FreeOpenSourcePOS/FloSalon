@@ -8,7 +8,7 @@ const { startApp } = require('./helpers/app.cjs');
 const server = require('../dist/main/server');
 const { LIVE_LIMITS, attachLive, closeLive, publish } = require('../dist/main/services/live');
 
-const TOPICS = ['visits', 'tickets', 'schedule', 'staff'];
+const TOPICS = ['visits', 'tickets', 'schedule', 'staff', 'cash'];
 const DEFAULTS = { ...LIVE_LIMITS };
 // Nothing here may hang, so every wait has a limit.
 const options = { timeout: 30_000 };

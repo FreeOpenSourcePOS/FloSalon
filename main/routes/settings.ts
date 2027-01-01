@@ -2,7 +2,9 @@ import { Router, Request, Response } from 'express';
 import { getAllSettings as readSettings, getDatabase, isInternalSettingKey, now, upsertSettings as writeSettings, withTxn } from '../db';
 import { getCountryByCode, isValidTimeZone, resolveRegionalSnapshot, resolveTenantCurrency } from '../countries';
 import { normalizeBusinessDayStartTime } from '../../shared/business-date';
-import { requirePermission } from '../services/authorization';
+import { audit, auditChange } from '../services/audit';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { loyaltySettings } from '../services/loyalty';
 import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
 import { isNetworkAccessOn, setNetworkAccess } from '../services/network-access';
 import { MDNS_HOST, lanAddresses } from '../security/local-network';
@@ -21,6 +23,27 @@ router.use((req, res, next) => {
 const getAllSettings = (_db?: unknown) => readSettings();
 const upsertSettings = (_db: unknown, entries: Record<string, any>) =>
   writeSettings(Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, value === undefined ? undefined : String(value)])));
+
+/** The settings the activity log follows. */
+const LOGGED = {
+  'settings.tax': ['tax_registered', 'tax_scheme', 'gstin', 'state_code', 'country'],
+  'settings.loyalty': ['loyalty_enabled', 'loyalty_expiry_days', 'loyalty_points_per_rs', 'loyalty_redeem_value'],
+};
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+
+/** Runs `write` and records what it changed of them. */
+function logged(req: Request, write: () => unknown): void {
+  withTxn(() => {
+    const before = readSettings();
+    write();
+    const after = readSettings();
+    for (const [action, keys] of Object.entries(LOGGED)) {
+      // The salon's own tax number is no secret, unlike a client's, so it goes under a name that is not hidden.
+      const values = (s: Record<string, string>) => Object.fromEntries(keys.map((key) => [key === 'gstin' ? 'tax_number' : key, s[key] ?? '']));
+      auditChange({ userId: userOf(req), action, entity: 'settings' }, values(before), values(after));
+    }
+  });
+}
 
 function businessShape(s: Record<string, string>) {
   return {
@@ -52,10 +75,7 @@ function taxShape(s: Record<string, string>) {
     // Composition is an Indian scheme, so it is not offered or reported anywhere else.
     tax_scheme:           (s.country || 'IN') === 'IN' ? s.tax_scheme || 'regular' : 'regular',
     country:              s.country         || 'IN',
-    loyalty_enabled:      s.loyalty_enabled === 'true',
-    loyalty_expiry_days:  parseInt(s.loyalty_expiry_days  || '365'),
-    loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-    loyalty_redeem_value: parseFloat(s.loyalty_redeem_value || '0.25'),
+    ...loyaltySettings(),
   };
 }
 
@@ -84,12 +104,12 @@ router.put('/business', (req: Request, res: Response) => {
     const currency = req.body.currency === undefined
       ? undefined
       : resolveTenantCurrency(req.body.currency, country ?? getAllSettings(db).country);
-    upsertSettings(db, {
+    logged(req, () => upsertSettings(db, {
       business_name, timezone, currency, country, gstin, state_code, email,
       language, theme_accent, theme_mode, business_day_start_time,
       business_address, business_phone,
       bill_show_name, bill_show_address, bill_show_phone, bill_show_gstn,
-    });
+    }));
 
     res.json(businessShape(getAllSettings(db)));
   } catch (error: any) {
@@ -116,39 +136,29 @@ router.put('/tax', (req: Request, res: Response) => {
     if (tax_scheme === 'composition' && (country ?? (getAllSettings(db).country || 'IN')) !== 'IN') {
       return res.status(400).json({ error: 'The composition scheme is only for stores in India' });
     }
-    upsertSettings(db, { tax_registered, gstin, state_code, tax_scheme, country });
+    logged(req, () => upsertSettings(db, { tax_registered, gstin, state_code, tax_scheme, country }));
     res.json(taxShape(getAllSettings(db)));
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
 
-router.get('/loyalty', (req: Request, res: Response) => {
-  try {
-    const s = getAllSettings(getDatabase());
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
+router.get('/loyalty', (_req: Request, res: Response) => {
+  res.json(loyaltySettings());
 });
 
 router.put('/loyalty', (req: Request, res: Response) => {
   try {
     const { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value } = req.body;
-    const db = getDatabase();
-    upsertSettings(db, { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value });
-    const s = getAllSettings(db);
-    res.json({
-      loyalty_enabled:       s.loyalty_enabled === 'true',
-      loyalty_expiry_days:   parseInt(s.loyalty_expiry_days  || '365'),
-      loyalty_points_per_rs: parseFloat(s.loyalty_points_per_rs || '1'),
-      loyalty_redeem_value:  parseFloat(s.loyalty_redeem_value || '0.25'),
-    });
+    const given = (value: unknown, ok: (number: number) => boolean) =>
+      value === undefined || (value !== '' && value !== null && Number.isFinite(Number(value)) && ok(Number(value)));
+    if (!given(loyalty_points_per_rs, (n) => n >= 0)) return res.status(400).json({ error: 'Points earned must be zero or more' });
+    if (!given(loyalty_redeem_value, (n) => n > 0)) return res.status(400).json({ error: 'The value of a point must be more than zero' });
+    if (!given(loyalty_expiry_days, (n) => Number.isInteger(n) && n >= 0 && n <= 36500)) {
+      return res.status(400).json({ error: 'Enter whole days, or 0 for never' });
+    }
+    logged(req, () => upsertSettings(getDatabase(), { loyalty_enabled, loyalty_expiry_days, loyalty_points_per_rs, loyalty_redeem_value }));
+    res.json(loyaltySettings());
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
@@ -190,7 +200,12 @@ router.put('/network-access', networkOwner, async (req: Request, res: Response) 
   // Read now: turning access off can close the connection this came on.
   const { addresses } = networkAccess(req);
   try {
+    const before = isNetworkAccessOn();
     await setNetworkAccess(req.body.enabled);
+    // Recorded once it has worked: the server rebinds while it is saved, which no transaction can wait for.
+    if (before !== req.body.enabled) {
+      audit({ userId: userOf(req), action: 'network.access', entity: 'settings', before: { enabled: before }, after: { enabled: req.body.enabled } });
+    }
     res.json({ enabled: isNetworkAccessOn(), addresses });
   } catch (error: any) {
     console.error('[Server] Could not change network access:', error);
@@ -232,15 +247,17 @@ router.put('/:key', (req: Request, res: Response) => {
     if (['country', 'currency', 'timezone', OFFLINE_MODE_SETTING].includes(req.params.key)) {
       return res.status(400).json({ error: 'Use the business or offline mode settings for this value' });
     }
+    if (req.params.key === 'discount_limits') return res.status(400).json({ error: 'Use the discount settings for this value' });
+    if (req.params.key === 'commission_base') return res.status(400).json({ error: 'Use the commission settings for this value' });
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });
     }
     const db = getDatabase();
-    db.prepare(`
+    logged(req, () => db.prepare(`
       INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-    `).run(req.params.key, value, now());
+    `).run(req.params.key, value, now()));
 
     const setting = db.prepare('SELECT * FROM settings WHERE key = ?').get(req.params.key);
     res.json({ setting });

@@ -1,8 +1,11 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, withTxn } from '../db';
-import { completeOrder, fromMinorUnits, orderTaxBreakdown, recalculateOrder, sendOrderError, toMinorUnits } from '../services/order-totals';
+import {
+  discountReason, fromMinorUnits, orderTaxBreakdown, recalculateOrder, recordDiscount, reductionPercent, sendOrderError, toMinorUnits,
+} from '../services/order-totals';
 import { generateBillNumber, todayBounds } from '../services/store-context';
-import type { AuthedRequest } from '../services/authorization';
+import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { addTip, billPayments, correctPayment, payBill } from '../services/payments';
 import { billFor, canSeeOrder, customerFor, ownOrder, seesAll } from '../services/visibility';
 
 const router = Router();
@@ -77,75 +80,25 @@ router.post('/generate', (req: Request, res: Response) => {
   }
 });
 
-router.post('/:id/payment', (req: Request, res: Response) => {
+const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
+
+const answer = (work: (req: Request) => object) => (req: Request, res: Response) => {
   try {
-    const { method, amount, transaction_id, notes } = req.body;
-    if (!method) return res.status(400).json({ error: 'Payment method is required' });
-
-    const db = getDatabase();
-    const bill = db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id) as any;
-    if (!bill) return res.status(404).json({ error: 'Bill not found' });
-    if (bill.payment_status === 'paid') return res.status(400).json({ error: 'Bill is already paid' });
-    if ((db.prepare('SELECT status FROM orders WHERE id = ?').get(bill.order_id) as any)?.status === 'cancelled') {
-      return res.status(409).json({ error: 'This order is cancelled' });
-    }
-
-    const outstanding = Math.max(0, toMinorUnits(bill.total) - toMinorUnits(bill.paid_amount || 0));
-    const omitted = amount === undefined || amount === null || amount === '';
-    const tendered = omitted ? outstanding : toMinorUnits(['number', 'string'].includes(typeof amount) && Number.isFinite(Number(amount)) ? Number(amount) : 0);
-    if (!omitted && tendered <= 0 && outstanding > 0) return res.status(400).json({ error: 'Payment amount must be more than zero' });
-    if (tendered > outstanding && method !== 'cash') {
-      return res.status(400).json({ error: 'Payment is more than the outstanding balance', balance: fromMinorUnits(outstanding) });
-    }
-    // Only what settles the bill is a sale; the rest of the cash goes back to the customer.
-    const applied = Math.min(tendered, outstanding);
-    const paidAmount = fromMinorUnits(applied);
-
-    if (method === 'wallet') {
-      const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(bill.customer_id) as any;
-      if (!customer) return res.status(400).json({ error: 'Customer not found for wallet payment' });
-      const credits = db.prepare(`SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger WHERE customer_id = ? AND type = 'credit' AND (expires_at IS NULL OR expires_at > datetime('now'))`).get(bill.customer_id) as { total: number };
-      const debits = db.prepare(`SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger WHERE customer_id = ? AND type = 'debit'`).get(bill.customer_id) as { total: number };
-      const walletBalance = Math.max(0, credits.total - debits.total);
-      if (walletBalance < paidAmount) return res.status(400).json({ error: 'Insufficient wallet balance', balance: walletBalance });
-    }
-
-    const newPaidAmount = fromMinorUnits(toMinorUnits(bill.paid_amount || 0) + applied);
-    const newBalance = fromMinorUnits(outstanding - applied);
-    const paymentStatus = applied === outstanding ? 'paid' : 'partial';
-
-    const existingPayments: any[] = (() => {
-      if (!bill.payment_details) return [];
-      try { const p = JSON.parse(bill.payment_details); return Array.isArray(p) ? p : [p]; } catch { return []; }
-    })();
-    existingPayments.push({ method, amount: paidAmount, transaction_id, notes, timestamp: now() });
-
-    const result = withTxn(() => {
-      if (method === 'wallet') {
-        db.prepare(`INSERT INTO loyalty_ledger (customer_id, bill_id, type, amount, description, created_at, updated_at) VALUES (?, ?, 'debit', ?, ?, ?, ?)`)
-          .run(bill.customer_id, bill.id, paidAmount, `Payment for bill ${bill.bill_number}`, now(), now());
-      }
-
-      db.prepare(`UPDATE bills SET paid_amount = ?, balance = ?, payment_status = ?, payment_details = ?, paid_at = CASE WHEN ? = 'paid' THEN ? ELSE paid_at END, updated_at = ? WHERE id = ?`)
-        .run(newPaidAmount, newBalance, paymentStatus, JSON.stringify(existingPayments), paymentStatus, paymentStatus === 'paid' ? now() : null, now(), req.params.id);
-
-      if (paymentStatus === 'paid') completeOrder(bill.order_id);
-
-      return {
-        bill: db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id),
-        ...(method === 'cash' ? { change: fromMinorUnits(tendered - applied) } : {}),
-      };
-    });
-
-    res.json(result);
+    res.json(work(req));
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    sendOrderError(res, error);
   }
-});
+};
+
+router.get('/:id/payments', requirePermission('bills.manage'), answer((req) => ({ payments: billPayments(req.params.id) })));
+router.post('/:id/payment', answer((req) => payBill(req.params.id, userOf(req), req.body)));
+router.post('/:id/tip', answer((req) => addTip(req.params.id, userOf(req), req.body)));
+router.post('/:id/payments/:paymentId/correct', requirePermission('payments.correct'),
+  answer((req) => correctPayment(req.params.id, req.params.paymentId, userOf(req), req.body)));
 
 router.post('/:id/applyDiscount', (req: Request, res: Response) => {
   try {
-    const { type, value, reason } = req.body;
+    const { type, value, reason, approval } = req.body;
     if (!type || !['percentage', 'fixed'].includes(type)) return res.status(400).json({ error: 'Valid discount type required (percentage, fixed)' });
     const amount = Number(value);
     if (value === undefined || value === null || value === '' || !Number.isFinite(amount) || amount < 0 || (type === 'percentage' && amount > 100)) {
@@ -157,10 +110,18 @@ router.post('/:id/applyDiscount', (req: Request, res: Response) => {
     if (!bill) return res.status(404).json({ error: 'Bill not found' });
     if (bill.payment_status === 'paid') return res.status(400).json({ error: 'Cannot apply discount to a paid bill' });
 
+    const order = db.prepare('SELECT status FROM orders WHERE id = ?').get(bill.order_id) as { status: string } | undefined;
+    if (order?.status === 'cancelled') return res.status(409).json({ error: 'This order is cancelled' });
+
     const updatedBill = withTxn(() => {
-      db.prepare('UPDATE orders SET discount_type = ?, discount_value = ?, discount_reason = ? WHERE id = ?')
-        .run(type, amount, reason || null, bill.order_id);
+      const userId = userOf(req);
+      // Taking a discount away needs no reason.
+      const why = discountReason(userId, reason, amount > 0);
+      const before = reductionPercent(bill.order_id);
+      db.prepare('UPDATE orders SET discount_type = ?, discount_value = ? WHERE id = ?')
+        .run(type, type === 'fixed' ? fromMinorUnits(toMinorUnits(amount)) : amount, bill.order_id);
       recalculateOrder(bill.order_id);
+      recordDiscount(bill.order_id, userId, before, { reason: why, approval });
       return db.prepare('SELECT * FROM bills WHERE id = ?').get(req.params.id);
     });
 

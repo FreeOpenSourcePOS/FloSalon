@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useTranslations } from 'use-intl';
-import { cleanPath, PAGE_PERMISSIONS } from '@/lib/navigation';
+import { canOpen, cleanPath, firstScreen } from '@/lib/navigation';
 import { useAuthStore } from '@/store/auth';
 
 const PUBLIC_PATHS = ['/auth/login', '/setup'];
@@ -18,12 +18,11 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     loadFromStorage();
   }, [loadFromStorage]);
 
-  const permission = PAGE_PERMISSIONS[pathname];
   let redirect: string | null = null;
   if (!loading) {
     if (needsSetup) redirect = pathname === '/setup' ? null : '/setup';
     else if (!user) redirect = pathname === '/auth/login' ? null : '/auth/login';
-    else if (PUBLIC_PATHS.includes(pathname) || (permission && !user.permissions.includes(permission))) redirect = '/pos';
+    else if (pathname === '/' || PUBLIC_PATHS.includes(pathname) || !canOpen(pathname, user.permissions)) redirect = firstScreen(user.permissions);
   }
 
   useEffect(() => {

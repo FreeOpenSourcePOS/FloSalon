@@ -4,6 +4,7 @@ import * as path from 'path';
 import { createBackup, getBackupDir, getDatabase, getDbPath, getSettingValue, restoreBackup, upsertSettings } from '../db';
 import { clearJWTSecretCache } from '../security/jwt-secret';
 import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
+import { audit } from './audit';
 import { checkBackupFile } from './backup-file';
 
 /** Messages the interface translates (frontend/src/hooks/useApiError.ts). */
@@ -47,13 +48,15 @@ async function writeBackup(file: string): Promise<void> {
 }
 
 /** Saves a backup file where the user chose. */
-export function saveBackup(target: string): Promise<void> {
+export function saveBackup(target: string, userId?: string): Promise<void> {
   return exclusive(() => withTempFolder(async (folder) => {
     const live = getDbPath();
     const same = (file: string) => fs.existsSync(file) && fs.existsSync(target) && fs.statSync(file).ino === fs.statSync(target).ino;
     if ([live, `${live}-wal`, `${live}-shm`].some((file) => path.resolve(target) === path.resolve(file) || same(file))) {
       throw new Error(BACKUP_ERRORS.sameFile);
     }
+    // Written first, so that the file itself says it was taken.
+    audit({ userId, action: 'database.download', entity: 'database' });
     // Built aside and then copied: the Mac App Store lets the app write only the chosen file.
     const file = path.join(folder, 'backup.db');
     await writeBackup(file);
@@ -81,7 +84,7 @@ export async function backupProblem(source: string): Promise<string | null> {
 export type RestoreOutcome = { safetyCopy: string } | { error: string };
 
 /** Replaces everything with the backup, after saving a copy of the current database. Ends every session. */
-export function restoreFrom(source: string): Promise<RestoreOutcome> {
+export function restoreFrom(source: string, userId?: string): Promise<RestoreOutcome> {
   return exclusive(() => checkedCopy<RestoreOutcome>(source, async (copy) => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const safetyCopy = path.join(getBackupDir(), `flosalon-before-restore-${stamp}.db`);
@@ -94,7 +97,7 @@ export function restoreFrom(source: string): Promise<RestoreOutcome> {
     // These describe this computer, not the salon in the backup.
     const kept = { backup_auto: String(isAutoBackupEnabled()), backup_last_at: getSettingValue('backup_last_at') ?? '' };
 
-    const result = restoreBackup(copy);
+    const result = restoreBackup(copy, userId);
     if (!result.success) return { error: BACKUP_ERRORS.restoreFailed };
 
     upsertSettings(kept);

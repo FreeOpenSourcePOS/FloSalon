@@ -1,12 +1,4 @@
-'use client';
-
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-
+/** AuthGuard sends everyone on from here: to sign in, or to the first screen of their role. */
 export default function RootPage() {
-  const router = useRouter();
-  useEffect(() => {
-    router.replace('/pos');
-  }, [router]);
   return null;
 }

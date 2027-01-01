@@ -1,10 +1,13 @@
 // Turns the current database back into the shape of schema 7, keeping its data, so that migrating can be tested.
+const { toV8 } = require('./v8.cjs');
+
 const NEW_TABLES = [
   'visit_events', 'appointment_services', 'appointments', 'appointment_groups', 'display_tokens',
   'time_blocks', 'shift_changes', 'shift_patterns', 'staff_services', 'resources', 'opening_hours', 'staff',
 ];
 
 function toV7(live) {
+  toV8(live);
   live.pragma('foreign_keys = OFF');
   const appointments = live.prepare(`SELECT a.id, a.customer_id, a.customer_name, a.customer_phone,
       (SELECT staff_id FROM appointment_services l WHERE l.appointment_id = a.id ORDER BY sort_order LIMIT 1) AS staff_id,

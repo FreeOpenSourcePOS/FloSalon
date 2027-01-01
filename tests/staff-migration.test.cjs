@@ -25,7 +25,8 @@ async function state() {
         // And one person per visit: the first line's.
         ...visit, staff: lines[0].staff_id, lines: lines.map((l) => [l.service_id, l.name, l.price, l.starts_at, l.duration, l.status]),
       })),
-    orders: await get('/orders'),
+    // v9 gives every older ticket line its list price.
+    orders: (await get('/orders')).orders.map(({ items, ...order }) => ({ ...order, items: items.map(({ list_price: _list, ...item }) => item) })),
     // Version 7 has no version numbers, and only the last change as the day someone left.
     staff: (await get('/staff')).staff.map(({ version: _version, left_on: _left, ...person }) => person),
     reports,
@@ -99,7 +100,7 @@ test('a failed migration leaves the version 7 data as it was', () => {
 });
 
 test('the same lists, reports and receipt after the migration', async () => {
-  assert.equal(app.db.getSettingValue('schema_version'), '8');
+  assert.equal(app.db.getSettingValue('schema_version'), String(app.db.SCHEMA_VERSION));
   assert.deepEqual(await state(), snapshot);
   assert.deepEqual(visitColumns(), oldRows);
   assert.deepEqual(sql().pragma('foreign_key_check'), []);

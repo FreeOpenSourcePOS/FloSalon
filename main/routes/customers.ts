@@ -3,26 +3,21 @@ import { getDatabase, getSettingValue, now } from '../db';
 import { normalizeOptionalPhone } from '../lib/phone';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor, seesAll } from '../services/visibility';
+import { adjustPoints, checkPoints, pointsWallet } from '../services/loyalty';
 
 const router = Router();
 /** The customer list, its search, wallets and edits. */
 const everyone = requirePermission('records.view-all');
 const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
 
-function getWalletBalance(customerId: string | number): number {
-  const db = getDatabase();
-  const credits = db.prepare(`
-    SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger
-    WHERE customer_id = ? AND type = 'credit' AND (expires_at IS NULL OR expires_at > datetime('now'))
-  `).get(customerId) as { total: number };
-
-  const debits = db.prepare(`
-    SELECT COALESCE(SUM(amount), 0) as total FROM loyalty_ledger
-    WHERE customer_id = ? AND type = 'debit'
-  `).get(customerId) as { total: number };
-
-  return Math.max(0, credits.total - debits.total);
-}
+/** Answers with what `work` returns; a refused change gives its own status and message. */
+const answer = (res: Response, work: () => object) => {
+  try {
+    res.json(work());
+  } catch (error: any) {
+    res.status(error.status || 500).json({ error: error.message });
+  }
+};
 
 // Cleanup endpoint: delete all customers with null IDs - must be before /:id
 router.delete('/admin/cleanup', requirePermission('customers.delete'), (req: Request, res: Response) => {
@@ -91,42 +86,26 @@ router.get('/:id', (req: Request, res: Response) => {
     }
     if (!seesAll(userOf(req))) return res.json({ customer: customerFor(userOf(req), customer) });
 
-    const walletBalance = getWalletBalance(req.params.id);
-    const loyaltyHistory = db.prepare(`
-      SELECT * FROM loyalty_ledger WHERE customer_id = ? ORDER BY created_at DESC LIMIT 50
-    `).all(req.params.id);
+    const { balance: walletBalance, transactions: loyaltyHistory } = pointsWallet(req.params.id as string);
 
     const recentOrders = db.prepare(`
       SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC LIMIT 10
     `).all(req.params.id);
 
-    res.json({ customer: { ...customer, walletBalance, loyaltyHistory, recentOrders } });
+    res.json({ customer: { ...customer, loyalty_points: walletBalance, walletBalance, loyaltyHistory, recentOrders } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 });
 
 router.get('/:id/wallet', everyone, (req: Request, res: Response) => {
-  try {
-    const db = getDatabase();
-    const customerId = req.params.id;
-    const customer = db.prepare('SELECT * FROM customers WHERE id = ?').get(customerId);
-    if (!customer) {
-      return res.status(404).json({ error: 'Customer not found' });
-    }
-
-    const balance = getWalletBalance(customerId);
-    const transactions = db.prepare(`
-      SELECT * FROM loyalty_ledger WHERE customer_id = ? ORDER BY created_at DESC LIMIT 50
-    `).all(req.params.id);
-
-    res.json({ balance, transactions });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+  if (!getDatabase().prepare('SELECT 1 FROM customers WHERE id = ?').get(req.params.id)) {
+    return res.status(404).json({ error: 'Customer not found' });
   }
+  answer(res, () => pointsWallet(req.params.id as string));
 });
 
-router.post('/', (req: Request, res: Response) => {
+router.post('/', requirePermission('customers.use'), (req: Request, res: Response) => {
   try {
     const { name, email, address, notes, gstin, customer_state_code } = req.body;
     const parsedPhone = normalizeOptionalPhone(req.body.phone, getSettingValue('country') || '');
@@ -170,6 +149,17 @@ router.post('/', (req: Request, res: Response) => {
     console.error('[Customer POST error]', error);
     res.status(500).json({ message: 'Failed to create customer: ' + error.message });
   }
+});
+
+router.post('/:id/points', requirePermission('payments.correct'), (req: Request, res: Response) => {
+  answer(res, () => {
+    adjustPoints(req.params.id as string, userOf(req), req.body);
+    return pointsWallet(req.params.id as string);
+  });
+});
+
+router.post('/:id/points/check', requirePermission('payments.correct'), (req: Request, res: Response) => {
+  answer(res, () => checkPoints(req.params.id as string, userOf(req)));
 });
 
 router.put('/:id', everyone, (req: Request, res: Response) => {

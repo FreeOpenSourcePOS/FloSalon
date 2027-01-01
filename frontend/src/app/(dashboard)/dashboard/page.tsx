@@ -8,12 +8,14 @@ import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
+import { useCan } from '@/store/auth';
 import type { Order, Visit } from '@/lib/types';
 import { isGone, stageKey, STATUS_TONES as APPOINTMENT_TONES } from '@/components/appointments/status';
 import { RankedList } from '@/components/dashboard/RankedList';
+import { Register } from '@/components/dashboard/Register';
 import { SalesChart, type DaySales } from '@/components/dashboard/SalesChart';
 import { StatTile } from '@/components/dashboard/StatTile';
-import { TICKET_TONES } from '@/components/tickets/status';
+import { REFUND_LABELS, TICKET_TONES } from '@/components/tickets/status';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,7 +30,7 @@ interface Summary {
   start_date: string;
   end_date: string;
   orders: { count: number };
-  bills: { count: number; collected: number };
+  bills: { count: number; collected: number; refunded: number };
   customers: { new: number };
   topPaymentMethods: { method: string; count: number; total: number }[];
 }
@@ -78,6 +80,9 @@ export default function DashboardPage() {
   // Counts live updates, each of which fetches the figures again.
   const [updates, setUpdates] = useState(0);
   const live = useLive(['visits', 'tickets', 'staff'], () => setUpdates((count) => count + 1));
+  // An accountant reads figures, not tickets or appointments.
+  const seesTickets = useCan('orders.use');
+  const seesAppointments = useCan('appointments.use');
 
   let [from, to] = [day, day];
   if (mode === 'month') [from, to] = [`${month}-01`, lastOfMonth(month)];
@@ -122,23 +127,27 @@ export default function DashboardPage() {
   useEffect(() => {
     Promise.all([
       api.get('/reports/daily-stats'),
-      api.get('/orders', { params: { per_page: LIST, today: 1 } }),
-      api.get('/appointments'),
+      seesTickets ? api.get('/orders', { params: { per_page: LIST, today: 1 } }) : null,
+      seesAppointments ? api.get('/appointments') : null,
     ]).then(([stats, orders, appointments]) => setCurrent({
       inService: stats.data.runningOrders,
-      tickets: orders.data.orders,
-      appointments: appointments.data.appointments,
+      tickets: orders?.data.orders ?? [],
+      appointments: appointments?.data.appointments ?? [],
     })).catch(() => {
       setFailed(true);
       toast.error(t('loadFailed'), { id: 'dashboard' });
     });
-  }, [attempt, updates, t]);
+  }, [attempt, updates, seesTickets, seesAppointments, t]);
 
   const shown = report?.key === key ? report : null;
   const isToday = mode === 'day' && day === today;
   const summary = shown?.summary;
-  const compare = (value: (of: Summary) => number) =>
-    shown?.lastWeek ? { now: value(shown.summary), before: value(shown.lastWeek) } : undefined;
+  // A percentage of or from a figure below zero says nothing.
+  const compare = (value: (of: Summary) => number) => {
+    if (!shown?.lastWeek) return undefined;
+    const [now, before] = [value(shown.summary), value(shown.lastWeek)];
+    return now < 0 || before < 0 ? undefined : { now, before };
+  };
 
   function changeRange(next: { from: string; to: string }, moved: 'from' | 'to') {
     if (!isDate(next.from) || !isDate(next.to)) return;
@@ -191,7 +200,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile icon={Banknote} color="emerald" label={isToday ? t('salesToday') : t('sales')} value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)} />
+        <StatTile icon={Banknote} color="emerald" label={isToday ? t('salesToday') : t('sales')} value={summary ? money(summary.bills.collected) : null} change={compare((s) => s.bills.collected)} note={summary?.bills.refunded ? t('refunds', { amount: money(summary.bills.refunded) }) : undefined} />
         <StatTile icon={ClipboardList} color="blue" label={isToday ? t('tickets') : tickets('title')} value={summary ? number(summary.orders.count) : null} change={compare((s) => s.orders.count)} note={isToday && current ? `${t('inService')}: ${number(current.inService)}` : undefined} />
         <StatTile icon={ReceiptText} color="amber" label={t('averageTicket')} value={summary ? money(average(summary)) : null} change={compare(average)} />
         <StatTile icon={UserPlus} color="violet" label={t('newCustomers')} value={summary ? number(summary.customers.new) : null} change={compare((s) => s.customers.new)} />
@@ -200,14 +209,14 @@ export default function DashboardPage() {
       {mode !== 'day' && (
         <Section icon={ChartColumn} color="accent" title={t('sales')}>
           {!shown ? <Skeleton className="m-5 h-52" />
-            : shown.days.some((entry) => entry.sales > 0) ? <SalesChart days={shown.days} label={t('sales')} />
+            : shown.days.some((entry) => entry.sales !== 0) ? <SalesChart days={shown.days} label={t('sales')} />
               : <EmptyState icon={ChartColumn} text={t('noData')} className="min-h-52" />}
         </Section>
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {isToday && <Appointments list={current?.appointments ?? null} />}
-        {isToday && <Tickets list={current?.tickets ?? null} />}
+        {isToday && seesAppointments && <Appointments list={current?.appointments ?? null} />}
+        {isToday && seesTickets && <Tickets list={current?.tickets ?? null} />}
         <Section icon={Scissors} color="accent" title={isToday ? t('topServices') : tp('title')}>
           <Rows ready={!!shown} empty={!shown?.services.length} icon={Scissors} text={isToday ? t('noSales') : t('noData')}>
             <RankedList rows={(shown?.services ?? []).slice(0, LIST).map((s) => ({ key: s.product_name, name: s.product_name, note: `× ${number(s.quantity)}`, amount: s.revenue, value: money(s.revenue) }))} />
@@ -219,6 +228,7 @@ export default function DashboardPage() {
           </Rows>
         </Section>
         <PaymentMethods list={shown ? shown.summary.topPaymentMethods : null} />
+        <Register from={summary?.start_date} to={summary?.end_date} updates={updates + attempt} />
       </div>
     </div>
   );
@@ -264,7 +274,9 @@ function Tickets({ list }: { list: Order[] | null }) {
                   <span className="block truncate font-medium">{order.customer?.name || <bdi>{order.order_number}</bdi>}</span>
                   <span className="block truncate text-xs text-muted-foreground"><bdi>{dateTime(order.created_at)}</bdi></span>
                 </span>
-                <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>
+                {order.refund
+                  ? <Badge tone="warning">{t(REFUND_LABELS[order.refund])}</Badge>
+                  : <Badge tone={TICKET_TONES[order.status]}>{t(`status.${order.status}`)}</Badge>}
                 <span className="font-semibold tabular-nums">{money(order.total)}</span>
               </Link>
             </li>

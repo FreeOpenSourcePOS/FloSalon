@@ -2,6 +2,7 @@ import type { PermissionId, Role } from '@shared/permissions';
 import type { CancelReason, ClashType, LineStatus, VisitSource, VisitStage, VisitStatus } from '@shared/scheduling-types';
 
 export type { Role };
+export type * from '@shared/money-types';
 
 export interface User {
   id: string;
@@ -88,6 +89,8 @@ export interface OrderItem {
   product_name: string;
   product_sku?: string;
   unit_price: number;
+  /** The price before it was changed on the ticket. */
+  list_price?: number | null;
   quantity: number;
   subtotal: number;
   tax_amount: number;
@@ -118,6 +121,8 @@ export interface Order {
   customer?: Customer | null;
   stylist?: { id: string; name: string; role: string } | null;
   bill?: Bill | null;
+  /** Money given back: all of the bill, or part of it. */
+  refund?: 'full' | 'part' | null;
 }
 
 export interface Bill {

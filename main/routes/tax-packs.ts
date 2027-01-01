@@ -1,6 +1,8 @@
 import { Router, type Request, type Response } from 'express';
 import { requireAnyPermission, requirePermission, type AuthedRequest } from '../services/authorization';
-import { activatePack, checkForUpdates, deactivatePack, describeTaxPacks, saveManualPack, TaxPackError } from '../services/tax-packs';
+import { withTxn } from '../db';
+import { auditChange } from '../services/audit';
+import { activatePack, checkForUpdates, deactivatePack, describeTaxPacks, getActivePack, saveManualPack, TaxPackError } from '../services/tax-packs';
 
 const router = Router();
 const manage = requirePermission('tax.manage');
@@ -24,20 +26,25 @@ const userId = (req: Request) => (req as AuthedRequest).user!.userId;
 // The tax tab and the product editor read this.
 router.get('/', requireAnyPermission('tax.manage', 'catalog.manage'), handle(describeTaxPacks));
 
-router.post('/activate', manage, handle((req) => {
-  activatePack(req.body ?? {}, userId(req));
+/** Runs `change` and records which rules are turned on. */
+function logged(req: Request, change: () => void) {
+  const inUse = () => {
+    const pack = getActivePack();
+    return { pack: pack ? `${pack.id} ${pack.version}` : '' };
+  };
+  withTxn(() => {
+    const before = inUse();
+    change();
+    auditChange({ userId: userId(req), action: 'tax.pack', entity: 'settings' }, before, inUse());
+  });
   return describeTaxPacks();
-}));
+}
 
-router.post('/deactivate', manage, handle(() => {
-  deactivatePack();
-  return describeTaxPacks();
-}));
+router.post('/activate', manage, handle((req) => logged(req, () => activatePack(req.body ?? {}, userId(req)))));
 
-router.put('/manual', manage, handle((req) => {
-  saveManualPack(req.body, userId(req));
-  return describeTaxPacks();
-}));
+router.post('/deactivate', manage, handle((req) => logged(req, deactivatePack)));
+
+router.put('/manual', manage, handle((req) => logged(req, () => saveManualPack(req.body, userId(req)))));
 
 router.post('/check-updates', manage, handle(() => checkForUpdates()));
 

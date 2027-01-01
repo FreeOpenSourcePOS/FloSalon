@@ -23,6 +23,7 @@ export function SignInForm({ member, onSaved }: { member: StaffMember; onSaved: 
   const tc = useTranslations('common');
   const te = useTranslations('errors');
   const tr = useTranslations('roles');
+  const th = useTranslations('roleHints');
   const apiError = useApiError();
   const country = useAuthStore((state) => state.tenant?.country) || '';
   const canManageOwners = useCan('staff.privileged.manage');
@@ -69,16 +70,14 @@ export function SignInForm({ member, onSaved }: { member: StaffMember; onSaved: 
       <Field label={tc('phone')} htmlFor="signin_phone">
         <PhoneInput id="signin_phone" value={phone} onChange={setPhone} defaultCountry={country} />
       </Field>
-      <div className="grid grid-cols-2 gap-3">
-        <Field label={t('role')} htmlFor="signin_role">
-          <Select id="signin_role" value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            {ROLE_KEYS.filter((key) => key !== 'owner' || canManageOwners).map((key) => <option key={key} value={key}>{tr(key)}</option>)}
-          </Select>
-        </Field>
-        <Field label={member.sign_in ? t('newPassword') : t('password')} htmlFor="signin_password" hint={member.sign_in ? t('keepBlank') : undefined}>
-          <Input id="signin_password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required={!member.sign_in} minLength={PASSWORD_MIN_LENGTH} />
-        </Field>
-      </div>
+      <Field label={t('role')} htmlFor="signin_role" hint={th(role)}>
+        <Select id="signin_role" value={role} onChange={(e) => setRole(e.target.value as Role)}>
+          {ROLE_KEYS.filter((key) => key !== 'owner' || canManageOwners).map((key) => <option key={key} value={key}>{tr(key)}</option>)}
+        </Select>
+      </Field>
+      <Field label={member.sign_in ? t('newPassword') : t('password')} htmlFor="signin_password" hint={member.sign_in ? t('keepBlank') : undefined}>
+        <Input id="signin_password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required={!member.sign_in} minLength={PASSWORD_MIN_LENGTH} />
+      </Field>
       <Field label={t('pin')} htmlFor="signin_pin" hint={member.has_pin ? t('keepBlank') : undefined}>
         <Input
           id="signin_pin" type="password" dir="ltr" inputMode="numeric" autoComplete="off" pattern="[0-9]{4,8}" title={t('pin')} maxLength={8}

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import type { PermissionId } from '@shared/permissions';
-import { PAGE_PERMISSIONS } from '@/lib/navigation';
+import { canOpen } from '@/lib/navigation';
 import { useAuthStore } from '@/store/auth';
 
 /** Where each entry of the app's menu goes. The File menu's backup entries belong to BackupHost. */
@@ -28,8 +28,7 @@ export function MenuHost() {
   useEffect(() => window.electronAPI?.onMenuAction?.((channel) => {
     const target = TARGETS[channel];
     if (!target || !user) return;
-    const needed = target.permission ?? PAGE_PERMISSIONS[target.href];
-    if (user.permissions.includes(needed)) router.push(target.href);
+    if (target.permission ? user.permissions.includes(target.permission) : canOpen(target.href, user.permissions)) router.push(target.href);
     else toast.error(t('noAccess'), { id: 'menu' });
   }), [user, router, t]);
 

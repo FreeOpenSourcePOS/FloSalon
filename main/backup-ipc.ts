@@ -47,7 +47,7 @@ export function registerBackupHandlers(): void {
     if (result.canceled || !result.filePath) return { canceled: true };
     // The dialog can stay open for long enough for the session to end.
     if (!allowed(token)) return { error: BACKUP_ERRORS.notAllowed };
-    await saveBackup(result.filePath);
+    await saveBackup(result.filePath, verifySession(`Bearer ${String(token)}`)?.userId);
     return { path: result.filePath };
   });
 
@@ -61,11 +61,11 @@ export function registerBackupHandlers(): void {
     return { name: path.basename(chosen) };
   });
 
-  handle('backup:restore', BACKUP_ERRORS.restoreFailed, async () => {
+  handle('backup:restore', BACKUP_ERRORS.restoreFailed, async (_event, token) => {
     const file = chosen;
     chosen = null;
     if (!file) return { error: BACKUP_ERRORS.restoreFailed };
-    const outcome = await restoreFrom(file);
+    const outcome = await restoreFrom(file, verifySession(`Bearer ${String(token)}`)?.userId);
     if ('safetyCopy' in outcome) safetyCopy = outcome.safetyCopy;
     return outcome;
   });

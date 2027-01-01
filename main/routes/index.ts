@@ -20,6 +20,11 @@ import { visitRoutes } from './visits';
 import { scheduleRoutes } from './schedule';
 import { boardRoutes } from './board';
 import { printSlipRoutes } from './print-slip';
+import { discountRoutes } from './discounts';
+import { refundRoutes } from './refunds';
+import { cashRoutes } from './cash';
+import { payRoutes } from './pay';
+import { auditRoutes } from './audit';
 import { requirePermission, requirePermissionForWrites, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor } from '../services/visibility';
 import { previewOrder, sendOrderError, setItemCancelled } from '../services/order-totals';
@@ -32,8 +37,8 @@ export function registerRoutes(app: Express): void {
   app.use('/api/categories', requirePermissionForWrites('catalog.manage'), categoryRoutes);
   app.use('/api/products', requirePermissionForWrites('catalog.manage'), productRoutes);
   app.use('/api/addon-groups', requirePermissionForWrites('catalog.manage'), addonGroupRoutes);
-  app.use('/api/orders', orderRoutes);
-  app.use('/api/order-items', orderItemRoutes);
+  app.use('/api/orders', requirePermission('orders.use'), orderRoutes);
+  app.use('/api/order-items', requirePermission('orders.use'), orderItemRoutes);
   app.use('/api/appointments', requirePermission('appointments.use'), appointmentRoutes);
   app.use('/api/appointments', requirePermission('appointments.use'), visitRoutes);
   app.use('/api/schedule', requirePermission('appointments.use'), scheduleRoutes);
@@ -41,6 +46,11 @@ export function registerRoutes(app: Express): void {
   app.use('/api/print', requirePermission('printers.print'), printSlipRoutes);
   app.use('/api/bills', requirePermissionForWrites('bills.manage'), billRoutes);
   app.use('/api/customers', customerRoutes);
+  app.use('/api/discounts', discountRoutes);
+  app.use('/api/refunds', refundRoutes);
+  app.use('/api/cash', cashRoutes);
+  app.use('/api/pay', payRoutes);
+  app.use('/api/audit', requirePermission('audit.view'), auditRoutes);
   app.use('/api/staff', staffRoutes);
   app.use('/api/users', staffRoutes);
   app.use('/api/settings', settingsRoutes);
@@ -53,7 +63,7 @@ export function registerRoutes(app: Express): void {
 
   app.post('/api/tax/preview', (req, res) => {
     try {
-      res.json(previewOrder(req.body));
+      res.json(previewOrder(req.body, (req as AuthedRequest).user!.userId));
     } catch (error: any) {
       sendOrderError(res, error);
     }
@@ -72,7 +82,7 @@ export function registerRoutes(app: Express): void {
     }
   });
 
-  app.get('/api/crm/lookup', (req, res) => {
+  app.get('/api/crm/lookup', requirePermission('customers.use'), (req, res) => {
     try {
       const { phone } = req.query;
       if (!phone) return res.status(400).json({ error: 'Phone number required' });

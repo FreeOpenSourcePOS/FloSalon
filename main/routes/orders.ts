@@ -1,8 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, now, parseItemJson, withTxn } from '../db';
-import { hasPermission, type AuthedRequest } from '../services/authorization';
-import { recalculateOrder, insertOrderItems, sendOrderError } from '../services/order-totals';
-import { cancelTicket, createOrder, hasPayments, isPaid } from '../services/orders';
+import { hasPermission, requirePermission, type AuthedRequest } from '../services/authorization';
+import { sendOrderError } from '../services/order-totals';
+import { addItems, cancelTicket, changePrice, createOrder, hasPayments, isPaid } from '../services/orders';
 import { followAdded, releaseTicket } from '../services/visit-ticket';
 import { PEOPLE } from '../services/staff';
 import { todayBounds } from '../services/store-context';
@@ -13,6 +13,14 @@ const router = Router();
 function withItems(order: any) {
   const items = getDatabase().prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id).map(parseItemJson);
   return { ...order, items };
+}
+
+/** Which of these tickets have been refunded, in one query. A flag, not a sum: not every role may see refunds. */
+function refundStates(orderIds: number[]) {
+  const rows = getDatabase().prepare(`SELECT r.order_id, b.total - SUM(r.total) < 0.0004 AS whole
+    FROM refunds r JOIN bills b ON b.id = r.bill_id WHERE r.order_id IN (SELECT value FROM json_each(?)) GROUP BY r.order_id`)
+    .all(JSON.stringify(orderIds)) as { order_id: number; whole: number }[];
+  return new Map(rows.map((row) => [row.order_id, row.whole ? 'full' as const : 'part' as const]));
 }
 
 const userOf = (req: Request) => (req as AuthedRequest).user!.userId;
@@ -44,12 +52,13 @@ router.get('/', (req: Request, res: Response) => {
     if (req.query.per_page) query += ` LIMIT ${parseInt(req.query.per_page as string)}`;
 
     const orders = db.prepare(query).all(...params);
+    const refunded = refundStates(orders.map((order: any) => order.id));
     const ordersWithRelations = orders.map((order: any) => {
       const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id).map(parseItemJson);
       const customer = order.customer_id ? db.prepare('SELECT * FROM customers WHERE id = ?').get(order.customer_id) : null;
       const stylist = order.stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get(order.stylist_id) : null;
       const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(order.id) as any;
-      return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill) };
+      return { ...order, items, customer: customerFor(userId, customer), stylist, bill: billFor(userId, bill), refund: refunded.get(order.id) ?? null };
     });
 
     res.json({ orders: ordersWithRelations });
@@ -69,7 +78,10 @@ router.get('/:id', (req: Request, res: Response) => {
     const stylist = (order as any).stylist_id ? db.prepare(`SELECT id, name, role FROM ${PEOPLE} people WHERE id = ?`).get((order as any).stylist_id) : null;
     const bill = db.prepare('SELECT * FROM bills WHERE order_id = ?').get(req.params.id);
 
-    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill) } });
+    const { id } = order as { id: number };
+    const refund = refundStates([id]).get(id) ?? null;
+
+    res.json({ order: { ...order, items, customer: customerFor(userOf(req), customer), stylist, bill: billFor(userOf(req), bill), refund } });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
@@ -77,10 +89,11 @@ router.get('/:id', (req: Request, res: Response) => {
 
 router.post('/', (req: Request, res: Response) => {
   try {
-    const { customer_id, stylist_id, special_instructions, items } = req.body;
+    const { customer_id, stylist_id, special_instructions, items, discount_reason, approval } = req.body;
     const order = createOrder({
       userId: (req as AuthedRequest).user!.userId,
       customerId: customer_id, stylistId: stylist_id, specialInstructions: special_instructions, items,
+      discountReason: discount_reason, approval,
     });
     res.status(201).json({ order: withItems(order) });
   } catch (error: any) {
@@ -96,15 +109,21 @@ router.post('/:id/items', (req: Request, res: Response) => {
     if (['completed', 'cancelled'].includes(order.status)) {
       return res.status(400).json({ error: 'Cannot add items to a completed or cancelled order' });
     }
-    const { items, stylist_id } = req.body;
     const updated = withTxn(() => {
       const { last } = db.prepare('SELECT COALESCE(MAX(id), 0) AS last FROM order_items').get() as { last: number };
-      insertOrderItems(order.id, items, { customerId: order.customer_id, stylistId: stylist_id, isNewOrder: false });
-      const totalled = recalculateOrder(order.id);
+      const totalled = addItems(order, userOf(req), req.body);
       followAdded(order.id, last, userOf(req));
       return totalled;
     });
     res.json({ order: withItems(updated) });
+  } catch (error: any) {
+    sendOrderError(res, error);
+  }
+});
+
+router.post('/:id/items/:itemId/price', requirePermission('bills.manage'), (req: Request, res: Response) => {
+  try {
+    res.json({ order: withItems(changePrice(String(req.params.id), String(req.params.itemId), userOf(req), req.body ?? {})) });
   } catch (error: any) {
     sendOrderError(res, error);
   }
@@ -132,7 +151,8 @@ router.patch('/:id/status', (req: Request, res: Response) => {
         return res.status(409).json({ error: 'This order has payments and cannot be cancelled' });
       }
     }
-    if (status === 'in-service' && isPaid(order.id)) return res.status(409).json({ error: 'This order is paid' });
+    // A paid ticket keeps its status for good.
+    if (isPaid(order.id)) return res.status(409).json({ error: 'This order is paid' });
 
     const nowStr = now();
 
@@ -146,7 +166,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           db.prepare(`UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')`).run(nowStr, req.params.id);
           break;
         case 'cancelled':
-          cancelTicket(order.id, reason ?? null, nowStr);
+          cancelTicket(order.id, userOf(req), reason ?? null, nowStr);
           releaseTicket(order.id);
           break;
       }

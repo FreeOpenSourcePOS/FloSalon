@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import * as fs from 'fs';
 import { SCHEMA_VERSION } from '../db';
+import { AUDIT_TRIGGERS } from './schema-v9';
 
 export const NOT_A_BACKUP = 'This file is not a FloSalon backup';
 
@@ -31,8 +32,9 @@ export function checkBackupFile(file: string): string | null {
   try {
     backup = new Database(file, { readonly: true });
     if (backup.pragma('integrity_check', { simple: true }) !== 'ok') return NOT_A_BACKUP;
-    // FloSalon has neither, and either one would run its own SQL inside the salon's database.
-    if (backup.prepare("SELECT 1 FROM sqlite_master WHERE type IN ('trigger', 'view')").get()) return NOT_A_BACKUP;
+    // Either one would run its own SQL inside the salon's database, so only FloSalon's own triggers pass, word for word.
+    const code = backup.prepare("SELECT name, sql FROM sqlite_master WHERE type IN ('trigger', 'view')").all() as { name: string; sql: string }[];
+    if (code.some(({ name, sql }) => !Object.hasOwn(AUDIT_TRIGGERS, name) || sql !== AUDIT_TRIGGERS[name])) return NOT_A_BACKUP;
     for (const [table, columns] of Object.entries(EXPECTED)) {
       const found = (backup.pragma(`table_info(${table})`) as { name: string }[]).map((column) => column.name);
       if (columns.some((column) => !found.includes(column))) return NOT_A_BACKUP;
