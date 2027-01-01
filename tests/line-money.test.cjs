@@ -57,14 +57,18 @@ test('a registered Indian store without a tax pack uses the taxable value of eac
   assert.ok(result.lines.every((line) => line.tax > 0));
 });
 
-test('a composition dealer and an unregistered store have no tax', async (t) => {
-  for (const settings of [{ tax_registered: 'true', tax_scheme: 'composition' }, { tax_registered: 'false' }]) {
+// A test each: Windows cannot start a new salon while the last one's file is open.
+for (const [name, settings] of [
+  ['a composition dealer', { tax_registered: 'true', tax_scheme: 'composition' }],
+  ['an unregistered store', { tax_registered: 'false' }],
+]) {
+  test(`${name} has no tax`, async (t) => {
     const result = await sale(t, { country: 'IN', settings });
     assert.ok(['composition', 'unregistered'].includes(result.mode), result.mode);
     assert.deepEqual(result.lines.map((line) => line.tax), [0, 0]);
     addUp(result, 2);
-  }
-});
+  });
+}
 
 test('with a tax pack the taxable value of each line is used', async (t) => {
   const app = await startApp({ country: 'IN' });
