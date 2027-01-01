@@ -6,6 +6,7 @@ import { Router, Request, Response } from 'express';
 import { dayBoundsInTimezone } from '../../shared/business-date';
 import { getDatabase, parseDbTimestamp } from '../db';
 import { buildSalesDataset, prepaidReport, salesRegister, staffWork, windowOf } from '../services/sales-dataset';
+import { appointmentsReport, itemsReport, taxReport } from '../services/sales-reports';
 import { PEOPLE } from '../services/staff';
 import { storeContext } from '../services/store-context';
 
@@ -69,6 +70,9 @@ router.get('/daily-stats', handle(() => {
   };
 }));
 
+/** The business day now, for choosing periods. */
+router.get('/today', handle(() => ({ today: storeContext().today })));
+
 /** With `so_far=1` the last day stops at the present time of day. */
 router.get('/summary', handle((req) => {
   const store = storeContext();
@@ -110,6 +114,8 @@ router.get('/sales', handle((req) => {
     dailySales: sales.daily.map((day) => ({
       date: day.business_date,
       orders: day.paid_bill_count,
+      collected: day.gross_collected,
+      refunded: day.refunds_issued,
       sales: day.net_collected,
     })),
     byPaymentMethod: sales.summary.payment_methods,
@@ -159,6 +165,14 @@ router.get('/register', handle((req) => {
   const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
   return { ...salesRegister(from, to, ctx), from, to };
 }));
+
+for (const [path, report] of [['/items', itemsReport], ['/tax', taxReport], ['/appointments', appointmentsReport]] as const) {
+  router.get(path, handle((req) => {
+    const ctx = storeContext();
+    const [from, to] = rangeParams(req, ctx.today, ['from', 'to']);
+    return report(from, to, ctx);
+  }));
+}
 
 router.get('/prepaid', handle((req) => {
   const ctx = storeContext();

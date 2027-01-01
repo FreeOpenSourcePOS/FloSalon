@@ -114,7 +114,8 @@ const ROUTES = {
   'audit.view': 'GET /audit | GET /audit/export',
   'reports.view': `
     GET /reports/daily-stats | GET /reports/summary | GET /reports/sales | GET /reports/staff-performance
-    GET /reports/top-services | GET /reports/register | GET /reports/prepaid
+    GET /reports/top-services | GET /reports/register | GET /reports/prepaid | GET /reports/today
+    GET /reports/items | GET /reports/tax | GET /reports/appointments
   `,
   'staff.manage': ['/staff', '/users'].map((base) => `
     GET ${base}/:id | POST ${base} | PUT ${base}/:id | DELETE ${base}/:id | PUT ${base}/:id/signin | DELETE ${base}/:id/signin

@@ -46,7 +46,7 @@ export type SalesDataset = {
     advance?: MoneyFigures;
   };
   /** One row for every day in the range, including days without sales. */
-  daily: { business_date: string; paid_bill_count: number; net_collected: number }[];
+  daily: { business_date: string; paid_bill_count: number; gross_collected: number; refunds_issued: number; net_collected: number }[];
   items: SalesItemRow[];
 };
 
@@ -75,7 +75,7 @@ const dated = (row: string) => `${row}.business_date BETWEEN @from AND @to AND (
 const datedParams = (from: string, to: string, ctx: SalesWindowContext) => ({ from, to, until: ctx.until ?? null });
 
 /** Stored amounts are floats, so each one is brought back to whole minor units before it is added. */
-function minorUnits(ctx: SalesWindowContext) {
+export function minorUnits(ctx: SalesWindowContext) {
   const scale = 10 ** ctx.fractionDigits;
   return {
     units: (value: unknown): number => typeof value === 'number' && Number.isFinite(value)
@@ -255,13 +255,16 @@ export function buildSalesDataset(from: string, to: string, ctx: SalesWindowCont
 
   let gross = 0;
   let refunded = 0;
-  const byDay = new Map<string, number>();
+  const byDay = new Map<string, { gross: number; refunded: number }>();
   const methods = new Map<string, { count: number; total: number }>();
   for (const row of paymentRows(from, to, ctx)) {
     const amount = units(row.amount);
     if (row.kind === 'refund') refunded -= amount;
     else gross += amount;
-    byDay.set(row.business_date, (byDay.get(row.business_date) ?? 0) + amount);
+    const day = byDay.get(row.business_date) ?? { gross: 0, refunded: 0 };
+    if (row.kind === 'refund') day.refunded -= amount;
+    else day.gross += amount;
+    byDay.set(row.business_date, day);
     const entry = methods.get(methodOf(row)) ?? { count: 0, total: 0 };
     methods.set(methodOf(row), { count: entry.count + countOf(row), total: entry.total + amount });
   }
@@ -285,7 +288,11 @@ export function buildSalesDataset(from: string, to: string, ctx: SalesWindowCont
     ).getTime();
     const first = next;
     while (next < bills.length && parseDbTimestamp(bills[next].paid_at).getTime() < dayEnd) next += 1;
-    return { business_date: date, paid_bill_count: next - first, net_collected: money(byDay.get(date) ?? 0) };
+    const sums = byDay.get(date) ?? { gross: 0, refunded: 0 };
+    return {
+      business_date: date, paid_bill_count: next - first, gross_collected: money(sums.gross),
+      refunds_issued: money(sums.refunded), net_collected: money(sums.gross - sums.refunded),
+    };
   });
 
   const items = new Map<string, Omit<SalesItemRow, 'net_item_sales'> & { net: number }>();
@@ -476,7 +483,7 @@ export function staffCollections(from: string, to: string, ctx: SalesWindowConte
   };
 }
 
-interface TaxPart { title: string; rate: number; amount: number }
+export interface TaxPart { title: string; rate: number; amount: number }
 
 /** In minor units and adding up to `tax`, whatever an old bill stored. */
 function taxParts(json: string | null, tax: number, units: (value: unknown) => number): TaxPart[] {
@@ -526,14 +533,12 @@ export function prepaidReport(from: string, to: string, ctx: SalesWindowContext 
 }
 
 /**
- * Bills and credit notes with their tax, for the accountant. A credit note is negative. One that came too late to
- * lower tax is listed with its tax, which is totalled apart so that the bill's tax stands. A voucher taxed when
- * used is not a supply: it is outside the taxable value and listed as `advance`.
+ * The register's rows in order, in minor units. `order_id` is set on a bill and `refund_id` on a credit note, for
+ * reading their lines.
  */
-export function salesRegister(from: string, to: string, ctx: SalesWindowContext) {
+export function registerRows(from: string, to: string, ctx: SalesWindowContext) {
   const db = getDatabase();
-  const { units, money } = minorUnits(ctx);
-  const prepaid = hasPrepaid();
+  const { units } = minorUnits(ctx);
   const vouchers = new Set((db.prepare(`SELECT sale_order_item_id AS id FROM prepaid
     WHERE kind = 'voucher' AND tax_at = 'use' AND sale_order_item_id IS NOT NULL`).all() as { id: number }[]).map((row) => row.id));
   const advanceOn = (lines: { order_item_id: number; amount: number }[]) =>
@@ -548,6 +553,8 @@ export function salesRegister(from: string, to: string, ctx: SalesWindowContext)
       const advance = vouchers.size
         ? advanceOn(lineMoney(bill.order_id).map((line) => ({ order_item_id: line.order_item_id, amount: line.net }))) : 0;
       return {
+        order_id: bill.order_id as number | null,
+        refund_id: null as number | null,
         kind: 'bill' as 'bill' | 'credit_note' | 'refund_receipt',
         number: bill.bill_number as string,
         original_number: null as string | null,
@@ -566,6 +573,8 @@ export function salesRegister(from: string, to: string, ctx: SalesWindowContext)
       const tax = units(refund.tax_amount);
       const advance = -advanceOn(refundLines.all(refund.id) as { order_item_id: number; amount: number }[]);
       return {
+        order_id: null,
+        refund_id: refund.id as number,
         kind: document.title as 'bill' | 'credit_note' | 'refund_receipt',
         number: refund.number as string,
         original_number: (document.original?.number ?? null) as string | null,
@@ -578,7 +587,18 @@ export function salesRegister(from: string, to: string, ctx: SalesWindowContext)
         tax_reduced: refund.tax_adjustable !== 0,
       };
     });
-  const rows = [...bills, ...notes].sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at);
+  return [...bills, ...notes].sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at);
+}
+
+/**
+ * Bills and credit notes with their tax, for the accountant. A credit note is negative. One that came too late to
+ * lower tax is listed with its tax, which is totalled apart so that the bill's tax stands. A voucher taxed when
+ * used is not a supply: it is outside the taxable value and listed as `advance`.
+ */
+export function salesRegister(from: string, to: string, ctx: SalesWindowContext) {
+  const { money } = minorUnits(ctx);
+  const prepaid = hasPrepaid();
+  const rows = registerRows(from, to, ctx);
 
   const breakdown = new Map<string, TaxPart>();
   for (const part of rows.filter((row) => row.tax_reduced).flatMap((row) => row.parts)) {
@@ -588,7 +608,7 @@ export function salesRegister(from: string, to: string, ctx: SalesWindowContext)
   const sum = (key: 'taxable' | 'advance' | 'tax' | 'round_off' | 'total', of = rows) => of.reduce((total, row) => total + row[key], 0);
   const inMoney = (parts: TaxPart[]) => parts.map((part) => ({ ...part, amount: money(part.amount) }));
   return {
-    rows: rows.map(({ at: _at, parts, advance, ...row }) => ({
+    rows: rows.map(({ at: _at, order_id: _order, refund_id: _refund, parts, advance, ...row }) => ({
       ...row,
       ...(prepaid ? { advance: money(advance) } : {}),
       taxable: money(row.taxable), tax: money(row.tax), round_off: money(row.round_off), total: money(row.total),

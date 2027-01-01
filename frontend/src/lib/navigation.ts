@@ -10,6 +10,7 @@ export const PAGE_PERMISSIONS: Record<string, PermissionId | readonly Permission
   '/board': 'appointments.manage',
   '/reminders': 'appointments.manage',
   '/dashboard': 'reports.view',
+  '/reports': 'reports.view',
   '/orders': 'orders.use',
   '/products': 'catalog.manage',
   '/customers': 'records.view-all',

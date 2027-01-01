@@ -1,6 +1,5 @@
 'use client';
 
-import { toCsv } from '@shared/csv';
 import { Download, History, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -8,6 +7,7 @@ import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
+import { downloadCsv } from '@/lib/download-csv';
 import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
 import { DateInput } from '@/components/ui/date-input';
@@ -86,12 +86,7 @@ export default function ActivityLogPage() {
         ];
       });
       const heading = [t('time'), t('person'), t('role'), t('what'), t('record'), t('amount'), t('reason'), t('approver'), t('before'), t('after')];
-      const url = URL.createObjectURL(new Blob([toCsv([heading, ...rows])], { type: 'text/csv;charset=utf-8' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `flosalon-activity-${new Date().toISOString().slice(0, 10)}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
+      downloadCsv(`flosalon-activity-${new Date().toISOString().slice(0, 10)}.csv`, [heading, ...rows]);
     } catch (err) {
       toast.error(apiError(err, tc('loadFailed')));
     }
