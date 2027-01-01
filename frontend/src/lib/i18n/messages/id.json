@@ -171,7 +171,164 @@
     "notRestocked": "Tidak dikembalikan ke stok: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Log ini tidak dapat diubah di aplikasi.",
+    "time": "Waktu",
+    "person": "Orang",
+    "role": "Peran",
+    "what": "Yang terjadi",
+    "record": "Data",
+    "amount": "Jumlah",
+    "details": "Rincian",
+    "reason": "Alasan",
+    "approver": "Disetujui oleh",
+    "before": "Sebelum",
+    "after": "Sesudah",
+    "search": "Cari",
+    "everyone": "Semua orang",
+    "allActions": "Semua tindakan",
+    "empty": "Belum ada catatan",
+    "download": "Unduh CSV",
+    "dateOrder": "Hari terakhir tidak boleh sebelum hari pertama.",
+    "pages": "Halaman",
+    "pageOf": "Halaman {page} dari {pages}",
+    "did": {
+      "discount": {
+        "set": "Memberi diskon"
+      },
+      "price": {
+        "changed": "Mengubah harga pada tiket",
+        "catalogue": "Mengubah harga layanan atau produk",
+        "addon": "Mengubah harga tambahan"
+      },
+      "payment": {
+        "corrected": "Memperbaiki metode pembayaran",
+        "removed": "Menghapus pembayaran"
+      },
+      "refund": {
+        "created": "Mengembalikan dana tagihan"
+      },
+      "tip": {
+        "added": "Menambah tip"
+      },
+      "points": {
+        "adjusted": "Mengubah poin secara manual",
+        "checked": "Memeriksa dan memperbaiki poin"
+      },
+      "ticket": {
+        "cancelled": "Membatalkan tiket"
+      },
+      "line": {
+        "cancelled": "Membatalkan item tiket",
+        "restored": "Memulihkan item tiket"
+      },
+      "cash": {
+        "opened": "Membuka hari",
+        "closed": "Menutup hari",
+        "reopened": "Membuka kembali hari",
+        "in": "Memasukkan uang tunai",
+        "out": "Mengeluarkan uang tunai",
+        "expense": "Mencatat pengeluaran",
+        "payout": "Membayar dari laci kas",
+        "voided": "Membatalkan entri kas"
+      },
+      "approval": {
+        "wrong_pin": "PIN persetujuan salah"
+      },
+      "discount_limits": {
+        "change": "Mengubah batas diskon"
+      },
+      "staff": {
+        "added": "Menambah anggota staf",
+        "changed": "Mengubah anggota staf",
+        "deleted": "Menghapus anggota staf",
+        "left": "Menandai anggota staf keluar",
+        "returned": "Mengembalikan anggota staf"
+      },
+      "signin": {
+        "given": "Memberi akses masuk",
+        "changed": "Mengubah akses masuk",
+        "removed": "Mencabut akses masuk",
+        "failed": "Gagal masuk"
+      },
+      "password": {
+        "changed": "Mengubah kata sandinya",
+        "recovered": "Mengatur ulang kata sandi dengan PIN pemulihan"
+      },
+      "recovery_pin": {
+        "set": "Mengatur PIN pemulihan"
+      },
+      "settings": {
+        "tax": "Mengubah pengaturan pajak",
+        "loyalty": "Mengubah pengaturan loyalitas"
+      },
+      "tax": {
+        "pack": "Mengubah aturan pajak"
+      },
+      "network": {
+        "access": "Mengubah akses perangkat lain"
+      },
+      "phone": {
+        "paired": "Memasangkan ponsel",
+        "revoked": "Menghapus ponsel terpasang"
+      },
+      "database": {
+        "export": "Mengekspor data",
+        "import": "Mengimpor data",
+        "backup": "Membuat cadangan",
+        "download": "Menyimpan salinan basis data",
+        "restore": "Memulihkan cadangan"
+      }
+    },
+    "field": {
+      "name": "Nama",
+      "phone": "Telepon",
+      "email": "Email",
+      "signin_phone": "Telepon untuk masuk",
+      "job_title": "Jabatan",
+      "colour": "Warna",
+      "does_services": "Melayani layanan",
+      "category_ids": "Kategori",
+      "services": "Harga dan waktu sendiri",
+      "role": "Peran",
+      "sign_in": "Bisa masuk",
+      "pin_set": "Punya PIN",
+      "pin": "PIN",
+      "password": "Kata sandi",
+      "moved_to": "Janji dipindahkan ke",
+      "bill": "Tagihan",
+      "price": "Harga",
+      "method": "Metode pembayaran",
+      "methods": "Uang dikembalikan lewat",
+      "points": "Poin",
+      "type": "Jenis diskon",
+      "value": "Diskon",
+      "percent": "Bagian dari harga daftar",
+      "tax_registered": "Terdaftar pajak",
+      "tax_scheme": "Skema pajak",
+      "tax_number": "Nomor pajak",
+      "state_code": "Kode negara bagian",
+      "country": "Negara",
+      "pack": "Aturan pajak",
+      "loyalty_enabled": "Poin loyalitas aktif",
+      "loyalty_expiry_days": "Hari sampai poin hangus",
+      "loyalty_points_per_rs": "Poin per 1 yang dibelanjakan",
+      "loyalty_redeem_value": "Nilai satu poin",
+      "enabled": "Diizinkan",
+      "all": "Semua ponsel"
+    },
+    "value": {
+      "yes": "Ya",
+      "no": "Tidak",
+      "empty": "Kosong",
+      "changed": "Diubah",
+      "notOffered": "Tidak ditawarkan",
+      "percentage": "Persen",
+      "fixed": "Jumlah tetap",
+      "regular": "Reguler",
+      "composition": "Komposisi"
+    }
+  },
   "region": {
     "country": "Negara",
     "currency": "Mata Uang",

@@ -171,7 +171,164 @@
     "notRestocked": "Hindi naibalik sa stock: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Hindi mababago ang log na ito sa app.",
+    "time": "Oras",
+    "person": "Tao",
+    "role": "Tungkulin",
+    "what": "Ang nangyari",
+    "record": "Tala",
+    "amount": "Halaga",
+    "details": "Mga detalye",
+    "reason": "Dahilan",
+    "approver": "Inaprubahan ni",
+    "before": "Bago",
+    "after": "Pagkatapos",
+    "search": "Maghanap",
+    "everyone": "Lahat",
+    "allActions": "Lahat ng kilos",
+    "empty": "Wala pang naitala",
+    "download": "I-download ang CSV",
+    "dateOrder": "Hindi maaaring mauna ang huling araw sa unang araw.",
+    "pages": "Mga pahina",
+    "pageOf": "Pahina {page} ng {pages}",
+    "did": {
+      "discount": {
+        "set": "Nagbigay ng diskuwento"
+      },
+      "price": {
+        "changed": "Nagbago ng presyo sa ticket",
+        "catalogue": "Nagbago ng presyo ng serbisyo o produkto",
+        "addon": "Nagbago ng presyo ng dagdag"
+      },
+      "payment": {
+        "corrected": "Nagtama ng paraan ng bayad",
+        "removed": "Nag-alis ng bayad"
+      },
+      "refund": {
+        "created": "Nag-refund ng bill"
+      },
+      "tip": {
+        "added": "Nagdagdag ng tip"
+      },
+      "points": {
+        "adjusted": "Manu-manong nagbago ng puntos",
+        "checked": "Sinuri at itinama ang puntos"
+      },
+      "ticket": {
+        "cancelled": "Kinansela ang ticket"
+      },
+      "line": {
+        "cancelled": "Kinansela ang item ng ticket",
+        "restored": "Ibinalik ang item ng ticket"
+      },
+      "cash": {
+        "opened": "Binuksan ang araw",
+        "closed": "Isinara ang araw",
+        "reopened": "Muling binuksan ang araw",
+        "in": "Naglagay ng cash",
+        "out": "Kumuha ng cash",
+        "expense": "Nagtala ng gastos",
+        "payout": "Nagbayad mula sa kaha",
+        "voided": "Pinawalang-bisa ang entry ng cash"
+      },
+      "approval": {
+        "wrong_pin": "Maling PIN sa pag-apruba"
+      },
+      "discount_limits": {
+        "change": "Binago ang mga limitasyon ng diskuwento"
+      },
+      "staff": {
+        "added": "Nagdagdag ng staff",
+        "changed": "Nagbago ng staff",
+        "deleted": "Nagbura ng staff",
+        "left": "Minarkahang umalis ang staff",
+        "returned": "Ibinalik ang staff"
+      },
+      "signin": {
+        "given": "Nagbigay ng sign-in",
+        "changed": "Binago ang sign-in",
+        "removed": "Inalis ang sign-in",
+        "failed": "Nabigong pag-sign in"
+      },
+      "password": {
+        "changed": "Pinalitan ang sariling password",
+        "recovered": "Na-reset ang password gamit ang recovery PIN"
+      },
+      "recovery_pin": {
+        "set": "Nagtakda ng recovery PIN"
+      },
+      "settings": {
+        "tax": "Binago ang mga setting ng buwis",
+        "loyalty": "Binago ang mga setting ng loyalty"
+      },
+      "tax": {
+        "pack": "Binago ang mga patakaran sa buwis"
+      },
+      "network": {
+        "access": "Binago ang access ng ibang device"
+      },
+      "phone": {
+        "paired": "Nag-pair ng telepono",
+        "revoked": "Inalis ang naka-pair na telepono"
+      },
+      "database": {
+        "export": "Na-export ang data",
+        "import": "Nag-import ng data",
+        "backup": "Gumawa ng backup",
+        "download": "Nag-save ng kopya ng database",
+        "restore": "Nag-restore ng backup"
+      }
+    },
+    "field": {
+      "name": "Pangalan",
+      "phone": "Telepono",
+      "email": "Email",
+      "signin_phone": "Telepono sa pag-sign in",
+      "job_title": "Titulo sa trabaho",
+      "colour": "Kulay",
+      "does_services": "Gumagawa ng serbisyo",
+      "category_ids": "Mga kategorya",
+      "services": "Sariling presyo at oras",
+      "role": "Tungkulin",
+      "sign_in": "Maaaring mag-sign in",
+      "pin_set": "May PIN",
+      "pin": "PIN",
+      "password": "Password",
+      "moved_to": "Mga appointment inilipat kay",
+      "bill": "Bill",
+      "price": "Presyo",
+      "method": "Paraan ng bayad",
+      "methods": "Ibalik ang pera sa",
+      "points": "Puntos",
+      "type": "Uri ng diskwento",
+      "value": "Diskuwento",
+      "percent": "Bahagi ng list price",
+      "tax_registered": "Rehistrado sa buwis",
+      "tax_scheme": "Uri ng pagbubuwis",
+      "tax_number": "Numero ng buwis",
+      "state_code": "Code ng estado",
+      "country": "Bansa",
+      "pack": "Mga patakaran sa buwis",
+      "loyalty_enabled": "Bukas ang loyalty points",
+      "loyalty_expiry_days": "Araw bago mapaso ang puntos",
+      "loyalty_points_per_rs": "Puntos sa bawat 1 nagastos",
+      "loyalty_redeem_value": "Halaga ng isang puntos",
+      "enabled": "Pinapayagan",
+      "all": "Lahat ng telepono"
+    },
+    "value": {
+      "yes": "Oo",
+      "no": "Hindi",
+      "empty": "Walang laman",
+      "changed": "Binago",
+      "notOffered": "Hindi inaalok",
+      "percentage": "Porsiyento",
+      "fixed": "Takdang halaga",
+      "regular": "Regular",
+      "composition": "Composition"
+    }
+  },
   "region": {
     "country": "Bansa",
     "currency": "Currency",

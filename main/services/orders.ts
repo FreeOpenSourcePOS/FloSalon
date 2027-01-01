@@ -30,8 +30,10 @@ export const hasPayments = (orderId: unknown): boolean =>
   !!getDatabase().prepare("SELECT 1 FROM bills WHERE order_id = ? AND (payment_status = 'paid' OR paid_amount > 0)").get(orderId);
 
 /** Returns the stock and closes the ticket. Call inside a transaction, after checking `hasPayments`. */
-export function cancelTicket(orderId: unknown, reason: string | null, at: string): void {
+export function cancelTicket(orderId: unknown, userId: string, reason: string | null, at: string): void {
   const db = getDatabase();
+  const { total } = orderRow(orderId as number);
+  audit({ userId, action: 'ticket.cancelled', entity: 'order', entityId: Number(orderId), amount: total, reason });
   // Items cancelled one by one have already gone back to stock.
   const items = db.prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'")
     .all(orderId) as { product_id: string; quantity: number }[];

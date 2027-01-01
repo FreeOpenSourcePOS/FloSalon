@@ -171,7 +171,164 @@
     "notRestocked": "Stoğa geri alınmadı: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Bu kayıt uygulamada değiştirilemez.",
+    "time": "Saat",
+    "person": "Kişi",
+    "role": "Rol",
+    "what": "Ne oldu",
+    "record": "Kayıt",
+    "amount": "Tutar",
+    "details": "Ayrıntılar",
+    "reason": "Neden",
+    "approver": "Onaylayan",
+    "before": "Önce",
+    "after": "Sonra",
+    "search": "Ara",
+    "everyone": "Herkes",
+    "allActions": "Tüm işlemler",
+    "empty": "Henüz kayıt yok",
+    "download": "CSV indir",
+    "dateOrder": "Son gün ilk günden önce olamaz.",
+    "pages": "Sayfalar",
+    "pageOf": "Sayfa {page} / {pages}",
+    "did": {
+      "discount": {
+        "set": "İndirim uygulandı"
+      },
+      "price": {
+        "changed": "Adisyonda fiyat değiştirildi",
+        "catalogue": "Hizmet veya ürün fiyatı değiştirildi",
+        "addon": "Ek seçenek fiyatı değiştirildi"
+      },
+      "payment": {
+        "corrected": "Ödeme yöntemi düzeltildi",
+        "removed": "Ödeme kaldırıldı"
+      },
+      "refund": {
+        "created": "Fatura iade edildi"
+      },
+      "tip": {
+        "added": "Bahşiş eklendi"
+      },
+      "points": {
+        "adjusted": "Puanlar elle değiştirildi",
+        "checked": "Puanlar kontrol edilip düzeltildi"
+      },
+      "ticket": {
+        "cancelled": "Adisyon iptal edildi"
+      },
+      "line": {
+        "cancelled": "Adisyon kalemi iptal edildi",
+        "restored": "Adisyon kalemi geri alındı"
+      },
+      "cash": {
+        "opened": "Gün açıldı",
+        "closed": "Gün kapatıldı",
+        "reopened": "Gün yeniden açıldı",
+        "in": "Kasaya nakit konuldu",
+        "out": "Kasadan nakit alındı",
+        "expense": "Gider kaydedildi",
+        "payout": "Kasadan ödendi",
+        "voided": "Kasa kaydı geçersiz kılındı"
+      },
+      "approval": {
+        "wrong_pin": "Yanlış onay PIN’i"
+      },
+      "discount_limits": {
+        "change": "İndirim sınırları değiştirildi"
+      },
+      "staff": {
+        "added": "Personel eklendi",
+        "changed": "Personel değiştirildi",
+        "deleted": "Personel silindi",
+        "left": "Personel ayrıldı olarak işaretlendi",
+        "returned": "Personel geri döndü"
+      },
+      "signin": {
+        "given": "Giriş verildi",
+        "changed": "Giriş değiştirildi",
+        "removed": "Giriş kaldırıldı",
+        "failed": "Başarısız giriş"
+      },
+      "password": {
+        "changed": "Kendi parolasını değiştirdi",
+        "recovered": "Parola kurtarma PIN’i ile sıfırlandı"
+      },
+      "recovery_pin": {
+        "set": "Kurtarma PIN’i belirlendi"
+      },
+      "settings": {
+        "tax": "Vergi ayarları değiştirildi",
+        "loyalty": "Sadakat ayarları değiştirildi"
+      },
+      "tax": {
+        "pack": "Vergi kuralları değiştirildi"
+      },
+      "network": {
+        "access": "Diğer cihazların erişimi değiştirildi"
+      },
+      "phone": {
+        "paired": "Telefon eşleştirildi",
+        "revoked": "Eşleşen telefon kaldırıldı"
+      },
+      "database": {
+        "export": "Veriler dışa aktarıldı",
+        "import": "Veri içe aktarıldı",
+        "backup": "Yedek alındı",
+        "download": "Veritabanı kopyası kaydedildi",
+        "restore": "Yedek geri yüklendi"
+      }
+    },
+    "field": {
+      "name": "Ad",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "signin_phone": "Giriş telefonu",
+      "job_title": "Görev unvanı",
+      "colour": "Renk",
+      "does_services": "Hizmet verir",
+      "category_ids": "Kategoriler",
+      "services": "Kişiye özel fiyat ve süreler",
+      "role": "Rol",
+      "sign_in": "Giriş yapabilir",
+      "pin_set": "PIN’i var",
+      "pin": "PIN",
+      "password": "Parola",
+      "moved_to": "Randevular şu kişiye taşındı",
+      "bill": "Hesap",
+      "price": "Fiyat",
+      "method": "Ödeme yöntemi",
+      "methods": "Paranın iade yolu",
+      "points": "Puan",
+      "type": "İndirim türü",
+      "value": "İndirim",
+      "percent": "Liste fiyatındaki pay",
+      "tax_registered": "Vergi mükellefi",
+      "tax_scheme": "Vergi rejimi",
+      "tax_number": "Vergi numarası",
+      "state_code": "Eyalet kodu",
+      "country": "Ülke",
+      "pack": "Vergi kuralları",
+      "loyalty_enabled": "Sadakat puanı açık",
+      "loyalty_expiry_days": "Puanların geçerlilik günü",
+      "loyalty_points_per_rs": "Harcanan her 1 için puan",
+      "loyalty_redeem_value": "Bir puanın değeri",
+      "enabled": "İzin verildi",
+      "all": "Tüm telefonlar"
+    },
+    "value": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "empty": "Boş",
+      "changed": "Değiştirildi",
+      "notOffered": "Sunulmuyor",
+      "percentage": "Yüzde",
+      "fixed": "Sabit tutar",
+      "regular": "Normal",
+      "composition": "Götürü (Composition)"
+    }
+  },
   "region": {
     "country": "Ülke",
     "currency": "Para Birimi",

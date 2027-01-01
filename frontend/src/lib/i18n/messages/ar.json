@@ -171,7 +171,164 @@
     "notRestocked": "لم تُعَد إلى المخزون: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "لا يمكن تغيير هذا السجل داخل التطبيق.",
+    "time": "الوقت",
+    "person": "الشخص",
+    "role": "الدور",
+    "what": "ما حدث",
+    "record": "العنصر",
+    "amount": "المبلغ",
+    "details": "التفاصيل",
+    "reason": "السبب",
+    "approver": "وافق عليه",
+    "before": "قبل",
+    "after": "بعد",
+    "search": "بحث",
+    "everyone": "الجميع",
+    "allActions": "كل الإجراءات",
+    "empty": "لم يُسجَّل شيء بعد",
+    "download": "تنزيل CSV",
+    "dateOrder": "لا يمكن أن يكون اليوم الأخير قبل الأول.",
+    "pages": "الصفحات",
+    "pageOf": "صفحة {page} من {pages}",
+    "did": {
+      "discount": {
+        "set": "منح خصمًا"
+      },
+      "price": {
+        "changed": "غيّر سعرًا في تذكرة",
+        "catalogue": "غيّر سعر خدمة أو منتج",
+        "addon": "غيّر سعر إضافة"
+      },
+      "payment": {
+        "corrected": "صحّح طريقة دفع",
+        "removed": "أزال دفعة"
+      },
+      "refund": {
+        "created": "ردّ مبلغ فاتورة"
+      },
+      "tip": {
+        "added": "أضاف إكرامية"
+      },
+      "points": {
+        "adjusted": "غيّر النقاط يدويًا",
+        "checked": "فحص النقاط وصحّحها"
+      },
+      "ticket": {
+        "cancelled": "ألغى تذكرة"
+      },
+      "line": {
+        "cancelled": "ألغى بندًا في تذكرة",
+        "restored": "استعاد بندًا في تذكرة"
+      },
+      "cash": {
+        "opened": "فتح اليوم",
+        "closed": "أغلق اليوم",
+        "reopened": "أعاد فتح يوم",
+        "in": "أودع نقدًا",
+        "out": "سحب نقدًا",
+        "expense": "سجّل مصروفًا",
+        "payout": "دفع من الدرج",
+        "voided": "أبطل قيدًا نقديًا"
+      },
+      "approval": {
+        "wrong_pin": "رمز موافقة خاطئ"
+      },
+      "discount_limits": {
+        "change": "غيّر حدود الخصم"
+      },
+      "staff": {
+        "added": "أضاف موظفًا",
+        "changed": "عدّل موظفًا",
+        "deleted": "حذف موظفًا",
+        "left": "سجّل مغادرة موظف",
+        "returned": "أعاد موظفًا"
+      },
+      "signin": {
+        "given": "منح تسجيل الدخول",
+        "changed": "غيّر تسجيل الدخول",
+        "removed": "ألغى تسجيل الدخول",
+        "failed": "فشل تسجيل الدخول"
+      },
+      "password": {
+        "changed": "غيّر كلمة مروره",
+        "recovered": "أعاد تعيين كلمة مرور برمز الاسترداد"
+      },
+      "recovery_pin": {
+        "set": "عيّن رمز الاسترداد"
+      },
+      "settings": {
+        "tax": "غيّر إعدادات الضريبة",
+        "loyalty": "غيّر إعدادات الولاء"
+      },
+      "tax": {
+        "pack": "غيّر قواعد الضريبة"
+      },
+      "network": {
+        "access": "غيّر وصول الأجهزة الأخرى"
+      },
+      "phone": {
+        "paired": "أقرن هاتفًا",
+        "revoked": "أزال هاتفًا مقترنًا"
+      },
+      "database": {
+        "export": "صدّر البيانات",
+        "import": "استورد بيانات",
+        "backup": "أنشأ نسخة احتياطية",
+        "download": "حفظ نسخة من قاعدة البيانات",
+        "restore": "استعاد نسخة احتياطية"
+      }
+    },
+    "field": {
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "signin_phone": "هاتف تسجيل الدخول",
+      "job_title": "المسمى الوظيفي",
+      "colour": "اللون",
+      "does_services": "يقدم خدمات",
+      "category_ids": "الفئات",
+      "services": "أسعار ومدد خاصة",
+      "role": "الدور",
+      "sign_in": "يمكنه تسجيل الدخول",
+      "pin_set": "لديه رمز PIN",
+      "pin": "رقم PIN",
+      "password": "كلمة المرور",
+      "moved_to": "نُقلت المواعيد إلى",
+      "bill": "الفاتورة",
+      "price": "السعر",
+      "method": "طريقة الدفع",
+      "methods": "إعادة المال عبر",
+      "points": "النقاط",
+      "type": "نوع الخصم",
+      "value": "الخصم",
+      "percent": "النسبة من سعر القائمة",
+      "tax_registered": "مسجَّل ضريبيًا",
+      "tax_scheme": "النظام الضريبي",
+      "tax_number": "الرقم الضريبي",
+      "state_code": "رمز الولاية",
+      "country": "البلد",
+      "pack": "قواعد الضريبة",
+      "loyalty_enabled": "نقاط الولاء مفعّلة",
+      "loyalty_expiry_days": "أيام حتى انتهاء النقاط",
+      "loyalty_points_per_rs": "النقاط لكل 1 يُنفَق",
+      "loyalty_redeem_value": "قيمة النقطة الواحدة",
+      "enabled": "مسموح",
+      "all": "كل الهواتف"
+    },
+    "value": {
+      "yes": "نعم",
+      "no": "لا",
+      "empty": "فارغ",
+      "changed": "تغيّر",
+      "notOffered": "غير متاحة",
+      "percentage": "نسبة مئوية",
+      "fixed": "مبلغ ثابت",
+      "regular": "عادي",
+      "composition": "مبسّط (Composition)"
+    }
+  },
   "region": {
     "country": "البلد",
     "currency": "العملة",

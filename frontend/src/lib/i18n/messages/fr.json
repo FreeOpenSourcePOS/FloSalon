@@ -171,7 +171,164 @@
     "notRestocked": "Non remis en stock : {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Ce journal ne peut pas être modifié dans l’application.",
+    "time": "Heure",
+    "person": "Personne",
+    "role": "Rôle",
+    "what": "Ce qui s’est passé",
+    "record": "Élément",
+    "amount": "Montant",
+    "details": "Détails",
+    "reason": "Motif",
+    "approver": "Approuvé par",
+    "before": "Avant",
+    "after": "Après",
+    "search": "Rechercher",
+    "everyone": "Tout le monde",
+    "allActions": "Toutes les actions",
+    "empty": "Rien n’est encore enregistré",
+    "download": "Télécharger en CSV",
+    "dateOrder": "Le dernier jour ne peut pas précéder le premier.",
+    "pages": "Pages",
+    "pageOf": "Page {page} sur {pages}",
+    "did": {
+      "discount": {
+        "set": "Remise appliquée"
+      },
+      "price": {
+        "changed": "Prix modifié sur un ticket",
+        "catalogue": "Prix d’un service ou produit modifié",
+        "addon": "Prix d’un supplément modifié"
+      },
+      "payment": {
+        "corrected": "Mode de paiement corrigé",
+        "removed": "Paiement retiré"
+      },
+      "refund": {
+        "created": "Facture remboursée"
+      },
+      "tip": {
+        "added": "Pourboire ajouté"
+      },
+      "points": {
+        "adjusted": "Points modifiés à la main",
+        "checked": "Points vérifiés et corrigés"
+      },
+      "ticket": {
+        "cancelled": "Ticket annulé"
+      },
+      "line": {
+        "cancelled": "Article du ticket annulé",
+        "restored": "Article du ticket rétabli"
+      },
+      "cash": {
+        "opened": "Journée ouverte",
+        "closed": "Journée clôturée",
+        "reopened": "Journée rouverte",
+        "in": "Espèces ajoutées",
+        "out": "Espèces retirées",
+        "expense": "Dépense enregistrée",
+        "payout": "Payé depuis la caisse",
+        "voided": "Écriture de caisse annulée"
+      },
+      "approval": {
+        "wrong_pin": "Code PIN d’approbation erroné"
+      },
+      "discount_limits": {
+        "change": "Limites de remise modifiées"
+      },
+      "staff": {
+        "added": "Membre de l’équipe ajouté",
+        "changed": "Membre de l’équipe modifié",
+        "deleted": "Membre de l’équipe supprimé",
+        "left": "Membre de l’équipe marqué comme parti",
+        "returned": "Membre de l’équipe de retour"
+      },
+      "signin": {
+        "given": "Accès donné",
+        "changed": "Accès modifié",
+        "removed": "Accès retiré",
+        "failed": "Échec de connexion"
+      },
+      "password": {
+        "changed": "A changé son mot de passe",
+        "recovered": "Mot de passe réinitialisé avec le code de récupération"
+      },
+      "recovery_pin": {
+        "set": "Code de récupération défini"
+      },
+      "settings": {
+        "tax": "Réglages des taxes modifiés",
+        "loyalty": "Réglages de fidélité modifiés"
+      },
+      "tax": {
+        "pack": "Règles de taxe modifiées"
+      },
+      "network": {
+        "access": "Accès des autres appareils modifié"
+      },
+      "phone": {
+        "paired": "Téléphone associé",
+        "revoked": "Téléphone associé retiré"
+      },
+      "database": {
+        "export": "Données exportées",
+        "import": "Données importées",
+        "backup": "Sauvegarde créée",
+        "download": "Copie de la base enregistrée",
+        "restore": "Sauvegarde restaurée"
+      }
+    },
+    "field": {
+      "name": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "signin_phone": "Téléphone de connexion",
+      "job_title": "Intitulé du poste",
+      "colour": "Couleur",
+      "does_services": "Réalise des prestations",
+      "category_ids": "Catégories",
+      "services": "Prix et durées propres",
+      "role": "Rôle",
+      "sign_in": "Peut se connecter",
+      "pin_set": "A un code PIN",
+      "pin": "PIN",
+      "password": "Mot de passe",
+      "moved_to": "Rendez-vous transférés à",
+      "bill": "Facture",
+      "price": "Prix",
+      "method": "Mode de paiement",
+      "methods": "Rendre l’argent par",
+      "points": "Points",
+      "type": "Type de remise",
+      "value": "Remise",
+      "percent": "Part du prix catalogue",
+      "tax_registered": "Assujetti à la taxe",
+      "tax_scheme": "Régime fiscal",
+      "tax_number": "Numéro fiscal",
+      "state_code": "Code de l’État",
+      "country": "Pays",
+      "pack": "Règles de taxe",
+      "loyalty_enabled": "Points de fidélité activés",
+      "loyalty_expiry_days": "Jours avant expiration des points",
+      "loyalty_points_per_rs": "Points gagnés par 1 dépensé",
+      "loyalty_redeem_value": "Valeur d’un point",
+      "enabled": "Autorisé",
+      "all": "Tous les téléphones"
+    },
+    "value": {
+      "yes": "Oui",
+      "no": "Non",
+      "empty": "Vide",
+      "changed": "Modifié",
+      "notOffered": "Non proposé",
+      "percentage": "Pourcentage",
+      "fixed": "Montant fixe",
+      "regular": "Normal",
+      "composition": "Forfaitaire (Composition)"
+    }
+  },
   "region": {
     "country": "Pays",
     "currency": "Devise",

@@ -5,6 +5,7 @@ import {
   type DeviceInfo,
 } from '../../../shared/connect-protocol';
 import { withTxn } from '../../db';
+import { audit } from '../audit';
 import { assertOnlineAllowed } from '../offline-mode';
 import { PairingError } from './pairing';
 import { ConnectError, connectConnector } from './connector';
@@ -84,8 +85,12 @@ export async function setConnectEnabledFlag(enabled: unknown): Promise<ConnectSt
   return connectStatus();
 }
 
+/** Recorded after the server has answered: no transaction can wait for it. */
+const logPhone = (userId: string, action: 'phone.paired' | 'phone.revoked', after: Record<string, unknown>) =>
+  audit({ userId, action, entity: 'phone', after });
+
 /** A credential belongs to the server that minted it, so a new server means a new store and re-paired phones. */
-export async function setConnectServer(input: unknown): Promise<ConnectStatus> {
+export async function setConnectServer(input: unknown, userId: string): Promise<ConnectStatus> {
   const parsed = normalizeServerUrl(typeof input === 'string' ? input : '');
   if (!parsed.ok) {
     throw new ConnectError(
@@ -98,6 +103,8 @@ export async function setConnectServer(input: unknown): Promise<ConnectStatus> {
   if (parsed.origin === before.serverUrl) return connectStatus();
   if (before.enabled) requireOnline();
   withTxn(() => {
+    // The phones were paired with the server left behind.
+    if (before.storeId) logPhone(userId, 'phone.revoked', { all: true });
     clearConnectEnrollment();
     setConnectServerUrl(parsed.origin);
   });
@@ -110,18 +117,23 @@ export async function setConnectServer(input: unknown): Promise<ConnectStatus> {
   return connectStatus();
 }
 
-export async function openConnectPairing(revokeAll: unknown) {
-  return connectConnector.openPairing(revokeAll === true);
+export async function openConnectPairing(revokeAll: unknown, userId: string) {
+  const pairing = await connectConnector.openPairing(revokeAll === true);
+  if (revokeAll === true) logPhone(userId, 'phone.revoked', { all: true });
+  return pairing;
 }
 
 export async function decideConnectPairing(
   attemptId: unknown,
   approve: unknown,
+  userId: string,
 ): Promise<ConnectStatus> {
   if (typeof attemptId !== 'string' || typeof approve !== 'boolean') {
     throw new ConnectError('bad_request', 400, 'attempt_id and approve are required');
   }
+  const attempt = connectStatus().attempt;
   await connectConnector.decide(attemptId, approve);
+  if (approve) logPhone(userId, 'phone.paired', { name: attempt?.device_name });
   return connectStatus();
 }
 
@@ -132,12 +144,17 @@ export function listConnectDevices(): Promise<DeviceInfo[]> {
 export async function revokeConnectDevice(input: {
   deviceId?: unknown;
   all?: unknown;
-}): Promise<{ revoked: number }> {
+}, userId: string): Promise<{ revoked: number }> {
   if (input.all === true) {
-    return { revoked: await connectConnector.revokeDevice({ all: true }) };
+    const revoked = await connectConnector.revokeDevice({ all: true });
+    logPhone(userId, 'phone.revoked', { all: true });
+    return { revoked };
   }
   if (typeof input.deviceId !== 'string') {
     throw new ConnectError('bad_request', 400, 'device_id is required');
   }
-  return { revoked: await connectConnector.revokeDevice({ deviceId: input.deviceId }) };
+  const known = await connectConnector.listDevices().catch(() => []);
+  const revoked = await connectConnector.revokeDevice({ deviceId: input.deviceId });
+  logPhone(userId, 'phone.revoked', { name: known.find((device) => device.device_id === input.deviceId)?.name });
+  return { revoked };
 }

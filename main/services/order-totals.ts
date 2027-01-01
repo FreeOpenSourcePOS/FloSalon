@@ -648,7 +648,8 @@ export function markItem(orderId: number | string, itemId: number | string, canc
   const item = db.prepare('SELECT * FROM order_items WHERE id = ? AND order_id = ?').get(itemId, orderId) as any;
   if (!item) throw new OrderInputError('Item not found in this order', 404);
   if (['cancelled', 'completed'].includes(order.status)) throw new OrderInputError(`This order is ${order.status}`, 409);
-  if ((item.status === 'cancelled') !== cancelled) {
+  const changed = (item.status === 'cancelled') !== cancelled;
+  if (changed) {
     if (cancelled) returnStock(item.product_id, item.quantity);
     else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
   }
@@ -656,7 +657,11 @@ export function markItem(orderId: number | string, itemId: number | string, canc
   db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ?').run(cancelled ? 'cancelled' : 'pending', now(), itemId);
   const updated = recalculateOrder(orderId);
   const percent = reductionPercent(orderId);
-  if (percent > before && !alreadyAllowed(orderId, percent)) approve(userId, { percent }, approval);
+  const approvedBy = percent > before && !alreadyAllowed(orderId, percent) ? approve(userId, { percent }, approval) : null;
+  if (changed) {
+    const action = cancelled ? 'line.cancelled' : 'line.restored';
+    audit({ userId, action, entity: 'order_item', entityId: item.id, amount: item.total, approvedBy });
+  }
   return updated;
 }
 

@@ -171,7 +171,164 @@
     "notRestocked": "स्टॉक में वापस नहीं हुआ: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "यह लॉग ऐप में बदला नहीं जा सकता।",
+    "time": "समय",
+    "person": "व्यक्ति",
+    "role": "भूमिका",
+    "what": "क्या हुआ",
+    "record": "रिकॉर्ड",
+    "amount": "राशि",
+    "details": "विवरण",
+    "reason": "कारण",
+    "approver": "मंज़ूरी देने वाले",
+    "before": "पहले",
+    "after": "बाद में",
+    "search": "खोजें",
+    "everyone": "सभी",
+    "allActions": "सभी कार्रवाइयाँ",
+    "empty": "अभी कुछ दर्ज नहीं है",
+    "download": "CSV डाउनलोड करें",
+    "dateOrder": "आखिरी दिन पहले दिन से पहले नहीं हो सकता।",
+    "pages": "पेज",
+    "pageOf": "पेज {page} / {pages}",
+    "did": {
+      "discount": {
+        "set": "छूट दी"
+      },
+      "price": {
+        "changed": "टिकट पर कीमत बदली",
+        "catalogue": "सेवा या प्रोडक्ट की कीमत बदली",
+        "addon": "ऐड-ऑन की कीमत बदली"
+      },
+      "payment": {
+        "corrected": "भुगतान का तरीका सुधारा",
+        "removed": "भुगतान हटाया"
+      },
+      "refund": {
+        "created": "बिल का रिफ़ंड किया"
+      },
+      "tip": {
+        "added": "टिप जोड़ी"
+      },
+      "points": {
+        "adjusted": "पॉइंट हाथ से बदले",
+        "checked": "पॉइंट जाँचकर सुधारे"
+      },
+      "ticket": {
+        "cancelled": "टिकट रद्द किया"
+      },
+      "line": {
+        "cancelled": "टिकट का आइटम रद्द किया",
+        "restored": "टिकट का आइटम वापस लाया"
+      },
+      "cash": {
+        "opened": "दिन खोला",
+        "closed": "दिन बंद किया",
+        "reopened": "दिन दोबारा खोला",
+        "in": "नकद डाला",
+        "out": "नकद निकाला",
+        "expense": "खर्च दर्ज किया",
+        "payout": "दराज़ से भुगतान किया",
+        "voided": "नकद प्रविष्टि रद्द की"
+      },
+      "approval": {
+        "wrong_pin": "मंज़ूरी का गलत PIN"
+      },
+      "discount_limits": {
+        "change": "छूट की सीमाएँ बदलीं"
+      },
+      "staff": {
+        "added": "स्टाफ़ सदस्य जोड़ा",
+        "changed": "स्टाफ़ सदस्य बदला",
+        "deleted": "स्टाफ़ सदस्य हटाया",
+        "left": "स्टाफ़ सदस्य को छोड़ चुका दर्ज किया",
+        "returned": "स्टाफ़ सदस्य को वापस लाया"
+      },
+      "signin": {
+        "given": "साइन-इन दिया",
+        "changed": "साइन-इन बदला",
+        "removed": "साइन-इन हटाया",
+        "failed": "साइन-इन विफल"
+      },
+      "password": {
+        "changed": "अपना पासवर्ड बदला",
+        "recovered": "रिकवरी PIN से पासवर्ड रीसेट किया"
+      },
+      "recovery_pin": {
+        "set": "रिकवरी PIN सेट किया"
+      },
+      "settings": {
+        "tax": "टैक्स सेटिंग बदलीं",
+        "loyalty": "लॉयल्टी सेटिंग बदलीं"
+      },
+      "tax": {
+        "pack": "टैक्स नियम बदले"
+      },
+      "network": {
+        "access": "दूसरे डिवाइस की पहुँच बदली"
+      },
+      "phone": {
+        "paired": "फ़ोन जोड़ा",
+        "revoked": "जुड़ा फ़ोन हटाया"
+      },
+      "database": {
+        "export": "डेटा निर्यात किया",
+        "import": "डेटा आयात किया",
+        "backup": "बैकअप बनाया",
+        "download": "डेटाबेस की कॉपी सहेजी",
+        "restore": "बैकअप बहाल किया"
+      }
+    },
+    "field": {
+      "name": "नाम",
+      "phone": "फ़ोन",
+      "email": "ईमेल",
+      "signin_phone": "साइन-इन फ़ोन",
+      "job_title": "पद",
+      "colour": "रंग",
+      "does_services": "सेवाएँ देते हैं",
+      "category_ids": "श्रेणियाँ",
+      "services": "अपनी कीमतें और समय",
+      "role": "भूमिका",
+      "sign_in": "साइन इन कर सकते हैं",
+      "pin_set": "PIN है",
+      "pin": "PIN",
+      "password": "पासवर्ड",
+      "moved_to": "अपॉइंटमेंट किसे दिए गए",
+      "bill": "बिल",
+      "price": "कीमत",
+      "method": "भुगतान विधि",
+      "methods": "पैसे वापस करें",
+      "points": "पॉइंट",
+      "type": "छूट का प्रकार",
+      "value": "छूट",
+      "percent": "सूची कीमत का हिस्सा",
+      "tax_registered": "टैक्स में पंजीकृत",
+      "tax_scheme": "कर योजना",
+      "tax_number": "टैक्स नंबर",
+      "state_code": "राज्य कोड",
+      "country": "देश",
+      "pack": "टैक्स नियम",
+      "loyalty_enabled": "लॉयल्टी पॉइंट चालू",
+      "loyalty_expiry_days": "पॉइंट खत्म होने तक दिन",
+      "loyalty_points_per_rs": "हर 1 खर्च पर पॉइंट",
+      "loyalty_redeem_value": "एक पॉइंट का मूल्य",
+      "enabled": "अनुमति है",
+      "all": "सभी फ़ोन"
+    },
+    "value": {
+      "yes": "हाँ",
+      "no": "नहीं",
+      "empty": "खाली",
+      "changed": "बदला गया",
+      "notOffered": "नहीं दी जाती",
+      "percentage": "प्रतिशत",
+      "fixed": "तय रकम",
+      "regular": "नियमित",
+      "composition": "कंपोज़िशन"
+    }
+  },
   "region": {
     "country": "देश",
     "currency": "मुद्रा",

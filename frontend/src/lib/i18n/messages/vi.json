@@ -171,7 +171,164 @@
     "notRestocked": "Chưa nhập lại kho: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Không thể sửa nhật ký này trong ứng dụng.",
+    "time": "Giờ",
+    "person": "Người",
+    "role": "Vai trò",
+    "what": "Việc đã làm",
+    "record": "Mục",
+    "amount": "Số tiền",
+    "details": "Chi tiết",
+    "reason": "Lý do",
+    "approver": "Người duyệt",
+    "before": "Trước",
+    "after": "Sau",
+    "search": "Tìm kiếm",
+    "everyone": "Mọi người",
+    "allActions": "Mọi thao tác",
+    "empty": "Chưa có gì được ghi",
+    "download": "Tải CSV",
+    "dateOrder": "Ngày cuối không được trước ngày đầu.",
+    "pages": "Trang",
+    "pageOf": "Trang {page}/{pages}",
+    "did": {
+      "discount": {
+        "set": "Giảm giá"
+      },
+      "price": {
+        "changed": "Đổi giá trên phiếu",
+        "catalogue": "Đổi giá dịch vụ hoặc sản phẩm",
+        "addon": "Đổi giá món thêm"
+      },
+      "payment": {
+        "corrected": "Sửa hình thức thanh toán",
+        "removed": "Xóa khoản thanh toán"
+      },
+      "refund": {
+        "created": "Hoàn tiền hóa đơn"
+      },
+      "tip": {
+        "added": "Thêm tiền boa"
+      },
+      "points": {
+        "adjusted": "Đổi điểm thủ công",
+        "checked": "Kiểm tra và sửa điểm"
+      },
+      "ticket": {
+        "cancelled": "Hủy phiếu"
+      },
+      "line": {
+        "cancelled": "Hủy một mục trên phiếu",
+        "restored": "Khôi phục một mục trên phiếu"
+      },
+      "cash": {
+        "opened": "Mở ngày",
+        "closed": "Chốt ngày",
+        "reopened": "Mở lại ngày",
+        "in": "Nộp tiền vào két",
+        "out": "Lấy tiền khỏi két",
+        "expense": "Ghi khoản chi",
+        "payout": "Trả từ két",
+        "voided": "Hủy bút toán tiền mặt"
+      },
+      "approval": {
+        "wrong_pin": "Sai mã PIN phê duyệt"
+      },
+      "discount_limits": {
+        "change": "Đổi giới hạn giảm giá"
+      },
+      "staff": {
+        "added": "Thêm nhân viên",
+        "changed": "Sửa nhân viên",
+        "deleted": "Xóa nhân viên",
+        "left": "Đánh dấu nhân viên đã nghỉ",
+        "returned": "Đưa nhân viên trở lại"
+      },
+      "signin": {
+        "given": "Cấp quyền đăng nhập",
+        "changed": "Đổi đăng nhập",
+        "removed": "Thu hồi đăng nhập",
+        "failed": "Đăng nhập thất bại"
+      },
+      "password": {
+        "changed": "Đổi mật khẩu của mình",
+        "recovered": "Đặt lại mật khẩu bằng PIN khôi phục"
+      },
+      "recovery_pin": {
+        "set": "Đặt PIN khôi phục"
+      },
+      "settings": {
+        "tax": "Đổi cài đặt thuế",
+        "loyalty": "Đổi cài đặt tích điểm"
+      },
+      "tax": {
+        "pack": "Đổi quy tắc thuế"
+      },
+      "network": {
+        "access": "Đổi quyền truy cập của thiết bị khác"
+      },
+      "phone": {
+        "paired": "Ghép nối điện thoại",
+        "revoked": "Gỡ điện thoại đã ghép"
+      },
+      "database": {
+        "export": "Xuất dữ liệu",
+        "import": "Nhập dữ liệu",
+        "backup": "Tạo bản sao lưu",
+        "download": "Lưu bản sao cơ sở dữ liệu",
+        "restore": "Khôi phục bản sao lưu"
+      }
+    },
+    "field": {
+      "name": "Tên",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "signin_phone": "Số điện thoại đăng nhập",
+      "job_title": "Chức danh",
+      "colour": "Màu",
+      "does_services": "Làm dịch vụ",
+      "category_ids": "Danh mục",
+      "services": "Giá và thời gian riêng",
+      "role": "Vai trò",
+      "sign_in": "Có thể đăng nhập",
+      "pin_set": "Có mã PIN",
+      "pin": "PIN",
+      "password": "Mật khẩu",
+      "moved_to": "Lịch hẹn chuyển cho",
+      "bill": "Hóa đơn",
+      "price": "Giá",
+      "method": "Phương thức thanh toán",
+      "methods": "Trả tiền qua",
+      "points": "Điểm",
+      "type": "Loại giảm giá",
+      "value": "Giảm giá",
+      "percent": "Tỷ lệ so với giá niêm yết",
+      "tax_registered": "Đã đăng ký thuế",
+      "tax_scheme": "Phương thức tính thuế",
+      "tax_number": "Mã số thuế",
+      "state_code": "Mã bang",
+      "country": "Quốc gia",
+      "pack": "Quy tắc thuế",
+      "loyalty_enabled": "Bật tích điểm",
+      "loyalty_expiry_days": "Số ngày đến khi điểm hết hạn",
+      "loyalty_points_per_rs": "Điểm cho mỗi 1 đã chi",
+      "loyalty_redeem_value": "Giá trị của một điểm",
+      "enabled": "Cho phép",
+      "all": "Mọi điện thoại"
+    },
+    "value": {
+      "yes": "Có",
+      "no": "Không",
+      "empty": "Trống",
+      "changed": "Đã đổi",
+      "notOffered": "Không cung cấp",
+      "percentage": "Phần trăm",
+      "fixed": "Số tiền cố định",
+      "regular": "Thông thường",
+      "composition": "Khoán (Composition)"
+    }
+  },
   "region": {
     "country": "Quốc gia",
     "currency": "Tiền tệ",

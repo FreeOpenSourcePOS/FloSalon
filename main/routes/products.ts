@@ -1,6 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
-import { getDatabase, now } from '../db';
+import { getDatabase, now, withTxn } from '../db';
+import { auditChange } from '../services/audit';
+import type { AuthedRequest } from '../services/authorization';
 import { getActivePack } from '../services/tax-packs';
 
 const router = Router();
@@ -148,6 +150,7 @@ router.put('/:id', (req: Request, res: Response) => {
     const timing = timingProblem(req.body, (product as any).resource_group);
     if (timing) return res.status(400).json({ error: timing });
 
+    withTxn(() => {
     db.prepare(`
       UPDATE products SET
         category_id = COALESCE(?, category_id), name = COALESCE(?, name),
@@ -180,6 +183,9 @@ router.put('/:id', (req: Request, res: Response) => {
       resource_group !== undefined ? 1 : 0, resource_group || null,
       now(), req.params.id
     );
+    const saved = db.prepare('SELECT name, price FROM products WHERE id = ?').get(req.params.id) as { name: string; price: number };
+    auditChange({ userId: (req as AuthedRequest).user!.userId, action: 'price.catalogue', entity: 'product', entityId: String(req.params.id) },
+      { price: (product as any).price }, { price: saved.price }, saved.name);
 
     if (addon_group_ids !== undefined) {
       db.prepare('DELETE FROM addon_group_product WHERE product_id = ?').run(req.params.id);
@@ -188,6 +194,7 @@ router.put('/:id', (req: Request, res: Response) => {
         for (const agId of addon_group_ids) insertAgp.run(agId, req.params.id);
       }
     }
+    });
 
     res.json({ product: db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id) });
   } catch (error: any) {

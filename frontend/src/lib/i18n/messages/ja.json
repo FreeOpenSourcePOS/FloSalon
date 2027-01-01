@@ -171,7 +171,164 @@
     "notRestocked": "在庫に戻していません：{names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "このログはアプリ内では変更できません。",
+    "time": "時刻",
+    "person": "担当者",
+    "role": "役割",
+    "what": "操作内容",
+    "record": "対象",
+    "amount": "金額",
+    "details": "詳細",
+    "reason": "理由",
+    "approver": "承認者",
+    "before": "変更前",
+    "after": "変更後",
+    "search": "検索",
+    "everyone": "全員",
+    "allActions": "すべての操作",
+    "empty": "まだ記録はありません",
+    "download": "CSVをダウンロード",
+    "dateOrder": "最終日は初日より前にできません。",
+    "pages": "ページ",
+    "pageOf": "{page} / {pages} ページ",
+    "did": {
+      "discount": {
+        "set": "割引を適用"
+      },
+      "price": {
+        "changed": "伝票の価格を変更",
+        "catalogue": "サービス・商品の価格を変更",
+        "addon": "オプションの価格を変更"
+      },
+      "payment": {
+        "corrected": "支払方法を訂正",
+        "removed": "支払いを削除"
+      },
+      "refund": {
+        "created": "会計を返金"
+      },
+      "tip": {
+        "added": "チップを追加"
+      },
+      "points": {
+        "adjusted": "ポイントを手動で変更",
+        "checked": "ポイントを確認して修正"
+      },
+      "ticket": {
+        "cancelled": "伝票をキャンセル"
+      },
+      "line": {
+        "cancelled": "伝票の明細をキャンセル",
+        "restored": "伝票の明細を元に戻した"
+      },
+      "cash": {
+        "opened": "営業日を開始",
+        "closed": "営業日を締めた",
+        "reopened": "営業日を再開",
+        "in": "現金を入金",
+        "out": "現金を出金",
+        "expense": "経費を記録",
+        "payout": "レジから支払い",
+        "voided": "現金の記録を取り消し"
+      },
+      "approval": {
+        "wrong_pin": "承認PINの間違い"
+      },
+      "discount_limits": {
+        "change": "割引の上限を変更"
+      },
+      "staff": {
+        "added": "スタッフを追加",
+        "changed": "スタッフを変更",
+        "deleted": "スタッフを削除",
+        "left": "スタッフを退職にした",
+        "returned": "スタッフを復帰させた"
+      },
+      "signin": {
+        "given": "サインインを付与",
+        "changed": "サインインを変更",
+        "removed": "サインインを解除",
+        "failed": "サインイン失敗"
+      },
+      "password": {
+        "changed": "自分のパスワードを変更",
+        "recovered": "復旧PINでパスワードを再設定"
+      },
+      "recovery_pin": {
+        "set": "復旧PINを設定"
+      },
+      "settings": {
+        "tax": "税の設定を変更",
+        "loyalty": "ポイント設定を変更"
+      },
+      "tax": {
+        "pack": "税ルールを変更"
+      },
+      "network": {
+        "access": "他の端末のアクセスを変更"
+      },
+      "phone": {
+        "paired": "スマホをペアリング",
+        "revoked": "ペアリングしたスマホを解除"
+      },
+      "database": {
+        "export": "データをエクスポート",
+        "import": "データをインポート",
+        "backup": "バックアップを作成",
+        "download": "データベースのコピーを保存",
+        "restore": "バックアップを復元"
+      }
+    },
+    "field": {
+      "name": "名前",
+      "phone": "電話",
+      "email": "メール",
+      "signin_phone": "サインイン用電話番号",
+      "job_title": "役職",
+      "colour": "色",
+      "does_services": "施術を担当する",
+      "category_ids": "カテゴリー",
+      "services": "個別の価格と時間",
+      "role": "役割",
+      "sign_in": "サインインできます",
+      "pin_set": "PINあり",
+      "pin": "PIN",
+      "password": "パスワード",
+      "moved_to": "予約の引き継ぎ先",
+      "bill": "伝票",
+      "price": "価格",
+      "method": "支払方法",
+      "methods": "返金方法",
+      "points": "ポイント",
+      "type": "割引の種類",
+      "value": "割引",
+      "percent": "定価に対する割合",
+      "tax_registered": "税の登録事業者",
+      "tax_scheme": "課税方式",
+      "tax_number": "税番号",
+      "state_code": "州コード",
+      "country": "国",
+      "pack": "税ルール",
+      "loyalty_enabled": "ポイント制度オン",
+      "loyalty_expiry_days": "ポイントの有効日数",
+      "loyalty_points_per_rs": "利用額1あたりのポイント",
+      "loyalty_redeem_value": "1ポイントの価値",
+      "enabled": "許可",
+      "all": "すべてのスマホ"
+    },
+    "value": {
+      "yes": "はい",
+      "no": "いいえ",
+      "empty": "空欄",
+      "changed": "変更あり",
+      "notOffered": "対応なし",
+      "percentage": "割合",
+      "fixed": "定額",
+      "regular": "標準",
+      "composition": "簡易（Composition）"
+    }
+  },
   "region": {
     "country": "国",
     "currency": "通貨",

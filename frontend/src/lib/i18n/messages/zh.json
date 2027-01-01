@@ -171,7 +171,164 @@
     "notRestocked": "未退回库存：{names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "此日志无法在应用中修改。",
+    "time": "时间",
+    "person": "人员",
+    "role": "角色",
+    "what": "操作内容",
+    "record": "对象",
+    "amount": "金额",
+    "details": "详情",
+    "reason": "原因",
+    "approver": "批准人",
+    "before": "之前",
+    "after": "之后",
+    "search": "搜索",
+    "everyone": "所有人",
+    "allActions": "全部操作",
+    "empty": "暂无记录",
+    "download": "下载 CSV",
+    "dateOrder": "最后一天不能早于第一天。",
+    "pages": "分页",
+    "pageOf": "第 {page} 页，共 {pages} 页",
+    "did": {
+      "discount": {
+        "set": "给予折扣"
+      },
+      "price": {
+        "changed": "修改了单据上的价格",
+        "catalogue": "修改了服务或商品价格",
+        "addon": "修改了附加项价格"
+      },
+      "payment": {
+        "corrected": "更正了付款方式",
+        "removed": "删除了一笔付款"
+      },
+      "refund": {
+        "created": "账单退款"
+      },
+      "tip": {
+        "added": "添加了小费"
+      },
+      "points": {
+        "adjusted": "手动修改积分",
+        "checked": "核对并更正积分"
+      },
+      "ticket": {
+        "cancelled": "取消了单据"
+      },
+      "line": {
+        "cancelled": "取消了单据项目",
+        "restored": "恢复了单据项目"
+      },
+      "cash": {
+        "opened": "开始营业日",
+        "closed": "日结",
+        "reopened": "重新打开营业日",
+        "in": "存入现金",
+        "out": "取出现金",
+        "expense": "记录支出",
+        "payout": "从钱箱支付",
+        "voided": "作废现金记录"
+      },
+      "approval": {
+        "wrong_pin": "审批 PIN 错误"
+      },
+      "discount_limits": {
+        "change": "修改了折扣上限"
+      },
+      "staff": {
+        "added": "添加员工",
+        "changed": "修改员工",
+        "deleted": "删除员工",
+        "left": "将员工标记为离职",
+        "returned": "员工回归"
+      },
+      "signin": {
+        "given": "开通登录",
+        "changed": "修改登录",
+        "removed": "取消登录",
+        "failed": "登录失败"
+      },
+      "password": {
+        "changed": "修改了自己的密码",
+        "recovered": "用恢复 PIN 重置了密码"
+      },
+      "recovery_pin": {
+        "set": "设置了恢复 PIN"
+      },
+      "settings": {
+        "tax": "修改了税务设置",
+        "loyalty": "修改了积分设置"
+      },
+      "tax": {
+        "pack": "修改了税则"
+      },
+      "network": {
+        "access": "修改了其他设备的访问权限"
+      },
+      "phone": {
+        "paired": "配对了手机",
+        "revoked": "移除了已配对手机"
+      },
+      "database": {
+        "export": "导出了数据",
+        "import": "导入了数据",
+        "backup": "创建了备份",
+        "download": "保存了数据库副本",
+        "restore": "恢复了备份"
+      }
+    },
+    "field": {
+      "name": "姓名",
+      "phone": "电话",
+      "email": "邮箱",
+      "signin_phone": "登录手机号",
+      "job_title": "职位",
+      "colour": "颜色",
+      "does_services": "提供服务",
+      "category_ids": "类别",
+      "services": "个人价格和时长",
+      "role": "角色",
+      "sign_in": "可以登录",
+      "pin_set": "已设 PIN",
+      "pin": "PIN",
+      "password": "密码",
+      "moved_to": "预约转给",
+      "bill": "账单",
+      "price": "价格",
+      "method": "支付方式",
+      "methods": "退款方式",
+      "points": "积分",
+      "type": "折扣类型",
+      "value": "折扣",
+      "percent": "占标价比例",
+      "tax_registered": "已税务登记",
+      "tax_scheme": "计税方案",
+      "tax_number": "税号",
+      "state_code": "邦代码",
+      "country": "国家/地区",
+      "pack": "税则",
+      "loyalty_enabled": "积分已开启",
+      "loyalty_expiry_days": "积分有效天数",
+      "loyalty_points_per_rs": "每消费 1 获得积分",
+      "loyalty_redeem_value": "每个积分的价值",
+      "enabled": "允许",
+      "all": "所有手机"
+    },
+    "value": {
+      "yes": "是",
+      "no": "否",
+      "empty": "空",
+      "changed": "已更改",
+      "notOffered": "不提供",
+      "percentage": "百分比",
+      "fixed": "固定金额",
+      "regular": "常规",
+      "composition": "综合（Composition）"
+    }
+  },
   "region": {
     "country": "国家/地区",
     "currency": "货币",

@@ -171,7 +171,164 @@
     "notRestocked": "Nuk u kthyen në stok: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Ky regjistër nuk mund të ndryshohet në aplikacion.",
+    "time": "Ora",
+    "person": "Personi",
+    "role": "Roli",
+    "what": "Çfarë ndodhi",
+    "record": "Elementi",
+    "amount": "Shuma",
+    "details": "Detajet",
+    "reason": "Arsyeja",
+    "approver": "Miratuar nga",
+    "before": "Para",
+    "after": "Pas",
+    "search": "Kërko",
+    "everyone": "Të gjithë",
+    "allActions": "Të gjitha veprimet",
+    "empty": "Ende nuk ka asgjë të regjistruar",
+    "download": "Shkarko CSV",
+    "dateOrder": "Dita e fundit nuk mund të jetë para së parës.",
+    "pages": "Faqet",
+    "pageOf": "Faqja {page} nga {pages}",
+    "did": {
+      "discount": {
+        "set": "Vendosi një zbritje"
+      },
+      "price": {
+        "changed": "Ndryshoi një çmim në një biletë",
+        "catalogue": "Ndryshoi çmimin e një shërbimi ose produkti",
+        "addon": "Ndryshoi çmimin e një shtese"
+      },
+      "payment": {
+        "corrected": "Korrigjoi një mënyrë pagese",
+        "removed": "Hoqi një pagesë"
+      },
+      "refund": {
+        "created": "Rimbursoi një faturë"
+      },
+      "tip": {
+        "added": "Shtoi një bakshish"
+      },
+      "points": {
+        "adjusted": "Ndryshoi pikët me dorë",
+        "checked": "Kontrolloi dhe korrigjoi pikët"
+      },
+      "ticket": {
+        "cancelled": "Anuloi një biletë"
+      },
+      "line": {
+        "cancelled": "Anuloi një artikull të biletës",
+        "restored": "Riktheu një artikull të biletës"
+      },
+      "cash": {
+        "opened": "Hapi ditën",
+        "closed": "Mbylli ditën",
+        "reopened": "Rihapi një ditë",
+        "in": "Shtoi para në arkë",
+        "out": "Nxori para nga arka",
+        "expense": "Regjistroi një shpenzim",
+        "payout": "Pagoi nga arka",
+        "voided": "Anuloi një veprim të arkës"
+      },
+      "approval": {
+        "wrong_pin": "PIN i gabuar miratimi"
+      },
+      "discount_limits": {
+        "change": "Ndryshoi kufijtë e zbritjes"
+      },
+      "staff": {
+        "added": "Shtoi një anëtar të stafit",
+        "changed": "Ndryshoi një anëtar të stafit",
+        "deleted": "Fshiu një anëtar të stafit",
+        "left": "Shënoi një anëtar të stafit si të larguar",
+        "returned": "Riktheu një anëtar të stafit"
+      },
+      "signin": {
+        "given": "Dha hyrje",
+        "changed": "Ndryshoi hyrjen",
+        "removed": "Hoqi hyrjen",
+        "failed": "Hyrje e dështuar"
+      },
+      "password": {
+        "changed": "Ndryshoi fjalëkalimin e vet",
+        "recovered": "Rivendosi një fjalëkalim me PIN-in e rikuperimit"
+      },
+      "recovery_pin": {
+        "set": "Caktoi PIN-in e rikuperimit"
+      },
+      "settings": {
+        "tax": "Ndryshoi cilësimet e taksave",
+        "loyalty": "Ndryshoi cilësimet e besnikërisë"
+      },
+      "tax": {
+        "pack": "Ndryshoi rregullat e taksave"
+      },
+      "network": {
+        "access": "Ndryshoi qasjen për pajisje të tjera"
+      },
+      "phone": {
+        "paired": "Çiftoi një telefon",
+        "revoked": "Hoqi një telefon të çiftuar"
+      },
+      "database": {
+        "export": "Eksportoi të dhënat",
+        "import": "Importoi të dhëna",
+        "backup": "Bëri një kopje rezervë",
+        "download": "Ruajti një kopje të bazës së të dhënave",
+        "restore": "Riktheu një kopje rezervë"
+      }
+    },
+    "field": {
+      "name": "Emri",
+      "phone": "Telefoni",
+      "email": "Email",
+      "signin_phone": "Telefoni i hyrjes",
+      "job_title": "Titulli i punës",
+      "colour": "Ngjyra",
+      "does_services": "Kryen shërbime",
+      "category_ids": "Kategoritë",
+      "services": "Çmime dhe kohë të veta",
+      "role": "Roli",
+      "sign_in": "Mund të hyjë",
+      "pin_set": "Ka PIN",
+      "pin": "PIN",
+      "password": "Fjalëkalimi",
+      "moved_to": "Takimet kaluan te",
+      "bill": "Fatura",
+      "price": "Çmimi",
+      "method": "Mënyra e pagesës",
+      "methods": "Ktheji paratë me",
+      "points": "Pikët",
+      "type": "Lloji i zbritjes",
+      "value": "Zbritje",
+      "percent": "Pjesa e çmimit të listës",
+      "tax_registered": "I regjistruar për taksa",
+      "tax_scheme": "Skema tatimore",
+      "tax_number": "Numri tatimor",
+      "state_code": "Kodi i njësisë federale",
+      "country": "Shteti",
+      "pack": "Rregullat e taksave",
+      "loyalty_enabled": "Pikët e besnikërisë aktive",
+      "loyalty_expiry_days": "Ditë deri në skadimin e pikëve",
+      "loyalty_points_per_rs": "Pikë për çdo 1 të shpenzuar",
+      "loyalty_redeem_value": "Vlera e një pike",
+      "enabled": "E lejuar",
+      "all": "Të gjithë telefonat"
+    },
+    "value": {
+      "yes": "Po",
+      "no": "Jo",
+      "empty": "Bosh",
+      "changed": "Ndryshuar",
+      "notOffered": "Nuk ofrohet",
+      "percentage": "Përqindje",
+      "fixed": "Shumë fikse",
+      "regular": "E rregullt",
+      "composition": "E thjeshtuar (Composition)"
+    }
+  },
   "region": {
     "country": "Vend",
     "currency": "Monedhë",

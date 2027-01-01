@@ -171,7 +171,164 @@
     "notRestocked": "Ora dibalèkaké menyang stok: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Log iki ora bisa diowahi ing aplikasi.",
+    "time": "Wektu",
+    "person": "Wong",
+    "role": "Peran",
+    "what": "Kedadeyan",
+    "record": "Data",
+    "amount": "Gunggung",
+    "details": "Rincian",
+    "reason": "Alesan",
+    "approver": "Disetujoni déning",
+    "before": "Sadurunge",
+    "after": "Sawise",
+    "search": "Goleki",
+    "everyone": "Kabeh wong",
+    "allActions": "Kabeh tumindak",
+    "empty": "Durung ana cathetan",
+    "download": "Undhuh CSV",
+    "dateOrder": "Dina pungkasan ora kena sadurungé dina kapisan.",
+    "pages": "Kaca",
+    "pageOf": "Kaca {page} saka {pages}",
+    "did": {
+      "discount": {
+        "set": "Menehi diskon"
+      },
+      "price": {
+        "changed": "Ngowahi rega ing tiket",
+        "catalogue": "Ngowahi rega layanan utawa produk",
+        "addon": "Ngowahi rega tambahan"
+      },
+      "payment": {
+        "corrected": "Mbenerake cara mbayar",
+        "removed": "Mbusak pambayaran"
+      },
+      "refund": {
+        "created": "Mbalekake dhuwit tagihan"
+      },
+      "tip": {
+        "added": "Nambah tip"
+      },
+      "points": {
+        "adjusted": "Ngowahi poin kanthi manual",
+        "checked": "Mriksa lan mbenerake poin"
+      },
+      "ticket": {
+        "cancelled": "Mbatalake tiket"
+      },
+      "line": {
+        "cancelled": "Mbatalake item tiket",
+        "restored": "Mbalekake item tiket"
+      },
+      "cash": {
+        "opened": "Mbukak dina",
+        "closed": "Nutup dina",
+        "reopened": "Mbukak dina maneh",
+        "in": "Nglebokake dhuwit tunai",
+        "out": "Njupuk dhuwit tunai",
+        "expense": "Nyathet pengeluaran",
+        "payout": "Mbayar saka laci kas",
+        "voided": "Mbatalake cathetan kas"
+      },
+      "approval": {
+        "wrong_pin": "PIN persetujuan salah"
+      },
+      "discount_limits": {
+        "change": "Ngowahi wates diskon"
+      },
+      "staff": {
+        "added": "Nambah staf",
+        "changed": "Ngowahi staf",
+        "deleted": "Mbusak staf",
+        "left": "Menehi tandha staf wis metu",
+        "returned": "Staf bali maneh"
+      },
+      "signin": {
+        "given": "Menehi akses mlebu",
+        "changed": "Ngowahi akses mlebu",
+        "removed": "Nyabut akses mlebu",
+        "failed": "Gagal mlebu"
+      },
+      "password": {
+        "changed": "Ngganti tembung sandhine",
+        "recovered": "Nyetel maneh tembung sandhi nganggo PIN pemulihan"
+      },
+      "recovery_pin": {
+        "set": "Nyetel PIN pemulihan"
+      },
+      "settings": {
+        "tax": "Ngowahi setelan pajak",
+        "loyalty": "Ngowahi setelan loyalitas"
+      },
+      "tax": {
+        "pack": "Ngowahi aturan pajak"
+      },
+      "network": {
+        "access": "Ngowahi akses piranti liya"
+      },
+      "phone": {
+        "paired": "Nyambungake ponsel",
+        "revoked": "Mbusak ponsel sing kesambung"
+      },
+      "database": {
+        "export": "Ngekspor data",
+        "import": "Ngimpor data",
+        "backup": "Nggawe cadhangan",
+        "download": "Nyimpen salinan basis data",
+        "restore": "Mulihake cadhangan"
+      }
+    },
+    "field": {
+      "name": "Jeneng",
+      "phone": "Telpon",
+      "email": "Email",
+      "signin_phone": "Telpon kanggo mlebu",
+      "job_title": "Jabatan",
+      "colour": "Werna",
+      "does_services": "Nindakake layanan",
+      "category_ids": "Kategori",
+      "services": "Rega lan wektu dhewe",
+      "role": "Peran",
+      "sign_in": "Bisa mlebu",
+      "pin_set": "Duwe PIN",
+      "pin": "PIN",
+      "password": "Tembung sandhi",
+      "moved_to": "Janjian dipindhah menyang",
+      "bill": "Tagihan",
+      "price": "Rega",
+      "method": "Cara mbayar",
+      "methods": "Dhuwit dibalèkaké liwat",
+      "points": "Poin",
+      "type": "Jinis diskon",
+      "value": "Diskon",
+      "percent": "Bagean saka rega daftar",
+      "tax_registered": "Kedaftar pajak",
+      "tax_scheme": "Skema pajeg",
+      "tax_number": "Nomer pajak",
+      "state_code": "Kode negara bagian",
+      "country": "Negara",
+      "pack": "Aturan pajak",
+      "loyalty_enabled": "Poin loyalitas urip",
+      "loyalty_expiry_days": "Dina nganti poin angus",
+      "loyalty_points_per_rs": "Poin saben 1 sing dibelanjakake",
+      "loyalty_redeem_value": "Regane siji poin",
+      "enabled": "Diidini",
+      "all": "Kabeh ponsel"
+    },
+    "value": {
+      "yes": "Iya",
+      "no": "Ora",
+      "empty": "Kosong",
+      "changed": "Diowahi",
+      "notOffered": "Ora ditawakake",
+      "percentage": "Persen",
+      "fixed": "Jumlah tetep",
+      "regular": "Reguler",
+      "composition": "Komposisi"
+    }
+  },
   "region": {
     "country": "Negara",
     "currency": "mata dhuwit",

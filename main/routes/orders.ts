@@ -154,7 +154,7 @@ router.patch('/:id/status', (req: Request, res: Response) => {
           db.prepare(`UPDATE order_items SET status = 'served', updated_at = ? WHERE order_id = ? AND status IN ('pending', 'in-service')`).run(nowStr, req.params.id);
           break;
         case 'cancelled':
-          cancelTicket(order.id, reason ?? null, nowStr);
+          cancelTicket(order.id, userOf(req), reason ?? null, nowStr);
           releaseTicket(order.id);
           break;
       }

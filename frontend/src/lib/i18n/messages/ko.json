@@ -171,7 +171,164 @@
     "notRestocked": "재고에 넣지 않음: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "이 기록은 앱에서 변경할 수 없습니다.",
+    "time": "시간",
+    "person": "사람",
+    "role": "역할",
+    "what": "한 일",
+    "record": "대상",
+    "amount": "금액",
+    "details": "세부 정보",
+    "reason": "사유",
+    "approver": "승인자",
+    "before": "이전",
+    "after": "이후",
+    "search": "검색",
+    "everyone": "모두",
+    "allActions": "모든 작업",
+    "empty": "아직 기록이 없습니다",
+    "download": "CSV 다운로드",
+    "dateOrder": "마지막 날은 첫날보다 빠를 수 없습니다.",
+    "pages": "페이지",
+    "pageOf": "{pages}페이지 중 {page}페이지",
+    "did": {
+      "discount": {
+        "set": "할인 적용"
+      },
+      "price": {
+        "changed": "티켓 가격 변경",
+        "catalogue": "서비스·상품 가격 변경",
+        "addon": "추가 항목 가격 변경"
+      },
+      "payment": {
+        "corrected": "결제 수단 정정",
+        "removed": "결제 삭제"
+      },
+      "refund": {
+        "created": "계산서 환불"
+      },
+      "tip": {
+        "added": "팁 추가"
+      },
+      "points": {
+        "adjusted": "포인트 직접 변경",
+        "checked": "포인트 확인 및 수정"
+      },
+      "ticket": {
+        "cancelled": "티켓 취소"
+      },
+      "line": {
+        "cancelled": "티켓 항목 취소",
+        "restored": "티켓 항목 복원"
+      },
+      "cash": {
+        "opened": "영업일 시작",
+        "closed": "영업일 마감",
+        "reopened": "영업일 다시 열기",
+        "in": "현금 입금",
+        "out": "현금 출금",
+        "expense": "지출 기록",
+        "payout": "금전함에서 지급",
+        "voided": "현금 기록 무효 처리"
+      },
+      "approval": {
+        "wrong_pin": "잘못된 승인 PIN"
+      },
+      "discount_limits": {
+        "change": "할인 한도 변경"
+      },
+      "staff": {
+        "added": "직원 추가",
+        "changed": "직원 변경",
+        "deleted": "직원 삭제",
+        "left": "직원 퇴사 처리",
+        "returned": "직원 복귀"
+      },
+      "signin": {
+        "given": "로그인 권한 부여",
+        "changed": "로그인 변경",
+        "removed": "로그인 권한 해제",
+        "failed": "로그인 실패"
+      },
+      "password": {
+        "changed": "본인 비밀번호 변경",
+        "recovered": "복구 PIN으로 비밀번호 재설정"
+      },
+      "recovery_pin": {
+        "set": "복구 PIN 설정"
+      },
+      "settings": {
+        "tax": "세금 설정 변경",
+        "loyalty": "적립 설정 변경"
+      },
+      "tax": {
+        "pack": "세금 규칙 변경"
+      },
+      "network": {
+        "access": "다른 기기 접근 변경"
+      },
+      "phone": {
+        "paired": "휴대폰 연결",
+        "revoked": "연결된 휴대폰 해제"
+      },
+      "database": {
+        "export": "데이터 내보내기",
+        "import": "데이터 가져오기",
+        "backup": "백업 생성",
+        "download": "데이터베이스 사본 저장",
+        "restore": "백업 복원"
+      }
+    },
+    "field": {
+      "name": "이름",
+      "phone": "전화",
+      "email": "이메일",
+      "signin_phone": "로그인 전화번호",
+      "job_title": "직함",
+      "colour": "색상",
+      "does_services": "서비스 담당",
+      "category_ids": "카테고리",
+      "services": "개별 가격과 시간",
+      "role": "역할",
+      "sign_in": "로그인 가능",
+      "pin_set": "PIN 있음",
+      "pin": "PIN",
+      "password": "비밀번호",
+      "moved_to": "예약을 넘겨받은 사람",
+      "bill": "계산서",
+      "price": "가격",
+      "method": "결제 방법",
+      "methods": "환불 수단",
+      "points": "포인트",
+      "type": "할인 유형",
+      "value": "할인",
+      "percent": "정가 대비 비율",
+      "tax_registered": "세금 등록 사업자",
+      "tax_scheme": "과세 방식",
+      "tax_number": "세금 번호",
+      "state_code": "주 코드",
+      "country": "국가",
+      "pack": "세금 규칙",
+      "loyalty_enabled": "적립 포인트 사용",
+      "loyalty_expiry_days": "포인트 만료까지 일수",
+      "loyalty_points_per_rs": "1을 쓸 때 적립 포인트",
+      "loyalty_redeem_value": "1포인트의 가치",
+      "enabled": "허용",
+      "all": "모든 휴대폰"
+    },
+    "value": {
+      "yes": "예",
+      "no": "아니요",
+      "empty": "비어 있음",
+      "changed": "변경됨",
+      "notOffered": "제공 안 함",
+      "percentage": "퍼센트",
+      "fixed": "정액",
+      "regular": "일반",
+      "composition": "간이(Composition)"
+    }
+  },
   "region": {
     "country": "국가",
     "currency": "통화",

@@ -171,7 +171,164 @@
     "notRestocked": "Hazikurudishwa stoo: {names}"
   },
   "pay": {},
-  "audit": {},
+  "audit": {
+    "note": "Kumbukumbu hii haiwezi kubadilishwa ndani ya programu.",
+    "time": "Saa",
+    "person": "Mtu",
+    "role": "Jukumu",
+    "what": "Kilichotokea",
+    "record": "Rekodi",
+    "amount": "Kiasi",
+    "details": "Maelezo",
+    "reason": "Sababu",
+    "approver": "Imeidhinishwa na",
+    "before": "Kabla",
+    "after": "Baada",
+    "search": "Tafuta",
+    "everyone": "Kila mtu",
+    "allActions": "Vitendo vyote",
+    "empty": "Bado hakuna kilichorekodiwa",
+    "download": "Pakua CSV",
+    "dateOrder": "Siku ya mwisho haiwezi kuwa kabla ya ya kwanza.",
+    "pages": "Kurasa",
+    "pageOf": "Ukurasa {page} kati ya {pages}",
+    "did": {
+      "discount": {
+        "set": "Alitoa punguzo"
+      },
+      "price": {
+        "changed": "Alibadilisha bei kwenye tiketi",
+        "catalogue": "Alibadilisha bei ya huduma au bidhaa",
+        "addon": "Alibadilisha bei ya nyongeza"
+      },
+      "payment": {
+        "corrected": "Alirekebisha njia ya malipo",
+        "removed": "Aliondoa malipo"
+      },
+      "refund": {
+        "created": "Alirejesha pesa za bili"
+      },
+      "tip": {
+        "added": "Aliongeza bakshishi"
+      },
+      "points": {
+        "adjusted": "Alibadilisha pointi kwa mkono",
+        "checked": "Alikagua na kurekebisha pointi"
+      },
+      "ticket": {
+        "cancelled": "Alighairi tiketi"
+      },
+      "line": {
+        "cancelled": "Alighairi kipengee cha tiketi",
+        "restored": "Alirejesha kipengee cha tiketi"
+      },
+      "cash": {
+        "opened": "Alifungua siku",
+        "closed": "Alifunga siku",
+        "reopened": "Alifungua siku tena",
+        "in": "Aliweka pesa taslimu",
+        "out": "Alitoa pesa taslimu",
+        "expense": "Alirekodi matumizi",
+        "payout": "Alilipa kutoka kwenye droo",
+        "voided": "Alibatilisha ingizo la pesa"
+      },
+      "approval": {
+        "wrong_pin": "PIN ya idhini si sahihi"
+      },
+      "discount_limits": {
+        "change": "Alibadilisha mipaka ya punguzo"
+      },
+      "staff": {
+        "added": "Aliongeza mfanyakazi",
+        "changed": "Alibadilisha mfanyakazi",
+        "deleted": "Alifuta mfanyakazi",
+        "left": "Alimweka mfanyakazi kuwa ameondoka",
+        "returned": "Alimrudisha mfanyakazi"
+      },
+      "signin": {
+        "given": "Alitoa ruhusa ya kuingia",
+        "changed": "Alibadilisha kuingia",
+        "removed": "Aliondoa ruhusa ya kuingia",
+        "failed": "Kuingia kumeshindikana"
+      },
+      "password": {
+        "changed": "Alibadilisha nenosiri lake",
+        "recovered": "Aliweka upya nenosiri kwa PIN ya urejeshaji"
+      },
+      "recovery_pin": {
+        "set": "Aliweka PIN ya urejeshaji"
+      },
+      "settings": {
+        "tax": "Alibadilisha mipangilio ya kodi",
+        "loyalty": "Alibadilisha mipangilio ya uaminifu"
+      },
+      "tax": {
+        "pack": "Alibadilisha kanuni za kodi"
+      },
+      "network": {
+        "access": "Alibadilisha ufikiaji wa vifaa vingine"
+      },
+      "phone": {
+        "paired": "Aliunganisha simu",
+        "revoked": "Aliondoa simu iliyounganishwa"
+      },
+      "database": {
+        "export": "Alihamisha data nje",
+        "import": "Aliingiza data",
+        "backup": "Alitengeneza nakala rudufu",
+        "download": "Alihifadhi nakala ya hifadhidata",
+        "restore": "Alirejesha nakala rudufu"
+      }
+    },
+    "field": {
+      "name": "Jina",
+      "phone": "Simu",
+      "email": "Barua pepe",
+      "signin_phone": "Simu ya kuingia",
+      "job_title": "Cheo cha kazi",
+      "colour": "Rangi",
+      "does_services": "Anatoa huduma",
+      "category_ids": "Aina",
+      "services": "Bei na muda wake binafsi",
+      "role": "Jukumu",
+      "sign_in": "Anaweza kuingia",
+      "pin_set": "Ana PIN",
+      "pin": "PIN",
+      "password": "Nenosiri",
+      "moved_to": "Miadi imehamishiwa",
+      "bill": "Bili",
+      "price": "Bei",
+      "method": "Njia ya malipo",
+      "methods": "Rudisha pesa kwa",
+      "points": "Pointi",
+      "type": "Aina ya punguzo",
+      "value": "Punguzo",
+      "percent": "Sehemu ya bei ya orodha",
+      "tax_registered": "Amesajiliwa kwa kodi",
+      "tax_scheme": "Mpango wa kodi",
+      "tax_number": "Nambari ya kodi",
+      "state_code": "Msimbo wa jimbo",
+      "country": "Nchi",
+      "pack": "Kanuni za kodi",
+      "loyalty_enabled": "Pointi za uaminifu zimewashwa",
+      "loyalty_expiry_days": "Siku hadi pointi ziishe",
+      "loyalty_points_per_rs": "Pointi kwa kila 1 inayotumika",
+      "loyalty_redeem_value": "Thamani ya pointi moja",
+      "enabled": "Imeruhusiwa",
+      "all": "Simu zote"
+    },
+    "value": {
+      "yes": "Ndiyo",
+      "no": "Hapana",
+      "empty": "Tupu",
+      "changed": "Imebadilishwa",
+      "notOffered": "Haitolewi",
+      "percentage": "Asilimia",
+      "fixed": "Kiasi maalum",
+      "regular": "Kawaida",
+      "composition": "Rahisi (Composition)"
+    }
+  },
   "region": {
     "country": "Nchi",
     "currency": "Sarafu",

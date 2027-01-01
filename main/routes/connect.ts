@@ -28,6 +28,7 @@ const settingsOwner = [limit, requirePermission('cloud.manage'), requireOwner];
 const pairing = [limit, requirePermission('mobile-access.manage')];
 
 type Authed = Request & { user?: { userId?: string; role?: string } };
+const userOf = (req: Request) => String((req as Authed).user?.userId ?? '');
 
 function requireOwner(req: Request, res: Response, next: () => void) {
   if ((req as Authed).user?.role !== 'owner') {
@@ -85,7 +86,7 @@ router.put(
 router.put(
   '/server',
   ...settingsOwner,
-  handle(async (req) => present(req, await setConnectServer(req.body?.url))),
+  handle(async (req) => present(req, await setConnectServer(req.body?.url, userOf(req)))),
 );
 
 /** Shows a new code and QR; `revoke_all` first removes every paired phone. */
@@ -93,7 +94,7 @@ router.post(
   '/pairing',
   ...pairing,
   handle(async (req) => {
-    await openConnectPairing(req.body?.revoke_all);
+    await openConnectPairing(req.body?.revoke_all, userOf(req));
     return present(req);
   }),
 );
@@ -102,7 +103,7 @@ router.post(
   '/pairing/decision',
   ...pairing,
   handle(async (req) =>
-    present(req, await decideConnectPairing(req.body?.attempt_id, req.body?.approve)),
+    present(req, await decideConnectPairing(req.body?.attempt_id, req.body?.approve, userOf(req))),
   ),
 );
 
@@ -115,13 +116,13 @@ router.get(
 router.delete(
   '/devices/:deviceId',
   ...pairing,
-  handle((req) => revokeConnectDevice({ deviceId: req.params.deviceId })),
+  handle((req) => revokeConnectDevice({ deviceId: req.params.deviceId }, userOf(req))),
 );
 
 router.delete(
   '/devices',
   ...pairing,
-  handle(() => revokeConnectDevice({ all: true })),
+  handle((req) => revokeConnectDevice({ all: true }, userOf(req))),
 );
 
 export const connectRoutes = router;
