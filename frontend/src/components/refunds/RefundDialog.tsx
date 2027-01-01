@@ -6,7 +6,9 @@ import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import { quantityAmount, refundTotal, type Refundable } from '@shared/refund-math';
 import { REFUND_REASONS } from '@shared/money-types';
-import { useApiError } from '@/hooks/useApiError';
+import { PACKAGE_METHOD, VOUCHER_METHOD } from '@shared/prepaid-types';
+import { useMethodName } from '@/components/tickets/useMethodName';
+import { useSellError } from '@/components/tickets/useSellError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import type { Approver, Bill, RefundReason } from '@/lib/types';
@@ -74,10 +76,11 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
   data: Refundable; onClose: () => void; onSaved: () => Promise<void>; onStale: () => Promise<void>;
 }) {
   const t = useTranslations('refunds');
-  const tm = useTranslations('payment');
   const tp = useTranslations('payments');
   const tc = useTranslations('common');
-  const apiError = useApiError();
+  const ts = useTranslations('sell.refund');
+  const apiError = useSellError();
+  const methodName = useMethodName();
   const { money, number, moneyStep } = useFormat();
   const country = useAuthStore((state) => state.tenant?.country);
   const [chosen, setChosen] = useState<Record<number, Choice>>({});
@@ -110,27 +113,39 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
     return { line, choice, quantity, amount, units: units(amount) };
   });
   const sum = lines.reduce((total, entry) => total + entry.units, 0);
-  const empties = open.every((line) => units(line.left) === lines.find((entry) => entry.line === line)?.units);
+  // Lines with nothing to refund here, each with why.
+  const greyed = data.lines.filter((line) => line.prepaid || (line.session_used && line.net === 0));
+  // A line that sells a package or voucher is still there, whatever the others take.
+  const empties = !data.lines.some((line) => line.prepaid)
+    && open.every((line) => units(line.left) === lines.find((entry) => entry.line === line)?.units);
   const total = lines.length ? refundTotal({ sum, billLeft: units(data.left), empties, step: data.whole_units ? factor : 1 }) : 0;
 
-  const methods = [...new Set([...data.methods.map((row) => row.method), 'cash', 'card', ...(country === 'IN' ? ['upi'] : [])])];
+  /** What of a line money paid and can still take; more than this takes the whole line, and the session with it. */
+  const moneyPart = (line: Refundable['lines'][number]) => Math.max(0, units(line.left) - units(line.package_paid ?? 0));
+  const emptied = lines.filter((entry) => entry.line.package_paid && entry.units > moneyPart(entry.line));
+  const partOfPackage = emptied.find((entry) => entry.units !== units(entry.line.left));
+  // A package that paid the whole bill paid its rounding too.
+  const onlyPackage = data.methods.every((row) => row.method === PACKAGE_METHOD || row.left <= 0);
+  const fromPackage = !emptied.length ? 0 : Math.max(0, Math.min(
+    total,
+    units(data.methods.find((row) => row.method === PACKAGE_METHOD)?.left ?? 0),
+    onlyPackage ? total : emptied.reduce((all, entry) => all + units(entry.line.package_paid!), 0),
+  ));
+
+  const methods = [...new Set([...data.methods.map((row) => row.method), 'cash', 'card', ...(country === 'IN' ? ['upi'] : [])])]
+    .filter((method) => method !== PACKAGE_METHOD);
   const paidLeft = (method: string) => data.methods.find((row) => row.method === method)?.left ?? 0;
   const automatic: Record<string, string> = {};
-  let rest = total;
+  let rest = total - fromPackage;
   for (const row of data.methods) {
+    if (row.method === PACKAGE_METHOD) continue;
     const share = Math.min(rest, units(row.left));
     if (share > 0) automatic[row.method] = String(amountOf(share));
     rest -= share;
   }
   const back = typedBack ?? automatic;
-  const backTotal = methods.reduce((all, method) => all + units(back[method] || 0), 0);
+  const backTotal = methods.reduce((all, method) => all + units(back[method] || 0), fromPackage);
   const unbalanced = total > 0 && backTotal !== total;
-
-  const methodName = (method: string) => {
-    if (method === 'cash' || method === 'card' || method === 'wallet') return tm(method);
-    if (method === 'upi') return 'UPI';
-    return method === 'unknown' ? tp('other') : method;
-  };
 
   const change = (id: number, values: Partial<Choice>) => setChosen((all) => ({ ...all, [id]: { ...all[id], ...values } }));
   const everything = (line: Refundable['lines'][number]): Choice => ({ quantity: String(line.left_quantity), amount: null, restock: false });
@@ -145,7 +160,7 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (total <= 0 || unbalanced) return;
+    if (total <= 0 || unbalanced || partOfPackage) return;
     setBusy(true);
     setWrongPin(false);
     request.current ||= requestId();
@@ -160,7 +175,10 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
           order_item_id: entry.line.order_item_id, quantity: entry.quantity, amount: Number(entry.amount),
           restock: entry.choice.restock,
         })),
-        back: methods.filter((method) => units(back[method] || 0) > 0).map((method) => ({ method, amount: Number(back[method]) })),
+        back: [
+          ...methods.filter((method) => units(back[method] || 0) > 0).map((method) => ({ method, amount: Number(back[method]) })),
+          ...(fromPackage > 0 ? [{ method: PACKAGE_METHOD, amount: amountOf(fromPackage) }] : []),
+        ],
         ...(approvers && approverId ? { approval: { approver_id: approverId, pin } } : {}),
       });
       toast.success(t('saved', { number: saved.refund.number }));
@@ -208,6 +226,12 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
                   <Check id={`refund_line_${id}`} label={line.name} checked={!!entry} onChange={(on) => toggle(line, on)} />
                   <span className="text-sm tabular-nums text-muted-foreground">{money(line.left)}</span>
                 </div>
+                {entry && line.package_paid && (
+                  <p role={partOfPackage === entry ? 'alert' : undefined}
+                    className={`ps-6 text-xs ${partOfPackage === entry ? 'font-medium text-destructive' : 'text-muted-foreground'}`}>
+                    {partOfPackage === entry ? ts('partLine', { amount: money(amountOf(moneyPart(line))) }) : ts('sessionBack')}
+                  </p>
+                )}
                 {entry && (
                   <div className="flex flex-wrap items-start gap-3 ps-6">
                     {line.left_quantity > 0 && line.quantity > 1 && (
@@ -234,6 +258,12 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
               </li>
             );
           })}
+          {greyed.map((line) => (
+            <li key={line.order_item_id} className="px-4 py-2.5 text-sm text-muted-foreground">
+              <span className="font-medium">{line.name}</span>
+              <span className="block text-xs">{ts(line.prepaid ? 'fromPackage' : 'sessionKept')}</span>
+            </li>
+          ))}
         </ul>
       </fieldset>
 
@@ -242,16 +272,19 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
           <legend className="mb-1.5 text-sm font-medium">{t('moneyBack')}</legend>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {methods.map((method) => (
-              <Field key={method} label={methodName(method)} htmlFor={`refund_back_${method}`} hint={paidLeft(method) > 0 ? t('paid', { amount: money(paidLeft(method)) }) : undefined}>
+              <Field key={method} label={methodName(method)} htmlFor={`refund_back_${method}`}
+                hint={paidLeft(method) <= 0 ? undefined : method === VOUCHER_METHOD
+                  ? `${ts('sameVoucher')} ${t('paid', { amount: money(paidLeft(method)) })}` : t('paid', { amount: money(paidLeft(method)) })}>
                 <Input
                   id={`refund_back_${method}`} type="number" min={0} step={moneyStep} className="text-end tabular-nums"
-                  // Points go back only as points.
-                  max={method === 'wallet' ? paidLeft(method) : undefined}
+                  // Points and vouchers go back only as themselves.
+                  max={method === 'wallet' || method === VOUCHER_METHOD ? paidLeft(method) : undefined}
                   value={back[method] ?? ''} onChange={(e) => setTypedBack({ ...back, [method]: e.target.value })}
                 />
               </Field>
             ))}
           </div>
+          {fromPackage > 0 && <p className="mt-2 text-sm tabular-nums">{ts('backToPackage', { amount: money(amountOf(fromPackage)) })}</p>}
           {unbalanced && <p role="alert" className="mt-1 text-xs font-medium text-destructive">{t('mustAddUp', { amount: money(amountOf(total)) })}</p>}
         </fieldset>
       )}
@@ -291,7 +324,7 @@ function RefundForm({ data, onClose, onSaved, onStale }: {
 
       <div className="flex gap-2">
         <Button type="button" variant="outline" className="flex-1" onClick={onClose}>{tc('back')}</Button>
-        <Button type="submit" className="flex-1" disabled={busy || total <= 0 || unbalanced}>{t('submit', { amount: money(amountOf(total)) })}</Button>
+        <Button type="submit" className="flex-1" disabled={busy || total <= 0 || unbalanced || !!partOfPackage}>{t('submit', { amount: money(amountOf(total)) })}</Button>
       </div>
     </form>
   );

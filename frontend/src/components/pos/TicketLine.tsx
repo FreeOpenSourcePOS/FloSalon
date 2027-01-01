@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown, Minus, Plus, Trash2, UserRound } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { useFormat } from '@/hooks/useFormat';
 import type { CartLine, StaffMember } from '@/lib/types';
@@ -10,7 +11,7 @@ import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@
 
 const STEP = 'flex size-8 items-center justify-center rounded-lg outline-none transition-colors hover:bg-card focus-visible:ring-2 focus-visible:ring-ring';
 
-export function TicketLine({ line, price, stylists, onQuantity, onStylist, onRemove }: {
+export function TicketLine({ line, price, stylists, onQuantity, onStylist, onRemove, children }: {
   line: CartLine;
   /** For one, with the chosen person. */
   price: number;
@@ -18,6 +19,8 @@ export function TicketLine({ line, price, stylists, onQuantity, onStylist, onRem
   onQuantity: (delta: number) => void;
   onStylist: (id: string) => void;
   onRemove: () => void;
+  /** What a package or membership does for the line. */
+  children?: ReactNode;
 }) {
   const t = useTranslations('pos');
   const tc = useTranslations('common');
@@ -66,6 +69,7 @@ export function TicketLine({ line, price, stylists, onQuantity, onStylist, onRem
           <Trash2 className="size-4" />
         </button>
       </div>
+      <div className="mt-2 space-y-1 empty:hidden">{children}</div>
     </li>
   );
 }

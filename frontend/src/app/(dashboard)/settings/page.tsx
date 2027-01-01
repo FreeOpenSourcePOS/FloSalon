@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgePercent, Clock, DatabaseBackup, Gift, HandCoins, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Clock, DatabaseBackup, Gift, HandCoins, Layers, LifeBuoy, Palette, Percent, Printer, Smartphone, Store, type LucideIcon } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -14,6 +14,7 @@ import CommissionTab from '@/components/settings/CommissionTab';
 import DiscountsTab from '@/components/settings/DiscountsTab';
 import ConnectTab from '@/components/settings/ConnectTab';
 import LoyaltyTab from '@/components/settings/LoyaltyTab';
+import PrepaidPlansTab from '@/components/settings/PrepaidPlansTab';
 import PrintersTab from '@/components/settings/PrintersTab';
 import ScheduleTab from '@/components/settings/ScheduleTab';
 import SupportTab from '@/components/settings/SupportTab';
@@ -25,6 +26,7 @@ const TABS = [
   { key: 'appearance', icon: Palette, permission: 'settings.manage', Panel: AppearanceTab },
   { key: 'workingHours', icon: Clock, permission: 'schedule.manage', Panel: ScheduleTab },
   { key: 'tax', icon: Percent,permission: 'tax.manage', Panel: TaxTab },
+  { key: 'prepaid', icon: Layers, permission: 'catalog.manage', Panel: PrepaidPlansTab },
   { key: 'loyalty', icon: Gift, permission: 'settings.manage', Panel: LoyaltyTab },
   { key: 'discounts', icon: BadgePercent, permission: 'settings.manage', Panel: DiscountsTab },
   { key: 'commission', icon: HandCoins, permission: 'pay.manage', Panel: CommissionTab },
@@ -40,6 +42,8 @@ export default function SettingsPage() {
 
 function Settings() {
   const t = useTranslations('settings');
+  const ts = useTranslations('sell.plans');
+  const label = (key: (typeof TABS)[number]['key']) => (key === 'prepaid' ? ts('title') : t(`tabs.${key}`));
   const permissions = useAuthStore((state) => state.user?.permissions) ?? [];
   const tabs = TABS.filter((entry) => permissions.includes(entry.permission));
   // Other places open a tab with ?tab=<key>.
@@ -51,7 +55,7 @@ function Settings() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-5">
-      <PageHeader title={tabs.length > 1 ? t('title') : t(`tabs.${active.key}`)} />
+      <PageHeader title={tabs.length > 1 ? t('title') : label(active.key)} />
       <div className={cn('grid items-start gap-5', tabs.length > 1 && 'lg:grid-cols-[13rem_minmax(0,1fr)]')}>
         {tabs.length > 1 && (
           <div role="tablist" aria-label={t('title')} className="flex flex-wrap gap-1 lg:sticky lg:top-0 lg:flex-col">
@@ -69,12 +73,12 @@ function Settings() {
                 )}
               >
                 <entry.icon aria-hidden="true" className="size-4 shrink-0" />
-                {t(`tabs.${entry.key}`)}
+                {label(entry.key)}
               </button>
             ))}
           </div>
         )}
-        <div role={tabs.length > 1 ? 'tabpanel' : undefined} aria-label={tabs.length > 1 ? t(`tabs.${active.key}`) : undefined} className="min-w-0"><active.Panel /></div>
+        <div role={tabs.length > 1 ? 'tabpanel' : undefined} aria-label={tabs.length > 1 ? label(active.key) : undefined} className="min-w-0"><active.Panel /></div>
       </div>
     </div>
   );

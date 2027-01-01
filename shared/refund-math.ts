@@ -32,6 +32,10 @@ export interface Refundable {
     left: number;
     /** Sells a package, membership or voucher: refunded from there, not here. */
     prepaid?: boolean;
+    /** A session of a package or membership was used on it. */
+    session_used?: boolean;
+    /** What of `net` the package paid; refunding into it goes back to the package with the session. */
+    package_paid?: number;
   }[];
   /** How the bill was paid and how much of that can still go back. */
   methods: { method: string; left: number }[];

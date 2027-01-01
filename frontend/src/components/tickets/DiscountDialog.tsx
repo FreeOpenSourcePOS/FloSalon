@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'use-intl';
 import type { Approval, Approver } from '@shared/money-types';
-import { useApiError } from '@/hooks/useApiError';
+import { useSellError } from '@/components/tickets/useSellError';
 import { useFormat } from '@/hooks/useFormat';
 import api from '@/lib/api';
 import type { Order } from '@/lib/types';
@@ -110,7 +110,7 @@ export function DiscountButton({ order, onSaved }: { order: Order; onSaved: () =
 function DiscountForm({ order, onDone }: { order: Order; onDone: () => void }) {
   const t = useTranslations('discounts');
   const tc = useTranslations('common');
-  const apiError = useApiError();
+  const apiError = useSellError();
   const { money, number, moneyStep } = useFormat();
   const approval = useApproval();
   const items = (order.items ?? []).filter((item) => item.status !== 'cancelled');
