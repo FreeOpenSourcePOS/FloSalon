@@ -59,7 +59,7 @@ export function MyVisitCard({ visit, step, label, large, busy, onStep }: {
   }
 
   return (
-    <Card className={cn('space-y-3 p-3', large && 'border-2 border-primary p-4')}>
+    <Card className={cn('flex flex-col gap-3 p-3', large && 'border-2 border-primary p-4')}>
       {label && <p className="text-sm font-semibold text-muted-foreground">{label}</p>}
       <button
         type="button"

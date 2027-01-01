@@ -118,6 +118,15 @@ test('pages get a policy that allows their own inline scripts and no others', as
   }
 });
 
+test('an address phones in the shop can reach comes before those of a VPN', (t) => {
+  const at = (address, netmask = '255.255.255.0') => [{ address, netmask, family: 'IPv4', internal: false }];
+  t.mock.method(os, 'networkInterfaces', () => ({
+    lo0: [{ address: '127.0.0.1', netmask: '255.0.0.0', family: 'IPv4', internal: true }],
+    utun4: at('100.64.0.15', '255.255.255.255'), utun5: at('10.8.0.2', '255.255.255.255'), en0: at('192.168.29.241'), en1: at('172.20.1.5'),
+  }));
+  assert.deepEqual(lanAddresses(), ['192.168.29.241', '172.20.1.5', '100.64.0.15', '10.8.0.2']);
+});
+
 test('loopback only until the owner allows other devices, and data stays', async (t) => {
   await server.startServer();
   port = server.getServerPort();
