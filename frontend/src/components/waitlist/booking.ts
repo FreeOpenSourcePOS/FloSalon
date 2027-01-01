@@ -40,12 +40,19 @@ export function freedTimes(before: Visit, after: Visit): Freed[] {
   const gone = isGone(after.visit_status) && !isGone(before.visit_status);
   return before.lines.flatMap((line) => {
     if (!line.starts_at || !line.ends_at || Date.parse(line.ends_at) <= Date.now()) return [];
+    const from = Date.parse(line.starts_at);
+    const to = Date.parse(line.ends_at);
+    let free = [[from, to]];
     if (!gone) {
       const now = after.lines.find((other) => other.id === line.id);
-      if (!now?.starts_at || Date.parse(now.starts_at) === Date.parse(line.starts_at)) return [];
+      if (!now?.starts_at || !now.ends_at || Date.parse(now.starts_at) === from) return [];
+      // Moved by less than its length, it still takes a part of its old time.
+      if (now.staff_id === line.staff_id) free = [[from, Math.min(to, Date.parse(now.starts_at))], [Math.max(from, Date.parse(now.ends_at)), to]];
     }
-    const minutes = Math.round((Date.parse(line.ends_at) - Date.parse(line.starts_at)) / 60_000);
-    if (minutes < 1) return [];
-    return [{ starts_at: line.starts_at, minutes: Math.min(minutes, 1440), ...(line.staff_id ? { staff_id: line.staff_id } : {}) }];
+    return free.map(([start, end]) => ({ start, minutes: Math.round((end - start) / 60_000) }))
+      .filter(({ minutes }) => minutes > 0)
+      .map(({ start, minutes }) => ({
+        starts_at: new Date(start).toISOString(), minutes: Math.min(minutes, 1440), ...(line.staff_id ? { staff_id: line.staff_id } : {}),
+      }));
   });
 }

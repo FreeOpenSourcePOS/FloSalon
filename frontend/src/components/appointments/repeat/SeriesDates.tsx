@@ -55,7 +55,7 @@ function DateRow({ date, series }: { date: SeriesDate; series: Series }) {
 
 function Rows({ dates, series }: { dates: SeriesDate[]; series: Series }) {
   return (
-    <ul className="divide-y divide-border rounded-xl border border-border">
+    <ul className="divide-y divide-border rounded-xl border border-border text-sm">
       {dates.map((date) => <DateRow key={date.date} date={date} series={series} />)}
     </ul>
   );

@@ -104,7 +104,7 @@ Schema 11, additions only: `appointments.series_id`, `appointment_series`, `wait
 | PUT `/reminders/clients/:id/no-follow-up` `{ value }` | `{ no_follow_up }` | `appointments.manage` |
 | POST `/appointments/series/check` | `SeriesCheckAnswer` | `appointments.manage` |
 | POST `/appointments` with `repeat` | as today, plus `series: SeriesResult` | `appointments.manage` |
-| POST `/appointments/:id/repeat` | `{ appointment, series: SeriesResult }`, 201 | `appointments.manage` |
+| POST `/appointments/:id/repeat`, body `RepeatRequest` itself | `{ appointment, series: SeriesResult }`, 201 | `appointments.manage` |
 | PUT `/appointments/:id` with `following` | as today, plus `series: SeriesResult` | `appointments.manage` |
 | POST `/appointments/:id/series/cancel` `{ version, reason, note }` | `{ appointment, series: SeriesResult }` | `appointments.manage` |
 | GET `/waitlist` | `{ entries: WaitlistEntry[], today }` | `appointments.manage` |

@@ -40,9 +40,7 @@ function RepeatForm({ visit, schedule, reload, onClose, busy, setBusy }: Props &
     if (off) return;
     setBusy(true);
     try {
-      const { data } = await api.post<{ series: SeriesResult }>(`/appointments/${visit.id}/repeat`, {
-        repeat: { ...pattern.rule!, ...series.chosen },
-      });
+      const { data } = await api.post<{ series: SeriesResult }>(`/appointments/${visit.id}/repeat`, { ...pattern.rule!, ...series.chosen });
       toast.success(t('booked', { booked: number(data.series.changed), skipped: number(data.series.skipped) }));
       onClose();
       void reload();
