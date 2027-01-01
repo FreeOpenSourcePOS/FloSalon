@@ -382,6 +382,18 @@
         "reissued": "Cadeaubon een nieuwe code gegeven",
         "checked": "Saldo gecontroleerd",
         "tax_changed": "Instellingen voor pakketten en cadeaubonnen gewijzigd"
+      },
+      "health": {
+        "saved": "Gezondheidsgegevens opgeslagen",
+        "withdrawn": "Toestemming voor gezondheidsgegevens ingetrokken"
+      },
+      "patch_test": {
+        "recorded": "Plaktest vastgelegd",
+        "skipped": "Gestart zonder plaktest"
+      },
+      "client": {
+        "merged": "Twee klanten samengevoegd",
+        "erased": "Gegevens van een klant gewist"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Wie",
       "target": "Wat",
       "item": "Naam",
-      "commission": "Commissie"
+      "commission": "Commissie",
+      "category": "Categorie",
+      "merged_id": "Verwijderde kaart"
     },
     "value": {
       "yes": "Ja",

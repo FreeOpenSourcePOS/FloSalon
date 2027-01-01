@@ -382,6 +382,18 @@
         "reissued": "Memberi voucer kode baru",
         "checked": "Memeriksa saldo",
         "tax_changed": "Mengubah pengaturan paket dan voucer"
+      },
+      "health": {
+        "saved": "Menyimpan data kesehatan",
+        "withdrawn": "Mencabut persetujuan data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Mencatat tes tempel",
+        "skipped": "Memulai tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Menggabungkan dua klien",
+        "erased": "Menghapus data klien"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Siapa",
       "target": "Apa",
       "item": "Nama",
-      "commission": "Komisi"
+      "commission": "Komisi",
+      "category": "Kategori",
+      "merged_id": "Kartu yang dihapus"
     },
     "value": {
       "yes": "Ya",

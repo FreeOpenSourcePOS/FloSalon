@@ -382,6 +382,18 @@
         "reissued": "Hediye çekine yeni kod verdi",
         "checked": "Bakiyeyi kontrol etti",
         "tax_changed": "Paket ve hediye çeki ayarlarını değiştirdi"
+      },
+      "health": {
+        "saved": "Sağlık bilgilerini kaydetti",
+        "withdrawn": "Sağlık bilgileri onayını geri çekti"
+      },
+      "patch_test": {
+        "recorded": "Yama testi kaydetti",
+        "skipped": "Yama testi olmadan başlattı"
+      },
+      "client": {
+        "merged": "İki müşteriyi birleştirdi",
+        "erased": "Bir müşterinin verilerini sildi"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Kime",
       "target": "Ne",
       "item": "Ad",
-      "commission": "Komisyon"
+      "commission": "Komisyon",
+      "category": "Kategori",
+      "merged_id": "Kaldırılan kart"
     },
     "value": {
       "yes": "Evet",

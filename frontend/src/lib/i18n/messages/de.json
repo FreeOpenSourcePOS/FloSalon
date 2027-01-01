@@ -382,6 +382,18 @@
         "reissued": "Gutschein mit neuem Code versehen",
         "checked": "Guthaben geprüft",
         "tax_changed": "Einstellungen für Pakete und Gutscheine geändert"
+      },
+      "health": {
+        "saved": "Gesundheitsangaben gespeichert",
+        "withdrawn": "Einwilligung zu Gesundheitsangaben widerrufen"
+      },
+      "patch_test": {
+        "recorded": "Patch-Test erfasst",
+        "skipped": "Ohne Patch-Test begonnen"
+      },
+      "client": {
+        "merged": "Zwei Kunden zusammengeführt",
+        "erased": "Kundendaten gelöscht"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Wer",
       "target": "Was",
       "item": "Name",
-      "commission": "Provision"
+      "commission": "Provision",
+      "category": "Kategorie",
+      "merged_id": "Entfernte Karte"
     },
     "value": {
       "yes": "Ja",

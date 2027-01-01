@@ -382,6 +382,18 @@
         "reissued": "Binigyan ng bagong code ang voucher",
         "checked": "Sinuri ang balanse",
         "tax_changed": "Nagbago ng settings ng package at voucher"
+      },
+      "health": {
+        "saved": "Nag-save ng detalye sa kalusugan",
+        "withdrawn": "Binawi ang pahintulot sa detalye sa kalusugan"
+      },
+      "patch_test": {
+        "recorded": "Nagtala ng patch test",
+        "skipped": "Nagsimula nang walang patch test"
+      },
+      "client": {
+        "merged": "Pinagsama ang dalawang kliyente",
+        "erased": "Binura ang datos ng kliyente"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Sino",
       "target": "Ano",
       "item": "Pangalan",
-      "commission": "Komisyon"
+      "commission": "Komisyon",
+      "category": "Kategorya",
+      "merged_id": "Inalis na card"
     },
     "value": {
       "yes": "Oo",

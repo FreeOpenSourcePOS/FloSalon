@@ -382,6 +382,18 @@
         "reissued": "I dha kuponit një kod të ri",
         "checked": "Kontrolloi një gjendje",
         "tax_changed": "Ndryshoi cilësimet e paketave dhe kuponave"
+      },
+      "health": {
+        "saved": "Ruajti të dhëna shëndetësore",
+        "withdrawn": "Tërhoqi pëlqimin për të dhënat shëndetësore"
+      },
+      "patch_test": {
+        "recorded": "Regjistroi një test lëkure",
+        "skipped": "Filloi pa test lëkure"
+      },
+      "client": {
+        "merged": "Bashkoi dy klientë",
+        "erased": "Fshiu të dhënat e një klienti"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Kush",
       "target": "Çfarë",
       "item": "Emri",
-      "commission": "Komisioni"
+      "commission": "Komisioni",
+      "category": "Kategoria",
+      "merged_id": "Karta e hequr"
     },
     "value": {
       "yes": "Po",

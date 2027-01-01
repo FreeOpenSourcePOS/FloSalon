@@ -4,10 +4,13 @@
  */
 import { getDatabase } from '../db';
 import { dayBoundsInTimezone } from '../../shared/business-date';
+import type { VisitClientExtras } from '../../shared/client-types';
 import { checkVisit, visitStage } from '../../shared/scheduling';
 import {
   VISIT_STATUSES, type BillFacts, type ClashType, type Visit, type VisitStatus,
 } from '../../shared/scheduling-types';
+import { alertsOf } from './client-health';
+import { lastFormulas } from './formulas';
 import { scheduleData } from './schedule';
 import { PEOPLE } from './staff';
 import { storeContext } from './store-context';
@@ -151,6 +154,10 @@ function attention(rows: VisitRow[], lines: Map<string, StoredLine[]>): Map<stri
   return found;
 }
 
+/**
+ * Whoever may read visits (`appointments.use`) has `health.view`, so each carries the client's alert; a test
+ * holds the two permissions together.
+ */
 export function presentVisits(rows: VisitRow[]) {
   const db = getDatabase();
   const { timezone } = storeContext();
@@ -162,6 +169,12 @@ export function presentVisits(rows: VisitRow[]) {
   const tickets = ticketsOf(rows.map((row) => row.id));
   const bills = billFacts([...tickets.values()].flat());
   const records = clientRecords(rows.flatMap((row) => row.customer_id ?? []));
+  const alerts = alertsOf(rows.flatMap((row) => row.customer_id ?? []));
+  const formulas = lastFormulas(rows.map((row) => ({ ...row, lines: lines.get(row.id)! })));
+  const extras = (row: VisitRow): VisitClientExtras => ({
+    client_alert: (row.customer_id && alerts.get(row.customer_id)) || null,
+    last_formula: formulas.get(row.id) ?? null,
+  });
 
   const presentLine = (line: StoredLine) => ({
     id: line.id,
@@ -215,6 +228,7 @@ export function presentVisits(rows: VisitRow[]) {
       order_ids: orderIds,
       version: row.version,
       client_record: (row.customer_id && records.get(row.customer_id)) || null,
+      ...extras(row),
       needs_attention: needs.has(row.id),
       attention: needs.get(row.id) ?? [],
     };

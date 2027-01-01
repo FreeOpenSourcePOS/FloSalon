@@ -117,7 +117,7 @@ const STALE: [RegExp, readonly LiveTopic[]][] = [
   [/^\/api\/appointments\/check$/, []],
   [/^\/api\/(bills|refunds|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
   [/^\/api\/cash(\/|$)/, ['cash']],
-  [/^\/api\/(appointments|orders|order-items|customers)(\/|$)/, ['visits', 'tickets']],
+  [/^\/api\/(appointments|orders|order-items|customers|clients)(\/|$)/, ['visits', 'tickets']],
   [/^\/api\/printers\/print-bill(\/|$)/, ['tickets']],
   [/^\/api\/schedule(\/|$)/, ['schedule', 'visits']],
   [/^\/api\/(staff|users|db\/import)(\/|$)/, LIVE_TOPICS],

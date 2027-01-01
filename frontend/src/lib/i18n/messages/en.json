@@ -382,6 +382,18 @@
         "reissued": "Gave a voucher a new code",
         "checked": "Checked a balance",
         "tax_changed": "Changed package and voucher settings"
+      },
+      "health": {
+        "saved": "Saved health details",
+        "withdrawn": "Withdrew consent for health details"
+      },
+      "patch_test": {
+        "recorded": "Recorded a patch test",
+        "skipped": "Started without a patch test"
+      },
+      "client": {
+        "merged": "Merged two clients",
+        "erased": "Erased a client"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Who",
       "target": "What",
       "item": "Name",
-      "commission": "Commission"
+      "commission": "Commission",
+      "category": "Category",
+      "merged_id": "Removed card"
     },
     "value": {
       "yes": "Yes",

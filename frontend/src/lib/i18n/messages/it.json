@@ -382,6 +382,18 @@
         "reissued": "Ha dato un nuovo codice a un buono",
         "checked": "Ha controllato un saldo",
         "tax_changed": "Ha cambiato le impostazioni di pacchetti e buoni"
+      },
+      "health": {
+        "saved": "Dati sulla salute salvati",
+        "withdrawn": "Consenso ai dati sulla salute revocato"
+      },
+      "patch_test": {
+        "recorded": "Patch test registrato",
+        "skipped": "Iniziato senza patch test"
+      },
+      "client": {
+        "merged": "Due clienti uniti",
+        "erased": "Dati di un cliente cancellati"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Chi",
       "target": "Cosa",
       "item": "Nome",
-      "commission": "Provvigioni"
+      "commission": "Provvigioni",
+      "category": "Categoria",
+      "merged_id": "Scheda rimossa"
     },
     "value": {
       "yes": "Sì",

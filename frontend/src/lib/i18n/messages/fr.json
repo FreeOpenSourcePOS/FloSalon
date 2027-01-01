@@ -382,6 +382,18 @@
         "reissued": "A donné un nouveau code à un bon",
         "checked": "A vérifié un solde",
         "tax_changed": "A changé les réglages des forfaits et bons"
+      },
+      "health": {
+        "saved": "Informations de santé enregistrées",
+        "withdrawn": "Consentement aux informations de santé retiré"
+      },
+      "patch_test": {
+        "recorded": "Test cutané enregistré",
+        "skipped": "Commencé sans test cutané"
+      },
+      "client": {
+        "merged": "Deux clients fusionnés",
+        "erased": "Données d’un client effacées"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Qui",
       "target": "Quoi",
       "item": "Nom",
-      "commission": "Commission"
+      "commission": "Commission",
+      "category": "Catégorie",
+      "merged_id": "Fiche supprimée"
     },
     "value": {
       "yes": "Oui",

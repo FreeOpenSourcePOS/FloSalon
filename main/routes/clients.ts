@@ -2,8 +2,13 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { getDatabase } from '../db';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
+import { clientAlerts, clientCard, clientVisits } from '../services/client-card';
+import { saveHealth, withdrawHealth } from '../services/client-health';
+import { mergeClients } from '../services/client-merge';
+import { addFormula, editFormula, formulasOf } from '../services/formulas';
+import { recordPatchTest, setPatchTestResult } from '../services/patch-tests';
 import { canSeeCustomer } from '../services/visibility';
-import { notBuilt } from './not-built';
+import { actorId, handle } from './appointments';
 
 const router = Router();
 
@@ -20,17 +25,18 @@ const use = requirePermission('customers.use');
 const view = requirePermission('health.view');
 const edit = requirePermission('health.edit');
 const formulas = requirePermission('appointments.use');
+const idOf = (req: Request) => String(req.params.id);
 
-router.post('/merge', requirePermission('clients.merge'), notBuilt);
-router.get('/:id/card', use, client, notBuilt);
-router.get('/:id/visits', use, client, notBuilt);
-router.get('/:id/alerts', view, client, notBuilt);
-router.put('/:id/health', edit, client, notBuilt);
-router.post('/:id/health/withdraw', edit, client, notBuilt);
-router.post('/:id/patch-tests', edit, client, notBuilt);
-router.put('/patch-tests/:id', edit, ownerOf('patch_tests'), notBuilt);
-router.get('/:id/formulas', formulas, client, notBuilt);
-router.post('/:id/formulas', formulas, client, notBuilt);
-router.put('/formulas/:id', formulas, ownerOf('colour_formulas'), notBuilt);
+router.post('/merge', requirePermission('clients.merge'), handle((req) => mergeClients(req.body, actorId(req))));
+router.get('/:id/card', use, client, handle((req) => clientCard(idOf(req), actorId(req))));
+router.get('/:id/visits', use, client, handle((req) => clientVisits(idOf(req), actorId(req), req.query.before)));
+router.get('/:id/alerts', view, client, handle((req) => clientAlerts(idOf(req), req.query)));
+router.put('/:id/health', edit, client, handle((req) => saveHealth(idOf(req), req.body, actorId(req))));
+router.post('/:id/health/withdraw', edit, client, handle((req) => withdrawHealth(idOf(req), actorId(req))));
+router.post('/:id/patch-tests', edit, client, handle((req) => recordPatchTest(idOf(req), req.body, actorId(req)), 201));
+router.put('/patch-tests/:id', edit, ownerOf('patch_tests'), handle((req) => setPatchTestResult(idOf(req), req.body, actorId(req))));
+router.get('/:id/formulas', formulas, client, handle((req) => ({ formulas: formulasOf([idOf(req)]) })));
+router.post('/:id/formulas', formulas, client, handle((req) => addFormula(idOf(req), req.body, actorId(req)), 201));
+router.put('/formulas/:id', formulas, ownerOf('colour_formulas'), handle((req) => editFormula(idOf(req), req.body)));
 
 export const clientRoutes = router;

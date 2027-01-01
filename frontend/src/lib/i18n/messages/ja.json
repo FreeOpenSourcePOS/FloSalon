@@ -382,6 +382,18 @@
         "reissued": "商品券に新しいコードを発行",
         "checked": "残高を確認",
         "tax_changed": "回数券・商品券の設定を変更"
+      },
+      "health": {
+        "saved": "健康情報を保存",
+        "withdrawn": "健康情報の同意を撤回"
+      },
+      "patch_test": {
+        "recorded": "パッチテストを記録",
+        "skipped": "パッチテストなしで開始"
+      },
+      "client": {
+        "merged": "2人の顧客を統合",
+        "erased": "顧客の情報を消去"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "対象者",
       "target": "内容",
       "item": "名前",
-      "commission": "歩合"
+      "commission": "歩合",
+      "category": "カテゴリー",
+      "merged_id": "削除したカード"
     },
     "value": {
       "yes": "はい",

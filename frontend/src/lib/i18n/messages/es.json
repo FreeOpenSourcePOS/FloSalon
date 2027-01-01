@@ -382,6 +382,18 @@
         "reissued": "Dio un código nuevo a un vale",
         "checked": "Revisó un saldo",
         "tax_changed": "Cambió los ajustes de paquetes y vales"
+      },
+      "health": {
+        "saved": "Guardó datos de salud",
+        "withdrawn": "Retiró el consentimiento de datos de salud"
+      },
+      "patch_test": {
+        "recorded": "Registró una prueba de parche",
+        "skipped": "Empezó sin prueba de parche"
+      },
+      "client": {
+        "merged": "Unió dos clientes",
+        "erased": "Borró los datos de un cliente"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Quién",
       "target": "Qué",
       "item": "Nombre",
-      "commission": "Comisión"
+      "commission": "Comisión",
+      "category": "Categoría",
+      "merged_id": "Ficha eliminada"
     },
     "value": {
       "yes": "Sí",

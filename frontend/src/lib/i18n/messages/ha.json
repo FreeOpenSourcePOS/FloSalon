@@ -382,6 +382,18 @@
         "reissued": "Ya ba baucha sabuwar lamba",
         "checked": "Ya duba ragowa",
         "tax_changed": "Ya canza saitunan fakiti da baucha"
+      },
+      "health": {
+        "saved": "An adana bayanan lafiya",
+        "withdrawn": "An janye izinin bayanan lafiya"
+      },
+      "patch_test": {
+        "recorded": "An rubuta gwajin fata",
+        "skipped": "An fara ba tare da gwajin fata ba"
+      },
+      "client": {
+        "merged": "An haɗa abokan ciniki biyu",
+        "erased": "An goge bayanan abokin ciniki"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Wa",
       "target": "Me",
       "item": "Suna",
-      "commission": "Kwamisho"
+      "commission": "Kwamisho",
+      "category": "Rukuni",
+      "merged_id": "Katin da aka cire"
     },
     "value": {
       "yes": "Eh",

@@ -382,6 +382,18 @@
         "reissued": "给代金券换了新代码",
         "checked": "核对了余额",
         "tax_changed": "更改了套餐和代金券设置"
+      },
+      "health": {
+        "saved": "保存了健康信息",
+        "withdrawn": "撤回了健康信息同意"
+      },
+      "patch_test": {
+        "recorded": "记录了斑贴测试",
+        "skipped": "未做斑贴测试即开始"
+      },
+      "client": {
+        "merged": "合并了两位客户",
+        "erased": "清除了客户数据"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "对象",
       "target": "类型",
       "item": "姓名",
-      "commission": "提成"
+      "commission": "提成",
+      "category": "类别",
+      "merged_id": "已移除的档案"
     },
     "value": {
       "yes": "是",

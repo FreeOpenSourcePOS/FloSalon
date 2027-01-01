@@ -382,6 +382,18 @@
         "reissued": "Đã cấp mã mới cho phiếu",
         "checked": "Đã kiểm tra số dư",
         "tax_changed": "Đã đổi cài đặt gói và phiếu quà tặng"
+      },
+      "health": {
+        "saved": "Đã lưu thông tin sức khỏe",
+        "withdrawn": "Đã rút lại đồng ý về thông tin sức khỏe"
+      },
+      "patch_test": {
+        "recorded": "Đã ghi thử dị ứng",
+        "skipped": "Đã bắt đầu khi chưa thử dị ứng"
+      },
+      "client": {
+        "merged": "Đã gộp hai khách hàng",
+        "erased": "Đã xóa dữ liệu khách hàng"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Ai",
       "target": "Loại",
       "item": "Tên",
-      "commission": "Hoa hồng"
+      "commission": "Hoa hồng",
+      "category": "Danh mục",
+      "merged_id": "Thẻ đã xóa"
     },
     "value": {
       "yes": "Có",

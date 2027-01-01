@@ -3,7 +3,11 @@
  * and adding or removing them on the day. What that does to the ticket is in `visit-ticket.ts`.
  */
 import { randomUUID } from 'node:crypto';
-import { getDatabase, now, withTxn } from '../db';
+import { getDatabase, getSettingValue, now, withTxn } from '../db';
+import { normalizeOptionalPhone } from '../lib/phone';
+import { approve } from './approval';
+import { audit } from './audit';
+import { patchWarnings } from './patch-tests';
 import { checkVisit, freeResource, longestIdle, startLine } from '../../shared/scheduling';
 import type { Clash, ScheduleData, Visit } from '../../shared/scheduling-types';
 import { readCustomer, writeLines } from './appointments';
@@ -111,6 +115,41 @@ function startResource(
     ?? line.resource_id ?? data.resources.find((row) => row.group_name === group && row.is_active)?.id ?? null;
 }
 
+/** The card a visit starts for: its own, else the one its phone number will bring to the ticket. */
+function cardOf(row: VisitRow): string | null {
+  if (row.customer_id) return row.customer_id;
+  const phone = normalizeOptionalPhone(row.customer_phone, getSettingValue('country') || '').e164;
+  const known = phone ? getDatabase().prepare('SELECT id FROM customers WHERE phone = ?').get(phone) as { id: string } | undefined : undefined;
+  return known?.id ?? null;
+}
+
+/**
+ * A service whose category needs a patch test starts only with one that holds, or with a reason to skip it;
+ * after a reaction a manager or owner has to agree.
+ */
+function checkPatchTest(row: VisitRow, serviceId: string, input: unknown, userId: string): void {
+  const category = getDatabase().prepare(`SELECT c.name FROM products p JOIN categories c ON c.id = p.category_id
+    WHERE p.id = ? AND c.deleted_at IS NULL AND c.patch_test_valid_days > 0`).get(serviceId) as { name: string } | undefined;
+  if (!category) return;
+  const card = cardOf(row);
+  const warnings = card ? patchWarnings(card, [serviceId]) : [];
+  if (card && !warnings.length) return;
+  const skip = object(input);
+  const reason = text(skip.reason, 'Reason', 200);
+  if (!reason) {
+    throw new BookingError({ code: 'patch_test', warnings, no_client: !card }, card
+      ? 'This service needs a patch test'
+      : 'No client card, so no patch test can be checked');
+  }
+  const approvedBy = warnings.some((warning) => warning.state === 'reaction')
+    ? approve(userId, { permission: 'health.override' }, skip.approval)
+    : null;
+  audit({
+    userId, action: 'patch_test.skipped', entity: 'appointment', entityId: row.id, reason, approvedBy,
+    after: { category: category.name },
+  });
+}
+
 const clashKey = (clash: Clash) => `${clash.type} ${clash.with}`;
 
 /**
@@ -150,6 +189,7 @@ export function startService(visitId: string, lineId: string, input: unknown, us
     const known = new Set(unchanged ? clashesOf(lines).map(clashKey) : []);
     const clashes = clashesOf(started).filter((clash) => !known.has(clashKey(clash)));
     const accepted = acceptClashes(ownStaffId ? {} : body, placed(clashes, lines), userId);
+    checkPatchTest(row, line.service_id, body.patch_test, userId);
 
     // Where times were, so that an undo can put them back.
     const moved = started.flatMap((after, index) => (after.starts_at === lines[index].starts_at

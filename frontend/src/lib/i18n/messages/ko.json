@@ -382,6 +382,18 @@
         "reissued": "상품권에 새 코드 발급",
         "checked": "잔액 확인",
         "tax_changed": "이용권·상품권 설정 변경"
+      },
+      "health": {
+        "saved": "건강 정보를 저장함",
+        "withdrawn": "건강 정보 동의를 철회함"
+      },
+      "patch_test": {
+        "recorded": "패치 테스트를 기록함",
+        "skipped": "패치 테스트 없이 시작함"
+      },
+      "client": {
+        "merged": "고객 두 명을 합침",
+        "erased": "고객 정보를 삭제함"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "대상자",
       "target": "항목",
       "item": "이름",
-      "commission": "수수료"
+      "commission": "수수료",
+      "category": "카테고리",
+      "merged_id": "삭제된 카드"
     },
     "value": {
       "yes": "예",

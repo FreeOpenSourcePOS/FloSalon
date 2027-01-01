@@ -382,6 +382,18 @@
         "reissued": "Aliipa vocha msimbo mpya",
         "checked": "Alikagua salio",
         "tax_changed": "Alibadilisha mipangilio ya vifurushi na vocha"
+      },
+      "health": {
+        "saved": "Alihifadhi taarifa za afya",
+        "withdrawn": "Aliondoa idhini ya taarifa za afya"
+      },
+      "patch_test": {
+        "recorded": "Alirekodi jaribio la ngozi",
+        "skipped": "Alianza bila jaribio la ngozi"
+      },
+      "client": {
+        "merged": "Aliunganisha wateja wawili",
+        "erased": "Alifuta data ya mteja"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Nani",
       "target": "Nini",
       "item": "Jina",
-      "commission": "Kamisheni"
+      "commission": "Kamisheni",
+      "category": "Aina",
+      "merged_id": "Kadi iliyoondolewa"
     },
     "value": {
       "yes": "Ndiyo",

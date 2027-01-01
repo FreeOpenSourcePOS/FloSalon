@@ -382,6 +382,18 @@
         "reissued": "給禮券換了新代碼",
         "checked": "核對了餘額",
         "tax_changed": "更改了套票和禮券設定"
+      },
+      "health": {
+        "saved": "儲存了健康資料",
+        "withdrawn": "撤回了健康資料同意"
+      },
+      "patch_test": {
+        "recorded": "記錄了貼膚測試",
+        "skipped": "未做貼膚測試即開始"
+      },
+      "client": {
+        "merged": "合併了兩位顧客",
+        "erased": "清除了顧客資料"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "對象",
       "target": "類型",
       "item": "姓名",
-      "commission": "抽成"
+      "commission": "抽成",
+      "category": "類別",
+      "merged_id": "已移除的資料卡"
     },
     "value": {
       "yes": "是",

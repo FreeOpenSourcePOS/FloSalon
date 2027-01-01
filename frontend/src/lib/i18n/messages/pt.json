@@ -382,6 +382,18 @@
         "reissued": "Deu um código novo a um vale",
         "checked": "Verificou um saldo",
         "tax_changed": "Alterou as definições de pacotes e vales"
+      },
+      "health": {
+        "saved": "Salvou dados de saúde",
+        "withdrawn": "Retirou o consentimento dos dados de saúde"
+      },
+      "patch_test": {
+        "recorded": "Registrou um teste de contato",
+        "skipped": "Começou sem teste de contato"
+      },
+      "client": {
+        "merged": "Uniu dois clientes",
+        "erased": "Apagou os dados de um cliente"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Quem",
       "target": "O quê",
       "item": "Nome",
-      "commission": "Comissão"
+      "commission": "Comissão",
+      "category": "Categoria",
+      "merged_id": "Ficha removida"
     },
     "value": {
       "yes": "Sim",

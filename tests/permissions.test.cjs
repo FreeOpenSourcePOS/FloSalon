@@ -278,10 +278,10 @@ test('the routes for repeat visits check the permission, and who the client is, 
     for (const [method, route, permission] of routes) {
       const { status } = await call(method, route, role);
       const what = `${role} ${method} ${route}`;
-      // Built ones refuse the empty request in their own way.
-      const built = /^\/prepaid(?!.*\/(print|share)$)|\/prepaid$/.test(route) && !route.startsWith('/reports/');
+      // Only printing and sharing are not built yet; the others refuse the empty request in their own way.
+      const built = !/^\/prepaid\/.*\/(print|share)$/.test(route);
       if (TABLE[permission][index] !== 'Y') assert.equal(status, 403, what);
-      else if (built) assert.ok(status < 500 && status !== 403, `${what} ${status}`);
+      else if (built) assert.ok(![401, 403, 500, 501].includes(status), `${what} ${status}`);
       else assert.equal(status, 501, what);
     }
   }

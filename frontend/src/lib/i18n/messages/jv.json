@@ -382,6 +382,18 @@
         "reissued": "Menehi voucher kode anyar",
         "checked": "Mriksa saldo",
         "tax_changed": "Ngganti setelan paket lan voucher"
+      },
+      "health": {
+        "saved": "Nyimpen data kesehatan",
+        "withdrawn": "Nyabut idin data kesehatan"
+      },
+      "patch_test": {
+        "recorded": "Nyathet tes tempel",
+        "skipped": "Miwiti tanpa tes tempel"
+      },
+      "client": {
+        "merged": "Nggabung loro pelanggan",
+        "erased": "Mbusak data pelanggan"
       }
     },
     "field": {
@@ -440,7 +452,9 @@
       "staff": "Sapa",
       "target": "Apa",
       "item": "Jeneng",
-      "commission": "Komisi"
+      "commission": "Komisi",
+      "category": "Kategori",
+      "merged_id": "Kertu sing dibusak"
     },
     "value": {
       "yes": "Iya",
