@@ -86,7 +86,7 @@ For a client who wants a time that is taken. Opened with a **Waitlist** button w
 | A time comes free | After a cancel, no-show or move to another time, `GET /waitlist/matches` with that time answers who fits. The calendar shows "2 people are waiting for this time" with "Show" |
 | From the form | When the booking form finds a clash or nobody free: "Add to waitlist", filled in from the form |
 
-Fits: the day is in the dates, the freed start is within the times, the person is the wanted one or any, and the freed length holds the client time of the services.
+Fits: the day is in the dates, the freed start is within the times, the person is the wanted one or any and does all the services, and the freed length holds the client time of the services.
 
 Needs `appointments.manage`. Stylists do not see it.
 
@@ -109,13 +109,13 @@ Schema 11, additions only: `appointments.series_id`, `appointment_series`, `wait
 | POST `/appointments/:id/series/cancel` `{ version, reason, note }` | `{ appointment, series: SeriesResult }` | `appointments.manage` |
 | GET `/waitlist` | `{ entries: WaitlistEntry[], today }` | `appointments.manage` |
 | POST `/waitlist`, PUT `/waitlist/:id` | `{ entry }` | `appointments.manage` |
-| POST `/waitlist/:id/close`, `/reopen` | `{ entry }` | `appointments.manage` |
+| POST `/waitlist/:id/close`, `/reopen` `{ version }` | `{ entry }` | `appointments.manage` |
 | GET `/waitlist/:id/openings` | `{ openings: Opening[] }` | `appointments.manage` |
 | GET `/waitlist/matches?starts_at=&minutes=&staff_id=` | `{ entries }` | `appointments.manage` |
 
 **Merging** clients moves all four places. **Erasing** deletes their waitlist entries and messages (also those without a card under their phone) and needs nothing for series, which hold no personal data.
 
-Live updates: `appointments` for all of this, so every open screen refreshes.
+Live updates: `visits` for all of this, so every open screen refreshes.
 
 ## 5. Left out
 

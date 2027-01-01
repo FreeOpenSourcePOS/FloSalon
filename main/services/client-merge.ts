@@ -14,6 +14,7 @@ import { fail } from './visit-errors';
 const MOVED: [string, string][] = [
   ['orders', 'customer_id'], ['bills', 'customer_id'], ['appointment_groups', 'payer_customer_id'], ['loyalty_ledger', 'customer_id'],
   ['colour_formulas', 'customer_id'], ['patch_tests', 'customer_id'], ['prepaid', 'customer_id'], ['prepaid', 'buyer_customer_id'],
+  ['client_messages', 'customer_id'],
 ];
 
 /** The kept card's text, then the other's. */
@@ -55,6 +56,9 @@ export function mergeClients(input: unknown, userId: string): MergeClientsAnswer
     db.prepare(`UPDATE appointments SET customer_id = @keepId, customer_name = @name, customer_phone = @phone
       WHERE customer_id = @goneId OR (customer_id IS NULL AND customer_phone = @gonePhone)`)
       .run({ keepId, goneId, name: kept.name, phone: pick('phone'), gonePhone: gone.phone || null });
+    db.prepare(`UPDATE waitlist SET customer_id = @keepId, customer_name = @name, customer_phone = @phone
+      WHERE customer_id = @goneId OR (customer_id IS NULL AND customer_phone = @gonePhone)`)
+      .run({ keepId, goneId, name: kept.name, phone: pick('phone'), gonePhone: gone.phone || null });
     for (const side of ['$.before.customer_id', '$.after.customer_id']) {
       db.prepare('UPDATE visit_events SET data = json_set(data, @side, @keepId) WHERE json_extract(data, @side) = @goneId')
         .run({ side, keepId, goneId });
@@ -68,11 +72,11 @@ export function mergeClients(input: unknown, userId: string): MergeClientsAnswer
     mergeHealth(keepId, goneId);
 
     db.prepare(`UPDATE customers SET phone = ?, country_code = ?, email = ?, address = ?, gstin = ?, customer_state_code = ?,
-        preferred_stylist_id = ?, notes = ?, updated_at = ?,
+        preferred_stylist_id = ?, notes = ?, updated_at = ?, no_follow_up = ?,
         loyalty_points = (SELECT COALESCE(SUM(points), 0) FROM loyalty_ledger WHERE customer_id = customers.id)
       WHERE id = ?`).run(
       pick('phone'), kept.phone ? kept.country_code : gone.country_code, pick('email'), pick('address'), taxed.gstin,
-      taxed.customer_state_code || (taxed.gstin ? null : gone.customer_state_code) || null, pick('preferred_stylist_id'), both(kept.notes, gone.notes), now(), keepId,
+      taxed.customer_state_code || (taxed.gstin ? null : gone.customer_state_code) || null, pick('preferred_stylist_id'), both(kept.notes, gone.notes), now(), kept.no_follow_up || gone.no_follow_up, keepId,
     );
     db.prepare('DELETE FROM customers WHERE id = ?').run(goneId);
     // Ids only: the log cannot be changed, so a name in it could never be erased.

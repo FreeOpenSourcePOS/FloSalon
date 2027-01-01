@@ -112,6 +112,11 @@ export function saveAppointment(input: unknown, userId: string, id?: string) {
           'booked', @notes, @group_id, @userId, @now, @now)`).run(values);
     }
     writeLines(visitId, draft.lines, draft.saved);
+    // Booked from the waitlist; two people cannot book the same entry.
+    if (!row && body.waitlist_id && !db.prepare(`UPDATE waitlist SET status = 'booked', appointment_id = ?, version = version + 1, updated_at = ?
+      WHERE id = ? AND status = 'waiting'`).run(visitId, values.now, String(body.waitlist_id)).changes) {
+      throw new BookingError({ code: 'waitlist_taken' }, 'This waitlist entry is no longer waiting');
+    }
     if (row) followSaved(visitId, row, draft.saved, draft.lines, userId);
     addEvent(visitId, userId, row ? eventType(draft.saved, draft.lines) : 'created', { data: { before, after: snapshot(visitId) } });
     if (accepted) addEvent(visitId, userId, accepted.type, { reason: accepted.reason, data: accepted.data });

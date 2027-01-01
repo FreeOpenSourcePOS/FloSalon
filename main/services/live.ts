@@ -117,6 +117,8 @@ const STALE: [RegExp, readonly LiveTopic[]][] = [
   [/^\/api\/appointments\/check$/, []],
   [/^\/api\/(bills|refunds|pay)(\/|$)/, ['visits', 'tickets', 'cash']],
   [/^\/api\/cash(\/|$)/, ['cash']],
+  // Shown on the calendar and beside it; no money or ticket changes.
+  [/^\/api\/(reminders|waitlist)(\/|$)/, ['visits']],
   [/^\/api\/(appointments|orders|order-items|customers|clients)(\/|$)/, ['visits', 'tickets']],
   [/^\/api\/printers\/print-bill(\/|$)/, ['tickets']],
   [/^\/api\/schedule(\/|$)/, ['schedule', 'visits']],

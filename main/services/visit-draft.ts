@@ -10,7 +10,7 @@ import { hasPermission } from './authorization';
 import { scheduleData } from './schedule';
 import { storeContext } from './store-context';
 import { clashError, fail, type PlacedClash } from './visit-errors';
-import { clientEnd, localTime, planLines, readWall, type LineInput, type StoredLine } from './visit-plan';
+import { clientEnd, localTime, planLines, readWall, type LineInput, type Plan, type PlanRequest, type StoredLine } from './visit-plan';
 import { clientRecords, readLines, readRow, type VisitRow } from './visit-read';
 
 const STEP_MS = 15 * 60_000;
@@ -108,6 +108,13 @@ export function acceptClashes(body: any, clashes: PlacedClash[], userId: string)
   return { type: overrides.length ? 'override' : 'book_anyway', reason, data: { clashes } };
 }
 
+/** The plan when nothing would clash and somebody is free for every line, else null. */
+export function clearPlan(request: PlanRequest): Plan | null {
+  const plan = planLines(request);
+  const clear = !plan.nobody.length && !checkVisit({ ...request.visit, lines: plan.lines }, request.data, request.now).clashes.length;
+  return clear ? plan : null;
+}
+
 /** The next quarter hours of the same day at which nothing would clash and somebody is free. */
 function nextFree({ visit, saved, data, inputs, lines, now }: ReturnType<typeof draftVisit>): string[] {
   const starts = lines.flatMap((line) => (line.starts_at ? [Date.parse(line.starts_at)] : []));
@@ -126,14 +133,10 @@ function nextFree({ visit, saved, data, inputs, lines, now }: ReturnType<typeof 
         ? { ...input, starts_at: localTime(new Date(Date.parse(start) + at - first).toISOString(), data.timezone) }
         : input;
     });
-    let plan;
     try {
-      plan = planLines({ visit, inputs: later, saved, startsAt, data, now });
+      if (clearPlan({ visit, inputs: later, saved, startsAt, data, now })) found.push(localTime(startsAt, data.timezone));
     } catch {
       continue; // A time that the clocks skip.
-    }
-    if (!plan.nobody.length && !checkVisit({ ...visit, lines: plan.lines }, data, now).clashes.length) {
-      found.push(localTime(startsAt, data.timezone));
     }
   }
   return found;

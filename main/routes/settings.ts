@@ -7,6 +7,7 @@ import type { AuditAction } from '../../shared/money-types';
 import { audit, auditChange } from '../services/audit';
 import { requirePermission, type AuthedRequest } from '../services/authorization';
 import { loyaltySettings } from '../services/loyalty';
+import { MESSAGE_SETTING_KEYS } from '../services/reminders';
 import { OFFLINE_MODE_SETTING, isOfflineMode, notifyOfflineModeChanged } from '../services/offline-mode';
 import { isNetworkAccessOn, setNetworkAccess } from '../services/network-access';
 import { MDNS_HOST, lanAddresses } from '../security/local-network';
@@ -252,6 +253,7 @@ router.put('/:key', (req: Request, res: Response) => {
     if (req.params.key === 'discount_limits') return res.status(400).json({ error: 'Use the discount settings for this value' });
     if (req.params.key === 'commission_base') return res.status(400).json({ error: 'Use the commission settings for this value' });
     if (Object.hasOwn(DEFAULT_PREPAID_SETTINGS, req.params.key)) return res.status(400).json({ error: 'Use the package and voucher settings for this value' });
+    if (MESSAGE_SETTING_KEYS.includes(req.params.key)) return res.status(400).json({ error: 'Use the message settings for this value' });
     const { value } = req.body;
     if (value === undefined) {
       return res.status(400).json({ error: 'Value is required' });
