@@ -47,11 +47,11 @@ This build prints to network printers only. Version 1.0.0 was built on 2 January
 | `APPX_PUBLISHER` | Package/Identity/Publisher, starting with `CN=` |
 | `APPX_PUBLISHER_DISPLAY_NAME` | Package/Properties/PublisherDisplayName |
 
-3. Run the [Microsoft Store package](../.github/workflows/store-windows.yml) workflow by hand, download its `microsoft-store` artifact and upload the `.appx` in a new submission. The package is not signed; the store signs it.
+3. Run the [Microsoft Store package](../.github/workflows/store-windows.yml) workflow by hand, download its `microsoft-store-x64` and `microsoft-store-arm64` artifacts and upload both `.appx` files in one submission; the store gives each computer the right one. The packages are not signed; the store signs them.
 
 The store refuses a version that starts with 0, so the first submission needs version 1.0.0 or later.
 
-To build on a Windows computer instead, set the same three environment variables and run `npm run build:appx` with npm's `script-shell` set to Git Bash.
+To build on a Windows computer instead, set the same three environment variables and run `npm run build:appx` (on an ARM64 computer, `npm run build:appx -- arm64`) with npm's `script-shell` set to Git Bash.
 
 Windows removes a store app's data when the app is uninstalled, so tell users to back up first. The store package has not been installed or tested yet.
 

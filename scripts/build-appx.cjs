@@ -1,5 +1,6 @@
 /**
- * Packages the Microsoft Store appx for x64: `npm run build:appx`. Needs Windows, and the app already built.
+ * Packages the Microsoft Store appx: `npm run build:appx` for x64, `npm run build:appx -- arm64` for ARM64.
+ * Needs Windows on that processor, and the app already built.
  * The identity comes from Partner Center (Product identity) and is read from the environment.
  * `--check` only tests that it is there.
  */
@@ -25,8 +26,11 @@ if (version.startsWith('0.')) {
   console.warn(`${prefix}The Microsoft Store refuses a package whose version starts with 0 (this one is ${version}).`);
 }
 
+const arch = process.argv.slice(2).find((argument) => !argument.startsWith('--')) ?? 'x64';
+if (!['x64', 'arm64'].includes(arch)) fail(`Unknown processor "${arch}", use x64 or arm64.`);
+
 if (!process.argv.includes('--check')) {
   const { build, Arch, Platform } = require('electron-builder');
-  build({ targets: Platform.WINDOWS.createTarget('appx', Arch.x64), publish: 'never', config: { appx } })
+  build({ targets: Platform.WINDOWS.createTarget('appx', Arch[arch]), publish: 'never', config: { appx } })
     .catch((error) => { console.error(error); process.exit(1); });
 }

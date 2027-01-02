@@ -1,4 +1,4 @@
-# Builds the Microsoft Store package and keeps it as an artifact. Nothing is sent to the store.
+# Builds the Microsoft Store packages, x64 and ARM64, and keeps them as artifacts. Nothing is sent to the store.
 # The identity comes from repository variables, see docs/releasing.md.
 name: Microsoft Store package
 
@@ -20,7 +20,14 @@ env:
 
 jobs:
   appx:
-    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: windows-2025 }
+          - { arch: arm64, runner: windows-11-arm }
+    name: ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,12 +40,12 @@ jobs:
         run: node scripts/build-appx.cjs --check
       - run: npm ci
       - run: npm test
-      - run: npm run build:appx
+      - run: npm run build:appx -- ${{ matrix.arch }}
       - name: Start the packaged app
         run: npm run smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: microsoft-store
+          name: microsoft-store-${{ matrix.arch }}
           path: release/*.appx
           if-no-files-found: error
           retention-days: 14

@@ -11,7 +11,7 @@ import path from 'node:path';
 const arch = process.argv[2] ?? process.arch;
 const release = path.resolve('release');
 const folder = readdirSync(release).find((name) => ({
-  darwin: arch === 'x64' ? /^mac$/ : new RegExp(`^mac-${arch}$`), win32: /^win-unpacked$/, linux: /^linux(-arm64)?-unpacked$/,
+  darwin: arch === 'x64' ? /^mac$/ : new RegExp(`^mac-${arch}$`), win32: arch === 'arm64' ? /^win-arm64-unpacked$/ : /^win-unpacked$/, linux: /^linux(-arm64)?-unpacked$/,
 })[process.platform].test(name));
 const program = path.join(release, folder ?? '', { darwin: 'FloSalon.app/Contents/MacOS/FloSalon', win32: 'FloSalon.exe', linux: 'flosalon' }[process.platform]);
 if (!existsSync(program)) throw new Error(`Not found: ${program}`);
