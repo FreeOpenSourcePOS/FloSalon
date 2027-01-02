@@ -1061,6 +1061,7 @@
     "choosePrinter": "Zaɓi firinta",
     "installedPrinter": "Firinta a wannan kwamfuta",
     "installedNone": "Ba a sami firintar da aka girka ba. Da farko girka firinta a saitunan kwamfuta.",
+    "driverOnly": "Wannan firinta ba zai iya buga rasit daga FloSalon ba. Zaɓi firintar rasit da ke goyon bayan ESC/POS.",
     "connection": "Haɗi",
     "connectionUsb": "USB ko firintar kwamfuta",
     "connectionNetwork": "Hanyar sadarwa",

@@ -1061,6 +1061,7 @@
     "choosePrinter": "Escolha uma impressora",
     "installedPrinter": "Impressora neste computador",
     "installedNone": "Nenhuma impressora instalada encontrada. Primeiro instale a impressora nas configurações do sistema.",
+    "driverOnly": "Esta impressora não consegue imprimir recibos do FloSalon. Escolha uma impressora de recibos compatível com ESC/POS.",
     "connection": "Conexão",
     "connectionUsb": "USB ou impressora do sistema",
     "connectionNetwork": "Rede",

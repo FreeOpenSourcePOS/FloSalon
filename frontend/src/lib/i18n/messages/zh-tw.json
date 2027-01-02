@@ -1061,6 +1061,7 @@
     "choosePrinter": "選擇印表機",
     "installedPrinter": "此電腦上的印表機",
     "installedNone": "找不到已安裝的印表機。請先在系統設定中安裝印表機。",
+    "driverOnly": "這台印表機無法列印 FloSalon 的收據。請選擇支援 ESC/POS 的收據印表機。",
     "connection": "連線",
     "connectionUsb": "USB 或系統印表機",
     "connectionNetwork": "網路",

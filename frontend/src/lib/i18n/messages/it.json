@@ -1061,6 +1061,7 @@
     "choosePrinter": "Scegli una stampante",
     "installedPrinter": "Stampante su questo computer",
     "installedNone": "Nessuna stampante installata trovata. Installa prima la stampante nelle impostazioni di sistema.",
+    "driverOnly": "Questa stampante non può stampare le ricevute di FloSalon. Scegli una stampante per ricevute compatibile con ESC/POS.",
     "connection": "Connessione",
     "connectionUsb": "USB o stampante di sistema",
     "connectionNetwork": "Rete",

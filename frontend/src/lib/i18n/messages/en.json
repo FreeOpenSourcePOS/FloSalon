@@ -1061,6 +1061,7 @@
     "choosePrinter": "Choose a printer",
     "installedPrinter": "Printer on this computer",
     "installedNone": "No installed printers found. Install the printer in the system settings first.",
+    "driverOnly": "This printer cannot print receipts from FloSalon. Choose a receipt printer that supports ESC/POS.",
     "connection": "Connection",
     "connectionUsb": "USB or system printer",
     "connectionNetwork": "Network",

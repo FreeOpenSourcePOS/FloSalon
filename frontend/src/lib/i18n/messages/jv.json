@@ -1061,6 +1061,7 @@
     "choosePrinter": "Pilih printer",
     "installedPrinter": "Printer ing komputer iki",
     "installedNone": "Ora ana printer kapasang. Pasang printer ing pangaturan sistem dhisik.",
+    "driverOnly": "Printer iki ora bisa nyithak struk saka FloSalon. Pilih printer struk sing ndhukung ESC/POS.",
     "connection": "Sambungan",
     "connectionUsb": "USB utawa printer sistem",
     "connectionNetwork": "Jaringan",

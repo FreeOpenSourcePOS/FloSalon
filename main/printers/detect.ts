@@ -1,5 +1,6 @@
-import { matchPrinterProfile, type PaperWidth } from './profiles';
-import { osPrintersSupported, powershellArgs, runProgram } from './transport';
+import { ippDefaultPrinter, ippListPrinters } from './ipp-client';
+import { isKnownDriverOnlyPrinter, matchPrinterProfile, type PaperWidth } from './profiles';
+import { powershellArgs, runProgram, usesIpp } from './transport';
 
 /** A print queue the operating system knows. `name` is what printing needs. */
 export interface PrinterInfo {
@@ -13,11 +14,13 @@ export interface PrinterInfo {
   port?: number;
   paperWidth: PaperWidth;
   profile_id: string | null;
+  /** Known not to take ESC/POS, so it cannot print receipts. */
+  driver_only: boolean;
 }
 
 export async function detectConnectedPrinters(): Promise<PrinterInfo[]> {
-  if (!osPrintersSupported()) return [];
   try {
+    if (usesIpp()) return await detectIppPrinters();
     return process.platform === 'win32' ? await detectWindowsPrinters() : await detectCupsPrinters();
   } catch (error: any) {
     // No print system, or no queue. The message may hold the encoded script, so only stderr is logged.
@@ -26,7 +29,9 @@ export async function detectConnectedPrinters(): Promise<PrinterInfo[]> {
   }
 }
 
-function describe(name: string, make: string, model: string): Pick<PrinterInfo, 'name' | 'make' | 'model' | 'paperWidth' | 'profile_id'> {
+function describe(
+  name: string, make: string, model: string, uri = '',
+): Pick<PrinterInfo, 'name' | 'make' | 'model' | 'paperWidth' | 'profile_id' | 'driver_only'> {
   const profile = matchPrinterProfile(name, make, model);
   const narrow = profile ? profile.columns['80mm'] === 32 : /58/.test(`${name} ${model}`);
   return {
@@ -35,6 +40,7 @@ function describe(name: string, make: string, model: string): Pick<PrinterInfo, 
     model: model || profile?.label || '',
     paperWidth: narrow ? '58mm' : '80mm',
     profile_id: profile?.id ?? null,
+    driver_only: isKnownDriverOnlyPrinter(name, make, model, uri.split('?')[0]),
   };
 }
 
@@ -44,16 +50,28 @@ async function detectCupsPrinters(): Promise<PrinterInfo[]> {
   const defaultName = /^system default destination: (.+)$/m.exec(states)?.[1].trim();
   return [...devices.matchAll(/^device for (.+?): (\S+)/gm)].map(([, name, uri]) => {
     const state = states.split('\n').find((line) => line.startsWith(`printer ${name} `)) ?? '';
-    const network = /^(?:socket|ipps?|https?|lpd):\/\/(?:[^/@]*@)?(\[[^\]]+\]|[^:/?]+)(?::(\d+))?/i.exec(uri);
-    const usb = /^usb:\/\/([^/?]+)\/([^?]+)/i.exec(uri);
-    return {
-      ...describe(name, safeDecode(usb?.[1]), safeDecode(usb?.[2])),
-      connectionType: network ? 'network' as const : 'usb' as const,
-      status: /\bdisabled\b/.test(state) ? 'offline' as const : /\bnow printing\b/.test(state) ? 'printing' as const : 'idle' as const,
-      isDefault: name === defaultName,
-      ...(network ? { ipAddress: network[1], port: /^socket/i.test(uri) ? Number(network[2]) || 9100 : 9100 } : {}),
-    };
+    const status = /\bdisabled\b/.test(state) ? 'offline' : /\bnow printing\b/.test(state) ? 'printing' : 'idle';
+    return cupsPrinter(name, uri, status, name === defaultName);
   });
+}
+
+async function detectIppPrinters(): Promise<PrinterInfo[]> {
+  const printers = await ippListPrinters();
+  const defaultName = await ippDefaultPrinter().catch(() => null);
+  return printers.map(({ name, uri, state }) =>
+    cupsPrinter(name, uri, state === 5 ? 'offline' : state === 4 ? 'printing' : 'idle', name === defaultName));
+}
+
+function cupsPrinter(name: string, uri: string, status: PrinterInfo['status'], isDefault: boolean): PrinterInfo {
+  const network = /^(?:socket|ipps?|https?|lpd):\/\/(?:[^/@]*@)?(\[[^\]]+\]|[^:/?]+)(?::(\d+))?/i.exec(uri);
+  const usb = /^usb:\/\/([^/?]+)\/([^?]+)/i.exec(uri);
+  return {
+    ...describe(name, safeDecode(usb?.[1]), safeDecode(usb?.[2]), uri),
+    connectionType: network ? 'network' : 'usb',
+    status,
+    isDefault,
+    ...(network ? { ipAddress: network[1], port: /^socket/i.test(uri) ? Number(network[2]) || 9100 : 9100 } : {}),
+  };
 }
 
 function safeDecode(value = ''): string {

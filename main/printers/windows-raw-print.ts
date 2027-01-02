@@ -1,3 +1,5 @@
+import type { DispatchResult } from './transport';
+
 /**
  * Writes raw ESC/POS to a named Windows print queue through winspool, compiled at run time.
  * The queue name and file arrive in environment variables, never inside the script.
@@ -148,8 +150,63 @@ ${HELPER_SOURCE}
   Write-Output ('FLO_JOB_ID=' + $jobId)
   exit 0
 } catch {
-  [Console]::Error.WriteLine($_.Exception.Message)
+  $problem = $_.Exception.Message
+  # Best effort: a refused job may go straight to the queue's TCP/IP port.
+  try {
+    $portName = (Get-CimInstance -ClassName Win32_Printer -Property Name,PortName |
+      Where-Object { $_.Name -eq $env:FLO_PRINTER_NAME } | Select-Object -First 1).PortName
+    $tcpPort = Get-CimInstance -ClassName Win32_TCPIPPrinterPort -Property Name,HostAddress,PortNumber,Protocol,SNMPEnabled |
+      Where-Object { $_.Name -eq $portName } | Select-Object -First 1 HostAddress,PortNumber,Protocol,SNMPEnabled
+    if ($tcpPort) { Write-Output ('FLO_PRINTER_PORT=' + ($tcpPort | ConvertTo-Json -Compress)) }
+  } catch { }
+  [Console]::Error.WriteLine($problem)
   [Console]::Error.Flush()
   exit 1
 }
 `;
+
+export interface WindowsTcpPort {
+  host: string;
+  port: number;
+  /** 1 = RAW, 2 = LPR. */
+  protocol: number;
+  snmpEnabled: boolean;
+}
+
+export function parseWindowsTcpPort(stdout: unknown): WindowsTcpPort | undefined {
+  const line = /^FLO_PRINTER_PORT=(.*)$/m.exec(String(stdout ?? ''))?.[1];
+  try {
+    const raw = JSON.parse(line ?? '');
+    const host = String(raw.HostAddress ?? '').trim();
+    const port = Number(raw.PortNumber);
+    if (!host || !Number.isInteger(port) || port < 1 || port > 65535) return undefined;
+    return { host, port, protocol: Number(raw.Protocol), snmpEnabled: raw.SNMPEnabled === true };
+  } catch {
+    return undefined;
+  }
+}
+
+/** Refusals raised before the job reaches the spooler, so printing directly cannot print it twice. */
+const PRE_SPOOL_REFUSALS = ["printer is set to 'Use Printer Offline' in Windows", 'printer is offline', 'printer is not available'];
+
+/**
+ * Windows calls some working network printers offline (its SNMP status). For such a refusal the bytes go
+ * once to the queue's own RAW port. Otherwise, or when that fails, the queue's error stands.
+ */
+export async function bypassWindowsQueue(
+  failure: DispatchResult, stderr: string, stdout: unknown, data: Buffer,
+  print: (host: string, port: number, data: Buffer) => Promise<DispatchResult>,
+): Promise<DispatchResult> {
+  // PowerShell wraps the message in a localized `Exception calling ...: "<message>"` line.
+  const text = stderr.trim();
+  const tcp = parseWindowsTcpPort(stdout);
+  if (!tcp || !PRE_SPOOL_REFUSALS.some((refusal) => text === refusal || text.endsWith(`"${refusal}"`))) return failure;
+  if (tcp.protocol === 1) {
+    const direct = await print(tcp.host, tcp.port, data);
+    if (direct.ok) {
+      console.log(`[Printer] Windows refused the job; printed straight to ${tcp.host}:${tcp.port}`);
+      return direct;
+    }
+  }
+  return tcp.snmpEnabled ? { ...failure, detail: `${failure.detail} (SNMP status is enabled on this printer port)` } : failure;
+}

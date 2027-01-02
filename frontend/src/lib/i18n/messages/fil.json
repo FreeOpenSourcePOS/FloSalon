@@ -1061,6 +1061,7 @@
     "choosePrinter": "Pumili ng printer",
     "installedPrinter": "Printer sa computer na ito",
     "installedNone": "Walang nakitang naka-install na printer. I-install muna ang printer sa system settings.",
+    "driverOnly": "Hindi makakapag-print ng resibo mula sa FloSalon ang printer na ito. Pumili ng receipt printer na sumusuporta sa ESC/POS.",
     "connection": "Koneksyon",
     "connectionUsb": "USB o printer ng system",
     "connectionNetwork": "Network",

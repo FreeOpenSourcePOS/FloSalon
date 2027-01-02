@@ -1061,6 +1061,7 @@
     "choosePrinter": "プリンターを選択",
     "installedPrinter": "このコンピューターのプリンター",
     "installedNone": "インストール済みのプリンターが見つかりません。先にシステム設定でプリンターを追加してください。",
+    "driverOnly": "このプリンターでは FloSalon のレシートを印刷できません。ESC/POS 対応のレシートプリンターを選んでください。",
     "connection": "接続",
     "connectionUsb": "USBまたはシステムのプリンター",
     "connectionNetwork": "ネットワーク",

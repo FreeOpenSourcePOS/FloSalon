@@ -1061,6 +1061,7 @@
     "choosePrinter": "اختر طابعة",
     "installedPrinter": "الطابعة على هذا الكمبيوتر",
     "installedNone": "لم يتم العثور على طابعات مثبتة. ثبّت الطابعة أولًا من إعدادات النظام.",
+    "driverOnly": "لا يمكن لهذه الطابعة طباعة إيصالات FloSalon. اختر طابعة إيصالات تدعم ESC/POS.",
     "connection": "الاتصال",
     "connectionUsb": "USB أو طابعة النظام",
     "connectionNetwork": "الشبكة",

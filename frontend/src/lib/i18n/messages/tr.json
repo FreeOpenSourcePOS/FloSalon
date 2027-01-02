@@ -1061,6 +1061,7 @@
     "choosePrinter": "Yazıcı seçin",
     "installedPrinter": "Bu bilgisayardaki yazıcı",
     "installedNone": "Kurulu yazıcı bulunamadı. Önce yazıcıyı sistem ayarlarından kurun.",
+    "driverOnly": "Bu yazıcı FloSalon’dan fiş yazdıramaz. ESC/POS destekleyen bir fiş yazıcısı seçin.",
     "connection": "Bağlantı & Cihaz",
     "connectionUsb": "USB veya sistem yazıcısı",
     "connectionNetwork": "Ağ",

@@ -12,6 +12,7 @@ import { Bonjour } from 'bonjour-service';
 import { openSocket } from './escpos-status';
 import { withNetworkPortLock } from './network-port-lock';
 import { validateNetworkPrinterTarget } from './network-target';
+import { isKnownDriverOnlyPrinter } from './profiles';
 
 const SOCKET_PORT = 9100;
 const MDNS_TYPES = ['pdl-datastream', 'ipp', 'printer'] as const;
@@ -383,6 +384,12 @@ async function mergePrinters(
       const model =
         modelOf(pdlRecord?.txt) ??
         records.map((record) => modelOf(record.txt)).find((value) => value !== undefined);
+
+      // Kept out of the port-scan results below as well.
+      if (isKnownDriverOnlyPrinter(name, model)) {
+        excludedHosts.add(address);
+        return;
+      }
 
       if (openHostSet.has(address)) {
         if (!isAllowedTarget(address, port)) {

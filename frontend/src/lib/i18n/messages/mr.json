@@ -1061,6 +1061,7 @@
     "choosePrinter": "प्रिंटर निवडा",
     "installedPrinter": "या संगणकावरील प्रिंटर",
     "installedNone": "इंस्टॉल केलेला प्रिंटर सापडला नाही. आधी सिस्टम सेटिंग्जमध्ये प्रिंटर इंस्टॉल करा.",
+    "driverOnly": "हा प्रिंटर FloSalon च्या पावत्या छापू शकत नाही. ESC/POS चालणारा पावती प्रिंटर निवडा.",
     "connection": "कनेक्शन",
     "connectionUsb": "USB किंवा सिस्टम प्रिंटर",
     "connectionNetwork": "नेटवर्क",

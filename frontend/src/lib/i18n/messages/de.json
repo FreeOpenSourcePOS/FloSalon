@@ -1061,6 +1061,7 @@
     "choosePrinter": "Drucker auswählen",
     "installedPrinter": "Drucker an diesem Computer",
     "installedNone": "Keine installierten Drucker gefunden. Installieren Sie den Drucker zuerst in den Systemeinstellungen.",
+    "driverOnly": "Dieser Drucker kann keine Belege von FloSalon drucken. Wählen Sie einen Bondrucker, der ESC/POS unterstützt.",
     "connection": "Verbindung",
     "connectionUsb": "USB- oder Systemdrucker",
     "connectionNetwork": "Netzwerk",

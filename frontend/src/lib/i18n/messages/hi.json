@@ -1061,6 +1061,7 @@
     "choosePrinter": "प्रिंटर चुनें",
     "installedPrinter": "इस कंप्यूटर का प्रिंटर",
     "installedNone": "कोई इंस्टॉल किया हुआ प्रिंटर नहीं मिला। पहले सिस्टम सेटिंग में प्रिंटर इंस्टॉल करें।",
+    "driverOnly": "यह प्रिंटर FloSalon की रसीदें नहीं छाप सकता। ESC/POS वाला रसीद प्रिंटर चुनें।",
     "connection": "कनेक्शन",
     "connectionUsb": "USB या सिस्टम प्रिंटर",
     "connectionNetwork": "नेटवर्क",

@@ -1061,6 +1061,7 @@
     "choosePrinter": "Chọn máy in",
     "installedPrinter": "Máy in trên máy tính này",
     "installedNone": "Không tìm thấy máy in đã cài đặt. Hãy cài máy in trong cài đặt hệ thống trước.",
+    "driverOnly": "Máy in này không thể in biên lai từ FloSalon. Hãy chọn máy in biên lai hỗ trợ ESC/POS.",
     "connection": "Kết nối",
     "connectionUsb": "USB hoặc máy in hệ thống",
     "connectionNetwork": "Mạng",

@@ -1061,6 +1061,7 @@
     "choosePrinter": "ਪ੍ਰਿੰਟਰ ਚੁਣੋ",
     "installedPrinter": "ਇਸ ਕੰਪਿਊਟਰ ਦਾ ਪ੍ਰਿੰਟਰ",
     "installedNone": "ਕੋਈ ਇੰਸਟਾਲ ਕੀਤਾ ਪ੍ਰਿੰਟਰ ਨਹੀਂ ਮਿਲਿਆ। ਪਹਿਲਾਂ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪ੍ਰਿੰਟਰ ਇੰਸਟਾਲ ਕਰੋ।",
+    "driverOnly": "ਇਹ ਪ੍ਰਿੰਟਰ FloSalon ਤੋਂ ਰਸੀਦਾਂ ਨਹੀਂ ਛਾਪ ਸਕਦਾ। ESC/POS ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲਾ ਰਸੀਦ ਪ੍ਰਿੰਟਰ ਚੁਣੋ।",
     "connection": "ਕਨੈਕਸ਼ਨ",
     "connectionUsb": "USB ਜਾਂ ਸਿਸਟਮ ਪ੍ਰਿੰਟਰ",
     "connectionNetwork": "ਨੈੱਟਵਰਕ",

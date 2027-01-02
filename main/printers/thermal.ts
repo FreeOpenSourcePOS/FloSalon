@@ -4,7 +4,7 @@ import { detectConnectedPrinters } from './detect';
 import { buildEscPos, DRAWER_KICK, type PrintOptions } from './escpos';
 import { probeNetworkPrinterStatus } from './escpos-status';
 import { prepaidOnBill } from './prepaid-lines';
-import { resolveColumns, resolvePrinterProfile, resolveRasterWidth, type CutMode, type PrinterRow } from './profiles';
+import { resolveColumns, resolvePrintArea, resolvePrinterProfile, resolveRasterWidth, type CutMode, type PrinterRow } from './profiles';
 import { encodeRaster } from './raster';
 import { drawLines } from './raster-renderer';
 import { renderReceipt, renderTestPage, renderTestSample, type Rendered } from './receipt';
@@ -39,6 +39,7 @@ export function optionsFor(printer: PrinterRow): PrintOptions {
     columns: resolveColumns(printer),
     latin: resolvePrinterProfile(printer).latin,
     cut: printer.cut_mode as CutMode,
+    areaWidth: resolvePrintArea(printer),
   };
 }
 

@@ -1061,6 +1061,7 @@
     "choosePrinter": "Kies een printer",
     "installedPrinter": "Printer op deze computer",
     "installedNone": "Geen geïnstalleerde printers gevonden. Installeer de printer eerst in de systeeminstellingen.",
+    "driverOnly": "Deze printer kan geen bonnen van FloSalon printen. Kies een bonprinter die ESC/POS ondersteunt.",
     "connection": "Verbinding",
     "connectionUsb": "USB- of systeemprinter",
     "connectionNetwork": "Netwerk",

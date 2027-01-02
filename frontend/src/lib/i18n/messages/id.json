@@ -1061,6 +1061,7 @@
     "choosePrinter": "Pilih printer",
     "installedPrinter": "Printer di komputer ini",
     "installedNone": "Tidak ada printer terpasang. Pasang printer di pengaturan sistem terlebih dahulu.",
+    "driverOnly": "Printer ini tidak bisa mencetak struk dari FloSalon. Pilih printer struk yang mendukung ESC/POS.",
     "connection": "Koneksi",
     "connectionUsb": "USB atau printer sistem",
     "connectionNetwork": "Jaringan",

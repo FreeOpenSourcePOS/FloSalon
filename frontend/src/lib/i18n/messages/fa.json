@@ -1061,6 +1061,7 @@
     "choosePrinter": "یک چاپگر انتخاب کنید",
     "installedPrinter": "چاپگر این رایانه",
     "installedNone": "چاپگر نصب‌شده‌ای پیدا نشد. ابتدا چاپگر را از تنظیمات سیستم نصب کنید.",
+    "driverOnly": "این چاپگر نمی‌تواند رسیدهای FloSalon را چاپ کند. چاپگر رسیدی انتخاب کنید که از ESC/POS پشتیبانی کند.",
     "connection": "اتصال",
     "connectionUsb": "USB یا چاپگر سیستم",
     "connectionNetwork": "شبکه",

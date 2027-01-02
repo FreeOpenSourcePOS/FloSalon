@@ -1061,6 +1061,7 @@
     "choosePrinter": "پرنٹر منتخب کریں",
     "installedPrinter": "اس کمپیوٹر کا پرنٹر",
     "installedNone": "کوئی انسٹال شدہ پرنٹر نہیں ملا۔ پہلے سسٹم کی ترتیبات میں پرنٹر انسٹال کریں۔",
+    "driverOnly": "یہ پرنٹر FloSalon کی رسیدیں پرنٹ نہیں کر سکتا۔ ESC/POS کو سپورٹ کرنے والا رسید پرنٹر منتخب کریں۔",
     "connection": "کنکشن",
     "connectionUsb": "USB یا سسٹم پرنٹر",
     "connectionNetwork": "نیٹ ورک",

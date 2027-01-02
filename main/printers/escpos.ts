@@ -57,11 +57,14 @@ export interface PrintOptions {
   cut: CutMode;
   copies?: number;
   openDrawer?: boolean;
+  /** Print area in dots (`GS W`), for paper narrower than the printer. */
+  areaWidth?: number;
 }
 
 /** `image` holds raster commands that print after the lines, before the feed and the cut. */
 export function buildEscPos(lines: Line[], options: PrintOptions, image?: Buffer): Buffer {
   const bytes: number[] = [0x1b, 0x40];
+  if (options.areaWidth) bytes.push(0x1d, 0x57, options.areaWidth & 0xff, options.areaWidth >> 8);
   if (options.latin) bytes.push(0x1b, 0x74, 0x02);
   for (const line of lines) {
     bytes.push(0x1b, 0x61, line.center ? 1 : 0);

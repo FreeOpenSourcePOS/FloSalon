@@ -42,7 +42,7 @@ export default function PrintersTab() {
   const [printers, setPrinters] = useState<Printer[] | null>(null);
   const [profiles, setProfiles] = useState<PrinterProfile[]>([]);
   const [statuses, setStatuses] = useState<Record<string, Status | 'checking'>>({});
-  const [installed, setInstalled] = useState<{ name: string }[]>([]);
+  const [installed, setInstalled] = useState<{ name: string; driver_only: boolean }[]>([]);
   const [found, setFound] = useState<{ ip_address: string; port: number; name?: string }[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [editing, setEditing] = useState<Printer | null>(null);
@@ -86,7 +86,10 @@ export default function PrintersTab() {
   }, []);
 
   const profile = profiles.find((entry) => entry.id === form.profile_id);
-  const queues = [...new Set([...installed.map((entry) => entry.name), form.usb_device_path].filter(Boolean))];
+  const driverOnly = new Set(installed.filter((entry) => entry.driver_only).map((entry) => entry.name));
+  // Queues that cannot print receipts go last.
+  const queues = [...new Set([...installed.map((entry) => entry.name), form.usb_device_path].filter(Boolean))]
+    .sort((a, b) => Number(driverOnly.has(a)) - Number(driverOnly.has(b)));
 
   function openForm(printer: Printer | null, preset: Partial<typeof EMPTY_FORM> = {}) {
     setEditing(printer);
@@ -277,6 +280,7 @@ export default function PrintersTab() {
               </Select>
             </Field>
           )}
+          {form.connection_type === 'usb' && driverOnly.has(form.usb_device_path) && <Notice>{t('driverOnly')}</Notice>}
           {form.connection_type === 'network' && (
             <div className="grid grid-cols-3 gap-3">
               <Field label={t('ipAddress')} htmlFor="printer_ip" className="col-span-2">

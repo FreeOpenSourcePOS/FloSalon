@@ -1061,6 +1061,7 @@
     "choosePrinter": "选择打印机",
     "installedPrinter": "此电脑上的打印机",
     "installedNone": "未找到已安装的打印机。请先在系统设置中安装打印机。",
+    "driverOnly": "这台打印机无法打印 FloSalon 的收据。请选择支持 ESC/POS 的小票打印机。",
     "connection": "连接",
     "connectionUsb": "USB 或系统打印机",
     "connectionNetwork": "网络",

@@ -73,7 +73,7 @@ TAXES
 Country tax packs that work offline, or your own rates. Rates are a starting point: check them with your accountant.
 
 RECEIPTS
-Print to ESC/POS receipt printers on your network, in the store's language.
+Print to ESC/POS receipt printers on your network or set up in macOS, in the store's language.
 
 SHARE AND REPORT
 Share a bill through a WhatsApp link with the text filled in. FloSalon sends nothing itself. If you turn it on, see live, encrypted reports on your phone in the RevFlo app. Send support tickets from Settings.
@@ -97,7 +97,7 @@ To try it:
 3. Staff: add a person who does services, then open Appointments to book a time.
 4. Stock and Reports in the sidebar show what was sold.
 
-A printer is not required. The Mac version prints only to ESC/POS printers on the local network.
+A printer is not required. FloSalon can print to ESC/POS printers on the local network or to ones set up in Printers & Scanners.
 
 Network use: the interface is served by a server inside the app, which also announces itself on the local network (incoming connections). Outgoing connections are used for network printers and for optional features: phone reports (off until turned on) and support tickets (only when the user sends one).
 ```

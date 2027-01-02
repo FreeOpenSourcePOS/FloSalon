@@ -68,6 +68,27 @@ export function matchPrinterProfile(...names: (string | null | undefined)[]): Pr
   return findPrinterProfile(MATCHES.find(([pattern]) => pattern.test(text))?.[1]);
 }
 
+/**
+ * System queues known not to take raw ESC/POS: Star's own command set, inkjets, lasers, label printers
+ * and document writers. Unknown names are not flagged, and nor is anything that looks like a receipt printer.
+ */
+const DRIVER_ONLY = new RegExp([
+  /\b(star micronics|tsp ?-?\d{3}\w*|sp7\d\d|mc-?print\d*|mcp[23]\d)\b/,
+  /\b(ecotank|workforce|stylus|expression|inkjet|laserjet|deskjet|officejet|pixma|maxify|imageclass)\b/,
+  /\b(et-\d\w*|wf-\d\w*|l[34]\d{3}|tm[- ]?l\d+)\b/,
+  /\b(zebra|zd\d+|gk420\w*|gx420\w*|zp450|zt\d+|dymo|labelwriter|rollo|brother|ql-\d+|td-\d+|bixolon slp|label)\b/,
+  /\b(canon|hewlett|hp|lexmark|ricoh|kyocera|xerox|konica|minolta|pantum)\b/,
+  /\b(pdf\w*|xps|onenote|fax|microsoft print|send to|save as|cups-pdf)\b/,
+].map((part) => part.source).join('|'));
+
+const RECEIPT_NAME = /(?<![a-z])pos(?![a-z])|receipt|thermal|(?<!\d)(58|80) ?mm|(?<!\d)58(?!\d)/;
+
+export function isKnownDriverOnlyPrinter(name: string, ...details: (string | null | undefined)[]): boolean {
+  const plain = (text: string) => text.toLowerCase().replace(/(%20|_)+/g, ' ');
+  if (matchPrinterProfile(name, ...details) || RECEIPT_NAME.test(plain(name))) return false;
+  return DRIVER_ONLY.test(plain([name, ...details].filter(Boolean).join(' ')));
+}
+
 export interface PrinterRow {
   id: string;
   name: string;
@@ -97,6 +118,16 @@ export function resolvePrinterProfile(printer: Pick<PrinterRow, 'profile_id' | '
 
 export function resolveColumns(printer: Pick<PrinterRow, 'profile_id' | 'paper_width' | 'columns'>): number {
   return printer.columns || resolvePrinterProfile(printer).columns[paperWidthOf(printer.paper_width)];
+}
+
+/**
+ * Dots for `GS W` when 58 mm paper sits in wider hardware, which would otherwise centre across 80 mm.
+ * Undefined for every other setup. Wide enough for the text columns, so also for `resolveRasterWidth`.
+ */
+export function resolvePrintArea(printer: Pick<PrinterRow, 'profile_id' | 'paper_width' | 'columns'>): number | undefined {
+  const { columns, raster } = resolvePrinterProfile(printer);
+  const narrowed = raster && paperWidthOf(printer.paper_width) === '58mm' && columns['80mm'] > columns['58mm'];
+  return narrowed ? resolveColumns(printer) * 12 : undefined;
 }
 
 /** These print 180 dots per inch, the others 203, so 58 mm paper holds fewer dots. */

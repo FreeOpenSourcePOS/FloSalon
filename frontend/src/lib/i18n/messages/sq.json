@@ -1061,6 +1061,7 @@
     "choosePrinter": "Zgjidhni një printer",
     "installedPrinter": "Printeri në këtë kompjuter",
     "installedNone": "Nuk u gjet asnjë printer i instaluar. Instaloni së pari printerin te cilësimet e sistemit.",
+    "driverOnly": "Ky printer nuk mund të printojë fatura nga FloSalon. Zgjidhni një printer faturash që mbështet ESC/POS.",
     "connection": "Lidhja",
     "connectionUsb": "USB ose printer i sistemit",
     "connectionNetwork": "Rrjet",

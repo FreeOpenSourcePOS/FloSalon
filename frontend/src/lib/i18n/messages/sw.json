@@ -1061,6 +1061,7 @@
     "choosePrinter": "Chagua printa",
     "installedPrinter": "Printa kwenye kompyuta hii",
     "installedNone": "Hakuna printa iliyosakinishwa. Kwanza sakinisha printa kwenye mipangilio ya mfumo.",
+    "driverOnly": "Printa hii haiwezi kuchapisha risiti kutoka FloSalon. Chagua printa ya risiti inayotumia ESC/POS.",
     "connection": "Muunganisho",
     "connectionUsb": "USB au printa ya mfumo",
     "connectionNetwork": "Mtandao",

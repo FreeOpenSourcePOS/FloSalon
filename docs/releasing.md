@@ -21,7 +21,7 @@ If any of them is missing, the Mac job of a tag shows a warning and builds no Ma
 
 ## Stores
 
-No store has a FloSalon listing yet, and no workflow submits to any. Listing text is in [store-listing.md](store-listing.md). Store builds have no in-app updates, because the store updates them.
+Both stores have a FloSalon draft, and no workflow submits to any. Listing text is in [store-listing.md](store-listing.md). Store builds have no in-app updates, because the store updates them.
 
 ### Mac App Store
 
@@ -34,7 +34,7 @@ To try the sandboxed app on your own Mac, download a development profile to `bui
 
 Each upload needs a version or build number that App Store Connect has not seen; set `build.mas.bundleVersion` to upload the same version again. `package.json` declares that the app uses no non-exempt encryption; confirm that this holds for the encrypted phone reports before the first submission.
 
-This build prints to network printers only. Version 1.0.0 was built on 2 January 2027, and a copy signed for development ran in the sandbox: setup, sales, export and backup. Printing from it has not been tried. The profile and both certificates expire on 23 April 2027.
+This build prints to network printers, and to system printers through the CUPS socket, because the sandbox cannot run `lp`. Version 1.0.0 was built on 2 January 2027, and a copy signed for development ran in the sandbox: setup, sales, export and backup. Printing from it has not been tried. The profile and both certificates expire on 23 April 2027.
 
 ### Microsoft Store
 
