@@ -91,7 +91,7 @@ try {
 `;
 
 async function detectWindowsPrinters(): Promise<PrinterInfo[]> {
-  const output = (await runProgram('powershell', powershellArgs(WINDOWS_SCRIPT), { timeout: 10_000 })).trim();
+  const output = (await runProgram('powershell', powershellArgs(WINDOWS_SCRIPT), { timeout: 30_000 })).trim();
   if (!output) return [];
   return [JSON.parse(output)].flat().filter((entry) => entry?.Name).map((entry) => ({
     ...describe(entry.Name, '', entry.DriverName ?? ''),

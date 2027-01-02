@@ -39,7 +39,12 @@ jobs:
       - name: Check that the Partner Center identity is set
         run: node scripts/build-appx.cjs --check
       - run: npm ci
-      - run: npm test
+      - run: npm run build
+      - name: Print to a real Windows queue
+        run: npm run test:run -- printers-windows
+        env:
+          WINDOWS_PRINT_TEST: '1'
+      - run: npm run test:run
       - run: npm run build:appx -- ${{ matrix.arch }}
       - name: Start the packaged app
         run: npm run smoke

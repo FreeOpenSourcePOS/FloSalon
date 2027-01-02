@@ -28,6 +28,8 @@ const DRAIN_TIMEOUT_MS = 600;
 /** Long images go out in pieces with a pause, so they do not overrun the printer. */
 const CHUNK_BYTES = 4096;
 const CHUNK_PAUSE_MS = 10;
+/** The first print compiles the helper, which takes long on a slow or busy computer. */
+const POWERSHELL_TIMEOUT_MS = 60_000;
 
 export async function printViaNetwork(host: string, port: number, data: Buffer): Promise<DispatchResult> {
   const refused = validateNetworkPrinterTarget(host, port);
@@ -115,7 +117,8 @@ export async function printViaQueue(queue: string, data: Buffer): Promise<Dispat
   } catch (error: any) {
     // The message of a failed PowerShell run holds the whole encoded script, so only stderr is shown.
     const stderr = String(error.stderr || '');
-    const detail = stderr.trim().slice(0, 300) || (usesIpp() ? error.message : 'the print command failed');
+    const detail = stderr.trim().slice(0, 300)
+      || (usesIpp() ? error.message : error.killed ? 'the print command took too long' : 'the print command failed');
     const failure = { ok: false, detail: `Could not print to "${queue}": ${detail}` };
     return process.platform === 'win32' ? bypassWindowsQueue(failure, stderr, error.stdout, data, printViaNetwork) : failure;
   }
@@ -131,6 +134,7 @@ async function printViaWinspool(queue: string, data: Buffer): Promise<void> {
   fs.writeFileSync(file, data, { flag: 'wx', mode: 0o600 });
   try {
     await runProgram('powershell', powershellArgs(WINSPOOL_SCRIPT), {
+      timeout: POWERSHELL_TIMEOUT_MS,
       env: { ...process.env, FLO_PRINTER_NAME: queue, FLO_PRINT_FILE: file },
     });
   } finally {
