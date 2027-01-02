@@ -28,7 +28,7 @@ const DRAIN_TIMEOUT_MS = 600;
 /** Long images go out in pieces with a pause, so they do not overrun the printer. */
 const CHUNK_BYTES = 4096;
 const CHUNK_PAUSE_MS = 10;
-/** The first print compiles the helper, which takes long on a slow or busy computer. */
+/** Every print compiles the helper, which takes long on a slow or busy computer. */
 const POWERSHELL_TIMEOUT_MS = 60_000;
 
 export async function printViaNetwork(host: string, port: number, data: Buffer): Promise<DispatchResult> {
@@ -102,8 +102,10 @@ export function runProgram(
 }
 
 export function powershellArgs(script: string): string[] {
-  const utf8 = "$ProgressPreference = 'SilentlyContinue'\ntry { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }\n";
-  return ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(utf8 + script, 'utf16le').toString('base64')];
+  // Windows' own modules only: searching the others for each command can take over 20 seconds.
+  const setup = "$ProgressPreference = 'SilentlyContinue'\n$env:PSModulePath = $PSHOME + '\\Modules'\n"
+    + 'try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch { }\n';
+  return ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(setup + script, 'utf16le').toString('base64')];
 }
 
 /** Prints raw bytes to one named print queue of the operating system. */

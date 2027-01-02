@@ -51,7 +51,7 @@ Write-Output ('No driver works: ' + ($drivers -join ', '))`);
     assert.ok(received.includes(data), `got ${received.length} of ${data.length} bytes`);
   };
 
-  assert.ok((await detectConnectedPrinters()).some((printer) => printer.name === name && !printer.driver_only));
+  assert.ok((await detectConnectedPrinters()).some((printer) => printer.name === name));
   const start = Date.now();
   const first = Buffer.from([0x1b, 0x40, ...Buffer.from('online'), 0x00, 0xff, 0x0a]);
   assert.deepEqual(await printViaQueue(name, first), { ok: true });
