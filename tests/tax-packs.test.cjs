@@ -302,7 +302,8 @@ test('a pack that ends hands over to its next version, and open orders keep thei
   assert.equal(version(added), '1.0.0');
 });
 
-test('only packs from before the first release may name 1.0.0 on an older app', () => {
+test('only packs from before the first release may name 1.0.0 on an older app', (t) => {
+  t.mock.method(require('electron').app, 'getVersion', () => '0.2.0');
   const check = (pack) => packs.validatePack(pack, pack.country).checks.find(({ id }) => id === 'app-version').passed;
   assert.equal(check(bundled('IN')), true);
   assert.equal(check({ ...bundled('IN'), version: '1.0.1' }), false);

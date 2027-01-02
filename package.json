@@ -1,6 +1,6 @@
 {
   "name": "flo-salon-desktop",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "FloSalon - Self-hosted Point of Sale for Salons",
   "main": "dist/main/index.js",
   "scripts": {

@@ -17,7 +17,7 @@ FloCafe keeps its pages, addresses and search positions. This adds a second prod
   Microsoft Store or Snap listing. Until the owner says otherwise, the site must not offer a FloSalon download,
   show a version number or a store badge, or call it "Available".
 - Take claims from these files in `FreeOpenSourcePOS/FloSalon`, and nowhere else: `README.md`,
-  `docs/releases/0.2.0.md` and `docs/store-listing.md`. The store listing is older than the release notes, so where they differ, use the notes.
+  `docs/releases/1.0.0.md` and `docs/store-listing.md`. The store listing is older than the release notes, so where they differ, use the notes.
 - Stock, more reports and the stylists' phone page are being built on a branch. Leave them out until they are in the release notes.
 - It has **no online booking** and sends no messages itself: reminders open WhatsApp with the text filled in.
   Salon owners will expect both, so say this plainly.

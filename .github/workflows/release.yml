@@ -1,5 +1,5 @@
 # Builds the installers. A pull request that touches packaging builds and starts them, without Apple signing.
-# A tag such as v0.2.0 builds signed ones and puts them in a draft release, which a person then publishes.
+# A tag such as v1.0.0 builds signed ones and puts them in a draft release, which a person then publishes.
 name: Release
 
 on:

@@ -26,7 +26,7 @@ FloSalon
 **Short description** (also the App Store's promotional text)
 
 ```text
-Point of sale for salons: tickets, bills, appointments, staff, customers, taxes and receipts on one computer. No account needed.
+Salon calendar and till in one: bookings, bills, staff pay, packages, stock and reports, kept on your own computer. No account needed.
 ```
 
 ## Mac App Store
@@ -46,16 +46,25 @@ spa,barber,appointments,billing,receipt,stylist,beauty,invoice,tax,checkout,hair
 **Full description**
 
 ```text
-FloSalon is a self-hosted point of sale for salons. Tickets, bills, staff, customers, taxes and receipts stay on one computer, and no account is needed.
+FloSalon runs a salon from one computer: calendar, till, staff, clients, stock and reports. The records stay on that computer, and no account is needed.
+
+CALENDAR
+Day, week, rooms and list views. Book several services at once, take walk-ins, set processing and clean-up time, and avoid double bookings of people, rooms and machines. Repeat bookings and a waitlist are built in. There is no online booking.
 
 TICKETS AND BILLS
-Services and retail products, a person per service, discounts, part payments, cash change and a loyalty wallet.
+Services and retail products with a person for each, discounts, part payments, tips, and refunds with a credit note. Close the day with counted cash.
 
-APPOINTMENTS
-A day view with a column per stylist, no double bookings, and checkout into a ticket at the booked prices. Stylists see their own appointments. Reminders are WhatsApp links that you send yourself. There is no online booking.
+PACKAGES, MEMBERSHIPS AND GIFT VOUCHERS
+Sell them at the till and use them on a ticket.
 
 STAFF
-Owner, manager, cashier and stylist roles, with sign-in by email or phone number.
+Roles for owner, manager, front desk, service staff, assistant and accountant. Working hours, leave, commission and tips. People can be booked without ever signing in. Stylists can open their own day on a phone over the salon's Wi-Fi.
+
+CLIENTS
+Visits, notes, color formulas, patch tests and loyalty points. Reminders and follow-ups open WhatsApp with the text filled in; you press send.
+
+STOCK AND REPORTS
+Retail stock with purchases and shelf counts. Reports for any dates, with CSV downloads.
 
 YOUR REGION
 Many countries, currencies and time zones, and 32 languages, including right-to-left ones.
@@ -85,7 +94,8 @@ First start:
 To try it:
 1. Services: add a service with a price.
 2. POS: add the service to a ticket, choose yourself as the person who does it, check out and take a cash payment.
-3. Staff: add a member with the Stylist role, then open Appointments to book a time.
+3. Staff: add a person who does services, then open Appointments to book a time.
+4. Stock and Reports in the sidebar show what was sold.
 
 A printer is not required. The Mac version prints only to ESC/POS printers on the local network.
 
