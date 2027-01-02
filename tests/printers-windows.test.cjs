@@ -44,12 +44,13 @@ Get-PrinterDriver | ForEach-Object { $_.Name } | Sort-Object { $_ -ne 'Generic /
   // Windows for ARM has no generic driver, and some others never send to a network port.
   const first = Buffer.from([0x1b, 0x40, ...Buffer.from('online'), 0x00, 0xff, 0x0a]);
   let printed = false;
-  let queue = false;
+  let usable;
+  const makeQueue = (driver) => powershell(`Remove-Printer -Name '${name}' -ErrorAction SilentlyContinue
+Add-Printer -Name '${name}' -DriverName '${driver}' -PortName 'FloSalonTest'`);
   for (const driver of drivers) {
-    const made = await powershell(`Remove-Printer -Name '${name}' -ErrorAction SilentlyContinue
-Add-Printer -Name '${name}' -DriverName '${driver}' -PortName 'FloSalonTest'`).then(() => true, () => false);
-    queue ||= made;
+    const made = await makeQueue(driver).then(() => true, () => false);
     if (!made) { t.diagnostic(`${driver}: no queue`); continue; }
+    usable ??= driver;
     assert.ok((await detectConnectedPrinters()).some((printer) => printer.name === name));
     const start = Date.now();
     const result = await printViaQueue(name, first);
@@ -58,8 +59,11 @@ Add-Printer -Name '${name}' -DriverName '${driver}' -PortName 'FloSalonTest'`).t
     t.diagnostic(`${driver}: ${JSON.stringify(result)} in ${took} ms, ${printed ? 'arrived' : 'did not arrive'}`);
     if (printed) break;
   }
-  assert.ok(queue, 'no driver makes a queue');
-  if (process.arch !== 'arm64') assert.ok(printed, 'no driver prints');
+  assert.ok(usable, 'no driver makes a queue');
+  if (!printed) {
+    assert.equal(process.arch, 'arm64', 'no driver prints');
+    await makeQueue(usable); // the last driver tried may have left none
+  }
 
   await runProgram('rundll32', ['printui.dll,PrintUIEntry', '/Xs', '/n', name, 'attributes', '+WorkOffline']);
   const second = Buffer.from([0x1b, 0x40, ...Buffer.from('offline'), 0x00, 0xff, 0x0a]);
