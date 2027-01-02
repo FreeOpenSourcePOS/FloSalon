@@ -32,35 +32,38 @@ test('a real Windows queue prints raw bytes, also when Windows calls it offline'
     server.close();
     await powershell(`Remove-Printer -Name '${name}' -ErrorAction SilentlyContinue; Remove-PrinterPort -Name 'FloSalonTest' -ErrorAction SilentlyContinue`).catch(() => {});
   });
-  // Raw printing does not use the driver, so any that is installed will do.
-  const made = await powershell(`Start-Service Spooler
+  const arrives = async (data, seconds) => {
+    for (const end = Date.now() + seconds * 1000; Date.now() < end && !received.includes(data);) await new Promise((resolve) => setTimeout(resolve, 200));
+    return received.includes(data);
+  };
+  const drivers = (await powershell(`Start-Service Spooler
 Add-PrinterPort -Name 'FloSalonTest' -PrinterHostAddress '127.0.0.1' -PortNumber ${server.address().port}
 try { Add-PrinterDriver -Name 'Generic / Text Only' } catch { }
-$drivers = @(Get-PrinterDriver | ForEach-Object { $_.Name } | Sort-Object { $_ -ne 'Generic / Text Only' })
-foreach ($driver in $drivers) {
-  try { Add-Printer -Name '${name}' -DriverName $driver -PortName 'FloSalonTest'; Write-Output "MADE with $driver"; exit 0 } catch { }
-}
-Write-Output ('No driver works: ' + ($drivers -join ', '))`);
-  t.diagnostic(made.trim());
-  if (!made.includes('MADE')) {
-    assert.equal(process.arch, 'arm64', made);
-    return t.skip(made.trim());
-  }
-  const arrives = async (data) => {
-    for (const end = Date.now() + 20_000; Date.now() < end && !received.includes(data);) await new Promise((resolve) => setTimeout(resolve, 200));
-    assert.ok(received.includes(data), `got ${received.length} of ${data.length} bytes`);
-  };
+Get-PrinterDriver | ForEach-Object { $_.Name } | Sort-Object { $_ -ne 'Generic / Text Only' }`)).split(/\r?\n/).filter(Boolean);
 
-  assert.ok((await detectConnectedPrinters()).some((printer) => printer.name === name));
-  const start = Date.now();
+  // Windows for ARM has no generic driver, and some others never send to a network port.
   const first = Buffer.from([0x1b, 0x40, ...Buffer.from('online'), 0x00, 0xff, 0x0a]);
-  assert.deepEqual(await printViaQueue(name, first), { ok: true });
-  t.diagnostic(`print command: ${Date.now() - start} ms`);
-  await arrives(first);
+  let printed = false;
+  let queue = false;
+  for (const driver of drivers) {
+    const made = await powershell(`Remove-Printer -Name '${name}' -ErrorAction SilentlyContinue
+Add-Printer -Name '${name}' -DriverName '${driver}' -PortName 'FloSalonTest'`).then(() => true, () => false);
+    queue ||= made;
+    if (!made) { t.diagnostic(`${driver}: no queue`); continue; }
+    assert.ok((await detectConnectedPrinters()).some((printer) => printer.name === name));
+    const start = Date.now();
+    const result = await printViaQueue(name, first);
+    const took = Date.now() - start;
+    printed = result.ok && await arrives(first, 10);
+    t.diagnostic(`${driver}: ${JSON.stringify(result)} in ${took} ms, ${printed ? 'arrived' : 'did not arrive'}`);
+    if (printed) break;
+  }
+  assert.ok(queue, 'no driver makes a queue');
+  if (process.arch !== 'arm64') assert.ok(printed, 'no driver prints');
 
   await runProgram('rundll32', ['printui.dll,PrintUIEntry', '/Xs', '/n', name, 'attributes', '+WorkOffline']);
   const second = Buffer.from([0x1b, 0x40, ...Buffer.from('offline'), 0x00, 0xff, 0x0a]);
   const result = await printViaQueue(name, second);
   assert.equal(result.ok, true, result.detail);
-  await arrives(second);
+  assert.ok(await arrives(second, 20), 'the offline print did not arrive');
 });
