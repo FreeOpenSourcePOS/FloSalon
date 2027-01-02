@@ -1,0 +1,12 @@
+{
+  "title": "Mijn dag",
+  "menu": "Menu",
+  "offline": "De salon-computer is niet bereikbaar. Dit is de laatste lijst.",
+  "empty": "Niets geboekt voor deze dag.",
+  "free": "Vrij",
+  "askDesk": "Vraag de receptie om dit te starten.",
+  "now": "Nu",
+  "upNext": "Volgende klant",
+  "qr": "QR-code van het adres voor telefoons",
+  "guests": "Voor telefoons op de wifi van de salon. De verbinding is niet versleuteld, dus zet gasten op een andere wifi."
+}

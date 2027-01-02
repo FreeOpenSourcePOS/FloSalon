@@ -118,6 +118,15 @@ test('pages get a policy that allows their own inline scripts and no others', as
   }
 });
 
+test('an address phones in the shop can reach comes before those of a VPN', (t) => {
+  const at = (address, netmask = '255.255.255.0') => [{ address, netmask, family: 'IPv4', internal: false }];
+  t.mock.method(os, 'networkInterfaces', () => ({
+    lo0: [{ address: '127.0.0.1', netmask: '255.0.0.0', family: 'IPv4', internal: true }],
+    utun4: at('100.64.0.15', '255.255.255.255'), utun5: at('10.8.0.2', '255.255.255.255'), en0: at('192.168.29.241'), en1: at('172.20.1.5'),
+  }));
+  assert.deepEqual(lanAddresses(), ['192.168.29.241', '172.20.1.5', '100.64.0.15', '10.8.0.2']);
+});
+
 test('loopback only until the owner allows other devices, and data stays', async (t) => {
   await server.startServer();
   port = server.getServerPort();
@@ -136,12 +145,20 @@ test('loopback only until the owner allows other devices, and data stays', async
   assert.equal(on.status, 200, on.text);
   assert.ok(JSON.parse(on.text).addresses.includes(`http://flosalon.local:${port}`));
   assert.equal(server.getServerPort(), port);
+  const { phone } = JSON.parse(on.text);
+  if (lan) {
+    assert.equal(phone.address, `http://${lan}:${port}`);
+    assert.match(phone.qr_data_url, /^data:image\/png;base64,/);
+    assert.equal(JSON.parse((await request({ path: '/api/settings/network-access', headers })).text).phone.address, phone.address);
+  } else assert.equal(phone, undefined);
   for (const host of ['127.0.0.1', '::1', ...(lan ? [lan] : [])]) assert.equal((await request({ host })).status, 200, host);
   const exported = JSON.parse((await request({ path: '/api/db/export', headers })).text);
   assert.ok(!exported.data.settings.some((row) => row.key === 'network_access'));
 
   // Turned off from the other device itself: it still gets its answer.
-  assert.equal((await set(false, lan ?? '127.0.0.1')).status, 200);
+  const off = await set(false, lan ?? '127.0.0.1');
+  assert.equal(off.status, 200);
+  assert.equal(JSON.parse(off.text).phone, undefined);
   if (lan) await assert.rejects(request({ host: lan }), /ECONNREFUSED/);
   for (const host of ['127.0.0.1', '::1']) assert.equal((await request({ host })).status, 200, host);
   assert.equal((await request({ path: '/api/auth/me', headers })).status, 200);

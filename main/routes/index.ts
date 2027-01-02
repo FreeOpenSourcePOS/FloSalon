@@ -29,6 +29,7 @@ import { clientRoutes } from './clients';
 import { prepaidRoutes } from './prepaid';
 import { reminderRoutes } from './reminders';
 import { waitlistRoutes } from './waitlist';
+import { stockRoutes } from './stock';
 import { requirePermission, requirePermissionForWrites, type AuthedRequest } from '../services/authorization';
 import { canSeeCustomer, customerFor } from '../services/visibility';
 import { previewOrder, sendOrderError, setItemCancelled } from '../services/order-totals';
@@ -47,6 +48,7 @@ export function registerRoutes(app: Express): void {
   app.use('/api/appointments', requirePermission('appointments.use'), visitRoutes);
   app.use('/api/reminders', requirePermission('appointments.manage'), reminderRoutes);
   app.use('/api/waitlist', requirePermission('appointments.manage'), waitlistRoutes);
+  app.use('/api/stock', requirePermission('stock.view'), requirePermissionForWrites('stock.manage'), stockRoutes);
   app.use('/api/schedule', requirePermission('appointments.use'), scheduleRoutes);
   app.use('/api/board', requirePermission('appointments.manage'), boardRoutes);
   app.use('/api/print', requirePermission('printers.print'), printSlipRoutes);

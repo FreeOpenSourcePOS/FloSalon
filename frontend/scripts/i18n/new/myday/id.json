@@ -1,0 +1,12 @@
+{
+  "title": "Hari saya",
+  "menu": "Menu",
+  "offline": "Komputer salon tidak dapat dijangkau. Ini daftar terakhir.",
+  "empty": "Tidak ada pesanan untuk hari ini.",
+  "free": "Kosong",
+  "askDesk": "Minta resepsionis untuk memulainya.",
+  "now": "Sekarang",
+  "upNext": "Klien berikutnya",
+  "qr": "Kode QR alamat untuk ponsel",
+  "guests": "Untuk ponsel di Wi-Fi salon. Koneksi tidak dienkripsi, jadi tempatkan tamu di Wi-Fi lain."
+}

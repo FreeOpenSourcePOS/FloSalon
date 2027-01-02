@@ -392,12 +392,20 @@
         "recorded": "Nyathet tes tempel",
         "skipped": "Miwiti tanpa tes tempel"
       },
+      "stock": {
+        "used": "Nganggo stok ing salon",
+        "damaged": "Mbusak stok",
+        "adjusted": "Ngganti stok kanthi manual",
+        "purchase_undone": "Mbatalake tuku",
+        "counted": "Ngrampungake ngetung stok"
+      },
       "client": {
         "merged": "Nggabung loro pelanggan",
         "erased": "Mbusak data pelanggan"
       }
     },
     "field": {
+      "quantity": "Cacah",
       "valid_days": "Berlaku (dina)",
       "valid_months": "Berlaku (sasi)",
       "includes": "Kalebu",

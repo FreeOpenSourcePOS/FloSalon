@@ -392,12 +392,20 @@
         "recorded": "Mencatat tes tempel",
         "skipped": "Memulai tanpa tes tempel"
       },
+      "stock": {
+        "used": "Memakai stok di salon",
+        "damaged": "Menghapus stok",
+        "adjusted": "Mengubah stok secara manual",
+        "purchase_undone": "Membatalkan pembelian",
+        "counted": "Menyelesaikan hitung stok"
+      },
       "client": {
         "merged": "Menggabungkan dua klien",
         "erased": "Menghapus data klien"
       }
     },
     "field": {
+      "quantity": "Jumlah",
       "valid_days": "Berlaku (hari)",
       "valid_months": "Berlaku (bulan)",
       "includes": "Termasuk",

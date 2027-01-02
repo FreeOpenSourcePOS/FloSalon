@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "살롱에서 재고를 사용함",
+  "audit.did.stock.damaged": "재고를 폐기 처리함",
+  "audit.did.stock.adjusted": "재고를 직접 변경함",
+  "audit.did.stock.purchase_undone": "매입을 취소함",
+  "audit.did.stock.counted": "재고 실사를 완료함",
+  "audit.field.quantity": "수량",
   "audit.did.plan.saved": "이용권 또는 멤버십 상품 저장",
   "audit.did.prepaid.extended": "종료일 변경",
   "audit.did.prepaid.adjusted": "잔액 직접 변경",

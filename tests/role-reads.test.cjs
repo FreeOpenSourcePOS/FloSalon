@@ -153,6 +153,27 @@ test('settings, tax packs, staff and printers give each role what its screens ne
   assert.equal(ok(await get(manager, `/printers/${printer.id}`)).printer.ip_address, '192.168.1.50');
 });
 
+test('`mine` gives anyone only their own work, without prices, and sign-in says who does services', async () => {
+  const at = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+  const cut = (staff, time) => ({ service_id: 'prod-1', staff_id: staff.id, starts_at: `${at}T${time}` });
+  const { staff } = ok(await get(owner, `/staff/${manager.id}`));
+  ok(await as(owner)('PUT', `/staff/${manager.id}`, { does_services: true, version: staff.version }));
+  const book = async (lines) => ok(await as(owner)('POST', '/appointments', {
+    customer_name: 'Mine', lines, book_anyway: true, override: { reason: 'test' },
+  })).appointment;
+  const shared = await book([cut(manager, '12:00'), cut(ravi, '13:00')]);
+  await book([cut(mina, '15:00')]);
+
+  const mine = ok(await get(manager, `/appointments?start_date=${at}&mine=1`)).appointments;
+  assert.deepEqual(mine.map((row) => row.id), [shared.id]);
+  assert.deepEqual(mine[0].lines.map((line) => [line.staff_id, line.price]), [[manager.id, undefined]]);
+  assert.equal(ok(await get(manager, `/appointments?start_date=${at}`)).appointments.length, 2);
+  assert.equal((await get(manager, `/appointments?start_date=${at}&mine=1&staff_id=${ravi.id}`)).status, 403);
+
+  assert.equal(ok(await get(manager, '/auth/me')).user.does_services, true);
+  assert.equal(ok(await get(cashier, '/auth/me')).user.does_services, false);
+});
+
 test('logging out ends that sign-in and no other', async () => {
   const [first, second] = [await login('mina'), await login('mina')];
   const me = async (token) => (await app.call('GET', '/auth/me', undefined, token)).status;

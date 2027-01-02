@@ -1,12 +1,13 @@
+import type { LiveTopic } from '@shared/live';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLive } from '@/hooks/useLive';
 import api from '@/lib/api';
 
 /**
- * Reads `url` (nothing while it is null) and again when visits change. What is on screen stays while it is read
- * again; `last` also stays when the address changes, and `data` does not.
+ * Reads `url` (nothing while it is null) and again when one of the topics changes. What is on screen stays while it
+ * is read again; `last` also stays when the address changes, and `data` does not.
  */
-export function useLiveGet<T>(url: string | null) {
+export function useLiveGet<T>(url: string | null, topics: LiveTopic[] = ['visits']) {
   const [answer, setAnswer] = useState<{ url: string; data: T } | null>(null);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const latest = useRef(0);
@@ -28,7 +29,7 @@ export function useLiveGet<T>(url: string | null) {
     void load();
     return () => { latest.current += 1; };
   }, [load]);
-  useLive(['visits'], () => void load());
+  useLive(topics, () => void load());
 
   return {
     data: answer && answer.url === url ? answer.data : null,

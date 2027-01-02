@@ -7,6 +7,7 @@ import { TaxEngine, type TaxCalculation } from './tax-engine';
 import { getActivePack, getPackVersion } from './tax-packs';
 import { ownRateCategory, ownRatesPack } from './own-rates';
 import { ownTerms } from './staff';
+import { moveStock, roundQuantity } from './stock';
 import { followItem } from './visit-ticket';
 import { onBillPaid } from './bill-hooks';
 import { approve, discountLimit } from './approval';
@@ -479,7 +480,7 @@ export function previewOrder(body: any, userId?: string) {
 }
 
 /** Inserts the items and takes their stock. Call inside a transaction, then recalculateOrder(). */
-export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[]; userId?: string }): void {
+export function insertOrderItems(orderId: number | bigint, items: unknown, options: { customerId: unknown; stylistId: unknown; isNewOrder: boolean; agreedPrices?: (number | undefined)[]; userId: string | undefined }): void {
   requireItems(items);
   const db = getDatabase();
   const store = loadStore();
@@ -513,7 +514,7 @@ export function insertOrderItems(orderId: number | bigint, items: unknown, optio
     const unitPrice = new Decimal(product.price).toDecimalPlaces(store.digits, Decimal.ROUND_HALF_UP).toNumber();
     const quantity = item.quantity === undefined ? 1 : Number(item.quantity);
     // Taken line by line, so two lines of one product cannot together oversell it.
-    if (!takeStock(product.id, quantity)) throw new OrderInputError(`Insufficient stock for ${product.name}`);
+    if (!takeStock(product.id, quantity, { orderId, userId: options.userId })) throw new OrderInputError(`Insufficient stock for ${product.name}`);
     const { lastInsertRowid } = insert.run(
       orderId, product.id, product.name, product.sku,
       unitPrice, quantity,
@@ -741,19 +742,25 @@ export function orderTaxBreakdown(order: any): string {
   return JSON.stringify(aggregateTaxBreakdown(items.map((item) => parseItemJson(item).tax_breakdown), loadStore().digits));
 }
 
-/** Takes stock of a product that tracks inventory; false when there is too little. */
-function takeStock(productId: unknown, quantity: number): boolean {
-  const db = getDatabase();
-  const taken = db.prepare('UPDATE products SET stock_quantity = stock_quantity - ?, updated_at = ? WHERE id = ? AND track_inventory = 1 AND stock_quantity >= ?')
-    .run(quantity, now(), productId, quantity);
-  return taken.changes > 0 || !db.prepare('SELECT id FROM products WHERE id = ? AND track_inventory = 1').get(productId);
+const tracksStock = (productId: unknown): boolean =>
+  !!getDatabase().prepare('SELECT 1 FROM products WHERE id = ? AND track_inventory = 1').get(productId);
+
+interface StockSource {
+  orderId: number | bigint | string;
+  userId?: string;
 }
 
-/** Puts `quantity` back into the stock of a product that tracks inventory. */
-export function returnStock(productId: unknown, quantity: number): void {
-  getDatabase()
-    .prepare('UPDATE products SET stock_quantity = stock_quantity + ?, updated_at = ? WHERE id = ? AND track_inventory = 1')
-    .run(quantity, now(), productId);
+/** Takes stock of a product that tracks inventory; false when there is too little. */
+function takeStock(productId: unknown, quantity: number, source: StockSource): boolean {
+  if (!tracksStock(productId)) return true;
+  return moveStock({ productId: productId as string, change: -roundQuantity(quantity), reason: 'sale', ...source });
+}
+
+/** Puts `quantity` back into the stock of a product that tracks inventory: a line cancelled, or refunded. */
+export function returnStock(productId: unknown, quantity: number, source: StockSource & { refundId?: number }): void {
+  if (!tracksStock(productId)) return;
+  const reason = source.refundId ? 'refund' : 'sale_undone';
+  moveStock({ productId: productId as string, change: roundQuantity(quantity), reason, ...source });
 }
 
 /** From the Tickets screen: the visit follows. Returns the order as the routes send it. */
@@ -778,8 +785,8 @@ export function markItem(orderId: number | string, itemId: number | string, canc
   if (['cancelled', 'completed'].includes(order.status)) throw new OrderInputError(`This order is ${order.status}`, 409);
   const changed = (item.status === 'cancelled') !== cancelled;
   if (changed) {
-    if (cancelled) returnStock(item.product_id, item.quantity);
-    else if (!takeStock(item.product_id, item.quantity)) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
+    if (cancelled) returnStock(item.product_id, item.quantity, { orderId: order.id, userId });
+    else if (!takeStock(item.product_id, item.quantity, { orderId: order.id, userId })) throw new OrderInputError(`Insufficient stock for ${item.product_name}`, 409);
   }
   const before = reductionPercent(orderId);
   if (changed && cancelled) cancelLine(item.id, userId);

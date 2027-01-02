@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "サロンで在庫を使用しました",
+  "audit.did.stock.damaged": "在庫を廃棄処理しました",
+  "audit.did.stock.adjusted": "在庫を手動で変更しました",
+  "audit.did.stock.purchase_undone": "仕入れを取り消しました",
+  "audit.did.stock.counted": "棚卸しを完了しました",
+  "audit.field.quantity": "数量",
   "audit.did.plan.saved": "回数券・会員プランを保存",
   "audit.did.prepaid.extended": "終了日を変更",
   "audit.did.prepaid.adjusted": "残高を手動で変更",

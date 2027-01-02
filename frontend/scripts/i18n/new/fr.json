@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Stock utilisé au salon",
+  "audit.did.stock.damaged": "Stock sorti comme perdu",
+  "audit.did.stock.adjusted": "Stock modifié à la main",
+  "audit.did.stock.purchase_undone": "Achat annulé",
+  "audit.did.stock.counted": "Inventaire terminé",
+  "audit.field.quantity": "Quantité",
   "audit.did.plan.saved": "A enregistré une formule de forfait ou d’abonnement",
   "audit.did.prepaid.extended": "A changé une date de fin",
   "audit.did.prepaid.adjusted": "A changé un solde à la main",

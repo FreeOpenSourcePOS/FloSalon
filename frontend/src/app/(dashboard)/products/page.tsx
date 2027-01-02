@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import api from '@/lib/api';
 import { useTranslations } from 'use-intl';
 import { useApiError } from '@/hooks/useApiError';
@@ -32,9 +33,11 @@ const EMPTY_FORM = {
 export default function ServicesPage() {
   const t = useTranslations('products');
   const tc = useTranslations('common');
+  const ts = useTranslations('stock');
   const apiError = useApiError();
   const { money, number, moneyStep } = useFormat();
   const canSeeTax = useCan('tax.manage');
+  const canChangeStock = useCan('stock.manage');
   const india = useAuthStore((state) => state.tenant?.country) === 'IN';
   const [pack, setPack] = useState<TaxPack | null>(null);
   const [products, setProducts] = useState<Product[] | null>(null);
@@ -42,6 +45,9 @@ export default function ServicesPage() {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Product | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
+
+  /** Once saved as tracked, the quantity changes only on the stock page. */
+  const tracked = editing?.kind === 'retail' && editing.track_inventory === 1 ? editing : null;
 
   const load = useCallback(async () => {
     try {
@@ -93,8 +99,8 @@ export default function ServicesPage() {
       service_duration_minutes: isService ? Number(form.service_duration_minutes) || 0 : 0,
       sku: !isService ? form.sku || null : null,
       track_inventory: !isService && form.track_inventory,
-      stock_quantity: !isService ? Number(form.stock_quantity) || 0 : 0,
-      low_stock_threshold: !isService ? Number(form.low_stock_threshold) || 5 : 5,
+      ...(tracked ? {} : { stock_quantity: !isService ? Number(form.stock_quantity) || 0 : 0 }),
+      low_stock_threshold: !isService && form.low_stock_threshold !== '' ? Number(form.low_stock_threshold) : 5,
       tax_type: form.tax_type,
       tax_rate: Number(form.tax_rate) || 0,
       tax_category_id: form.tax_category_id || null,
@@ -204,9 +210,18 @@ export default function ServicesPage() {
               <Check id="track_inventory" label={t('trackStock')} checked={form.track_inventory} onChange={(track_inventory) => setForm({ ...form, track_inventory })} />
               {form.track_inventory && (
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label={t('stockQuantity')} htmlFor="product_stock">
-                    <Input id="product_stock" type="number" value={form.stock_quantity} onChange={(e) => setForm({ ...form, stock_quantity: e.target.value })} />
-                  </Field>
+                  {tracked ? (
+                    <Field
+                      label={t('stockQuantity')} htmlFor="product_stock"
+                      hint={canChangeStock && <Link className="underline" href={`/stock?product=${encodeURIComponent(tracked.id)}`}>{ts('change')}</Link>}
+                    >
+                      <Input id="product_stock" readOnly value={number(tracked.stock_quantity)} />
+                    </Field>
+                  ) : (
+                    <Field label={t('stockQuantity')} htmlFor="product_stock">
+                      <Input id="product_stock" type="number" value={form.stock_quantity} onChange={(e) => setForm({ ...form, stock_quantity: e.target.value })} />
+                    </Field>
+                  )}
                   <Field label={t('lowStock')} htmlFor="product_low_stock">
                     <Input id="product_low_stock" type="number" value={form.low_stock_threshold} onChange={(e) => setForm({ ...form, low_stock_threshold: e.target.value })} />
                   </Field>

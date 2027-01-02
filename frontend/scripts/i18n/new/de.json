@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Bestand im Salon verbraucht",
+  "audit.did.stock.damaged": "Bestand ausgebucht",
+  "audit.did.stock.adjusted": "Bestand von Hand geändert",
+  "audit.did.stock.purchase_undone": "Einkauf rückgängig gemacht",
+  "audit.did.stock.counted": "Inventur abgeschlossen",
+  "audit.field.quantity": "Menge",
   "audit.did.plan.saved": "Paket- oder Mitgliedschaftsplan gespeichert",
   "audit.did.prepaid.extended": "Enddatum geändert",
   "audit.did.prepaid.adjusted": "Guthaben von Hand geändert",

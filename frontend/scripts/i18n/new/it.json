@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Ha usato scorte in salone",
+  "audit.did.stock.damaged": "Ha scaricato scorte",
+  "audit.did.stock.adjusted": "Ha modificato le scorte a mano",
+  "audit.did.stock.purchase_undone": "Ha annullato un acquisto",
+  "audit.did.stock.counted": "Ha concluso un inventario",
+  "audit.field.quantity": "Quantità",
   "audit.did.plan.saved": "Ha salvato un pacchetto o un abbonamento",
   "audit.did.prepaid.extended": "Ha cambiato una data di scadenza",
   "audit.did.prepaid.adjusted": "Ha cambiato un saldo a mano",

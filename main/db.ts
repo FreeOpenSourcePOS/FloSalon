@@ -12,8 +12,9 @@ import { repairPaymentDetails } from './services/money-backfill';
 import { migrateToV9 } from './services/schema-v9';
 import { migrateToV10 } from './services/schema-v10';
 import { migrateToV11 } from './services/schema-v11';
+import { migrateToV12 } from './services/schema-v12';
 
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 let db: Database.Database;
 
@@ -283,6 +284,9 @@ function runMigrations(): void {
   }
   if (currentVersion < 11) {
     db.transaction(() => migrateToV11(db))();
+  }
+  if (currentVersion < 12) {
+    db.transaction(() => migrateToV12(db))();
   }
 
   console.log('[DB] Migrations complete');

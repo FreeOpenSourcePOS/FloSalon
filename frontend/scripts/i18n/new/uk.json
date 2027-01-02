@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "Товар використано в салоні",
+  "audit.did.stock.damaged": "Товар списано",
+  "audit.did.stock.adjusted": "Залишок змінено вручну",
+  "audit.did.stock.purchase_undone": "Закупівлю скасовано",
+  "audit.did.stock.counted": "Інвентаризацію завершено",
+  "audit.field.quantity": "Кількість",
   "audit.did.plan.saved": "Зберіг(ла) абонемент або членство",
   "audit.did.prepaid.extended": "Змінив(ла) дату завершення",
   "audit.did.prepaid.adjusted": "Змінив(ла) залишок вручну",

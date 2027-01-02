@@ -334,7 +334,11 @@ router.delete('/:id', manage, handle((req, res) => {
       OR EXISTS (SELECT 1 FROM tip_entries WHERE staff_id = @id)
       OR EXISTS (SELECT 1 FROM colour_formulas WHERE staff_id = @id)
       OR EXISTS (SELECT 1 FROM waitlist WHERE staff_id = @id OR created_by = @id)
-      OR EXISTS (SELECT 1 FROM client_messages WHERE created_by = @id)`).get({ id: member.id });
+      OR EXISTS (SELECT 1 FROM client_messages WHERE created_by = @id)
+      OR EXISTS (SELECT 1 FROM stock_moves WHERE created_by = @id)
+      OR EXISTS (SELECT 1 FROM stock_purchases WHERE created_by = @id OR undone_by = @id)
+      OR EXISTS (SELECT 1 FROM stock_counts WHERE created_by = @id OR finished_by = @id)
+      OR EXISTS (SELECT 1 FROM stock_count_lines WHERE counted_by = @id)`).get({ id: member.id });
     if (used) throw new StaffError(409, 'This person has history. Mark them as left instead.', { code: 'history' });
     audit({ ...entry(req, member.id, 'staff.deleted'), before: { name: member.name, role: member.role } });
     for (const table of ['staff_services', 'shift_patterns', 'shift_changes', 'time_blocks']) {

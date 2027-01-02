@@ -46,6 +46,8 @@ type LiveReportBaseMeta = {
   from: string;
   to: string;
   generated_at: string;
+  /** So that RevFlo calls this store a salon. */
+  store_type: 'salon';
 };
 
 function reportDaysInMonth(year: number, month: number): number {
@@ -156,6 +158,7 @@ export function buildLiveReportBaseMeta(
     from,
     to,
     generated_at: ctx.generatedAt,
+    store_type: 'salon',
   };
 }
 

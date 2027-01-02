@@ -1,0 +1,12 @@
+{
+  "title": "La mia giornata",
+  "menu": "Menu",
+  "offline": "Il computer del salone non è raggiungibile. Questo è l’ultimo elenco.",
+  "empty": "Nessuna prenotazione per questo giorno.",
+  "free": "Libero",
+  "askDesk": "Chiedi alla reception di avviare questo servizio.",
+  "now": "Ora",
+  "upNext": "Prossimo cliente",
+  "qr": "Codice QR dell’indirizzo per i telefoni",
+  "guests": "Per i telefoni sul Wi-Fi del salone. La connessione non è cifrata, quindi metti gli ospiti su un altro Wi-Fi."
+}

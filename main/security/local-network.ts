@@ -30,9 +30,15 @@ export function localNames(): string[] {
 
 /** This computer's IPv4 addresses on its networks. */
 export function lanAddresses(): string[] {
-  return Object.values(os.networkInterfaces()).flatMap((entries) => entries ?? [])
-    .filter((entry) => entry.family === 'IPv4' && !entry.internal)
+  const entries = Object.values(os.networkInterfaces()).flatMap((found) => found ?? [])
+    .filter((entry) => entry.family === 'IPv4' && !entry.internal);
+  return [...entries.filter(isShopNetwork), ...entries.filter((entry) => !isShopNetwork(entry))]
     .map((entry) => entry.address);
+}
+
+/** A VPN's own address, which the phones in the shop cannot reach, is a lone one or outside the home and office ranges. */
+function isShopNetwork({ address, netmask }: os.NetworkInterfaceInfo): boolean {
+  return /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(address) && netmask !== '255.255.255.255';
 }
 
 /**

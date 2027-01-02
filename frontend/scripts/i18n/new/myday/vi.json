@@ -1,0 +1,12 @@
+{
+  "title": "Ngày của tôi",
+  "menu": "Menu",
+  "offline": "Không kết nối được với máy tính của tiệm. Đây là danh sách gần nhất.",
+  "empty": "Không có lịch hẹn trong ngày này.",
+  "free": "Trống",
+  "askDesk": "Hãy nhờ quầy lễ tân bắt đầu dịch vụ này.",
+  "now": "Đang làm",
+  "upNext": "Khách tiếp theo",
+  "qr": "Mã QR của địa chỉ dành cho điện thoại",
+  "guests": "Dành cho điện thoại dùng Wi-Fi của tiệm. Kết nối không được mã hóa, vì vậy hãy để khách dùng Wi-Fi khác."
+}

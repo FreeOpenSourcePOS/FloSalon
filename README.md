@@ -15,6 +15,9 @@ Installers for Windows, macOS and Linux are on the [releases page](https://githu
 - **Tickets and bills:** services and retail products, a person per service, discounts, part payments, cash change, loyalty wallet.
 - **Appointments:** a day view with a column per stylist, no double bookings, and checkout into a ticket at the booked prices. Stylists see their own appointments. Repeat bookings, a waitlist, and a list of who to remind or follow up. Messages are `wa.me` links; there is no online booking.
 - **Staff:** owner, manager, cashier and stylist roles; sign-in by email or phone number. Permissions are in `shared/permissions.ts`.
+- **My day:** a stylist's own appointments on their phone, over the salon's Wi-Fi.
+- **Stock:** levels, history, purchases from suppliers and shelf counts for retail products.
+- **Reports:** sales, payments, items, staff, bills, tax, appointments and prepaid for any dates, with CSV downloads.
 - **Regions:** every country, currency and time zone FloCafe has, and 32 languages, including right-to-left ones.
 - **Taxes:** country packs from [FloSalon-Plugins](https://github.com/FreeOpenSourcePOS/FloSalon-Plugins), bundled so they work offline, or manual rates. Rates are a starting point; check them with an accountant.
 - **Printers:** ESC/POS over the network, a system print queue or WebUSB. Receipts use the store's language. English and other text the printer has letters for is sent as text; everything else is drawn with the computer's fonts and sent as an image. Some Linux systems need the Noto fonts installed for that (`fonts-noto`, `fonts-noto-cjk`).

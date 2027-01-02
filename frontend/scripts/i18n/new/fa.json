@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "مصرف موجودی در سالن",
+  "audit.did.stock.damaged": "خارج کردن موجودی از حساب",
+  "audit.did.stock.adjusted": "تغییر دستی موجودی",
+  "audit.did.stock.purchase_undone": "برگرداندن یک خرید",
+  "audit.did.stock.counted": "پایان شمارش موجودی",
+  "audit.field.quantity": "تعداد",
   "audit.did.plan.saved": "طرح بسته یا عضویت را ذخیره کرد",
   "audit.did.prepaid.extended": "تاریخ پایان را تغییر داد",
   "audit.did.prepaid.adjusted": "مانده را دستی تغییر داد",

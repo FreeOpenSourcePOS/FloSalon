@@ -1,5 +1,6 @@
 'use client';
 
+import type { RegisterReport } from '@shared/report-types';
 import { FileText, RefreshCw } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { useTranslations } from 'use-intl';
@@ -11,23 +12,7 @@ import { Section } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 
-interface Amounts {
-  taxable: number;
-  tax: number;
-  total: number;
-  round_off: number;
-  tax_breakdown: { title: string; rate: number; amount: number }[];
-}
-interface Row extends Amounts {
-  kind: 'bill' | 'credit_note' | 'refund_receipt';
-  number: string;
-  original_number: string | null;
-  date: string;
-  client_name: string | null;
-  gstin: string | null;
-  tax_reduced: boolean;
-}
-interface Data { key: string; rows: Row[]; totals: Amounts & { tax_not_reduced: number } }
+type Data = RegisterReport & { key: string };
 
 /** Bills and credit notes of the period with their tax. Fetched only when opened, as a year of them is long. */
 export function Register({ from, to, updates }: { from?: string; to?: string; updates: number }) {

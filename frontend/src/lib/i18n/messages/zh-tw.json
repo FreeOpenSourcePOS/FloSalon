@@ -392,12 +392,20 @@
         "recorded": "記錄了貼膚測試",
         "skipped": "未做貼膚測試即開始"
       },
+      "stock": {
+        "used": "在沙龍使用了庫存",
+        "damaged": "報銷了庫存",
+        "adjusted": "手動更改了庫存",
+        "purchase_undone": "撤銷了一筆進貨",
+        "counted": "完成了盤點"
+      },
       "client": {
         "merged": "合併了兩位顧客",
         "erased": "清除了顧客資料"
       }
     },
     "field": {
+      "quantity": "數量",
       "valid_days": "有效期（天）",
       "valid_months": "有效期（月）",
       "includes": "包含",

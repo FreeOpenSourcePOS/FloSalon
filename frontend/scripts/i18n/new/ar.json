@@ -1,4 +1,10 @@
 {
+  "audit.did.stock.used": "استخدام من المخزون في الصالون",
+  "audit.did.stock.damaged": "شطب مخزون تالف أو مفقود",
+  "audit.did.stock.adjusted": "تغيير المخزون يدويًا",
+  "audit.did.stock.purchase_undone": "التراجع عن عملية شراء",
+  "audit.did.stock.counted": "إنهاء جرد المخزون",
+  "audit.field.quantity": "الكمية",
   "audit.did.plan.saved": "حفظ خطة باقة أو عضوية",
   "audit.did.prepaid.extended": "غيّر تاريخ الانتهاء",
   "audit.did.prepaid.adjusted": "غيّر رصيدًا يدويًا",

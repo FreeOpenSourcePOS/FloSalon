@@ -21,6 +21,15 @@ test('each role starts on a screen it may open', () => {
   assert.equal(firstScreen([]), '/settings');
 });
 
+test('on a phone, whoever only has their own appointments starts on their day', () => {
+  const starts = { owner: '/pos', manager: '/pos', cashier: '/pos', stylist: '/my-day', assistant: '/my-day', accountant: '/dashboard' };
+  for (const role of ROLE_KEYS) {
+    const permissions = Object.keys(PERMISSIONS).filter((id) => roleHasPermission(role, id));
+    assert.equal(firstScreen(permissions, true), starts[role], role);
+    assert.ok(canOpen(starts[role], permissions), role);
+  }
+});
+
 test('a ticket says it was refunded, in part or in full, and its bill stays as it was', async () => {
   const { product } = ok(await app.call('POST', '/products', { name: 'Cut', price: 100 }));
   const { order } = ok(await app.call('POST', '/orders', { items: [{ product_id: product.id, quantity: 2 }] }));

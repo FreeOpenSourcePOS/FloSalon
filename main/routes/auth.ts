@@ -15,6 +15,7 @@ import { createTempFolder, removeTempFolder } from '../lib/temp-folder';
 import { isFromThisComputer } from '../security/loopback';
 import { audit } from '../services/audit';
 import { checkBackupFile, NOT_A_BACKUP } from '../services/backup-file';
+import { PEOPLE } from '../services/staff';
 import { seedStartingData } from '../services/starting-data';
 
 const router = Router();
@@ -52,7 +53,9 @@ function buildLocalTenant(role: string) {
 type PublicUserRow = Omit<UserRow, 'password' | 'recovery_pin_hash'>;
 
 function publicUser(user: PublicUserRow) {
+  const person = getDatabase().prepare(`SELECT does_services FROM ${PEOPLE} people WHERE id = ?`).get(user.id) as { does_services: number } | undefined;
   return {
+    does_services: !!person?.does_services,
     id: user.id,
     name: user.name,
     email: user.email,

@@ -14,6 +14,8 @@ export interface User {
   role: Role;
   category_ids?: string[];
   permissions: PermissionId[];
+  /** Has a staff record that does services. */
+  does_services?: boolean;
 }
 
 export interface Tenant {

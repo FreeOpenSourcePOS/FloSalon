@@ -392,12 +392,20 @@
         "recorded": "패치 테스트를 기록함",
         "skipped": "패치 테스트 없이 시작함"
       },
+      "stock": {
+        "used": "살롱에서 재고를 사용함",
+        "damaged": "재고를 폐기 처리함",
+        "adjusted": "재고를 직접 변경함",
+        "purchase_undone": "매입을 취소함",
+        "counted": "재고 실사를 완료함"
+      },
       "client": {
         "merged": "고객 두 명을 합침",
         "erased": "고객 정보를 삭제함"
       }
     },
     "field": {
+      "quantity": "수량",
       "valid_days": "유효 기간(일)",
       "valid_months": "유효 기간(개월)",
       "includes": "포함 내용",

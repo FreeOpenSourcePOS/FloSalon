@@ -39,7 +39,7 @@ export function cancelTicket(orderId: unknown, userId: string, reason: string | 
   const items = db.prepare("SELECT id, product_id, quantity FROM order_items WHERE order_id = ? AND status != 'cancelled'")
     .all(orderId) as { id: number; product_id: string; quantity: number }[];
   for (const item of items) {
-    returnStock(item.product_id, item.quantity);
+    returnStock(item.product_id, item.quantity, { orderId: Number(orderId), userId });
     cancelLine(item.id, userId);
   }
   db.prepare("UPDATE orders SET status = 'cancelled', cancelled_at = ?, cancellation_reason = ?, updated_at = ? WHERE id = ?")

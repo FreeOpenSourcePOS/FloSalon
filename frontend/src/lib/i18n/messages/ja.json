@@ -392,12 +392,20 @@
         "recorded": "パッチテストを記録",
         "skipped": "パッチテストなしで開始"
       },
+      "stock": {
+        "used": "サロンで在庫を使用しました",
+        "damaged": "在庫を廃棄処理しました",
+        "adjusted": "在庫を手動で変更しました",
+        "purchase_undone": "仕入れを取り消しました",
+        "counted": "棚卸しを完了しました"
+      },
       "client": {
         "merged": "2人の顧客を統合",
         "erased": "顧客の情報を消去"
       }
     },
     "field": {
+      "quantity": "数量",
       "valid_days": "有効期間（日）",
       "valid_months": "有効期間（月）",
       "includes": "内容",

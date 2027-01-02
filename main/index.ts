@@ -8,6 +8,7 @@ import { isNetworkAccessOn, onNetworkAccessChange } from './services/network-acc
 import { initPrinter } from './printers/thermal';
 import { registerIpcHandlers } from './ipc';
 import { startAutoBackups } from './services/backups';
+import { isOfflineMode } from './services/offline-mode';
 import { connectConnector } from './services/connect/connector';
 import { supportTickets } from './services/support-tickets';
 import { registerUsbDevicePermissions } from './usb-device-permissions';
@@ -88,6 +89,8 @@ function setupAutoUpdater(): void {
 
 function checkForUpdates(): void {
   if (isStoreBuild) { mainWindow?.webContents.send('update-status', { status: 'store' }); return; }
+  // Settings promises that Offline mode stops this check too.
+  if (isOfflineMode()) { mainWindow?.webContents.send('update-status', { status: 'offline' }); return; }
   if (!isDev) {
     autoUpdater.checkForUpdates().catch((err) => console.error('[Update] Check failed:', err));
   } else {
@@ -241,7 +244,11 @@ function createMenu(): void {
       label: 'Help',
       submenu: [
         { label: 'About FloSalon', click: () => showAbout() },
-        ...(isStoreBuild ? [] : [{ label: 'Check for Updates', click: () => checkForUpdates() }]),
+        ...(isStoreBuild ? [] : [{ label: 'Check for Updates', click: () => {
+          // The one asked for by hand says why nothing happens.
+          if (isOfflineMode()) void dialog.showMessageBox({ type: 'info', title: 'Check for Updates', message: 'Offline mode is on. Turn it off in Settings, under Business, to check for updates.' });
+          else checkForUpdates();
+        } }]),
       ],
     },
   ];
