@@ -15,6 +15,9 @@ test('an unknown Windows queue gives a clear error', { skip }, async (t) => {
   t.diagnostic(`first print command: ${Date.now() - start} ms`);
   assert.equal(ok, false);
   assert.match(detail, /cannot open printer 'FloSalon no such queue'/);
+  const again = Date.now();
+  await printViaQueue('FloSalon no such queue', Buffer.from('x'));
+  t.diagnostic(`second print command: ${Date.now() - again} ms`);
 });
 
 test('a real Windows queue prints raw bytes, also when Windows calls it offline', { skip }, async (t) => {
@@ -29,11 +32,20 @@ test('a real Windows queue prints raw bytes, also when Windows calls it offline'
     server.close();
     await powershell(`Remove-Printer -Name '${name}' -ErrorAction SilentlyContinue; Remove-PrinterPort -Name 'FloSalonTest' -ErrorAction SilentlyContinue`).catch(() => {});
   });
-  await powershell(`Start-Service Spooler
-$driver = 'Generic / Text Only'
-try { Add-PrinterDriver -Name $driver } catch { $driver = (Get-PrinterDriver | Select-Object -First 1).Name }
+  // Raw printing does not use the driver, so any that is installed will do.
+  const made = await powershell(`Start-Service Spooler
 Add-PrinterPort -Name 'FloSalonTest' -PrinterHostAddress '127.0.0.1' -PortNumber ${server.address().port}
-Add-Printer -Name '${name}' -DriverName $driver -PortName 'FloSalonTest'`);
+try { Add-PrinterDriver -Name 'Generic / Text Only' } catch { }
+$drivers = @(Get-PrinterDriver | ForEach-Object { $_.Name } | Sort-Object { $_ -ne 'Generic / Text Only' })
+foreach ($driver in $drivers) {
+  try { Add-Printer -Name '${name}' -DriverName $driver -PortName 'FloSalonTest'; Write-Output "MADE with $driver"; exit 0 } catch { }
+}
+Write-Output ('No driver works: ' + ($drivers -join ', '))`);
+  t.diagnostic(made.trim());
+  if (!made.includes('MADE')) {
+    assert.equal(process.arch, 'arm64', made);
+    return t.skip(made.trim());
+  }
   const arrives = async (data) => {
     for (const end = Date.now() + 20_000; Date.now() < end && !received.includes(data);) await new Promise((resolve) => setTimeout(resolve, 200));
     assert.ok(received.includes(data), `got ${received.length} of ${data.length} bytes`);
