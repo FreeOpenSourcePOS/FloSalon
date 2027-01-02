@@ -1,8 +1,10 @@
 # Builds the installers. A pull request that touches packaging builds and starts them, without Apple signing.
+# Started by hand, it does the same for any branch and publishes nothing.
 # A tag such as v1.0.0 builds signed ones and puts them in a draft release, which a person then publishes.
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
@@ -74,7 +76,7 @@ jobs:
         if: matrix.name != 'mac'
         run: npx electron-builder ${{ matrix.args }} --publish never
       - name: Build for Mac without Apple signing
-        if: matrix.name == 'mac' && github.event_name == 'pull_request'
+        if: matrix.name == 'mac' && github.event_name != 'push'
         run: npx electron-builder ${{ matrix.args }} --publish never -c.mac.identity=- -c.mac.notarize=false
       - name: Build for Mac, signed and notarized
         if: matrix.name == 'mac' && github.event_name == 'push' && steps.apple.outputs.ready == 'true'

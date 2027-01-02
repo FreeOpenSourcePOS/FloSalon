@@ -3,7 +3,7 @@
 ## GitHub release
 
 1. On a branch, set the version with `npm version X.Y.Z --no-git-tag-version` in the root and in `frontend/`, and write `docs/releases/X.Y.Z.md`. That file becomes the release text.
-2. Open a pull request. [release.yml](../.github/workflows/release.yml) builds the installers on Windows, macOS and Linux and starts each app. The Mac build there is not signed by Apple.
+2. Open a pull request. [release.yml](../.github/workflows/release.yml) builds the installers on Windows, macOS and Linux and starts each app. The Mac build there is not signed by Apple. **Run workflow** on the same workflow builds any branch without publishing.
 3. After the merge, tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`. The same workflow signs and notarizes the Mac build, if the Apple secrets below are set, and puts everything in a **draft** release.
 4. Try the installers from the draft, then publish it. Installed apps look for updates in the latest published release.
 
@@ -34,7 +34,7 @@ To try the sandboxed app on your own Mac, download a development profile to `bui
 
 Each upload needs a version or build number that App Store Connect has not seen; set `build.mas.bundleVersion` to upload the same version again. `package.json` declares that the app uses no non-exempt encryption; confirm that this holds for the encrypted phone reports before the first submission.
 
-This build prints to network printers only. It has not been built or tested yet.
+This build prints to network printers only. Version 1.0.0 was built on 2 January 2027, and a copy signed for development ran in the sandbox: setup, sales, export and backup. Printing from it has not been tried. The profile and both certificates expire on 23 April 2027.
 
 ### Microsoft Store
 
